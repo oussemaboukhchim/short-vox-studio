@@ -1,0 +1,67 @@
+{
+  "description": "Reusable royalty-free SFX & BGM library for Short VOX Studio. Use <SfxTrack /> and <Bgm /> from src/engine.",
+  "sfx": {
+    "dir": "audio/sfx/synth",
+    "variantsPerEvent": 3,
+    "events": {
+      "popIn": { "filePrefix": "pop", "defaultDb": -14, "useFor": "Transparent prop pop-in or badge arrival" },
+      "shapePop": { "filePrefix": "pop-soft", "defaultDb": -18, "useFor": "Soft geometric shape, disc, or ribbon start" },
+      "slam": { "filePrefix": "slam", "defaultDb": -10, "useFor": "Headline slam, heavy dramatic landing, single-word climax" },
+      "stamp": { "filePrefix": "stamp", "defaultDb": -9, "useFor": "SLAP stamp spring payoff, verified checkmark, seal" },
+      "whip": { "filePrefix": "swish", "defaultDb": -12, "useFor": "Whip-pan cut, fast object launch, camera transition" },
+      "slide": { "filePrefix": "paper", "defaultDb": -16, "useFor": "Paper sheet slide-in, hand-placed cutout, card reveal" },
+      "poseJump": { "filePrefix": "tick", "defaultDb": -18, "useFor": "Stepped stop-motion pose change or packet hop" },
+      "typeOn": { "filePrefix": "tick", "defaultDb": -26, "useFor": "Subtle archival glyph tick" },
+      "scribble": { "filePrefix": "pencil", "defaultDb": -20, "useFor": "Hand-drawn underline, arrow, or margin doodle" },
+      "mosaic": { "filePrefix": "mosaic", "defaultDb": -14, "useFor": "Multi-piece split/merge or collage grid fill" },
+      "inkBlackout": { "filePrefix": "ink", "defaultDb": -12, "useFor": "Dark dramatic ink transition" },
+      "glitch": { "filePrefix": "glitch", "defaultDb": -14, "useFor": "Modern tech cut or abrupt interrupt" },
+      "payoff": { "filePrefix": "chime", "defaultDb": -14, "useFor": "Resolution, revelation, or clean end payoff" },
+      "pump": { "filePrefix": "pump", "defaultDb": -14, "useFor": "Bar chart growth or building pressure" },
+      "burst": { "filePrefix": "burst", "defaultDb": -9, "useFor": "Packet explosion or dramatic split" },
+      "highlight": { "filePrefix": "marker", "defaultDb": -22, "useFor": "VOX yellow highlighter wipe across manuscript quote" },
+      "pageTurn": { "filePrefix": "pageTurn", "defaultDb": -18, "useFor": "Archival manuscript or book sheet arrival" },
+      "printLand": { "filePrefix": "shutter", "defaultDb": -16, "useFor": "Archival photograph or historical engraving landing" },
+      "typewriter": { "filePrefix": "typewriter", "defaultDb": -24, "useFor": "Date stamp or chronicle metadata typing" },
+      "mapFly": { "filePrefix": "mapWhoosh", "defaultDb": -20, "useFor": "Map zoom-in or route path flight (e.g. Mecca to Yathrib)" },
+      "titleHit": { "filePrefix": "lowHit", "defaultDb": -12, "useFor": "Opening hook downbeat, chapter card, dramatic twist" },
+      "seal": { "filePrefix": "stamp", "defaultDb": -12, "useFor": "Wax/crimson seal landing on a letter" }
+    }
+  },
+  "bgm": [
+    {
+      "id": "desert_history_calm",
+      "src": "audio/bgm/desert_history_calm.mp3",
+      "mood": "warm historical storytelling, calm reflective Hijaz drone & soft plucks",
+      "durationSec": 60,
+      "recommendedLevelDb": -6,
+      "recommendedDuckDb": -8,
+      "useFor": "Historical biographies, calm teaching moments, opening narration"
+    },
+    {
+      "id": "dramatic_tension_pulse",
+      "src": "audio/bgm/dramatic_tension_pulse.mp3",
+      "mood": "cinematic documentary tension, deep pulse & subtle clock tick (80 BPM)",
+      "durationSec": 60,
+      "recommendedLevelDb": -7,
+      "recommendedDuckDb": -9,
+      "useFor": "Confrontations, high-stakes historical turning points, countdown hooks"
+    },
+    {
+      "id": "documentary_atelier",
+      "src": "audio/bgm/documentary_atelier.mp3",
+      "mood": "tactile VOX editorial documentary score",
+      "recommendedLevelDb": -6,
+      "recommendedDuckDb": -8,
+      "useFor": "Long-form VOX explainers, science/history deep dives"
+    },
+    {
+      "id": "curious_explainer",
+      "src": "audio/bgm/curious_explainer.mp3",
+      "mood": "light curious upbeat collage explainer",
+      "recommendedLevelDb": -6,
+      "recommendedDuckDb": -8,
+      "useFor": "Playful transparent-cutout explainers, tech/mechanism breakdowns"
+    }
+  ]
+}

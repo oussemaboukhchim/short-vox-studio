@@ -1,0 +1,32 @@
+# Dependencies & environments
+node_modules/
+.venv/
+.venv312/
+__pycache__/
+*.pyc
+.cache/
+
+# Secrets (NEVER commit API keys!)
+.env
+.env.local
+.env.*.local
+
+# Generated renders & episode outputs
+out/
+dist/
+build/
+tmp/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.log
+
+# Episode-specific heavy generated audio/media (keep reusable assets in public/audio/sfx, public/audio/bgm, public/fonts, public/textures, public/geo)
+public/generated/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

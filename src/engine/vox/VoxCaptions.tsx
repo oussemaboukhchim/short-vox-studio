@@ -1,0 +1,140 @@
+import {interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
+import {ArabicText, type ArabicFont} from './ArabicText';
+
+export const VOX_TORN_CLIP =
+  'polygon(1% 4%, 24% 1%, 55% 3%, 81% 0%, 99% 4%, 100% 96%, 75% 100%, 45% 97%, 20% 100%, 0% 95%)';
+
+export type VoxCaptionWord = {
+  text: string;
+  start: number;
+  end: number;
+};
+
+export type VoxCaptionCue = {
+  start: number;
+  end: number;
+  dramatic?: boolean;
+  words: VoxCaptionWord[];
+};
+
+export type TimeWindow = {
+  from: number;
+  to: number;
+};
+
+function findCurrentCue(cues: readonly VoxCaptionCue[], time: number): VoxCaptionCue | null {
+  let lo = 0;
+  let hi = cues.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (cues[mid].start <= time) lo = mid + 1;
+    else hi = mid;
+  }
+  const cue = cues[lo - 1];
+  if (!cue || time >= cue.end + 0.06) return null;
+  return cue;
+}
+
+/**
+ * Unified VOX torn-paper word-by-word captions.
+ * - Active spoken word enlarges with a crisp spring punch and turns VOX yellow (#efd34b).
+ * - Set `dramatic: true` on a single-word cue for a crimson center-screen punch.
+ * - Pass `hideRanges` (e.g. full-page highlighted manuscript windows) to avoid duplicate text.
+ */
+export const VoxCaptions: React.FC<{
+  cues: readonly VoxCaptionCue[];
+  hideRanges?: readonly TimeWindow[];
+  face?: ArabicFont;
+  top?: number;
+  dramaticTop?: number;
+  fontSize?: number;
+  dramaticFontSize?: number;
+  rtl?: boolean;
+}> = ({
+  cues,
+  hideRanges = [],
+  face = 'amiri',
+  top,
+  dramaticTop,
+  fontSize,
+  dramaticFontSize,
+  rtl = true,
+}) => {
+  const frame = useCurrentFrame();
+  const {fps, height} = useVideoConfig();
+  const time = frame / fps;
+
+  if (hideRanges.some((r) => time >= r.from && time < r.to)) {
+    return null;
+  }
+
+  const cue = findCurrentCue(cues, time);
+  if (!cue) return null;
+
+  const isPortrait = height > 1200;
+  const resolvedTop = top ?? (isPortrait ? 1265 : 865);
+  const resolvedDramaticTop = dramaticTop ?? (isPortrait ? 840 : 440);
+  const resolvedSize = fontSize ?? (isPortrait ? 68 : 56);
+  const resolvedDramaticSize = dramaticFontSize ?? (isPortrait ? 136 : 112);
+
+  const dramatic = Boolean(cue.dramatic);
+  const enter = interpolate(time - cue.start, [0, 0.08, 0.18], [0.78, 1.06, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+
+  return (
+    <div
+      dir={rtl ? 'rtl' : 'ltr'}
+      lang={rtl ? 'ar' : undefined}
+      style={{
+        position: 'absolute',
+        left: isPortrait ? 52 : 120,
+        right: isPortrait ? 52 : 120,
+        top: dramatic ? resolvedDramaticTop : resolvedTop,
+        display: 'flex',
+        flexWrap: 'wrap',
+        justifyContent: 'center',
+        alignItems: 'center',
+        gap: '6px 6px',
+        transform: `scale(${enter})`,
+        filter: 'drop-shadow(6px 8px 0 rgba(25, 15, 10, 0.58))',
+        zIndex: 30,
+      }}
+    >
+      {cue.words.map((w, i) => {
+        const active = time >= w.start && time < w.end + 0.04;
+        const punch = active
+          ? interpolate(time - w.start, [0, 0.07, 0.16], [0.95, 1.19, 1.13], {
+              extrapolateLeft: 'clamp',
+              extrapolateRight: 'clamp',
+            })
+          : 1;
+
+        const chipStyle: React.CSSProperties = {
+          display: 'inline-block',
+          whiteSpace: 'nowrap',
+          padding: dramatic ? '2px 52px 16px' : '0px 18px 8px',
+          background: dramatic ? '#9e2f21' : active ? '#efd34b' : '#f5e9cc',
+          color: dramatic ? '#fff3d9' : '#181716',
+          fontSize: dramatic ? resolvedDramaticSize : resolvedSize,
+          fontWeight: 700,
+          lineHeight: 1.48,
+          transform: `rotate(${[1.2, -1.2, 0.6, -0.8][i % 4]}deg) scale(${punch})`,
+          zIndex: active ? 5 : 1,
+          clipPath: VOX_TORN_CLIP,
+        };
+
+        return rtl ? (
+          <ArabicText key={i} face={face} style={chipStyle}>
+            {w.text}
+          </ArabicText>
+        ) : (
+          <div key={i} style={{...chipStyle, fontFamily: 'DejaVu Serif, Georgia, serif'}}>
+            {w.text}
+          </div>
+        );
+      })}
+    </div>
+  );
+};

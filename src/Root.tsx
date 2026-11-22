@@ -1,0 +1,31 @@
+import type {ComponentType} from 'react';
+import {Composition} from 'remotion';
+import {starterShort} from './episodes/starter-demo/StarterShort';
+
+export type Episode = {
+  id: string;
+  component: ComponentType;
+  width: number;
+  height: number;
+  fps: number;
+  durationInFrames: number;
+};
+
+// Register every new Short (1080x1920) or Long Video (1920x1080) here.
+export const episodes: Episode[] = [starterShort];
+
+export const RemotionRoot: React.FC = () => (
+  <>
+    {episodes.map((ep) => (
+      <Composition
+        key={ep.id}
+        id={ep.id}
+        component={ep.component}
+        width={ep.width}
+        height={ep.height}
+        fps={ep.fps}
+        durationInFrames={ep.durationInFrames}
+      />
+    ))}
+  </>
+);
