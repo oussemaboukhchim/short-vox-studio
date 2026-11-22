@@ -75,9 +75,22 @@ def remove_solid_background(img: Image.Image, mode: str, tolerance: float) -> Im
     alpha = rgba[:, :, 3].astype(np.float32)
     alpha[bg_mask] = 0.0
 
-    # Soft feather 1px fringe where pixels are close to bg color
-    soft_zone = (~bg_mask) & (dist <= tolerance * 1.45)
-    alpha[soft_zone] *= np.clip((dist[soft_zone] - tolerance) / max(1.0, tolerance * 0.45), 0.0, 1.0)
+    # Soft feather fringe where pixels are close to bg color
+    soft_zone = (~bg_mask) & (dist <= tolerance * 1.65)
+    alpha[soft_zone] *= np.clip((dist[soft_zone] - tolerance) / max(1.0, tolerance * 0.65), 0.0, 1.0)
+
+    # Also strip green/magenta JPEG compression halo on border pixels (despill + 2px choke)
+    is_green_bg = (bg[1] - max(bg[0], bg[2])) > 80
+    if is_green_bg:
+        green_excess = rgb[:, :, 1] - np.maximum(rgb[:, :, 0], rgb[:, :, 2])
+        # Flood-erode 2px of greenish halo along exterior boundary
+        from PIL import ImageFilter
+        alpha_img = Image.fromarray(np.clip(alpha, 0, 255).astype(np.uint8)).filter(ImageFilter.MinFilter(5))
+        alpha = np.minimum(alpha, np.array(alpha_img, dtype=np.float32))
+        # Despill any residual green tint on outer rim
+        spill_mask = (alpha > 0) & (green_excess > 12)
+        rgba[spill_mask, 1] = np.maximum(rgba[spill_mask, 0], rgba[spill_mask, 2])
+
     rgba[:, :, 3] = np.clip(alpha, 0, 255).astype(np.uint8)
     return Image.fromarray(rgba)
 

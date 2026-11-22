@@ -35,6 +35,12 @@
 - **Reference**: `references/01-vox-cinema-usayd.jpg`
 - **Example**: `<VoxBarChartOverlay from={95.2} env={chartEnv} title="..." bars={[{label, value}, {label, value}]} />`
 
+### VoxBalanceScale
+- **Path**: `src/engine/vox/VoxBalanceScale.tsx`
+- **Use for**: Animated archival brass balance scale floating over blurred golden cinema — drops transparent cutouts onto the right pan (worldly temptation/choice 1), then drops the decisive cutout onto the left pan and physically tips the beam with spring physics & golden aura.
+- **Reference**: `references/05-vox-balance-scale.jpg`
+- **Example**: `<VoxBalanceScale from={52} env={scaleEnv} title="مِيزَانُ الِاخْتِيَارِ" rightPan={{label: 'النَّعِيمُ', payload: <Img ... />}} leftPan={{label: 'الْإِيمَانُ', payload: <Img ... />}} />`
+
 ### VoxPaperSheet / VoxTornBanner / VoxChannelBadge
 - **Path**: `src/engine/vox/VoxOverlays.tsx`
 - **Use for**: Reusable vintage parchment card (`textures/paper-vintage.jpg` + subtle grid), torn-paper headline strip, and top channel pill badge.
@@ -85,7 +91,8 @@
 | :--- | :--- | :--- |
 | `scripts/factory_cli.py` | 60-story queue, ENTRY/EXIT ledger, checkpoints, live inventory, auto-push | `python scripts/factory_cli.py next` |
 | `scripts/tts_gemini.py` | Gemini TTS (`gemini-3.8-flash-tts` Mako/Puck, inline `[bracket]` cues) | `python scripts/tts_gemini.py --script s.txt --out out.wav` |
-| `scripts/align_whisper.py` | Word-level Arabic/FR/EN alignment (`faster-whisper` + FFmpeg PCM) | `python scripts/align_whisper.py --audio a.wav --out captions.json --lang ar` |
+| `scripts/align_whisper.py` | Word-level Arabic/FR/EN alignment (`faster-whisper` + FFmpeg PCM) | `python scripts/align_whisper.py --audio a.wav --out captions-raw.json --lang ar` |
+| `scripts/sync_captions_text.py` | Maps exact vocalized Arabic source text + tashkil onto Whisper timings & flags dramatic climax phrases | `python scripts/sync_captions_text.py --raw captions-raw.json --script s.txt --out captions.json` |
 | `scripts/cut_assets.py` | Transparent sprite-sheet cutter (+ `--bg-remove auto/green/white` + proof cards) | `python scripts/cut_assets.py sheet.png --auto-grid 2x2 out/ --bg-remove auto` |
 | `scripts/slice_grid.py` | Slices `2x2` / `MxN` cinema storyboard grids into `shot-01.jpg..NN.jpg` | `python scripts/slice_grid.py grid.jpg public/ep/shots --grid 2x2` |
 | `scripts/generate_bgm.py` | Procedural 100% copyright-free ambient documentary BGM generator | `python scripts/generate_bgm.py --preset desert_history_calm --out bgm.mp3` |

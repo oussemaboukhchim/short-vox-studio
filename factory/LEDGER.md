@@ -9,3 +9,5 @@
 | 2026-11-22T19:37:39Z | **EXIT** | `09-short-01` | `local-bootstrap` | `DONE` | [09-short-01.md](reports/09-short-01.md) | Completed locally (short-01-kafan-1080x1920.mp4) |
 | 2026-11-22T19:37:39Z | **ENTRY** | `09-short-05` | `local-bootstrap` | `IN_PROGRESS (SCRIPT_READY)` | [09-short-05.md](reports/09-short-05.md) | Pre-existing completed Short |
 | 2026-11-22T19:37:39Z | **EXIT** | `09-short-05` | `local-bootstrap` | `DONE` | [09-short-05.md](reports/09-short-05.md) | Completed locally (short-05-usayd-1080x1920.mp4) |
+| 2026-11-22T20:16:40Z | **ENTRY** | `09-short-04` | `local-antigravity` | `IN_PROGRESS (TTS_DONE)` | [09-short-04.md](reports/09-short-04.md) | Producing Musab & Khunas farewell Short with VOX Balance Scale |
+| 2026-11-22T20:34:58Z | **EXIT** | `09-short-04` | `local-antigravity` | `DONE` | [09-short-04.md](reports/09-short-04.md) | Completed 116.3s 1080x1920 Short + invented reusable VoxBalanceScale + sync_captions_text.py |

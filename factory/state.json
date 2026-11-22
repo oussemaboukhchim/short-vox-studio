@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-22T19:37:39Z",
+  "updated_at": "2026-11-22T20:34:58Z",
   "stories": [
     {
       "id": "01",
@@ -79,8 +79,8 @@
       "id": "09",
       "title": "مصعب بن عمير",
       "source_file": "Rijel hawla al rassoul/09 - مصعب بن عمير.txt",
-      "scripts_status": "PENDING",
-      "scripts_source": null,
+      "scripts_status": "READY",
+      "scripts_source": "AI_GENERATED",
       "scripts_file": "factory/stories/09/scripts.json",
       "shorts": [
         {
@@ -121,6 +121,85 @@
           ]
         },
         {
+          "id": "09-short-04",
+          "title": "وداع أمه خناس بنت مالك",
+          "score": 8.5,
+          "origin": "AI_GENERATED",
+          "status": "DONE",
+          "agent": "local-antigravity",
+          "started_at": "2026-11-22T20:16:40Z",
+          "finished_at": "2026-11-22T20:34:58Z",
+          "delivery": "out/09-short-04-musab-mother-1080x1920.mp4 (ready for YouTube upload)",
+          "completed_steps": [
+            "SCRIPT_READY",
+            "ASSETS_READY",
+            "TTS_DONE",
+            "ALIGNED",
+            "COMPOSED",
+            "RENDERED",
+            "MASTERED",
+            "VERIFIED",
+            "DELIVERED"
+          ],
+          "last_step": "DELIVERED",
+          "log": [
+            {
+              "at": "2026-11-22T20:16:40Z",
+              "type": "ENTRY",
+              "step": "TTS_DONE",
+              "note": "Producing Musab & Khunas farewell Short with VOX Balance Scale"
+            },
+            {
+              "at": "2026-11-22T20:20:15Z",
+              "type": "CHECKPOINT",
+              "step": "ASSETS_READY",
+              "note": "8 cinema shots sliced + 4 clean despill transparent cutouts verified"
+            },
+            {
+              "at": "2026-11-22T20:23:00Z",
+              "type": "CHECKPOINT",
+              "step": "TTS_DONE",
+              "note": "Regenerated Mako narration (116.28s) with English-only [bracket] cues"
+            },
+            {
+              "at": "2026-11-22T20:26:36Z",
+              "type": "CHECKPOINT",
+              "step": "ALIGNED",
+              "note": "189 exact vocalized Arabic words synced to Whisper timings (116.28s)"
+            },
+            {
+              "at": "2026-11-22T20:26:36Z",
+              "type": "CHECKPOINT",
+              "step": "COMPOSED",
+              "note": "Short0904MusabMother composed with CinemaStage + CauseRibbon + NEW VoxBalanceScale + VoxManuscriptOverlay + VoxCaptions + looped Bgm + SfxTrack"
+            },
+            {
+              "at": "2026-11-22T20:33:21Z",
+              "type": "CHECKPOINT",
+              "step": "RENDERED",
+              "note": "Rendered 3489 frames (116.3s 1080x1920 30fps)"
+            },
+            {
+              "at": "2026-11-22T20:33:59Z",
+              "type": "CHECKPOINT",
+              "step": "MASTERED",
+              "note": "Two-pass EBU R128 mastered (-14 LUFS)"
+            },
+            {
+              "at": "2026-11-22T20:34:57Z",
+              "type": "CHECKPOINT",
+              "step": "VERIFIED",
+              "note": "Visual review 4x4 + VoxBalanceScale 3-step showcase verified; -14.0 LUFS, 0.1s sync, ok=true"
+            },
+            {
+              "at": "2026-11-22T20:34:58Z",
+              "type": "EXIT",
+              "step": "DONE",
+              "note": "Completed 116.3s 1080x1920 Short + invented reusable VoxBalanceScale + sync_captions_text.py"
+            }
+          ]
+        },
+        {
           "id": "09-short-05",
           "title": "مواجهة أسيد بن حضير رضي الله عنه",
           "score": 9.5,
@@ -156,6 +235,22 @@
               "note": "107.4s 1080x1920 unified VOX x Cinema verified; skip when processing story 09"
             }
           ]
+        },
+        {
+          "id": "09-short-06",
+          "title": "راية أُحد وثبات مصعب الخير",
+          "score": 9.0,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": []
         }
       ]
     },

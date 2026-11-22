@@ -22,13 +22,15 @@ export const Bgm: React.FC<{
   fadeIn?: number; // frames
   fadeOut?: number; // frames
   startFrom?: number; // trim the head of the track (frames)
-}> = ({src, levelDb = -6, duck = [], duckDb = -8, fadeIn = 6, fadeOut = 45, startFrom = 0}) => {
+  loop?: boolean;
+}> = ({src, levelDb = -6, duck = [], duckDb = -8, fadeIn = 6, fadeOut = 45, startFrom = 0, loop = true}) => {
   const {durationInFrames} = useVideoConfig();
   const ramp = 6;
   return (
     <Audio
       src={staticFile(src)}
       startFrom={startFrom}
+      loop={loop}
       volume={(f) => {
         const edge = Math.min(
           interpolate(f, [0, fadeIn], [0, 1], {extrapolateRight: 'clamp'}),

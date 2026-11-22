@@ -1,0 +1,70 @@
+[
+  {
+    "name": "perfume-flask.png",
+    "box": [
+      0,
+      0,
+      512,
+      512
+    ],
+    "size": [
+      276,
+      476
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ]
+  },
+  {
+    "name": "silk-cloak.png",
+    "box": [
+      512,
+      0,
+      1024,
+      512
+    ],
+    "size": [
+      470,
+      416
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ]
+  },
+  {
+    "name": "iron-lock.png",
+    "box": [
+      0,
+      512,
+      512,
+      1024
+    ],
+    "size": [
+      400,
+      420
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ]
+  },
+  {
+    "name": "faith-lamp.png",
+    "box": [
+      512,
+      512,
+      1024,
+      1024
+    ],
+    "size": [
+      486,
+      345
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ]
+  }
+]

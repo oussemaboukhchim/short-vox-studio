@@ -19,7 +19,7 @@ Si aucun script n'existe encore pour l'histoire `NN` :
    - **Durée cible** : **50 à 90 secondes** (~110 à 190 mots vocalisés).
    - **Fidélité absolue à la source** : 100 % fidèle aux faits et citations du texte source — n'inventer aucun dialogue ni événement.
    - **Éthique islamique stricte** : ne jamais prévoir de représentation visuelle du Prophète ﷺ.
-   - **Balises audio Gemini TTS** : insérer les indications de ton/rythme uniquement entre crochets `[...]` (ex. `[بصوت حماسي هادئ ومشوق]`, `[توقف درامي قصير ثم بنبرة حازمة]`).
+   - **Balises audio Gemini TTS** : insérer les indications de ton/rythme uniquement en **anglais court entre crochets `[...]`** (ex. `[warm dramatic tone]`, `[gentle respectful voice]`, `[fierce angry voice]`) — **jamais d'arabe dans `[...]`** car `gemini-3.8-flash-tts` peut lire à haute voix des balises arabes.
    - **Boucle infinie fluide (Seamless Loop)** : la dernière phrase doit s'enchaîner grammaticalement et dramatiquement avec la toute première phrase du Short.
    - **Note de mise en scène VOX** : préciser pour chaque Short les 1 à 3 moments clés où utiliser le **Mode Cinéma × VOX**, le **Collage Transparent Explicatif** (`BezierTraveler` / `CauseRibbon` / `SplitMergeGroup`), ou une **Archive Manuscrite / Carte / Graphique** (avec flou doré en arrière-plan).
 

@@ -66,8 +66,16 @@ def main() -> None:
     if not text:
         raise SystemExit(f"ERROR: Empty script file: {args.script}")
 
-    if args.model == "gemini-3.8-flash-tts" and "[" not in text:
-        print("WARNING: gemini-3.8-flash-tts responds best to inline [bracket] style cues.", file=sys.stderr)
+    if args.model == "gemini-3.8-flash-tts":
+        if "[" not in text:
+            print("WARNING: gemini-3.8-flash-tts responds best to inline English [bracket] style cues.", file=sys.stderr)
+        import re
+        for m in re.findall(r"\[([^\]]+)\]", text):
+            if re.search(r"[\u0600-\u06FF]", m):
+                raise SystemExit(
+                    f"ERROR: Arabic text inside [{m}] may be spoken aloud by gemini-3.8-flash-tts! "
+                    "Use short English cues inside [square brackets] only (e.g. [warm dramatic tone])."
+                )
 
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{args.model}:generateContent?key={api_key}"
     payload = {
