@@ -1,0 +1,20 @@
+# Visual References & Creative Showcase (`references/`)
+
+Lightweight JPEG contact sheets (never commit `.mp4` files here).
+Every agent SHOULD inspect relevant contact sheets via `read_file` before designing a new Short — and **MUST add a new capture here whenever it invents a new reusable creative effect or component**.
+
+| Capture | Style / Effect | Key Components | When to Use |
+| :--- | :--- | :--- | :--- |
+| [01-vox-cinema-usayd.jpg](01-vox-cinema-usayd.jpg) | **Unified VOX × Cinema (35 mm + Blurred Golden Overlays)** | `CinemaStage`, `VoxManuscriptOverlay`, `VoxBarChartOverlay`, `VoxCaptions`, `PathReveal` | Dramatic historical narration: live 35 mm shots that blur & golden-darken behind floating VOX maps, full-page highlighted quotes (no bottom captions), multiply bar charts, and crimson single-word climax (`أنصفت!`). |
+| [02-collage-journey.jpg](02-collage-journey.jpg) | **Transparent Cutout Journey & Packet Split/Merge** | `BezierTraveler`, `SplitMergeGroup`, `VoxBold`, `SfxTrack`, `cut_assets.py` | Explaining a journey, caravan, letter transmission, or system: 1 object splits into transparent pieces → hops along a drawn Bezier arc on a map → reassembles at destination. |
+| [03-collage-cause-ribbons.jpg](03-collage-cause-ribbons.jpg) | **Engraved Cutouts + Growing Cause→Effect Ribbons** | `CauseRibbon`, `VoxCamera`, `SLAP`, `FilmLook`, `cut_assets.py` | Explaining 1 cause → multiple outcomes (e.g. 1 ambassador → 3 tribes, 1 decision → 3 consequences) with camera pullback, animated ribbons, and spring-slap transparent props. |
+| [04-vox-captions-style.jpg](04-vox-captions-style.jpg) | **Signature VOX Torn-Paper Arabic Captions** | `VoxCaptions`, `ArabicText`, `VoxTornBanner` | Default subtitle style across ALL Shorts: offline `Amiri` bold on `#f5e9cc` torn paper chips, active spoken word enlarged & punched in VOX yellow `#efd34b`. |
+
+---
+
+## How to Register a New Creative Invention
+Whenever you invent a reusable Remotion visual component or motion effect in `src/engine/`:
+1. Render a clean JPEG capture (`<= 300 KB`, max width `1400 px`) showing the effect in action and save it as `references/<NN>-<slug>.jpg`.
+2. Add one row to the table above linking the capture to your component name.
+3. Document the component using the exact standard template in `src/engine/docs/TOOLS_CATALOG.md`.
+4. Commit and push via `python scripts/factory_cli.py push-checkpoint -m "feat(engine): add <ComponentName> + visual reference"`.

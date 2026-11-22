@@ -7,9 +7,10 @@ description: End-to-end production workflow for creating Arabic or multilingual 
 
 Follow this workflow whenever the user asks to create a new Short (`1080x1920`, `30 fps`) or Long Video (`1920x1080`, `24–30 fps`) in `short-vox-studio`.
 
-## Step 1 — Read Project Rules & Audio Catalog
-1. Read `AGENTS.md` and `src/engine/docs/MOTION_RECIPES.md`.
-2. Read `public/audio/catalog.json` to select the right BGM track and SFX event names.
+## Step 1 — Read Project Rules, Central Tool Catalog & Visual References
+1. Read `AGENTS.md`, `src/engine/docs/TOOLS_CATALOG.md`, and `src/engine/docs/MOTION_RECIPES.md`.
+2. Inspect relevant visual contact sheets listed in `references/INDEX.md` (and `public/audio/catalog.json` for SFX & BGM).
+3. If you invent a new reusable visual component or CLI tool during production, export it, add its entry to `src/engine/docs/TOOLS_CATALOG.md`, save a lightweight JPEG capture (`<= 300 KB`) in `references/`, and add a row to `references/INDEX.md`.
 
 ## Step 2 — Script & Audio
 1. Prepare the narration script faithful to the source material. For Arabic, include proper tashkil and place acting/pacing instructions inside `[square brackets]`.

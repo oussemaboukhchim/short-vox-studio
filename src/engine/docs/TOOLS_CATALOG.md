@@ -1,0 +1,109 @@
+# Short VOX Studio — Central Tools & Creative Components Catalog
+
+> **Single source of truth read by every agent at startup (and auto-summarized by `factory_cli.py next`).**
+> **Creative Mandate:** You are explicitly encouraged to **invent new reusable Remotion components or CLI scripts** whenever a story calls for a fresh visual idea (e.g. tilting justice scale, unfolding timeline, wax seal stamp, animated scroll, custom map callout).
+> Whenever you create a new tool or creative component:
+> 1. Make it generic and export it from `src/engine/index.ts` (or put CLI scripts in `scripts/` with a clear 1-line module docstring).
+> 2. Append an entry below following the **exact template** (`### <Name>` + `- **Path**:` + `- **Use for**:` + `- **Reference**:` + mini snippet).
+> 3. Save a lightweight JPEG capture (`<= 300 KB`) in `references/` and add a row to `references/INDEX.md`.
+
+---
+
+## 1. Remotion Engine Components (`import { ... } from '../../engine'`)
+
+### CinemaStage
+- **Path**: `src/engine/vox/CinemaStage.tsx`
+- **Use for**: Continuous 35 mm cinematic shot sequencer with Ken Burns, rack focus, handheld shake, golden dust motes, and automatic **blur + golden-darkened veil** whenever `overlayStrength > 0`.
+- **Reference**: `references/01-vox-cinema-usayd.jpg`
+- **Example**: `<CinemaStage cuts={cuts} overlayStrength={Math.max(mapEnv, quoteEnv)} />`
+
+### VoxCaptions
+- **Path**: `src/engine/vox/VoxCaptions.tsx`
+- **Use for**: Unified VOX torn-paper Arabic/RTL word-by-word captions (`Amiri`, enlarged active yellow `#efd34b` word, crimson `#9e2f21` solo `dramatic: true` punch, auto-hidden on `hideRanges` during full-page quotes).
+- **Reference**: `references/04-vox-captions-style.jpg`
+- **Example**: `<VoxCaptions cues={capData.cues} hideRanges={[QUOTE_WINDOW]} />`
+
+### VoxManuscriptOverlay
+- **Path**: `src/engine/vox/VoxOverlays.tsx`
+- **Use for**: Full-page archival parchment quote floating over blurred golden cinema, with sequential yellow `multiply` highlighter wipes. Always hide `VoxCaptions` during its window.
+- **Reference**: `references/01-vox-cinema-usayd.jpg`
+- **Example**: `<VoxManuscriptOverlay from={64.3} to={72.0} env={quoteEnv} speaker="..." lines={[...]} />`
+
+### VoxBarChartOverlay
+- **Path**: `src/engine/vox/VoxOverlays.tsx`
+- **Use for**: Tactile VOX two-bar comparison chart with `multiply` bars and animated Arabic/Latin counters over archival parchment.
+- **Reference**: `references/01-vox-cinema-usayd.jpg`
+- **Example**: `<VoxBarChartOverlay from={95.2} env={chartEnv} title="..." bars={[{label, value}, {label, value}]} />`
+
+### VoxPaperSheet / VoxTornBanner / VoxChannelBadge
+- **Path**: `src/engine/vox/VoxOverlays.tsx`
+- **Use for**: Reusable vintage parchment card (`textures/paper-vintage.jpg` + subtle grid), torn-paper headline strip, and top channel pill badge.
+- **Reference**: `references/01-vox-cinema-usayd.jpg`
+
+### BezierTraveler
+- **Path**: `src/engine/vox/SemanticMotion.tsx`
+- **Use for**: Semantic journey motion — animates transparent cutout props (packets, caravans, letters) hopping along a drawn cubic Bezier route with stagger and subtle tilt.
+- **Reference**: `references/02-collage-journey.jpg`
+- **Example**: `<BezierTraveler fromFrame={30} durationFrames={45} p0={[180,900]} p1={[380,720]} p2={[680,1040]} p3={[900,820]} items={[...]} />`
+
+### CauseRibbon
+- **Path**: `src/engine/vox/SemanticMotion.tsx`
+- **Use for**: Semantic cause→effect motion — grows a colored paper ribbon from origin to target, then springs a transparent cutout payload onto the tip.
+- **Reference**: `references/03-collage-cause-ribbons.jpg`
+- **Example**: `<CauseRibbon fromFrame={15} origin={[540,820]} control={[320,690]} target={[250,560]} color="#c84c38" payload={<Img ... />} />`
+
+### SplitMergeGroup
+- **Path**: `src/engine/vox/SemanticMotion.tsx`
+- **Use for**: Semantic fragmentation/convergence — splits 1 element into N transparent cutouts (`mode="split"`) or merges N cutouts back into 1 (`mode="merge"`).
+- **Reference**: `references/02-collage-journey.jpg`
+
+### PathReveal
+- **Path**: `src/engine/vox/PathReveal.tsx`
+- **Use for**: Smooth SVG stroke reveal (`@remotion/paths`) for historical travel routes on `public/geo/hijaz-map.json` or custom SVG annotations.
+- **Reference**: `references/01-vox-cinema-usayd.jpg`
+
+### ArabicText
+- **Path**: `src/engine/vox/ArabicText.tsx`
+- **Use for**: Offline RTL Arabic typography (`face="amiri"` or `face="plex"`) using bundled local TTF fonts (`public/fonts/`), zero external network calls.
+- **Reference**: `references/04-vox-captions-style.jpg`
+
+### CollageKit (`VoxCamera`, `SLAP`, `FilmLook`, `ColorField`, `Mark`, `transitions`, `map`, `voxbold`)
+- **Path**: `src/engine/collage/`
+- **Use for**: Keyframed camera zoom/pan (`VoxCamera`), snappy collage spring landings (`SLAP`), analog film grain (`FilmLook`), D3/TopoJSON world maps (`map.tsx`), whip-pan/ink transitions (`transitions.tsx`), and ransom-note bold strips (`voxbold.tsx`).
+- **Reference**: `references/02-collage-journey.jpg`, `references/03-collage-cause-ribbons.jpg`
+
+### Bgm & SfxTrack
+- **Path**: `src/engine/collage/audio.tsx` + `public/audio/catalog.json`
+- **Use for**: Auto-ducking documentary music bed (`4` MP3 tracks) and frame-accurate sound design (`22` events × `3` variants = `60` WAV SFX).
+- **Example**: `<Bgm src="audio/bgm/desert_history_calm.mp3" duck={voRanges} />` + `<SfxTrack cues={[{at: 12, event: 'mapFly'}]} />`
+
+---
+
+## 2. Production CLI Tools (`scripts/`)
+
+| Script | Purpose | Quick Usage |
+| :--- | :--- | :--- |
+| `scripts/factory_cli.py` | 60-story queue, ENTRY/EXIT ledger, checkpoints, live inventory, auto-push | `python scripts/factory_cli.py next` |
+| `scripts/tts_gemini.py` | Gemini TTS (`gemini-3.8-flash-tts` Mako/Puck, inline `[bracket]` cues) | `python scripts/tts_gemini.py --script s.txt --out out.wav` |
+| `scripts/align_whisper.py` | Word-level Arabic/FR/EN alignment (`faster-whisper` + FFmpeg PCM) | `python scripts/align_whisper.py --audio a.wav --out captions.json --lang ar` |
+| `scripts/cut_assets.py` | Transparent sprite-sheet cutter (+ `--bg-remove auto/green/white` + proof cards) | `python scripts/cut_assets.py sheet.png --auto-grid 2x2 out/ --bg-remove auto` |
+| `scripts/slice_grid.py` | Slices `2x2` / `MxN` cinema storyboard grids into `shot-01.jpg..NN.jpg` | `python scripts/slice_grid.py grid.jpg public/ep/shots --grid 2x2` |
+| `scripts/generate_bgm.py` | Procedural 100% copyright-free ambient documentary BGM generator | `python scripts/generate_bgm.py --preset desert_history_calm --out bgm.mp3` |
+| `scripts/master_audio.py` | Two-pass EBU R128 loudnorm (`-14 LUFS`, `-2.0 dBTP`) for YouTube | `python scripts/master_audio.py out/raw.mp4 out/final.mp4` |
+| `scripts/review_sheet.py` | Generates clean tiled review contact sheet JPEG from any MP4 | `python scripts/review_sheet.py out/final.mp4 out/review.jpg` |
+| `scripts/verify_video.py` | Checks resolution, fps, A/V sync delta, and integrated LUFS | `python scripts/verify_video.py out/final.mp4 --out out/verification.json` |
+| `scripts/upload_youtube.py` | YouTube Data API v3 upload (`private` / scheduled, `Made for Kids`) | `python scripts/upload_youtube.py --video out/final.mp4 --meta meta.json` |
+
+---
+
+## 3. Template for Newly Invented Tools / Components
+
+Append new inventions in Section 1 (components) or Section 2 (CLI scripts) using this exact format so `factory_cli.py next` discovers them automatically:
+
+```markdown
+### <ComponentName>
+- **Path**: `src/engine/vox/<FileName>.tsx`
+- **Use for**: <1-sentence explanation of the storytelling beat this solves>
+- **Reference**: `references/<NN>-<slug>.jpg`
+- **Example**: `<ComponentName ... />`
+```

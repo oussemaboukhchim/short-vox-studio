@@ -17,6 +17,7 @@ Commands:
 """
 from __future__ import annotations
 
+import ast
 import argparse
 from datetime import datetime, timezone
 import json
@@ -32,6 +33,9 @@ STATE_PATH = FACTORY_DIR / "state.json"
 LEDGER_PATH = FACTORY_DIR / "LEDGER.md"
 REPORTS_DIR = FACTORY_DIR / "reports"
 STORY_SCRIPTS_DIR = FACTORY_DIR / "stories"
+TOOLS_CATALOG_PATH = ROOT / "src" / "engine" / "docs" / "TOOLS_CATALOG.md"
+AUDIO_CATALOG_PATH = ROOT / "public" / "audio" / "catalog.json"
+REFERENCES_DIR = ROOT / "references"
 
 STEPS = [
     "SCRIPT_READY",
@@ -220,8 +224,69 @@ def detect_unregistered_manual_scripts(story: dict) -> Path | None:
     return None
 
 
+def collect_studio_inventory() -> dict:
+    """Auto-scan all CLI scripts, cataloged engine components, SFX/BGM, and visual references."""
+    cli_tools = {}
+    scripts_dir = ROOT / "scripts"
+    if scripts_dir.exists():
+        for p in sorted(scripts_dir.glob("*.py")):
+            doc = ""
+            try:
+                tree = ast.parse(p.read_text(encoding="utf-8"))
+                raw = ast.get_docstring(tree) or ""
+                doc = raw.splitlines()[0].strip() if raw else ""
+            except Exception:
+                doc = ""
+            cli_tools[f"scripts/{p.name}"] = doc
+
+    components = {}
+    if TOOLS_CATALOG_PATH.exists():
+        cur_name = None
+        for line in TOOLS_CATALOG_PATH.read_text(encoding="utf-8").splitlines():
+            if line.startswith("### "):
+                name = line[4:].strip()
+                if not name.startswith("<"):
+                    cur_name = name
+                    components[cur_name] = ""
+                else:
+                    cur_name = None
+            elif cur_name and line.startswith("- **Use for**:"):
+                components[cur_name] = line.split(":", 1)[1].strip()
+
+    audio = {"sfx_events": [], "bgm_tracks": []}
+    if AUDIO_CATALOG_PATH.exists():
+        cat = json.loads(AUDIO_CATALOG_PATH.read_text(encoding="utf-8"))
+        audio["sfx_events"] = sorted(cat.get("sfx", {}).get("events", {}).keys())
+        audio["bgm_tracks"] = [b["id"] for b in cat.get("bgm", [])]
+
+    refs = []
+    if REFERENCES_DIR.exists():
+        for ext in ("*.jpg", "*.jpeg", "*.png"):
+            for p in sorted(REFERENCES_DIR.glob(ext)):
+                refs.append(f"references/{p.name}")
+
+    return {
+        "catalog_doc": "src/engine/docs/TOOLS_CATALOG.md",
+        "references_index": "references/INDEX.md",
+        "visual_references": sorted(refs),
+        "engine_components": components,
+        "cli_tools": cli_tools,
+        "audio": audio,
+        "creative_rule": (
+            "You may invent new reusable components in src/engine/ or scripts in scripts/. "
+            "Always export them, document them in src/engine/docs/TOOLS_CATALOG.md, "
+            "add a lightweight JPEG capture (<=300KB) in references/ + references/INDEX.md, and push."
+        ),
+    }
+
+
+def cmd_inventory(_args: argparse.Namespace) -> None:
+    print(json.dumps(collect_studio_inventory(), ensure_ascii=False, indent=2))
+
+
 def cmd_next(_args: argparse.Namespace) -> None:
     state = load_state()
+    inv = collect_studio_inventory()
 
     # Priority 1: Any Short currently IN_PROGRESS (previous agent stopped before EXIT trace!)
     for st in state.get("stories", []):
@@ -240,6 +305,7 @@ def cmd_next(_args: argparse.Namespace) -> None:
                         f"Previous agent did NOT finish '{sh['id']}'. Read factory/reports/{sh['id']}.md "
                         f"and resume from '{next_step_for(sh)}'. Do NOT start a new Short from scratch."
                     ),
+                    "studio_inventory": inv,
                 }, ensure_ascii=False, indent=2))
                 return
 
@@ -260,6 +326,7 @@ def cmd_next(_args: argparse.Namespace) -> None:
                         f"Run: python scripts/factory_cli.py enter {sh['id']} --agent <your-agent-id> "
                         f"and push immediately before producing the Short."
                     ),
+                    "studio_inventory": inv,
                 }, ensure_ascii=False, indent=2))
                 return
 
@@ -277,6 +344,7 @@ def cmd_next(_args: argparse.Namespace) -> None:
                         f"Manual scripts detected at {manual_file.name}. Convert to scripts.json if .md "
                         f"(marking manual: true) and run: python scripts/factory_cli.py register-scripts --story {st['id']} --file factory/stories/{st['id']}/scripts.json"
                     ),
+                    "studio_inventory": inv,
                 }, ensure_ascii=False, indent=2))
                 return
 
@@ -293,10 +361,11 @@ def cmd_next(_args: argparse.Namespace) -> None:
                     f"then run: python scripts/factory_cli.py register-scripts --story {st['id']} --file factory/stories/{st['id']}/scripts.json "
                     f"and git push."
                 ),
+                "studio_inventory": inv,
             }, ensure_ascii=False, indent=2))
             return
 
-    print(json.dumps({"action": "ALL_DONE", "message": "All 60 stories and eligible Shorts are completed!"}, indent=2))
+    print(json.dumps({"action": "ALL_DONE", "message": "All 60 stories and eligible Shorts are completed!", "studio_inventory": inv}, ensure_ascii=False, indent=2))
 
 
 def cmd_register_scripts(args: argparse.Namespace) -> None:
@@ -437,7 +506,7 @@ def cmd_exit(args: argparse.Namespace) -> None:
 
 
 def cmd_push_checkpoint(args: argparse.Namespace) -> None:
-    subprocess.run(["git", "add", "factory", "src", "public"], cwd=ROOT, check=False)
+    subprocess.run(["git", "add", "factory", "src", "public", "references", "scripts"], cwd=ROOT, check=False)
     diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT)
     if diff.returncode == 0:
         print("Nothing new staged to commit.")
@@ -457,7 +526,8 @@ def main() -> None:
 
     sub.add_parser("init-stories", help="Sync all 60 source stories into factory/state.json")
     sub.add_parser("status", help="Show overall factory progress")
-    sub.add_parser("next", help="Determine the exact next action (resume IN_PROGRESS, start TODO, or generate scripts)")
+    sub.add_parser("inventory", help="Print live inventory of all CLI tools, engine components, SFX/BGM, and references")
+    sub.add_parser("next", help="Determine the exact next action AND print the live studio inventory")
 
     p_reg = sub.add_parser("register-scripts", help="Register 10 AI-rated or manual scripts for a story (keeps >= 8/10)")
     p_reg.add_argument("--story", required=True, help="Story number, e.g. 01")
@@ -489,6 +559,7 @@ def main() -> None:
     handlers = {
         "init-stories": cmd_init_stories,
         "status": cmd_status,
+        "inventory": cmd_inventory,
         "next": cmd_next,
         "register-scripts": cmd_register_scripts,
         "enter": cmd_enter,

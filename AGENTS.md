@@ -43,7 +43,23 @@
 
 ---
 
-## 2. Non-Negotiable Content & Style Rules
+## 2. Self-Evolving Creative Engine (Discover & Invent Tools)
+
+1. **Zero Blind Spots on Turn 1**:
+   - `python scripts/factory_cli.py next` automatically prints `studio_inventory` (every CLI script in `scripts/*.py`, every component in `src/engine/docs/TOOLS_CATALOG.md`, all 22 SFX events & 4 BGM beds, and all visual reference contact sheets in `references/`).
+   - **Never read old completed `factory/reports/*.md` to discover tools** — all tools and creative effects live strictly in **`src/engine/docs/TOOLS_CATALOG.md`** and **`references/INDEX.md`**.
+   - Before designing a Short, inspect relevant contact sheets in `references/*.jpg` via `read_file`.
+2. **Creative Freedom & Mandatory Capitalization**:
+   - You are **encouraged to invent new reusable Remotion components/effects** (e.g. tilting justice scale, unfolding timeline, wax seal stamp, custom animated diagram) or **new CLI tools** whenever a story deserves a fresh visual idea.
+   - Whenever you create a new tool or creative component, you MUST immediately capitalize it so the next agent sees it on Turn 1:
+     1. Make it generic and export it from `src/engine/index.ts` (or save CLI scripts in `scripts/` with a 1-line module docstring).
+     2. Add its entry using the exact standard template in **`src/engine/docs/TOOLS_CATALOG.md`**.
+     3. Save a lightweight JPEG capture (`<= 300 KB`, max width `1400 px`, never `.mp4`) in **`references/<NN>-<slug>.jpg`** and add one row to **`references/INDEX.md`**.
+     4. Commit & push via `python scripts/factory_cli.py push-checkpoint -m "feat(engine): add <Name> + reference"`.
+
+---
+
+## 3. Non-Negotiable Content & Style Rules
 1. **Strict Historical & Religious Ethics**:
    - **NEVER** visually depict the Prophet ﷺ, nor use ambiguous human hand/body gestures during narration lines mentioning him (use purely symbolic objects like a lamp, parchment, or architecture).
    - Stay 100% faithful to `Rijel hawla al rassoul/` source texts and quotes; never invent dialogue.
@@ -57,18 +73,20 @@
 
 ---
 
-## 3. Repository Map
+## 4. Repository Map
 - `Rijel hawla al rassoul/` — All 60 Arabic biography source files (`01` → `60`).
-- `factory/` — Autonomous state (`state.json`), ENTRY/EXIT ledger (`LEDGER.md`), per-Short reports (`reports/*.md`), story scripts (`stories/NN/scripts.json`), and `SCRIPT_EXTRACTION_METHOD.md`.
+- `factory/` — Autonomous state (`state.json`), ENTRY/EXIT ledger (`LEDGER.md`), per-Short reports (`reports/*.md`, only for resuming interrupted Shorts), story scripts (`stories/NN/scripts.json`), and `SCRIPT_EXTRACTION_METHOD.md`.
+- `references/` — Lightweight JPEG contact sheets (`01`..`04` + agent-created showcase captures) and living `INDEX.md`.
+- `src/engine/docs/TOOLS_CATALOG.md` — Central, self-updating catalog of ALL engine components & CLI tools.
+- `src/engine/docs/MOTION_RECIPES.md` — Concrete JSX patterns for every storytelling beat.
 - `src/engine/vox/` — VOX × Cinema & Arabic toolkit (`ArabicText`, `VoxCaptions`, `CinemaStage`, `VoxOverlays`, `SemanticMotion`, `PathReveal`).
 - `src/engine/collage/` — Tactile paper collage engine (`VoxCamera`, `SLAP`, `FilmLook`, `ColorField`, `editorial`, `map`, `transitions`, `voxbold`, `Bgm`, `SfxTrack`).
-- `src/engine/docs/MOTION_RECIPES.md` — Concrete JSX patterns for every storytelling beat.
 - `public/audio/catalog.json` — Machine-readable index of **60 SFX (20 events × 3 variants)** and **4 BGM beds**.
 - `scripts/` — Cross-platform Python CLI pipeline (`factory_cli.py`, `tts_gemini.py`, `align_whisper.py`, `cut_assets.py`, `slice_grid.py`, `master_audio.py`, `review_sheet.py`, `verify_video.py`, `upload_youtube.py`).
 
 ---
 
-## 4. Production Commands Reference
+## 5. Production Commands Reference
 
 ```bash
 # 1. Narration (Gemini TTS — inline [bracket] cues only, no systemInstruction)

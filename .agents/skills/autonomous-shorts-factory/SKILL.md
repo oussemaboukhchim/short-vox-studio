@@ -7,11 +7,20 @@ description: Run one full quota-resilient cycle of the 60-story Short VOX Factor
 
 Use this skill when asked to run the cloud Shorts factory on the 60 biographies in `Rijel hawla al rassoul/`.
 
-## Step 1 — Pull & Inspect Next Action
+## Step 1 — Pull, Inspect Next Action & Review Live Tool Inventory
 ```bash
 git pull
 python scripts/factory_cli.py next
 ```
+- Notice `studio_inventory` in the output: it lists **every current CLI script, engine component, SFX/BGM, and visual reference JPEG** automatically.
+- Before designing visuals, inspect the relevant `references/*.jpg` sheets via `read_file`. Never read old completed `factory/reports/*.md` just to discover tools — use `src/engine/docs/TOOLS_CATALOG.md` and `references/INDEX.md`.
+
+## Step 1B — Inventing New Creative Components or Tools (Encouraged!)
+If a scene deserves a new reusable effect or helper script:
+1. Build it generically in `src/engine/vox/` (and export from `src/engine/index.ts`) or `scripts/` (with a clear 1-line docstring).
+2. Document it following the exact template in `src/engine/docs/TOOLS_CATALOG.md`.
+3. Save a lightweight JPEG capture (`<= 300 KB`) in `references/` and add a row to `references/INDEX.md`.
+4. Push it immediately (`factory_cli.py push-checkpoint`) so `factory_cli.py next` exposes it to all future agents.
 
 ## Step 2 — Branch Strictly on the Returned Action
 1. **`RESUME_SHORT`**:
