@@ -1,0 +1,11 @@
+# Short VOX Factory — Trace Ledger (ENTRY / EXIT)
+
+> Every agent MUST log an **ENTRY** row before starting work (and `git push`), push checkpoints after each major step, and log an **EXIT** row when finished.
+> If a row has an **ENTRY** without a matching **EXIT**, the next agent MUST resume that Short from its report.
+
+| Timestamp (UTC) | Trace | Short ID | Agent | Status / Step | Report | Note |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-11-22T19:37:39Z | **ENTRY** | `09-short-01` | `local-bootstrap` | `IN_PROGRESS (SCRIPT_READY)` | [09-short-01.md](reports/09-short-01.md) | Pre-existing completed Short |
+| 2026-11-22T19:37:39Z | **EXIT** | `09-short-01` | `local-bootstrap` | `DONE` | [09-short-01.md](reports/09-short-01.md) | Completed locally (short-01-kafan-1080x1920.mp4) |
+| 2026-11-22T19:37:39Z | **ENTRY** | `09-short-05` | `local-bootstrap` | `IN_PROGRESS (SCRIPT_READY)` | [09-short-05.md](reports/09-short-05.md) | Pre-existing completed Short |
+| 2026-11-22T19:37:39Z | **EXIT** | `09-short-05` | `local-bootstrap` | `DONE` | [09-short-05.md](reports/09-short-05.md) | Completed locally (short-05-usayd-1080x1920.mp4) |

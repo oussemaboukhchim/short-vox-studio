@@ -1,0 +1,503 @@
+"""Autonomous Shorts Factory coordinator CLI (crash-safe / quota-resilient).
+
+Manages:
+  - factory/state.json    (machine-readable state across all 60 stories & their Shorts)
+  - factory/LEDGER.md     (chronological ENTRY / EXIT trace log with report links)
+  - factory/reports/*.md  (per-Short checkpoint reports for seamless agent handoff)
+
+Commands:
+  python scripts/factory_cli.py init-stories
+  python scripts/factory_cli.py status
+  python scripts/factory_cli.py next
+  python scripts/factory_cli.py register-scripts --story 01 --file factory/stories/01/scripts.json
+  python scripts/factory_cli.py enter 01-short-01 --agent cloud-agent
+  python scripts/factory_cli.py checkpoint 01-short-01 --step TTS --note "Generated Mako WAV (72.4s)"
+  python scripts/factory_cli.py exit 01-short-01 --status DONE --delivery "https://youtu.be/..." --note "Mastered -14 LUFS"
+  python scripts/factory_cli.py push-checkpoint -m "checkpoint(01-short-01): TTS + Whisper aligned"
+"""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timezone
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parent.parent
+STORIES_DIR = ROOT / "Rijel hawla al rassoul"
+FACTORY_DIR = ROOT / "factory"
+STATE_PATH = FACTORY_DIR / "state.json"
+LEDGER_PATH = FACTORY_DIR / "LEDGER.md"
+REPORTS_DIR = FACTORY_DIR / "reports"
+STORY_SCRIPTS_DIR = FACTORY_DIR / "stories"
+
+STEPS = [
+    "SCRIPT_READY",
+    "TTS_DONE",
+    "ALIGNED",
+    "ASSETS_READY",
+    "COMPOSED",
+    "RENDERED",
+    "MASTERED",
+    "VERIFIED",
+    "DELIVERED",
+]
+
+MIN_SCORE = 8.0
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def load_state() -> dict:
+    if not STATE_PATH.exists():
+        return {"version": 1, "min_score": MIN_SCORE, "updated_at": utc_now(), "stories": []}
+    return json.loads(STATE_PATH.read_text(encoding="utf-8"))
+
+
+def save_state(state: dict) -> None:
+    FACTORY_DIR.mkdir(parents=True, exist_ok=True)
+    state["updated_at"] = utc_now()
+    STATE_PATH.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def ensure_ledger() -> None:
+    FACTORY_DIR.mkdir(parents=True, exist_ok=True)
+    if not LEDGER_PATH.exists():
+        LEDGER_PATH.write_text(
+            "# Short VOX Factory — Trace Ledger (ENTRY / EXIT)\n\n"
+            "> Every agent MUST log an **ENTRY** row before starting work (and `git push`), "
+            "push checkpoints after each major step, and log an **EXIT** row when finished.\n"
+            "> If a row has an **ENTRY** without a matching **EXIT**, the next agent MUST resume that Short from its report.\n\n"
+            "| Timestamp (UTC) | Trace | Short ID | Agent | Status / Step | Report | Note |\n"
+            "| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n",
+            encoding="utf-8",
+        )
+
+
+def append_ledger(trace: str, short_id: str, agent: str, status: str, report_rel: str, note: str) -> None:
+    ensure_ledger()
+    safe_note = note.replace("|", "/").replace("\n", " ").strip()
+    row = f"| {utc_now()} | **{trace}** | `{short_id}` | `{agent}` | `{status}` | [{short_id}.md]({report_rel}) | {safe_note} |\n"
+    with LEDGER_PATH.open("a", encoding="utf-8") as fh:
+        fh.write(row)
+
+
+def scan_source_stories() -> list[dict]:
+    if not STORIES_DIR.exists():
+        raise SystemExit(f"ERROR: Source stories directory not found: {STORIES_DIR}")
+    items = []
+    for p in sorted(STORIES_DIR.glob("*.txt")):
+        m = re.match(r"^(\d+)\s*-\s*(.+)\.txt$", p.name)
+        if not m:
+            continue
+        num = m.group(1).zfill(2)
+        title = m.group(2).strip()
+        items.append({
+            "id": num,
+            "title": title,
+            "source_file": f"Rijel hawla al rassoul/{p.name}",
+            "scripts_status": "PENDING",  # PENDING | READY
+            "scripts_source": None,       # MANUAL | AI_GENERATED
+            "scripts_file": f"factory/stories/{num}/scripts.json",
+            "shorts": [],
+        })
+    items.sort(key=lambda x: int(x["id"]))
+    return items
+
+
+def find_story(state: dict, story_id: str) -> dict:
+    sid = story_id.zfill(2)
+    for st in state["stories"]:
+        if st["id"] == sid:
+            return st
+    raise SystemExit(f"ERROR: Story '{sid}' not found in factory/state.json")
+
+
+def find_short(state: dict, short_id: str) -> tuple[dict, dict]:
+    for st in state["stories"]:
+        for sh in st.get("shorts", []):
+            if sh["id"] == short_id:
+                return st, sh
+    raise SystemExit(f"ERROR: Short '{short_id}' not found in factory/state.json")
+
+
+def render_report(story: dict, short: dict) -> str:
+    done_steps = set(short.get("completed_steps", []))
+    lines = [
+        f"# Production Report — `{short['id']}`",
+        "",
+        f"- **Story**: `{story['id']}` — {story['title']} (`{story['source_file']}`)",
+        f"- **Short Title**: {short.get('title', '')}",
+        f"- **Score**: `{short.get('score', 'manual')}/10` (Origin: `{short.get('origin', 'AI_GENERATED')}`)",
+        f"- **Status**: `{short['status']}`",
+        f"- **Current / Last Agent**: `{short.get('agent') or 'unassigned'}`",
+        f"- **Entered (UTC)**: `{short.get('started_at') or '-'}`",
+        f"- **Exited (UTC)**: `{short.get('finished_at') or '-'}`",
+        f"- **Delivery / YouTube**: {short.get('delivery') or '_pending_'}",
+        "",
+        "## Checkpoints (Resume from the first unchecked item)",
+        "",
+    ]
+    for step in STEPS:
+        mark = "x" if step in done_steps else " "
+        lines.append(f"- [{mark}] `{step}`")
+    lines.extend(["", "## Activity Log", ""])
+    for ev in short.get("log", []):
+        lines.append(f"- `{ev['at']}` — **{ev['type']}** (`{ev.get('step', '-')}`): {ev.get('note', '')}")
+    lines.append("")
+    return "\n".join(lines)
+
+
+def write_report(story: dict, short: dict) -> str:
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+    path = REPORTS_DIR / f"{short['id']}.md"
+    path.write_text(render_report(story, short), encoding="utf-8")
+    return f"reports/{short['id']}.md"
+
+
+def next_step_for(short: dict) -> str:
+    done = set(short.get("completed_steps", []))
+    for s in STEPS:
+        if s not in done:
+            return s
+    return "EXIT_READY"
+
+
+def cmd_init_stories(_args: argparse.Namespace) -> None:
+    state = load_state()
+    existing = {s["id"]: s for s in state.get("stories", [])}
+    scanned = scan_source_stories()
+    merged = []
+    added = 0
+    for item in scanned:
+        if item["id"] in existing:
+            cur = existing[item["id"]]
+            cur["title"] = item["title"]
+            cur["source_file"] = item["source_file"]
+            merged.append(cur)
+        else:
+            merged.append(item)
+            added += 1
+    state["stories"] = merged
+    save_state(state)
+    ensure_ledger()
+    print(f"Synced {len(merged)} stories ({added} added) -> {STATE_PATH}")
+
+
+def cmd_status(_args: argparse.Namespace) -> None:
+    state = load_state()
+    counts = {"DONE": 0, "IN_PROGRESS": 0, "TODO": 0, "SKIPPED": 0, "BLOCKED": 0}
+    stories_ready = 0
+    in_prog = []
+    for st in state.get("stories", []):
+        if st.get("scripts_status") == "READY":
+            stories_ready += 1
+        for sh in st.get("shorts", []):
+            counts[sh["status"]] = counts.get(sh["status"], 0) + 1
+            if sh["status"] == "IN_PROGRESS":
+                in_prog.append({"short_id": sh["id"], "last_step": sh.get("last_step"), "next_step": next_step_for(sh)})
+    print(json.dumps({
+        "stories_total": len(state.get("stories", [])),
+        "stories_with_scripts": stories_ready,
+        "shorts": counts,
+        "active_in_progress": in_prog,
+    }, ensure_ascii=False, indent=2))
+
+
+def detect_unregistered_manual_scripts(story: dict) -> Path | None:
+    sid = story["id"]
+    candidates = [
+        STORY_SCRIPTS_DIR / sid / "scripts.json",
+        STORY_SCRIPTS_DIR / sid / "scripts.md",
+    ]
+    for c in candidates:
+        if c.exists():
+            return c
+    return None
+
+
+def cmd_next(_args: argparse.Namespace) -> None:
+    state = load_state()
+
+    # Priority 1: Any Short currently IN_PROGRESS (previous agent stopped before EXIT trace!)
+    for st in state.get("stories", []):
+        for sh in st.get("shorts", []):
+            if sh["status"] == "IN_PROGRESS":
+                print(json.dumps({
+                    "action": "RESUME_SHORT",
+                    "story_id": st["id"],
+                    "story_title": st["title"],
+                    "short_id": sh["id"],
+                    "short_title": sh.get("title"),
+                    "report": f"factory/reports/{sh['id']}.md",
+                    "completed_steps": sh.get("completed_steps", []),
+                    "next_step": next_step_for(sh),
+                    "instruction": (
+                        f"Previous agent did NOT finish '{sh['id']}'. Read factory/reports/{sh['id']}.md "
+                        f"and resume from '{next_step_for(sh)}'. Do NOT start a new Short from scratch."
+                    ),
+                }, ensure_ascii=False, indent=2))
+                return
+
+    # Priority 2: First TODO Short in stories that already have scripts
+    for st in state.get("stories", []):
+        for sh in st.get("shorts", []):
+            if sh["status"] == "TODO":
+                print(json.dumps({
+                    "action": "START_SHORT",
+                    "story_id": st["id"],
+                    "story_title": st["title"],
+                    "source_file": st["source_file"],
+                    "scripts_file": st.get("scripts_file"),
+                    "short_id": sh["id"],
+                    "short_title": sh.get("title"),
+                    "score": sh.get("score"),
+                    "instruction": (
+                        f"Run: python scripts/factory_cli.py enter {sh['id']} --agent <your-agent-id> "
+                        f"and push immediately before producing the Short."
+                    ),
+                }, ensure_ascii=False, indent=2))
+                return
+
+    # Priority 3: Next story with PENDING scripts (check if user dropped manual scripts first!)
+    for st in state.get("stories", []):
+        if st.get("scripts_status") != "READY":
+            manual_file = detect_unregistered_manual_scripts(st)
+            if manual_file:
+                print(json.dumps({
+                    "action": "REGISTER_MANUAL_SCRIPTS",
+                    "story_id": st["id"],
+                    "story_title": st["title"],
+                    "manual_file": str(manual_file.relative_to(ROOT)).replace("\\", "/"),
+                    "instruction": (
+                        f"Manual scripts detected at {manual_file.name}. Convert to scripts.json if .md "
+                        f"(marking manual: true) and run: python scripts/factory_cli.py register-scripts --story {st['id']} --file factory/stories/{st['id']}/scripts.json"
+                    ),
+                }, ensure_ascii=False, indent=2))
+                return
+
+            print(json.dumps({
+                "action": "GENERATE_SCRIPTS",
+                "story_id": st["id"],
+                "story_title": st["title"],
+                "source_file": st["source_file"],
+                "output_scripts_file": f"factory/stories/{st['id']}/scripts.json",
+                "min_score": state.get("min_score", MIN_SCORE),
+                "instruction": (
+                    f"Read '{st['source_file']}' and 'factory/SCRIPT_EXTRACTION_METHOD.md'. "
+                    f"Generate 10 faithful Arabic Short scripts, rate each /10, save to factory/stories/{st['id']}/scripts.json, "
+                    f"then run: python scripts/factory_cli.py register-scripts --story {st['id']} --file factory/stories/{st['id']}/scripts.json "
+                    f"and git push."
+                ),
+            }, ensure_ascii=False, indent=2))
+            return
+
+    print(json.dumps({"action": "ALL_DONE", "message": "All 60 stories and eligible Shorts are completed!"}, indent=2))
+
+
+def cmd_register_scripts(args: argparse.Namespace) -> None:
+    state = load_state()
+    story = find_story(state, args.story)
+    src_path = Path(args.file)
+    data = json.loads(src_path.read_text(encoding="utf-8"))
+    items = data.get("shorts", data if isinstance(data, list) else [])
+    if not items:
+        raise SystemExit("ERROR: scripts JSON contains no shorts")
+
+    min_score = float(state.get("min_score", MIN_SCORE))
+    existing_by_id = {sh["id"]: sh for sh in story.get("shorts", [])}
+    is_manual = bool(data.get("manual", False)) if isinstance(data, dict) else False
+
+    registered = []
+    selected = 0
+    skipped = 0
+    for idx, raw in enumerate(items, start=1):
+        short_id = raw.get("id") or f"{story['id']}-short-{idx:02d}"
+        if short_id in existing_by_id:
+            registered.append(existing_by_id[short_id])
+            continue
+        manual_item = is_manual or bool(raw.get("manual", False))
+        score = float(raw.get("score", 10.0 if manual_item else 0.0))
+        keep = manual_item or score >= min_score
+        status = "TODO" if keep else "SKIPPED"
+        if keep:
+            selected += 1
+        else:
+            skipped += 1
+        registered.append({
+            "id": short_id,
+            "title": raw.get("title", f"Short {idx:02d}"),
+            "score": score,
+            "origin": "MANUAL" if manual_item else "AI_GENERATED",
+            "status": status,
+            "agent": None,
+            "started_at": None,
+            "finished_at": None,
+            "delivery": None,
+            "completed_steps": ["SCRIPT_READY"] if keep else [],
+            "last_step": "SCRIPT_READY" if keep else None,
+            "log": [],
+        })
+
+    registered_ids = {r["id"] for r in registered}
+    for sid_old, old_sh in existing_by_id.items():
+        if sid_old not in registered_ids and old_sh.get("status") == "DONE":
+            registered.append(old_sh)
+
+    story["shorts"] = registered
+    story["scripts_status"] = "READY"
+    story["scripts_source"] = "MANUAL" if is_manual else "AI_GENERATED"
+    try:
+        story["scripts_file"] = str(src_path.resolve().relative_to(ROOT)).replace("\\", "/")
+    except ValueError:
+        story["scripts_file"] = str(src_path).replace("\\", "/")
+
+    save_state(state)
+    print(json.dumps({
+        "story_id": story["id"],
+        "total_scripts": len(registered),
+        "selected_todo": selected,
+        "skipped_below_threshold": skipped,
+        "min_score": min_score,
+    }, indent=2))
+
+
+def cmd_enter(args: argparse.Namespace) -> None:
+    state = load_state()
+    if not args.force:
+        for st in state.get("stories", []):
+            for sh in st.get("shorts", []):
+                if sh["status"] == "IN_PROGRESS" and sh["id"] != args.short_id:
+                    raise SystemExit(
+                        f"ERROR: '{sh['id']}' is already IN_PROGRESS! Resume it first (see `factory_cli.py next`) or pass --force."
+                    )
+
+    story, short = find_short(state, args.short_id)
+    if short["status"] == "DONE":
+        raise SystemExit(f"ERROR: '{short['id']}' is already DONE.")
+
+    short["status"] = "IN_PROGRESS"
+    short["agent"] = args.agent
+    if not short.get("started_at"):
+        short["started_at"] = utc_now()
+    note = args.note or "Entered work on Short"
+    short.setdefault("log", []).append({"at": utc_now(), "type": "ENTRY", "step": next_step_for(short), "note": note})
+
+    report_rel = write_report(story, short)
+    save_state(state)
+    append_ledger("ENTRY", short["id"], args.agent, f"IN_PROGRESS ({next_step_for(short)})", report_rel, note)
+    print(f"ENTRY recorded for {short['id']} -> factory/{report_rel}")
+    print("NEXT: Commit and push immediately so other agents see this Short is claimed.")
+
+
+def cmd_checkpoint(args: argparse.Namespace) -> None:
+    if args.step not in STEPS:
+        raise SystemExit(f"ERROR: Unknown step '{args.step}'. Choose from: {', '.join(STEPS)}")
+    state = load_state()
+    story, short = find_short(state, args.short_id)
+    done = short.setdefault("completed_steps", [])
+    if args.step not in done:
+        done.append(args.step)
+    short["last_step"] = args.step
+    if args.agent:
+        short["agent"] = args.agent
+    short.setdefault("log", []).append({"at": utc_now(), "type": "CHECKPOINT", "step": args.step, "note": args.note or ""})
+
+    report_rel = write_report(story, short)
+    save_state(state)
+    print(f"CHECKPOINT {args.step} saved for {short['id']} (next: {next_step_for(short)}) -> factory/{report_rel}")
+
+
+def cmd_exit(args: argparse.Namespace) -> None:
+    state = load_state()
+    story, short = find_short(state, args.short_id)
+    short["status"] = args.status
+    if args.agent:
+        short["agent"] = args.agent
+    if args.delivery:
+        short["delivery"] = args.delivery
+    short["finished_at"] = utc_now()
+    if args.status == "DONE":
+        done = short.setdefault("completed_steps", [])
+        for s in STEPS:
+            if s not in done:
+                done.append(s)
+        short["last_step"] = "DELIVERED"
+
+    note = args.note or f"Exited with status {args.status}"
+    short.setdefault("log", []).append({"at": utc_now(), "type": "EXIT", "step": args.status, "note": note})
+    report_rel = write_report(story, short)
+    save_state(state)
+    append_ledger("EXIT", short["id"], short.get("agent") or "agent", args.status, report_rel, note)
+    print(f"EXIT ({args.status}) recorded for {short['id']} -> factory/{report_rel}")
+
+
+def cmd_push_checkpoint(args: argparse.Namespace) -> None:
+    subprocess.run(["git", "add", "factory", "src", "public"], cwd=ROOT, check=False)
+    diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT)
+    if diff.returncode == 0:
+        print("Nothing new staged to commit.")
+        return
+    subprocess.run(["git", "commit", "-m", args.message], cwd=ROOT, check=True)
+    remotes = subprocess.check_output(["git", "remote"], cwd=ROOT, text=True).strip()
+    if remotes:
+        subprocess.run(["git", "push"], cwd=ROOT, check=True)
+        print("Committed and pushed checkpoint to remote.")
+    else:
+        print("Committed locally (no git remote configured yet).")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    sub.add_parser("init-stories", help="Sync all 60 source stories into factory/state.json")
+    sub.add_parser("status", help="Show overall factory progress")
+    sub.add_parser("next", help="Determine the exact next action (resume IN_PROGRESS, start TODO, or generate scripts)")
+
+    p_reg = sub.add_parser("register-scripts", help="Register 10 AI-rated or manual scripts for a story (keeps >= 8/10)")
+    p_reg.add_argument("--story", required=True, help="Story number, e.g. 01")
+    p_reg.add_argument("--file", required=True, help="Path to scripts.json")
+
+    p_ent = sub.add_parser("enter", help="Write mandatory ENTRY trace and claim a Short")
+    p_ent.add_argument("short_id")
+    p_ent.add_argument("--agent", default="cloud-agent")
+    p_ent.add_argument("--note", default="")
+    p_ent.add_argument("--force", action="store_true")
+
+    p_cp = sub.add_parser("checkpoint", help="Record a completed pipeline checkpoint for crash/quota recovery")
+    p_cp.add_argument("short_id")
+    p_cp.add_argument("--step", required=True, choices=STEPS)
+    p_cp.add_argument("--agent", default=None)
+    p_cp.add_argument("--note", default="")
+
+    p_ex = sub.add_parser("exit", help="Write mandatory EXIT trace when a Short is finished or blocked")
+    p_ex.add_argument("short_id")
+    p_ex.add_argument("--status", choices=["DONE", "BLOCKED"], default="DONE")
+    p_ex.add_argument("--agent", default=None)
+    p_ex.add_argument("--delivery", default=None, help="YouTube URL, GitHub Release URL, or delivery path")
+    p_ex.add_argument("--note", default="")
+
+    p_push = sub.add_parser("push-checkpoint", help="Stage safe factory/src/public files, commit, and git push")
+    p_push.add_argument("-m", "--message", required=True)
+
+    args = ap.parse_args()
+    handlers = {
+        "init-stories": cmd_init_stories,
+        "status": cmd_status,
+        "next": cmd_next,
+        "register-scripts": cmd_register_scripts,
+        "enter": cmd_enter,
+        "checkpoint": cmd_checkpoint,
+        "exit": cmd_exit,
+        "push-checkpoint": cmd_push_checkpoint,
+    }
+    handlers[args.cmd](args)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,622 @@
+{
+  "version": 1,
+  "min_score": 8.0,
+  "updated_at": "2026-11-22T19:37:39Z",
+  "stories": [
+    {
+      "id": "01",
+      "title": "خالد بن الوليد",
+      "source_file": "Rijel hawla al rassoul/01 - خالد بن الوليد.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/01/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "02",
+      "title": "أبو ذر الغفاري",
+      "source_file": "Rijel hawla al rassoul/02 - أبو ذر الغفاري.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/02/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "03",
+      "title": "عمار بن ياسر",
+      "source_file": "Rijel hawla al rassoul/03 - عمار بن ياسر.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/03/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "04",
+      "title": "حمزة بن عبد المطلب",
+      "source_file": "Rijel hawla al rassoul/04 - حمزة بن عبد المطلب.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/04/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "05",
+      "title": "سلمان الفارسي",
+      "source_file": "Rijel hawla al rassoul/05 - سلمان الفارسي.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/05/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "06",
+      "title": "سعد بن أبي وقاص",
+      "source_file": "Rijel hawla al rassoul/06 - سعد بن أبي وقاص.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/06/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "07",
+      "title": "عبد الله بن عمر",
+      "source_file": "Rijel hawla al rassoul/07 - عبد الله بن عمر.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/07/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "08",
+      "title": "بلال بن رباح",
+      "source_file": "Rijel hawla al rassoul/08 - بلال بن رباح.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/08/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "09",
+      "title": "مصعب بن عمير",
+      "source_file": "Rijel hawla al rassoul/09 - مصعب بن عمير.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/09/scripts.json",
+      "shorts": [
+        {
+          "id": "09-short-01",
+          "title": "كفن مصعب بن عمير رضي الله عنه",
+          "score": 9.5,
+          "origin": "MANUAL",
+          "status": "DONE",
+          "agent": "local-bootstrap",
+          "started_at": "2026-11-21T10:00:00Z",
+          "finished_at": "2026-11-21T11:30:00Z",
+          "delivery": "Completed locally (short-01-kafan-1080x1920.mp4)",
+          "completed_steps": [
+            "SCRIPT_READY",
+            "TTS_DONE",
+            "ALIGNED",
+            "ASSETS_READY",
+            "COMPOSED",
+            "RENDERED",
+            "MASTERED",
+            "VERIFIED",
+            "DELIVERED"
+          ],
+          "last_step": "DELIVERED",
+          "log": [
+            {
+              "at": "2026-11-21T10:00:00Z",
+              "type": "ENTRY",
+              "step": "SCRIPT_READY",
+              "note": "Pre-existing completed Short imported into ledger"
+            },
+            {
+              "at": "2026-11-21T11:30:00Z",
+              "type": "EXIT",
+              "step": "DONE",
+              "note": "59.8s 1080x1920 verified; skip when processing story 09"
+            }
+          ]
+        },
+        {
+          "id": "09-short-05",
+          "title": "مواجهة أسيد بن حضير رضي الله عنه",
+          "score": 9.5,
+          "origin": "MANUAL",
+          "status": "DONE",
+          "agent": "local-bootstrap",
+          "started_at": "2026-11-22T14:00:00Z",
+          "finished_at": "2026-11-22T17:50:00Z",
+          "delivery": "Completed locally (short-05-usayd-1080x1920.mp4)",
+          "completed_steps": [
+            "SCRIPT_READY",
+            "TTS_DONE",
+            "ALIGNED",
+            "ASSETS_READY",
+            "COMPOSED",
+            "RENDERED",
+            "MASTERED",
+            "VERIFIED",
+            "DELIVERED"
+          ],
+          "last_step": "DELIVERED",
+          "log": [
+            {
+              "at": "2026-11-22T14:00:00Z",
+              "type": "ENTRY",
+              "step": "SCRIPT_READY",
+              "note": "Pre-existing completed Short imported into ledger"
+            },
+            {
+              "at": "2026-11-22T17:50:00Z",
+              "type": "EXIT",
+              "step": "DONE",
+              "note": "107.4s 1080x1920 unified VOX x Cinema verified; skip when processing story 09"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "title": "عبد الله بن مسعود",
+      "source_file": "Rijel hawla al rassoul/10 - عبد الله بن مسعود.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/10/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "11",
+      "title": "أبو موسى الأشعري",
+      "source_file": "Rijel hawla al rassoul/11 - أبو موسى الأشعري.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/11/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "12",
+      "title": "العباس بن عبد المطلب",
+      "source_file": "Rijel hawla al rassoul/12 - العباس بن عبد المطلب.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/12/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "13",
+      "title": "أبو الدرداء",
+      "source_file": "Rijel hawla al rassoul/13 - أبو الدرداء.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/13/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "14",
+      "title": "أبو هريرة",
+      "source_file": "Rijel hawla al rassoul/14 - أبو هريرة.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/14/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "15",
+      "title": "جعفر بن أبي طالب",
+      "source_file": "Rijel hawla al rassoul/15 - جعفر بن أبي طالب.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/15/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "16",
+      "title": "حذيفة بن اليمان",
+      "source_file": "Rijel hawla al rassoul/16 - حذيفة بن اليمان.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/16/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "17",
+      "title": "طلحة بن عبيد الله",
+      "source_file": "Rijel hawla al rassoul/17 - طلحة بن عبيد الله.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/17/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "18",
+      "title": "عمير بن وهب",
+      "source_file": "Rijel hawla al rassoul/18 - عمير بن وهب.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/18/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "19",
+      "title": "عبد الرحمن بن عوف",
+      "source_file": "Rijel hawla al rassoul/19 - عبد الرحمن بن عوف.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/19/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "20",
+      "title": "زيد بن حارثة",
+      "source_file": "Rijel hawla al rassoul/20 - زيد بن حارثة.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/20/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "21",
+      "title": "سعد بن عبادة",
+      "source_file": "Rijel hawla al rassoul/21 - سعد بن عبادة.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/21/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "22",
+      "title": "عبد الله بن الزبير",
+      "source_file": "Rijel hawla al rassoul/22 - عبد الله بن الزبير.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/22/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "23",
+      "title": "عبد الله بن عمرو بن العاص",
+      "source_file": "Rijel hawla al rassoul/23 - عبد الله بن عمرو بن العاص.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/23/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "24",
+      "title": "عمرو بن العاص",
+      "source_file": "Rijel hawla al rassoul/24 - عمرو بن العاص.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/24/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "25",
+      "title": "عبد الله بن عباس",
+      "source_file": "Rijel hawla al rassoul/25 - عبد الله بن عباس.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/25/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "26",
+      "title": "عثمان بن مظعون",
+      "source_file": "Rijel hawla al rassoul/26 - عثمان بن مظعون.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/26/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "27",
+      "title": "خباب بن الأرت",
+      "source_file": "Rijel hawla al rassoul/27 - خباب بن الأرت.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/27/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "28",
+      "title": "أبو عبيدة بن الجراح",
+      "source_file": "Rijel hawla al rassoul/28 - أبو عبيدة بن الجراح.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/28/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "29",
+      "title": "سعيد بن عامر",
+      "source_file": "Rijel hawla al rassoul/29 - سعيد بن عامر.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/29/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "30",
+      "title": "سعد بن معاذ",
+      "source_file": "Rijel hawla al rassoul/30 - سعد بن معاذ.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/30/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "31",
+      "title": "خبيب بن عدي",
+      "source_file": "Rijel hawla al rassoul/31 - خبيب بن عدي.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/31/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "32",
+      "title": "معاذ بن جبل",
+      "source_file": "Rijel hawla al rassoul/32 - معاذ بن جبل.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/32/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "33",
+      "title": "عمير بن سعد",
+      "source_file": "Rijel hawla al rassoul/33 - عمير بن سعد.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/33/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "34",
+      "title": "زيد بن الخطاب",
+      "source_file": "Rijel hawla al rassoul/34 - زيد بن الخطاب.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/34/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "35",
+      "title": "الزبير بن العوام",
+      "source_file": "Rijel hawla al rassoul/35 - الزبير بن العوام.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/35/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "36",
+      "title": "أسامة بن زيد",
+      "source_file": "Rijel hawla al rassoul/36 - أسامة بن زيد.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/36/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "37",
+      "title": "زيد بن ثابت",
+      "source_file": "Rijel hawla al rassoul/37 - زيد بن ثابت.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/37/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "38",
+      "title": "سالم مولى أبي حذيفة",
+      "source_file": "Rijel hawla al rassoul/38 - سالم مولى أبي حذيفة.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/38/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "39",
+      "title": "البراء بن مالك",
+      "source_file": "Rijel hawla al rassoul/39 - البراء بن مالك.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/39/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "40",
+      "title": "سهيل بن عمرو",
+      "source_file": "Rijel hawla al rassoul/40 - سهيل بن عمرو.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/40/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "41",
+      "title": "خالد بن سعيد",
+      "source_file": "Rijel hawla al rassoul/41 - خالد بن سعيد.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/41/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "42",
+      "title": "المقداد بن عمرو",
+      "source_file": "Rijel hawla al rassoul/42 - المقداد بن عمرو.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/42/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "43",
+      "title": "قيس بن سعد بن عبادة",
+      "source_file": "Rijel hawla al rassoul/43 - قيس بن سعد بن عبادة.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/43/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "44",
+      "title": "أسيد بن حضير",
+      "source_file": "Rijel hawla al rassoul/44 - أسيد بن حضير.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/44/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "45",
+      "title": "صهيب بن سنان",
+      "source_file": "Rijel hawla al rassoul/45 - صهيب بن سنان.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/45/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "46",
+      "title": "أبو أيوب الأنصاري",
+      "source_file": "Rijel hawla al rassoul/46 - أبو أيوب الأنصاري.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/46/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "47",
+      "title": "الطفيل بن عمرو الدوسي",
+      "source_file": "Rijel hawla al rassoul/47 - الطفيل بن عمرو الدوسي.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/47/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "48",
+      "title": "عمرو بن الجموح",
+      "source_file": "Rijel hawla al rassoul/48 - عمرو بن الجموح.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/48/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "49",
+      "title": "عبد الله بن رواحة",
+      "source_file": "Rijel hawla al rassoul/49 - عبد الله بن رواحة.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/49/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "50",
+      "title": "عبادة بن الصامت",
+      "source_file": "Rijel hawla al rassoul/50 - عبادة بن الصامت.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/50/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "51",
+      "title": "عباد بن بشر",
+      "source_file": "Rijel hawla al rassoul/51 - عباد بن بشر.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/51/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "52",
+      "title": "حبيب بن زيد",
+      "source_file": "Rijel hawla al rassoul/52 - حبيب بن زيد.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/52/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "53",
+      "title": "أبو سفيان بن الحارث",
+      "source_file": "Rijel hawla al rassoul/53 - أبو سفيان بن الحارث.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/53/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "54",
+      "title": "ثابت بن قيس",
+      "source_file": "Rijel hawla al rassoul/54 - ثابت بن قيس.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/54/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "55",
+      "title": "عبد الرحمن بن أبي بكر",
+      "source_file": "Rijel hawla al rassoul/55 - عبد الرحمن بن أبي بكر.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/55/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "56",
+      "title": "عتبة بن غزوان",
+      "source_file": "Rijel hawla al rassoul/56 - عتبة بن غزوان.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/56/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "57",
+      "title": "أبو جابر عبد الله بن عمرو بن حرام",
+      "source_file": "Rijel hawla al rassoul/57 - أبو جابر عبد الله بن عمرو بن حرام.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/57/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "58",
+      "title": "سلمة بن الأكوع",
+      "source_file": "Rijel hawla al rassoul/58 - سلمة بن الأكوع.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/58/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "59",
+      "title": "أبي بن كعب",
+      "source_file": "Rijel hawla al rassoul/59 - أبي بن كعب.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/59/scripts.json",
+      "shorts": []
+    },
+    {
+      "id": "60",
+      "title": "عمران بن حصين",
+      "source_file": "Rijel hawla al rassoul/60 - عمران بن حصين.txt",
+      "scripts_status": "PENDING",
+      "scripts_source": null,
+      "scripts_file": "factory/stories/60/scripts.json",
+      "shorts": []
+    }
+  ]
+}

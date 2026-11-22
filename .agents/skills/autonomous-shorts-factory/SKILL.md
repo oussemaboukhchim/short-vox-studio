@@ -1,0 +1,54 @@
+---
+name: autonomous-shorts-factory
+description: Run one full quota-resilient cycle of the 60-story Short VOX Factory (check git, resume any unfinished IN_PROGRESS Short or extract 10 rated scripts keeping >= 8/10, log ENTRY trace, push checkpoints at every stage, publish/deliver, and log EXIT trace).
+---
+
+# Autonomous Shorts Factory Skill
+
+Use this skill when asked to run the cloud Shorts factory on the 60 biographies in `Rijel hawla al rassoul/`.
+
+## Step 1 — Pull & Inspect Next Action
+```bash
+git pull
+python scripts/factory_cli.py next
+```
+
+## Step 2 — Branch Strictly on the Returned Action
+1. **`RESUME_SHORT`**:
+   - Read `factory/reports/<short-id>.md`.
+   - Never restart completed steps! Resume from `next_step` (e.g. if `ALIGNED` is checked, start directly at `ASSETS_READY`).
+2. **`REGISTER_MANUAL_SCRIPTS`**:
+   - The user pushed manual scripts into `factory/stories/NN/`. Preserve them untouched (`manual: true`), ensure valid `scripts.json`, run `factory_cli.py register-scripts --story NN --file factory/stories/NN/scripts.json`, push, and call `factory_cli.py next` again.
+3. **`GENERATE_SCRIPTS`**:
+   - Read `factory/SCRIPT_EXTRACTION_METHOD.md` and the full biography `Rijel hawla al rassoul/NN - <Name>.txt`.
+   - Generate 10 distinct, source-faithful vocalized Arabic Shorts with `[...]` Gemini TTS cues and seamless loops.
+   - Rate each `/10` honestly across the 5 rubric criteria.
+   - Write `factory/stories/NN/scripts.json`, run `factory_cli.py register-scripts --story NN --file factory/stories/NN/scripts.json` (auto-keeps `>= 8/10`), and immediately push:
+     ```bash
+     python scripts/factory_cli.py push-checkpoint -m "scripts(NN): 10 rated Shorts (filtered >= 8/10)"
+     ```
+   - Then run `python scripts/factory_cli.py next` to pick the first `TODO` Short.
+4. **`START_SHORT`**:
+   - Claim it immediately with an **ENTRY** trace and push **before** generating audio or assets:
+     ```bash
+     python scripts/factory_cli.py enter <short-id> --agent cloud-agent --note "Starting production"
+     python scripts/factory_cli.py push-checkpoint -m "enter(<short-id>): claim Short"
+     ```
+
+## Step 3 — Produce & Push Checkpoints After Every Stage
+Follow `.agents/skills/produce-vox-video/SKILL.md` and record + push checkpoints after each milestone so quota limits never lose progress:
+- After TTS WAV generated → `checkpoint <id> --step TTS_DONE`
+- After Whisper alignment + Arabic text check → `checkpoint <id> --step ALIGNED` + `push-checkpoint`
+- After cinema shots / transparent cutouts verified → `checkpoint <id> --step ASSETS_READY` + `push-checkpoint`
+- After Remotion TSX created + `npm run typecheck` passes → `checkpoint <id> --step COMPOSED` + `push-checkpoint`
+- After Remotion render → `checkpoint <id> --step RENDERED`
+- After `master_audio.py` (`-14 LUFS`) → `checkpoint <id> --step MASTERED`
+- After `review_sheet.py` visual inspection + `verify_video.py` (`ok: true`) → `checkpoint <id> --step VERIFIED`
+- After `upload_youtube.py` (or cloud delivery) → `checkpoint <id> --step DELIVERED`
+
+## Step 4 — Mandatory EXIT Trace & Final Push
+```bash
+python scripts/factory_cli.py exit <short-id> --status DONE --delivery "<youtube-url-or-path>" --note "Mastered -14 LUFS & verified"
+python scripts/factory_cli.py push-checkpoint -m "exit(<short-id>): DONE"
+```
+If blocked (missing API key / missing OAuth token), keep status `IN_PROGRESS` (or `BLOCKED` if unrecoverable) with a clear checkpoint note and push everything done so far so the next agent finishes effortlessly.
