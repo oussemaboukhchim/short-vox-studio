@@ -10,6 +10,7 @@ Every agent SHOULD inspect relevant contact sheets via `read_file` before design
 | [03-collage-cause-ribbons.jpg](03-collage-cause-ribbons.jpg) | **Engraved Cutouts + Growing Cause→Effect Ribbons** | `CauseRibbon`, `VoxCamera`, `SLAP`, `FilmLook`, `cut_assets.py` | Explaining 1 cause → multiple outcomes (e.g. 1 ambassador → 3 tribes, 1 decision → 3 consequences) with camera pullback, animated ribbons, and spring-slap transparent props. |
 | [04-vox-captions-style.jpg](04-vox-captions-style.jpg) | **Signature VOX Torn-Paper Arabic Captions** | `VoxCaptions`, `ArabicText`, `VoxTornBanner` | Default subtitle style across ALL Shorts: offline `Amiri` bold on `#f5e9cc` torn paper chips, active spoken word enlarged & punched in VOX yellow `#efd34b`. |
 | [05-vox-balance-scale.jpg](05-vox-balance-scale.jpg) | **Animated VOX Archival Balance Scale** | `VoxBalanceScale`, `CinemaStage`, `cut_assets.py` | Moral/historical trade-off scenes (Luxury vs Faith, Power vs Truth): transparent cutouts drop onto right pan (tilts right), then decisive cutout drops onto left pan and tips beam with spring physics & golden glow over blurred golden cinema. |
+| [06-vox-cta-card.jpg](06-vox-cta-card.jpg) | **YPP-Safe Animated VOX Mid-Roll CTA Card** | `VoxCtaCard`, `CinemaStage`, `SfxTrack` | Mandatory unique mid-roll CTA (placed at the cliffhanger pause right before the climax, ~4–6 s, unique spoken line + story-specific headline/prop, bottom captions hidden). |
 
 ---
 

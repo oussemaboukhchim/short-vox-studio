@@ -65,7 +65,8 @@
    - Stay 100% faithful to `Rijel hawla al rassoul/` source texts and quotes; never invent dialogue.
 2. **Unified VOX Visual Identity**:
    - Use **one consistent VOX torn-paper subtitle style** (`<VoxCaptions />` — `Amiri` bold, `#f5e9cc` paper chips, enlarged active spoken word in `#efd34b` yellow, dramatic single-word climax in `#9e2f21` crimson).
-   - **Never duplicate subtitles during full-page quotes**: whenever `<VoxManuscriptOverlay />` is visible, pass its `{from, to}` window to `<VoxCaptions hideRanges={[...]} />`.
+   - **Never duplicate subtitles during full-page quotes or CTA cards**: whenever `<VoxManuscriptOverlay />` or `<VoxCtaCard />` is visible, pass its `{from, to}` window to `<VoxCaptions hideRanges={[...]} />`.
+   - **Mandatory Unique VOX CTA (YPP-Safe)**: every Short MUST include a short mid-roll spoken CTA (~4–6 s, placed at a cliffhanger pause right before the climax so the ending loop stays seamless) paired with `<VoxCtaCard />` customized with that story's headline and transparent prop (never recycle an identical pre-recorded video clip across Shorts).
    - **Blur + golden-darken live backgrounds behind large overlays**: pass `overlayStrength` to `<CinemaStage />` whenever a large VOX Map, Manuscript, or Bar Chart floats on screen.
    - **No static slideshows**: combine 35 mm cinema cuts, transparent-background cutout sprite animations (`cut_assets.py` + `<BezierTraveler>`, `<CauseRibbon>`, `<SplitMergeGroup>`), archival overlays, and frame-accurate `<SfxTrack />`.
 3. **Security & Git Hygiene**:

@@ -41,6 +41,12 @@
 - **Reference**: `references/05-vox-balance-scale.jpg`
 - **Example**: `<VoxBalanceScale from={52} env={scaleEnv} title="مِيزَانُ الِاخْتِيَارِ" rightPan={{label: 'النَّعِيمُ', payload: <Img ... />}} leftPan={{label: 'الْإِيمَانُ', payload: <Img ... />}} />`
 
+### VoxCtaCard
+- **Path**: `src/engine/vox/VoxCtaCard.tsx`
+- **Use for**: Mandatory YPP-safe animated VOX mid-roll CTA card (3–6 s, unique headline & transparent prop per Short + animated crimson Subscribe button & ringing bell). Always pass its window to `<VoxCaptions hideRanges={[...]} />`.
+- **Reference**: `references/06-vox-cta-card.jpg`
+- **Example**: `<VoxCtaCard from={71.6} env={ctaEnv} headline="اشْتَرِكْ لِتُشَاهِدَ قِصَصَ الصَّحَابَةِ كَامِلَةً!" accentProp={<Img ... />} />`
+
 ### VoxPaperSheet / VoxTornBanner / VoxChannelBadge
 - **Path**: `src/engine/vox/VoxOverlays.tsx`
 - **Use for**: Reusable vintage parchment card (`textures/paper-vintage.jpg` + subtle grid), torn-paper headline strip, and top channel pill badge.

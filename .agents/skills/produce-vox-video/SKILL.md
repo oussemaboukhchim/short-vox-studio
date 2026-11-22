@@ -25,7 +25,7 @@ Choose the best mix for the story:
 
 ## Step 4 — Compose, Typecheck, Render & Master
 1. Create `src/episodes/<slug>/<Name>.tsx` and register it in `src/Root.tsx`.
-2. Ensure `<VoxCaptions />` uses `hideRanges` for every `<VoxManuscriptOverlay />` window.
+2. Include a unique mid-roll `<VoxCtaCard />` (~4–7 s at a cliffhanger pause before the climax) and pass both `<VoxCtaCard />` and `<VoxManuscriptOverlay />` windows into `<VoxCaptions hideRanges={[...]} />`.
 3. Add `<Bgm />` (ducked under voice-over) and frame-accurate `<SfxTrack />` cues.
 4. Run:
    - `npm run typecheck`

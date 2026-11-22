@@ -1,6 +1,5 @@
 import {Config} from '@remotion/cli/config';
 import {existsSync} from 'node:fs';
-import {cpus} from 'node:os';
 
 // Cross-platform Chromium auto-detection (Linux cloud / macOS / Windows).
 // Override explicitly via FACTORY_BROWSER env var if needed.
@@ -35,5 +34,5 @@ if (browser) {
   Config.setBrowserExecutable(browser);
 }
 
-const cores = Math.max(2, Math.min(4, Math.floor(cpus().length / 2) || 2));
-Config.setConcurrency(Number(process.env.RENDER_CONCURRENCY) || cores);
+// Default to 2 workers to prevent headless Chromium tab deadlocks on long renders; override via RENDER_CONCURRENCY.
+Config.setConcurrency(Number(process.env.RENDER_CONCURRENCY) || 2);
