@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-25T22:16:23Z",
+  "updated_at": "2026-11-25T22:47:20Z",
   "stories": [
     {
       "id": "01",
@@ -119,6 +119,36 @@
               "note": "59.8s 1080x1920 verified; skip when processing story 09"
             }
           ]
+        },
+        {
+          "id": "09-short-02",
+          "title": "انكشاف السر والحبس والهجرة إلى الحبشة",
+          "score": 8.0,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": []
+        },
+        {
+          "id": "09-short-03",
+          "title": "الثوب المرقع ودموع الصحابة",
+          "score": 7.5,
+          "origin": "AI_GENERATED",
+          "status": "SKIPPED",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [],
+          "last_step": null,
+          "log": []
         },
         {
           "id": "09-short-04",
@@ -326,6 +356,20 @@
               "note": "YouTube schedule confirmed at 2026-11-26T08:00:00Z. Final loudness -14.2 LUFS and A/V duration delta 0.067 seconds."
             }
           ]
+        },
+        {
+          "id": "09-short-07",
+          "title": "ليلة دار الأرقم وبداية التحول",
+          "score": 7.0,
+          "origin": "AI_GENERATED",
+          "status": "SKIPPED",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [],
+          "last_step": null,
+          "log": []
         }
       ]
     },

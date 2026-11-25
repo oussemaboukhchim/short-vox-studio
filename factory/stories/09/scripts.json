@@ -7,7 +7,31 @@
       "id": "09-short-01",
       "title": "كفن مصعب بن عمير رضي الله عنه",
       "score": 9.5,
-      "manual": true
+      "manual": true,
+      "script_file": "factory/stories/09/09-short-01.txt"
+    },
+    {
+      "id": "09-short-02",
+      "title": "انكشاف السر والحبس والهجرة إلى الحبشة",
+      "score": 8.0,
+      "reason": "تشويق بصري قوي: اكتشاف عثمان بن طلحة للسر، توقف يد أمه أمام الهيبة، الحبس في الدار، ثم الهروب والهجرة إلى الحبشة.",
+      "visual_modes": [
+        "cinema_vox",
+        "vox_torn_split_screen",
+        "vox_accordion_timeline",
+        "vox_cta_card"
+      ],
+      "dramatic_words": [
+        "أَغْلَقُوا عَلَيْهِ الْأَبْوَابَ!"
+      ],
+      "script_file": "factory/stories/09/09-short-02.txt"
+    },
+    {
+      "id": "09-short-03",
+      "title": "الثوب المرقع ودموع الصحابة",
+      "score": 7.5,
+      "reason": "لحظة مؤثرة لكنها أقل حركة وتتقاطع مع تباين النعيم والزهد الأقوى في شورت الكفن (09-short-01).",
+      "script_file": "factory/stories/09/09-short-03.txt"
     },
     {
       "id": "09-short-04",
@@ -47,13 +71,22 @@
       "id": "09-short-05",
       "title": "مواجهة أسيد بن حضير رضي الله عنه",
       "score": 9.5,
-      "manual": true
+      "manual": true,
+      "script_file": "factory/stories/09/09-short-05.txt"
     },
     {
       "id": "09-short-06",
       "title": "راية أُحد وثبات مصعب الخير",
       "score": 9.0,
-      "reason": "مشهد التضحية الأسطوري يوم أحد؛ تقطيع اليد اليمنى ثم اليسرى وضم اللواء بالعضدين."
+      "reason": "مشهد التضحية الأسطوري يوم أحد؛ تقطيع اليد اليمنى ثم اليسرى وضم اللواء بالعضدين.",
+      "script_file": "factory/stories/09/09-short-06.txt"
+    },
+    {
+      "id": "09-short-07",
+      "title": "ليلة دار الأرقم وبداية التحول",
+      "score": 7.0,
+      "reason": "بداية زمنية جميلة لكنها أقل صراعاً في الثواني الثلاث الأولى؛ محفوظة في الأرشيف.",
+      "script_file": "factory/stories/09/09-short-07.txt"
     }
   ]
 }
