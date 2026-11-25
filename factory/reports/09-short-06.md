@@ -12,7 +12,7 @@
 ## Checkpoints (Resume from the first unchecked item)
 
 - [x] `SCRIPT_READY`
-- [ ] `TTS_DONE`
+- [x] `TTS_DONE`
 - [ ] `ALIGNED`
 - [ ] `ASSETS_READY`
 - [ ] `COMPOSED`
@@ -24,3 +24,4 @@
 ## Activity Log
 
 - `2026-11-25T21:47:34Z` — **ENTRY** (`TTS_DONE`): Entered work on Short
+- `2026-11-25T21:48:40Z` — **CHECKPOINT** (`TTS_DONE`): Gemini Mako Arabic narration generated (45.25 s)
