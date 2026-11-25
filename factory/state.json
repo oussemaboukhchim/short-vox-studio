@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-25T21:48:40Z",
+  "updated_at": "2026-11-25T21:49:17Z",
   "stories": [
     {
       "id": "01",
@@ -248,9 +248,10 @@
           "delivery": null,
           "completed_steps": [
             "SCRIPT_READY",
-            "TTS_DONE"
+            "TTS_DONE",
+            "ALIGNED"
           ],
-          "last_step": "TTS_DONE",
+          "last_step": "ALIGNED",
           "log": [
             {
               "at": "2026-11-25T21:47:34Z",
@@ -263,6 +264,12 @@
               "type": "CHECKPOINT",
               "step": "TTS_DONE",
               "note": "Gemini Mako Arabic narration generated (45.25 s)"
+            },
+            {
+              "at": "2026-11-25T21:49:17Z",
+              "type": "CHECKPOINT",
+              "step": "ALIGNED",
+              "note": "Whisper small word timestamps checked and reconciled against vocalized Arabic script"
             }
           ]
         }

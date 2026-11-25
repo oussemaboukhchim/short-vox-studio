@@ -13,7 +13,7 @@
 
 - [x] `SCRIPT_READY`
 - [x] `TTS_DONE`
-- [ ] `ALIGNED`
+- [x] `ALIGNED`
 - [ ] `ASSETS_READY`
 - [ ] `COMPOSED`
 - [ ] `RENDERED`
@@ -25,3 +25,4 @@
 
 - `2026-11-25T21:47:34Z` — **ENTRY** (`TTS_DONE`): Entered work on Short
 - `2026-11-25T21:48:40Z` — **CHECKPOINT** (`TTS_DONE`): Gemini Mako Arabic narration generated (45.25 s)
+- `2026-11-25T21:49:17Z` — **CHECKPOINT** (`ALIGNED`): Whisper small word timestamps checked and reconciled against vocalized Arabic script
