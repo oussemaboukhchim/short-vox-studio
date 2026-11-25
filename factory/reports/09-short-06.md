@@ -31,3 +31,4 @@
 - `2026-11-25T21:53:55Z` — **CHECKPOINT** (`RENDERED`): UhudStandard rendered as 1080 × 1920 H.264
 - `2026-11-25T21:54:09Z` — **CHECKPOINT** (`MASTERED`): Final audio normalized to -14 LUFS
 - `2026-11-25T21:54:35Z` — **CHECKPOINT** (`VERIFIED`): Final MP4 verified (45.43s, 1080x1920, -14.2 LUFS); YouTube scheduling target 2026-11-26 08:00 UTC, pending cloud egress to YouTube OAuth and API
+- `2026-11-25T21:56:29Z` — **CHECKPOINT** (`VERIFIED`): Latest user instruction supersedes the previous schedule: upload to YouTube in private visibility with no publishAt. Upload remains pending YouTube OAuth/API network access.
