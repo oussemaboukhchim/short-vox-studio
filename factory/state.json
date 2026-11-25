@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-25T22:16:22Z",
+  "updated_at": "2026-11-25T22:16:23Z",
   "stories": [
     {
       "id": "01",
@@ -241,11 +241,11 @@
           "title": "راية أُحد وثبات مصعب الخير",
           "score": 9.0,
           "origin": "AI_GENERATED",
-          "status": "IN_PROGRESS",
+          "status": "DONE",
           "agent": "codex",
           "started_at": "2026-11-25T21:47:34Z",
-          "finished_at": null,
-          "delivery": null,
+          "finished_at": "2026-11-25T22:16:23Z",
+          "delivery": "https://youtube.com/shorts/D0FqMeZCoBw",
           "completed_steps": [
             "SCRIPT_READY",
             "TTS_DONE",
@@ -318,6 +318,12 @@
               "type": "CHECKPOINT",
               "step": "DELIVERED",
               "note": "YouTube confirmed scheduled publication at 2026-11-26T08:00:00Z. Video remains private until publication. https://youtube.com/shorts/D0FqMeZCoBw"
+            },
+            {
+              "at": "2026-11-25T22:16:23Z",
+              "type": "EXIT",
+              "step": "DONE",
+              "note": "YouTube schedule confirmed at 2026-11-26T08:00:00Z. Final loudness -14.2 LUFS and A/V duration delta 0.067 seconds."
             }
           ]
         }

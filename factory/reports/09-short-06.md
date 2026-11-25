@@ -3,11 +3,11 @@
 - **Story**: `09` — مصعب بن عمير (`Rijel hawla al rassoul/09 - مصعب بن عمير.txt`)
 - **Short Title**: راية أُحد وثبات مصعب الخير
 - **Score**: `9.0/10` (Origin: `AI_GENERATED`)
-- **Status**: `IN_PROGRESS`
+- **Status**: `DONE`
 - **Current / Last Agent**: `codex`
 - **Entered (UTC)**: `2026-11-25T21:47:34Z`
-- **Exited (UTC)**: `-`
-- **Delivery / YouTube**: _pending_
+- **Exited (UTC)**: `2026-11-25T22:16:23Z`
+- **Delivery / YouTube**: https://youtube.com/shorts/D0FqMeZCoBw
 
 ## Checkpoints (Resume from the first unchecked item)
 
@@ -33,3 +33,4 @@
 - `2026-11-25T21:54:35Z` — **CHECKPOINT** (`VERIFIED`): Final MP4 verified (45.43s, 1080x1920, -14.2 LUFS); YouTube scheduling target 2026-11-26 08:00 UTC, pending cloud egress to YouTube OAuth and API
 - `2026-11-25T21:56:29Z` — **CHECKPOINT** (`VERIFIED`): Latest user instruction supersedes the previous schedule: upload to YouTube in private visibility with no publishAt. Upload remains pending YouTube OAuth/API network access.
 - `2026-11-25T22:16:22Z` — **CHECKPOINT** (`DELIVERED`): YouTube confirmed scheduled publication at 2026-11-26T08:00:00Z. Video remains private until publication. https://youtube.com/shorts/D0FqMeZCoBw
+- `2026-11-25T22:16:23Z` — **EXIT** (`DONE`): YouTube schedule confirmed at 2026-11-26T08:00:00Z. Final loudness -14.2 LUFS and A/V duration delta 0.067 seconds.
