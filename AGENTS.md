@@ -77,7 +77,7 @@
 
 ## 4. Repository Map
 - `Rijel hawla al rassoul/` — All 60 Arabic biography source files (`01` → `60`).
-- `factory/` — Autonomous state (`state.json`), ENTRY/EXIT ledger (`LEDGER.md`), per-Short reports (`reports/*.md`, only for resuming interrupted Shorts), story scripts (`stories/NN/scripts.json`), and `SCRIPT_EXTRACTION_METHOD.md`.
+- `factory/` — Autonomous state (`state.json`), ENTRY/EXIT ledger (`LEDGER.md`), per-Short reports (`reports/*.md`, only for resuming interrupted Shorts), story scripts (`stories/NN/scripts.json`), Shorts extraction & Hudhayfa viral DNA (`SCRIPT_EXTRACTION_METHOD.md`), and 16:9 Long-Form Documentary blueprint (`LONG_VIDEO_METHOD.md`).
 - `references/` — Lightweight JPEG contact sheets (`01`..`04` + agent-created showcase captures) and living `INDEX.md`.
 - `src/engine/docs/TOOLS_CATALOG.md` — Central, self-updating catalog of ALL engine components & CLI tools.
 - `src/engine/docs/MOTION_RECIPES.md` — Concrete JSX patterns for every storytelling beat.

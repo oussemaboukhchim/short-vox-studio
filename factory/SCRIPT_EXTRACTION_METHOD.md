@@ -24,6 +24,15 @@ Si aucun script n'existe encore pour l'histoire `NN` :
    - **Boucle infinie fluide (Seamless Loop)** : la dernière phrase doit s'enchaîner grammaticalement et dramatiquement avec la toute première phrase du Short.
    - **Note de mise en scène VOX** : préciser pour chaque Short les 1 à 3 moments clés où utiliser le **Mode Cinéma × VOX**, le **Collage Transparent Explicatif** (`BezierTraveler` / `CauseRibbon` / `SplitMergeGroup`), ou une **Archive Manuscrite / Carte / Graphique** (avec flou doré en arrière-plan).
 
+### 2B. Architecture rythmique obligatoire — ADN « حذيفة » (Formule virale du studio)
+Chaque Short généré sur les 60 histoires doit suivre cette progression nerveuse en **6 temps** (modèle validé sur notre top Short *حذيفة* et les 7 Shorts de *مصعب بن عمير*) :
+1. **Hook choc immédiat (0–3 s) + question pivot** : entrer directement dans le paradoxe, le danger ou le contraste humain, puis relancer par une question courte (`فَمَا الَّذِي جَرَى؟` / `فَمَاذَا كَانَ رَدُّهُ؟` / `فَمَنْ هُوَ هَذَا...؟`).
+2. **Révélation du héros (`إِنَّهُ...`) + enjeu en 1–2 phrases** : situer le personnage et la gravité du moment sans aucune introduction lente.
+3. **Montée de tension visuelle** : action concrète, gestes forts, opposition claire entre deux forces (colère vs calme, luxe vs dépouillement, menace vs foi).
+4. **Réplique ou citation textuelle authentique** : extraite fidèlement de la source (idéale pour un punch cramoisi `<VoxCaptions dramatic: true>` ou un `<VoxManuscriptOverlay>`).
+5. **CTA VOX unique (4–6 s, au cliffhanger)** + **Chute en antithèse mémorable** : une phrase miroir courte qui résume le renversement *(ex. `جَاءَ بِحَرْبَتِهِ غَاضِبًا، فَعَادَ يُعْلِنُ شَهَادَةَ الْحَقِّ` ou `أَغْلَقُوا عَلَيْهِ الْأَبْوَابَ، فَفَتَحَ لَهُ الْإِيمَانُ طَرِيقَ الْهِجْرَةِ!`)*.
+6. **Boucle grammaticale fluide (`وَلِتَتَخَيَّلَ... تَخَيَّلْ...`)** : relie naturellement la dernière syllabe au tout premier mot du Short pour maximiser la rétention > 100 %.
+
 ---
 
 ## 3. Grille de Notation Stricte (`/10`) & Filtre `>= 8/10`
@@ -65,7 +74,7 @@ Noter honnêtement chacun des 10 Shorts selon ces **5 critères (2 points chacun
       "reason": "Courte justification de la note",
       "visual_modes": ["cinema_vox", "manuscript_overlay", "bezier_map"],
       "dramatic_words": ["كلمة_الذروة!"],
-      "script": "[بنبرة مشوّقة وهادئة] نص القصة الكامل بالتشكيل مع الجملة الأخيرة التي تعود بسلاسة إلى البداية...",
+      "script": "[fast dynamic pace, gripping urgent Shorts historical narrator, zero monotony] نص القصة الكامل بالتشكيل مع الجملة الأخيرة التي تعود بسلاسة إلى البداية...",
       "youtube_meta": {
         "title": "Titre YouTube Shorts accrocheur #Shorts",
         "description": "Description courte + hashtags",
