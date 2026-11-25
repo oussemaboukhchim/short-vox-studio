@@ -47,6 +47,24 @@
 - **Reference**: `references/06-vox-cta-card.jpg`
 - **Example**: `<VoxCtaCard from={71.6} env={ctaEnv} headline="اشْتَرِكْ لِتُشَاهِدَ قِصَصَ الصَّحَابَةِ كَامِلَةً!" accentProp={<Img ... />} />`
 
+### VoxTornSplitScreen
+- **Path**: `src/engine/vox/VoxTornSplitScreen.tsx`
+- **Use for**: Dramatic contrast hook or duality beat (Wealth vs Slavery, Past vs Present, Threat vs Peace) — physically rips a second 35mm cinema plate across the left half of `<CinemaStage />` along a jagged torn-paper seam with dual torn-paper labels.
+- **Reference**: `references/07-vox-torn-split-screen.jpg`
+- **Example**: `<VoxTornSplitScreen from={0} to={8.6} ripAt={2.55} leftSrc="shots/shot-06.jpg" rightLabel="ثَرَاءُ أَصْبَهَانَ" leftLabel="سُوقُ الرَّقِيقِ!" />`
+
+### VoxAccordionTimeline
+- **Path**: `src/engine/vox/VoxAccordionTimeline.tsx`
+- **Use for**: Mode-B full-screen archival Polaroid timeline where `<VoxCamera>` travels RTL across taped vintage photos/cutouts connected by crimson stitches (with optional animated counter) before pulling back for the grand reveal.
+- **Reference**: `references/08-vox-accordion-timeline.jpg`
+- **Example**: `<VoxAccordionTimeline from={30.5} env={tlEnv} headline="مَحَطَّاتُ الرِّحْلَةِ" counterTarget={3000} counterUnit="كِيلُومِتْر" stops={[...]} />`
+
+### VoxWaxSealDossier
+- **Path**: `src/engine/vox/VoxWaxSealDossier.tsx`
+- **Use for**: Investigative proofs, 3 secret signs, treaties, or historical verification beats — opens a multi-column archival parchment dossier over blurred golden cinema and physically slams crimson/gold wax seal stamps (`VoxWaxSealStamp`) onto each verified column.
+- **Reference**: `references/09-vox-wax-seal-dossier.jpg`
+- **Example**: `<VoxWaxSealDossier from={93.6} env={dossierEnv} title="مَلَفُّ التَّحَقُّقِ" headerProp={<Img ... />} columns={[...]} />`
+
 ### VoxPaperSheet / VoxTornBanner / VoxChannelBadge
 - **Path**: `src/engine/vox/VoxOverlays.tsx`
 - **Use for**: Reusable vintage parchment card (`textures/paper-vintage.jpg` + subtle grid), torn-paper headline strip, and top channel pill badge.
