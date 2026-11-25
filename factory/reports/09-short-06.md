@@ -1,0 +1,26 @@
+# Production Report — `09-short-06`
+
+- **Story**: `09` — مصعب بن عمير (`Rijel hawla al rassoul/09 - مصعب بن عمير.txt`)
+- **Short Title**: راية أُحد وثبات مصعب الخير
+- **Score**: `9.0/10` (Origin: `AI_GENERATED`)
+- **Status**: `IN_PROGRESS`
+- **Current / Last Agent**: `codex`
+- **Entered (UTC)**: `2026-11-25T21:47:34Z`
+- **Exited (UTC)**: `-`
+- **Delivery / YouTube**: _pending_
+
+## Checkpoints (Resume from the first unchecked item)
+
+- [x] `SCRIPT_READY`
+- [ ] `TTS_DONE`
+- [ ] `ALIGNED`
+- [ ] `ASSETS_READY`
+- [ ] `COMPOSED`
+- [ ] `RENDERED`
+- [ ] `MASTERED`
+- [ ] `VERIFIED`
+- [ ] `DELIVERED`
+
+## Activity Log
+
+- `2026-11-25T21:47:34Z` — **ENTRY** (`TTS_DONE`): Entered work on Short

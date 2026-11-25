@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-22T20:34:58Z",
+  "updated_at": "2026-11-25T21:47:34Z",
   "stories": [
     {
       "id": "01",
@@ -241,16 +241,23 @@
           "title": "راية أُحد وثبات مصعب الخير",
           "score": 9.0,
           "origin": "AI_GENERATED",
-          "status": "TODO",
-          "agent": null,
-          "started_at": null,
+          "status": "IN_PROGRESS",
+          "agent": "codex",
+          "started_at": "2026-11-25T21:47:34Z",
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
             "SCRIPT_READY"
           ],
           "last_step": "SCRIPT_READY",
-          "log": []
+          "log": [
+            {
+              "at": "2026-11-25T21:47:34Z",
+              "type": "ENTRY",
+              "step": "TTS_DONE",
+              "note": "Entered work on Short"
+            }
+          ]
         }
       ]
     },
