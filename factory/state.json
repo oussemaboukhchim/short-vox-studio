@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-25T21:50:49Z",
+  "updated_at": "2026-11-25T21:53:55Z",
   "stories": [
     {
       "id": "01",
@@ -251,9 +251,10 @@
             "TTS_DONE",
             "ALIGNED",
             "ASSETS_READY",
-            "COMPOSED"
+            "COMPOSED",
+            "RENDERED"
           ],
-          "last_step": "COMPOSED",
+          "last_step": "RENDERED",
           "log": [
             {
               "at": "2026-11-25T21:47:34Z",
@@ -284,6 +285,12 @@
               "type": "CHECKPOINT",
               "step": "COMPOSED",
               "note": "UhudStandard registered with captions, CTA, score and sound cues"
+            },
+            {
+              "at": "2026-11-25T21:53:55Z",
+              "type": "CHECKPOINT",
+              "step": "RENDERED",
+              "note": "UhudStandard rendered as 1080 × 1920 H.264"
             }
           ]
         }
