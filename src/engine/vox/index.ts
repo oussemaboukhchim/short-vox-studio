@@ -8,4 +8,5 @@ export * from './VoxCtaCard';
 export * from './VoxTornSplitScreen';
 export * from './VoxAccordionTimeline';
 export * from './VoxWaxSealDossier';
+export * from './VoxProTactile';
 export * from './SemanticMotion';

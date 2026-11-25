@@ -50,6 +50,8 @@ export const VoxCaptions: React.FC<{
   fontSize?: number;
   dramaticFontSize?: number;
   rtl?: boolean;
+  /** Enable VOX PRO v2 real SVG #tornFibre frayed edges + 12fps active-word stop-motion wobble (requires <VoxProStage /> or <CollageFilters />). */
+  tactile?: boolean;
 }> = ({
   cues,
   hideRanges = [],
@@ -59,10 +61,12 @@ export const VoxCaptions: React.FC<{
   fontSize,
   dramaticFontSize,
   rtl = true,
+  tactile = false,
 }) => {
   const frame = useCurrentFrame();
   const {fps, height} = useVideoConfig();
   const time = frame / fps;
+  const step12 = Math.floor(frame / 2);
 
   if (hideRanges.some((r) => time >= r.from && time < r.to)) {
     return null;
@@ -111,18 +115,20 @@ export const VoxCaptions: React.FC<{
             })
           : 1;
 
+        const baseRot = [1.2, -1.2, 0.6, -0.8][i % 4];
+        const wobble = tactile && active ? (step12 % 2 === 0 ? -1.3 : 1.0) : 0;
         const chipStyle: React.CSSProperties = {
           display: 'inline-block',
           whiteSpace: 'nowrap',
-          padding: dramatic ? '2px 52px 16px' : '0px 18px 8px',
+          padding: dramatic ? '8px 54px 18px' : tactile ? '4px 22px 10px' : '0px 18px 8px',
           background: dramatic ? '#9e2f21' : active ? '#efd34b' : '#f5e9cc',
           color: dramatic ? '#fff3d9' : '#181716',
           fontSize: dramatic ? resolvedDramaticSize : resolvedSize,
           fontWeight: 700,
-          lineHeight: 1.48,
-          transform: `rotate(${[1.2, -1.2, 0.6, -0.8][i % 4]}deg) scale(${punch})`,
+          lineHeight: tactile ? 1.28 : 1.48,
+          transform: `rotate(${baseRot + wobble}deg) scale(${punch})`,
           zIndex: active ? 5 : 1,
-          clipPath: VOX_TORN_CLIP,
+          ...(tactile ? {filter: dramatic ? 'url(#tornFibre) url(#warp)' : 'url(#tornFibre)'} : {clipPath: VOX_TORN_CLIP}),
         };
 
         return rtl ? (

@@ -64,7 +64,10 @@
    - **NEVER** visually depict the Prophet ﷺ, nor use ambiguous human hand/body gestures during narration lines mentioning him (use purely symbolic objects like a lamp, parchment, or architecture).
    - Stay 100% faithful to `Rijel hawla al rassoul/` source texts and quotes; never invent dialogue.
 2. **Unified VOX Visual Identity**:
-   - Use **one consistent VOX torn-paper subtitle style** (`<VoxCaptions />` — `Amiri` bold, `#f5e9cc` paper chips, enlarged active spoken word in `#efd34b` yellow, dramatic single-word climax in `#9e2f21` crimson).
+   - **Unified VOX PRO v2 Visual Identity (Mandatory Baseline — see `references/10-vox-pro-tactile.jpg`)**:
+     - Wrap every composition in `<VoxProStage />` (which mounts live 6 fps `<CollageFilters />` + analog `<FilmLook />` grain/vignette).
+     - Use **one consistent VOX torn-paper subtitle style** (`<VoxCaptions tactile />` — `Amiri` bold with real `#tornFibre` frayed paper edges, enlarged active spoken word in `#efd34b` yellow with 12 fps wobble, dramatic single-word climax in `#9e2f21` crimson).
+     - **Real tactile motion over bland CSS**: give transparent cutout props hand-torn sticker borders (`<VoxStickerProp />` / `#stickerTorn`), draw live waxy pencil circles/arrows (`<VoxHandDrawnCircle />`, `<VoxHandDrawnArrow />`), use rough `#markerEdge` highlighters, animate paper/collage layers on a stepped **12 fps clock** (`POP`, `STAMP`), and cut between major acts with **physical VOX transitions** (`<SlantedSheet>`, `<InkBlackout>`, `<TileMosaic>`, `<WhipBoard>`, `<CutCamera>` pre-cut push) instead of generic soft fades.
    - **Never duplicate subtitles during full-page quotes or CTA cards**: whenever `<VoxManuscriptOverlay />` or `<VoxCtaCard />` is visible, pass its `{from, to}` window to `<VoxCaptions hideRanges={[...]} />`.
    - **Mandatory Unique VOX CTA (YPP-Safe)**: every Short MUST include a short mid-roll spoken CTA (~4–6 s, placed at a cliffhanger pause right before the climax so the ending loop stays seamless) paired with `<VoxCtaCard />` customized with that story's headline and transparent prop (never recycle an identical pre-recorded video clip across Shorts).
    - **Blur + golden-darken live backgrounds behind large overlays**: pass `overlayStrength` to `<CinemaStage />` whenever a large VOX Map, Manuscript, Dossier, Balance Scale, or Bar Chart floats on screen.

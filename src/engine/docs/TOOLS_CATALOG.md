@@ -65,6 +65,12 @@
 - **Reference**: `references/09-vox-wax-seal-dossier.jpg`
 - **Example**: `<VoxWaxSealDossier from={93.6} env={dossierEnv} title="مَلَفُّ التَّحَقُّقِ" headerProp={<Img ... />} columns={[...]} />`
 
+### VoxProStage / VoxProStrip / VoxStickerProp / VoxHandDrawnCircle / VoxHandDrawnArrow
+- **Path**: `src/engine/vox/VoxProTactile.tsx`
+- **Use for**: **VOX PRO v2 tactile motion standard** — wraps any Short or Long Video with live 6 fps `<CollageFilters />` boil (`#tornFibre`, `#stickerTorn`, `#markerEdge`, `#pencil`, `#crayon`, `#warp`, `#duoRed`) + `<FilmLook />` grain, hand-torn paper-fiber strips (`VoxProStrip`), thick torn-sticker cutout props (`VoxStickerProp`), and animated 12 fps waxy pencil circles/arrows (`VoxHandDrawnCircle`, `VoxHandDrawnArrow`). Pair with `<VoxCaptions tactile />` and physical transitions (`InkBlackout`, `SlantedSheet`, `TileMosaic`, `WhipBoard`, `CutCamera`).
+- **Reference**: `references/10-vox-pro-tactile.jpg`
+- **Example**: `<VoxProStage><CutCamera ...><VoxStickerProp src="props/chain.png" entrance="stamp" /><VoxHandDrawnCircle cx={960} cy={520} rx={220} ry={220} progress={p} /></CutCamera><VoxCaptions cues={cues} tactile /></VoxProStage>`
+
 ### VoxPaperSheet / VoxTornBanner / VoxChannelBadge
 - **Path**: `src/engine/vox/VoxOverlays.tsx`
 - **Use for**: Reusable vintage parchment card (`textures/paper-vintage.jpg` + subtle grid), torn-paper headline strip, and top channel pill badge.
