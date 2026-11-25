@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-25T21:56:29Z",
+  "updated_at": "2026-11-25T22:16:22Z",
   "stories": [
     {
       "id": "01",
@@ -254,9 +254,10 @@
             "COMPOSED",
             "RENDERED",
             "MASTERED",
-            "VERIFIED"
+            "VERIFIED",
+            "DELIVERED"
           ],
-          "last_step": "VERIFIED",
+          "last_step": "DELIVERED",
           "log": [
             {
               "at": "2026-11-25T21:47:34Z",
@@ -311,6 +312,12 @@
               "type": "CHECKPOINT",
               "step": "VERIFIED",
               "note": "Latest user instruction supersedes the previous schedule: upload to YouTube in private visibility with no publishAt. Upload remains pending YouTube OAuth/API network access."
+            },
+            {
+              "at": "2026-11-25T22:16:22Z",
+              "type": "CHECKPOINT",
+              "step": "DELIVERED",
+              "note": "YouTube confirmed scheduled publication at 2026-11-26T08:00:00Z. Video remains private until publication. https://youtube.com/shorts/D0FqMeZCoBw"
             }
           ]
         }
