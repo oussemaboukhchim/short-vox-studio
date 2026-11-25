@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-25T21:53:55Z",
+  "updated_at": "2026-11-25T21:54:09Z",
   "stories": [
     {
       "id": "01",
@@ -252,9 +252,10 @@
             "ALIGNED",
             "ASSETS_READY",
             "COMPOSED",
-            "RENDERED"
+            "RENDERED",
+            "MASTERED"
           ],
-          "last_step": "RENDERED",
+          "last_step": "MASTERED",
           "log": [
             {
               "at": "2026-11-25T21:47:34Z",
@@ -291,6 +292,12 @@
               "type": "CHECKPOINT",
               "step": "RENDERED",
               "note": "UhudStandard rendered as 1080 × 1920 H.264"
+            },
+            {
+              "at": "2026-11-25T21:54:09Z",
+              "type": "CHECKPOINT",
+              "step": "MASTERED",
+              "note": "Final audio normalized to -14 LUFS"
             }
           ]
         }
