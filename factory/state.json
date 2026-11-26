@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-26T11:29:14Z",
+  "updated_at": "2026-11-26T11:29:36Z",
   "stories": [
     {
       "id": "01",
@@ -138,9 +138,10 @@
             "COMPOSED",
             "RENDERED",
             "MASTERED",
-            "VERIFIED"
+            "VERIFIED",
+            "DELIVERED"
           ],
-          "last_step": "VERIFIED",
+          "last_step": "DELIVERED",
           "log": [
             {
               "at": "2026-11-26T11:09:16Z",
@@ -195,6 +196,12 @@
               "type": "CHECKPOINT",
               "step": "VERIFIED",
               "note": "Final visual sheet and targeted frames approved after transition correction; 2215 frames, 1080x1920 at 30 fps, -14.1 LUFS, 0.067 s A/V delta"
+            },
+            {
+              "at": "2026-11-26T11:29:36Z",
+              "type": "CHECKPOINT",
+              "step": "DELIVERED",
+              "note": "YouTube API confirmed immediate public visibility and synthetic-media disclosure: https://youtube.com/shorts/z5OXCcxjvwA"
             }
           ]
         },
