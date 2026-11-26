@@ -17,7 +17,7 @@
 - [x] `ASSETS_READY`
 - [x] `COMPOSED`
 - [x] `RENDERED`
-- [ ] `MASTERED`
+- [x] `MASTERED`
 - [ ] `VERIFIED`
 - [ ] `DELIVERED`
 
@@ -29,3 +29,4 @@
 - `2026-11-26T11:14:15Z` — **CHECKPOINT** (`ASSETS_READY`): Eight inspected 35 mm-style plates at native 305x619 plus transparent wooden latch
 - `2026-11-26T11:14:20Z` — **CHECKPOINT** (`COMPOSED`): MusabAbyssinia registered at 1080x1920; VOX PRO tactile scenes, dossier, route collage, CTA and sound cues
 - `2026-11-26T11:23:52Z` — **CHECKPOINT** (`RENDERED`): Remotion completed all 2215 frames at 1080x1920, 30 fps
+- `2026-11-26T11:24:11Z` — **CHECKPOINT** (`MASTERED`): Two-pass EBU R128 mastering applied to the final MP4
