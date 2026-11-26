@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-25T22:47:20Z",
+  "updated_at": "2026-11-26T11:09:16Z",
   "stories": [
     {
       "id": "01",
@@ -125,16 +125,23 @@
           "title": "انكشاف السر والحبس والهجرة إلى الحبشة",
           "score": 8.0,
           "origin": "AI_GENERATED",
-          "status": "TODO",
-          "agent": null,
-          "started_at": null,
+          "status": "IN_PROGRESS",
+          "agent": "codex",
+          "started_at": "2026-11-26T11:09:16Z",
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
             "SCRIPT_READY"
           ],
           "last_step": "SCRIPT_READY",
-          "log": []
+          "log": [
+            {
+              "at": "2026-11-26T11:09:16Z",
+              "type": "ENTRY",
+              "step": "TTS_DONE",
+              "note": "Entered work on Short"
+            }
+          ]
         },
         {
           "id": "09-short-03",

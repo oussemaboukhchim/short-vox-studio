@@ -1,0 +1,26 @@
+# Production Report — `09-short-02`
+
+- **Story**: `09` — مصعب بن عمير (`Rijel hawla al rassoul/09 - مصعب بن عمير.txt`)
+- **Short Title**: انكشاف السر والحبس والهجرة إلى الحبشة
+- **Score**: `8.0/10` (Origin: `AI_GENERATED`)
+- **Status**: `IN_PROGRESS`
+- **Current / Last Agent**: `codex`
+- **Entered (UTC)**: `2026-11-26T11:09:16Z`
+- **Exited (UTC)**: `-`
+- **Delivery / YouTube**: _pending_
+
+## Checkpoints (Resume from the first unchecked item)
+
+- [x] `SCRIPT_READY`
+- [ ] `TTS_DONE`
+- [ ] `ALIGNED`
+- [ ] `ASSETS_READY`
+- [ ] `COMPOSED`
+- [ ] `RENDERED`
+- [ ] `MASTERED`
+- [ ] `VERIFIED`
+- [ ] `DELIVERED`
+
+## Activity Log
+
+- `2026-11-26T11:09:16Z` — **ENTRY** (`TTS_DONE`): Entered work on Short
