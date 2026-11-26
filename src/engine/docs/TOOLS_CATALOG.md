@@ -129,7 +129,8 @@
 | `scripts/master_audio.py` | Two-pass EBU R128 loudnorm (`-14 LUFS`, `-2.0 dBTP`) for YouTube | `python scripts/master_audio.py out/raw.mp4 out/final.mp4` |
 | `scripts/review_sheet.py` | Generates clean tiled review contact sheet JPEG from any MP4 | `python scripts/review_sheet.py out/final.mp4 out/review.jpg` |
 | `scripts/verify_video.py` | Checks resolution, fps, A/V sync delta, and integrated LUFS | `python scripts/verify_video.py out/final.mp4 --out out/verification.json` |
-| `scripts/upload_youtube.py` | YouTube Data API v3 upload (`private` / scheduled, `Made for Kids`) | `python scripts/upload_youtube.py --video out/final.mp4 --meta meta.json` |
+| `scripts/ypp_audit.py` | Automated YPP compliance gate (anti-plagiarism vs modern book prose, attribution hygiene, VOX PRO v2 richness & shot diversity) | `python scripts/ypp_audit.py --script s.txt --source src.txt --tsx Ep.tsx --meta meta.json` |
+| `scripts/upload_youtube.py` | YouTube Data API v3 upload (`private` / scheduled, `Made for Kids = false`, `containsSyntheticMedia = true`, optional `--thumbnail`) | `python scripts/upload_youtube.py --video out/final.mp4 --meta meta.json` |
 
 ---
 

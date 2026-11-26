@@ -49,11 +49,11 @@ Follow `.agents/skills/produce-vox-video/SKILL.md` and record + push checkpoints
 - After TTS WAV generated → `checkpoint <id> --step TTS_DONE`
 - After Whisper alignment + Arabic text check → `checkpoint <id> --step ALIGNED` + `push-checkpoint`
 - After cinema shots / transparent cutouts verified → `checkpoint <id> --step ASSETS_READY` + `push-checkpoint`
-- After Remotion TSX created + `npm run typecheck` passes → `checkpoint <id> --step COMPOSED` + `push-checkpoint`
+- After Remotion TSX created + `npm run typecheck` + `python scripts/ypp_audit.py ...` (`ypp_ok: true`) passes → `checkpoint <id> --step COMPOSED` + `push-checkpoint`
 - After Remotion render → `checkpoint <id> --step RENDERED`
 - After `master_audio.py` (`-14 LUFS`) → `checkpoint <id> --step MASTERED`
 - After `review_sheet.py` visual inspection + `verify_video.py` (`ok: true`) → `checkpoint <id> --step VERIFIED`
-- After `upload_youtube.py` (or cloud delivery) → `checkpoint <id> --step DELIVERED`
+- After `upload_youtube.py` (with `made_for_kids=false`, `containsSyntheticMedia=true`, default `private`) → `checkpoint <id> --step DELIVERED`
 
 ## Step 4 — Mandatory EXIT Trace & Final Push
 ```bash

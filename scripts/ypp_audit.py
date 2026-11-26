@@ -1,0 +1,418 @@
+"""Automated YPP compliance gate: checks modern-book prose overlap, attribution hygiene, VOX PRO v2 visual richness, and Arabic script adab.
+
+Usage:
+  python scripts/ypp_audit.py --script out/salman-microdoc/script-clean.txt --source "Rijel hawla al rassoul/05 - سلمان الفارسي.txt" --tsx out/salman-microdoc/SalmanMicroDoc.tsx --meta out/salman-microdoc/salman-meta.json --format long
+  python scripts/ypp_audit.py --script factory/stories/09/09-short-06.txt --source "Rijel hawla al rassoul/09 - مصعب بن عمير.txt" --tsx src/episodes/09-short-06/UhudStandard.tsx --meta factory/stories/09/09-short-06-meta.json --format short
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import re
+import sys
+
+ARABIC_DIACRITICS_RE = re.compile(r"[\u064B-\u065F\u0670\u0640]")
+BRACKET_CUE_RE = re.compile(r"\[[^\]]*\]")
+QUOTED_SPAN_RE = re.compile(r'(?:"[^"]*"|«[^»]*»|\([^)]*\)|\[[^\]]*\])')
+
+MODERN_BOOK_PATTERNS = [
+    (r"خالد\s+محمد\s+خالد", "Credits modern author Khaled Mohammed Khaled (died 1996, not public domain)"),
+    (r"(?:من|في|عن)\s+كتاب\s+رجال\s+حول\s+الرسول", "Explicitly attributes script to the modern book 'Rijal hawla al-Rasul'"),
+    (r"فصل\s+.{0,40}\s+في\s+كتاب\s+رجال\s+حول\s+الرسول", "Explicitly cites a chapter of the modern copyrighted book"),
+]
+
+FORBIDDEN_STOCK_PATTERNS = [
+    (r"Vox Style Editing Assets", "References uncleared external folder 'Vox Style Editing Assets'"),
+    (r"vecteezy", "References potentially unlicensed Vecteezy asset"),
+    (r"istockphoto", "References watermarked/unlicensed iStockPhoto asset"),
+]
+
+CLASSICAL_SOURCE_KEYWORDS = [
+    "ابن سعد",
+    "الطبقات الكبري",
+    "ابن هشام",
+    "السيره النبويه",
+    "الذهبي",
+    "سير اعلام النبلاء",
+    "مسند الامام احمد",
+    "مسند احمد",
+    "البخاري",
+    "صحيح مسلم",
+    "الطبري",
+    "ابن الاثير",
+    "ابن حجر",
+    "الاصابه",
+    "اسد الغابه",
+]
+
+VOX_EDITORIAL_MECHANICS = [
+    "VoxTornSplitScreen",
+    "VoxAccordionTimeline",
+    "VoxWaxSealDossier",
+    "VoxBalanceScale",
+    "VoxManuscriptOverlay",
+    "VoxBarChartOverlay",
+    "BezierTraveler",
+    "CauseRibbon",
+    "SplitMergeGroup",
+    "PathReveal",
+    "VoxHandDrawnCircle",
+    "VoxHandDrawnArrow",
+    "VoxStickerProp",
+    "VoxCamera",
+    "geoConicEqualArea",
+    "hijaz-map.json",
+]
+
+PHYSICAL_TRANSITIONS = [
+    "SlantedSheet",
+    "InkBlackout",
+    "TileMosaic",
+    "WhipBoard",
+    "CutCamera",
+]
+
+
+def normalize_arabic(text: str) -> str:
+    """Normalize Arabic text for robust comparison (removes cues, diacritics, punctuation)."""
+    text = BRACKET_CUE_RE.sub(" ", text)
+    text = ARABIC_DIACRITICS_RE.sub("", text)
+    text = re.sub(r"[أإآٱ]", "ا", text)
+    text = text.replace("ى", "ي").replace("ة", "ه").replace("ؤ", "و").replace("ئ", "ي")
+    text = re.sub(r"[^\u0621-\u064A0-9\s]", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def normalize_light(text: str) -> str:
+    text = ARABIC_DIACRITICS_RE.sub("", text)
+    text = re.sub(r"[أإآٱ]", "ا", text)
+    text = text.replace("ى", "ي").replace("ة", "ه")
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def tokenize_arabic(text: str) -> list[str]:
+    norm = normalize_arabic(text)
+    return [w for w in norm.split() if len(w) > 0]
+
+
+def strip_quoted_spans(text: str) -> str:
+    """Remove direct quotes/hadiths/verses inside quotation marks or brackets so only modern author prose remains."""
+    return QUOTED_SPAN_RE.sub(" ", text)
+
+
+def extract_ngrams(words: list[str], n: int) -> set[tuple[str, ...]]:
+    if len(words) < n:
+        return set()
+    return {tuple(words[i : i + n]) for i in range(len(words) - n + 1)}
+
+
+def find_longest_overlaps(script_words: list[str], source_prose_words: list[str], min_len: int) -> list[dict]:
+    """Find contiguous verbatim word spans of length >= min_len in source modern prose."""
+    if len(script_words) < min_len or len(source_prose_words) < min_len:
+        return []
+    index: dict[tuple[str, ...], list[int]] = {}
+    for j in range(len(source_prose_words) - min_len + 1):
+        key = tuple(source_prose_words[j : j + min_len])
+        index.setdefault(key, []).append(j)
+
+    matches: list[dict] = []
+    i = 0
+    while i <= len(script_words) - min_len:
+        key = tuple(script_words[i : i + min_len])
+        positions = index.get(key)
+        if not positions:
+            i += 1
+            continue
+        best_len = min_len
+        for j in positions:
+            k = min_len
+            while (
+                i + k < len(script_words)
+                and j + k < len(source_prose_words)
+                and script_words[i + k] == source_prose_words[j + k]
+            ):
+                k += 1
+            if k > best_len:
+                best_len = k
+        matches.append({
+            "length_words": best_len,
+            "script_word_index": i,
+            "excerpt": " ".join(script_words[i : i + best_len]),
+        })
+        i += best_len
+    return matches
+
+
+def audit_script(
+    script_path: Path,
+    source_path: Path | None,
+    max_ngram: int,
+    errors: list[str],
+    warnings: list[str],
+    metrics: dict,
+) -> None:
+    raw_script = script_path.read_text(encoding="utf-8")
+    script_words = tokenize_arabic(raw_script)
+    metrics["script_word_count"] = len(script_words)
+
+    # 1. Gemini TTS bracket cue safety
+    for m in re.findall(r"\[([^\]]+)\]", raw_script):
+        if re.search(r"[\u0600-\u06FF]", m):
+            errors.append(f"Arabic text inside TTS cue [{m}] — Gemini TTS may speak it aloud.")
+
+    if "ﷺ" in raw_script and "tts" in script_path.name.lower():
+        warnings.append("Ligature 'ﷺ' found in TTS script; spell out 'صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ' for clean pronunciation.")
+
+    # 2. Islamic Adab & Sahabi identity checks
+    light = normalize_light(raw_script)
+    if not re.search(r"رضي\s+الله\s+عنه", light):
+        warnings.append("Script does not include the Sahabi honorific 'رَضِيَ اللَّهُ عَنْهُ' (required by studio charter).")
+    if re.search(r"(?:رسول\s+الله|النبي)", light) and not re.search(r"صلي\s+الله\s+عليه\s+وسلم|ﷺ", light):
+        warnings.append("Script mentions the Prophet without the full blessing 'صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ'.")
+
+    # 3. Modern book attribution inside narration
+    for pat, reason in MODERN_BOOK_PATTERNS:
+        if re.search(pat, light):
+            errors.append(f"Narration script issue: {reason}.")
+
+    # 4. Copyright / verbatim modern prose overlap against source biography
+    if source_path:
+        raw_source = source_path.read_text(encoding="utf-8")
+        # Separate modern author prose from direct historical quotes/verses/hadiths
+        prose_only_words = tokenize_arabic(strip_quoted_spans(raw_source))
+        overlaps = find_longest_overlaps(script_words, prose_only_words, min_len=max_ngram)
+
+        script_6 = extract_ngrams(script_words, 6)
+        prose_6 = extract_ngrams(prose_only_words, 6)
+        overlap_ratio = round((len(script_6 & prose_6) / len(script_6)) * 100.0, 2) if script_6 else 0.0
+
+        metrics["modern_prose_overlap_pct_6gram"] = overlap_ratio
+        metrics["modern_prose_verbatim_spans"] = overlaps
+
+        if overlaps:
+            sample = "; ".join(f"'{o['excerpt']}' ({o['length_words']}w)" for o in overlaps[:3])
+            errors.append(
+                f"Found {len(overlaps)} verbatim span(s) >= {max_ngram} words copied from modern book prose "
+                f"(non-quoted text in {source_path.name}): {sample}. Rewrite in original documentary prose."
+            )
+        if overlap_ratio > 10.0:
+            errors.append(
+                f"High 6-gram overlap ({overlap_ratio}%) with modern book prose in {source_path.name} (limit: 10%)."
+            )
+        elif overlap_ratio > 5.0:
+            warnings.append(
+                f"Moderate 6-gram overlap ({overlap_ratio}%) with modern book prose in {source_path.name}; consider paraphrasing further."
+            )
+
+
+def detect_format(tsx_text: str, explicit_format: str | None) -> str:
+    if explicit_format:
+        return explicit_format
+    if re.search(r"width\s*:\s*1920|\[1920,\s*1080\]|1920\s*×\s*1080", tsx_text):
+        return "long"
+    return "short"
+
+
+def audit_tsx(
+    tsx_path: Path,
+    fmt: str,
+    errors: list[str],
+    warnings: list[str],
+    metrics: dict,
+) -> None:
+    tsx = tsx_path.read_text(encoding="utf-8")
+    light = normalize_light(tsx)
+
+    # 1. Forbidden stock assets & modern book credits in visual cards
+    for pat, reason in FORBIDDEN_STOCK_PATTERNS:
+        if re.search(pat, tsx, flags=re.IGNORECASE):
+            errors.append(f"TSX asset risk ({tsx_path.name}): {reason}.")
+    for pat, reason in MODERN_BOOK_PATTERNS:
+        if re.search(pat, light):
+            errors.append(f"TSX on-screen text ({tsx_path.name}): {reason}. Show classical primary sources instead.")
+
+    # 2. VOX PRO v2 stage check
+    has_vox_pro_stage = "<VoxProStage" in tsx
+    metrics["has_vox_pro_stage"] = has_vox_pro_stage
+    if not has_vox_pro_stage:
+        errors.append(
+            f"{tsx_path.name} does not wrap the composition in <VoxProStage /> "
+            "(VOX PRO v2 tactile boil + film look is mandatory to avoid generic AI slideshow appearance)."
+        )
+
+    # 3. Editorial & tactile mechanics count
+    found_mechanics = [m for m in VOX_EDITORIAL_MECHANICS if m in tsx]
+    found_transitions = [t for t in PHYSICAL_TRANSITIONS if t in tsx]
+    metrics["vox_mechanics"] = found_mechanics
+    metrics["physical_transitions"] = found_transitions
+
+    if fmt == "long":
+        if len(found_mechanics) < 3:
+            errors.append(
+                f"Long video {tsx_path.name} uses only {len(found_mechanics)} VOX editorial mechanics "
+                f"({found_mechanics}); minimum 3 required for YPP anti-repetition."
+            )
+        if len(found_transitions) < 2:
+            warnings.append(
+                f"Long video {tsx_path.name} uses {len(found_transitions)} physical VOX transitions; "
+                "use at least 2 (SlantedSheet, InkBlackout, TileMosaic, WhipBoard, CutCamera)."
+            )
+    else:
+        if len(found_mechanics) < 1:
+            errors.append(
+                f"Short {tsx_path.name} uses 0 VOX editorial/tactile mechanics (pure slideshow + captions). "
+                "Add at least 1 reusable VOX mechanic (e.g. VoxTornSplitScreen, VoxBalanceScale, VoxStickerProp, CauseRibbon)."
+            )
+        elif len(found_mechanics) < 2:
+            warnings.append(
+                f"Short {tsx_path.name} uses only 1 VOX mechanic ({found_mechanics[0]}); "
+                "combining 2+ mechanics strengthens YPP originality."
+            )
+
+    # 4. Distinct cinema shot diversity (prevents 4-image loop regressions like 09-short-06)
+    shot_ids = set(re.findall(r"shot\(\s*(\d+)\s*\)", tsx))
+    shot_ids.update(re.findall(r"shot-(\d+)\.(?:jpg|jpeg|png|webp)", tsx))
+    shot_ids.update(re.findall(r"scene-(\d+)", tsx))
+    metrics["unique_cinema_shots"] = len(shot_ids)
+
+    min_shots = 8 if fmt == "long" else 5
+    rec_shots = 10 if fmt == "long" else 6
+    if len(shot_ids) < min_shots:
+        errors.append(
+            f"{tsx_path.name} only references {len(shot_ids)} distinct cinema shots "
+            f"(minimum {min_shots} for {fmt} format to prevent repetitive slideshow loops)."
+        )
+    elif len(shot_ids) < rec_shots:
+        warnings.append(
+            f"{tsx_path.name} references {len(shot_ids)} distinct cinema shots (recommended >= {rec_shots})."
+        )
+
+    # 5. Captions tactile + hideRanges hygiene
+    if "<VoxCaptions" in tsx:
+        if not re.search(r"<VoxCaptions\b[^>]*\btactile\b", tsx, flags=re.DOTALL):
+            warnings.append(f"{tsx_path.name}: <VoxCaptions /> is missing the `tactile` prop (VOX PRO v2 standard).")
+        if ("<VoxCtaCard" in tsx or "<VoxManuscriptOverlay" in tsx) and "hideRanges" not in tsx:
+            warnings.append(f"{tsx_path.name}: Pass `hideRanges` to <VoxCaptions /> during CTA or full-page overlays.")
+
+    # 6. Sound design & long static overlay check
+    has_bgm = "<Bgm" in tsx
+    sfx_events = len(re.findall(r"event\s*:\s*['\"]", tsx))
+    metrics["has_bgm"] = has_bgm
+    metrics["sfx_cue_count"] = sfx_events
+    if not has_bgm:
+        warnings.append(f"{tsx_path.name}: No <Bgm /> track detected.")
+    min_sfx = 15 if fmt == "long" else 6
+    if sfx_events < min_sfx:
+        warnings.append(f"{tsx_path.name}: Only {sfx_events} SFX cues detected (recommended >= {min_sfx} for {fmt}).")
+
+    # Detect overly long continuous windowEnvelope overlays (> 35s)
+    for m in re.finditer(r"from\s*:\s*([\d.]+)\s*,\s*to\s*:\s*([\d.]+)", tsx):
+        dur = float(m.group(2)) - float(m.group(1))
+        if dur > 35.0:
+            warnings.append(
+                f"{tsx_path.name}: A single overlay window lasts {dur:.1f}s ({m.group(1)}s -> {m.group(2)}s). "
+                "Consider intercutting 35mm shots or camera zooms every 15-25s to avoid a static-slide feel."
+            )
+
+
+def audit_meta(
+    meta_path: Path,
+    fmt: str,
+    errors: list[str],
+    warnings: list[str],
+    metrics: dict,
+) -> None:
+    raw = meta_path.read_text(encoding="utf-8")
+    if meta_path.suffix.lower() == ".json":
+        data = json.loads(raw)
+        title = str(data.get("title", ""))
+        desc = str(data.get("description", ""))
+        tags = data.get("tags", [])
+        combined = f"{title}\n{desc}\n{' '.join(str(t) for t in tags)}"
+        metrics["meta_title_len"] = len(title)
+        if len(title) > 85:
+            warnings.append(f"Title is {len(title)} chars; aim for 45-65 chars for mobile CTR.")
+    else:
+        combined = raw
+
+    light = normalize_light(combined)
+    for pat, reason in MODERN_BOOK_PATTERNS:
+        if re.search(pat, light):
+            errors.append(f"Metadata ({meta_path.name}): {reason}. Cite classical primary sources instead.")
+
+    has_classical_source = any(kw in light for kw in CLASSICAL_SOURCE_KEYWORDS)
+    metrics["meta_has_classical_sources"] = has_classical_source
+    if fmt == "long" and not has_classical_source:
+        warnings.append(
+            f"Long video metadata ({meta_path.name}) does not cite classical historical sources "
+            "(e.g. ابن سعد، ابن هشام، مسند أحمد، الذهبي)."
+        )
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--script", type=Path, default=None, help="Narration script (.txt)")
+    ap.add_argument("--source", type=Path, default=None, help="Source chapter in 'Rijel hawla al rassoul/' (.txt)")
+    ap.add_argument("--tsx", type=Path, default=None, help="Remotion composition (.tsx)")
+    ap.add_argument("--meta", type=Path, default=None, help="YouTube metadata (.json or .md)")
+    ap.add_argument("--format", choices=["short", "long"], default=None, help="Video format (auto-detected from TSX if omitted)")
+    ap.add_argument("--max-ngram", type=int, default=8, help="Flag contiguous verbatim matches >= N words in modern prose (default: 8)")
+    ap.add_argument("--out", type=Path, default=None, help="Optional JSON report output path")
+    ap.add_argument("--warn-only", action="store_true", help="Always exit 0 even when YPP errors are found")
+    args = ap.parse_args()
+
+    if not any([args.script, args.tsx, args.meta]):
+        raise SystemExit("ERROR: Provide at least one of --script, --tsx, or --meta.")
+
+    fmt = args.format
+    if not fmt and args.tsx and args.tsx.exists():
+        fmt = detect_format(args.tsx.read_text(encoding="utf-8"), None)
+    fmt = fmt or "short"
+
+    errors: list[str] = []
+    warnings: list[str] = []
+    metrics: dict = {"format": fmt}
+
+    if args.script:
+        if not args.script.exists():
+            raise SystemExit(f"ERROR: Script not found: {args.script}")
+        if args.source and not args.source.exists():
+            raise SystemExit(f"ERROR: Source not found: {args.source}")
+        audit_script(args.script, args.source, args.max_ngram, errors, warnings, metrics)
+
+    if args.tsx:
+        if not args.tsx.exists():
+            raise SystemExit(f"ERROR: TSX not found: {args.tsx}")
+        audit_tsx(args.tsx, fmt, errors, warnings, metrics)
+
+    if args.meta:
+        if not args.meta.exists():
+            raise SystemExit(f"ERROR: Metadata file not found: {args.meta}")
+        audit_meta(args.meta, fmt, errors, warnings, metrics)
+
+    verdict = "PASS" if not errors else "FAIL"
+    report = {
+        "ypp_ok": len(errors) == 0,
+        "verdict": verdict,
+        "errors": errors,
+        "warnings": warnings,
+        "metrics": metrics,
+    }
+
+    payload = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
+    if args.out:
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(payload, encoding="utf-8")
+
+    # Ensure UTF-8 output on Windows consoles
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    print(payload)
+
+    if errors and not args.warn_only:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

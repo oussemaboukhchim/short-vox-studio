@@ -29,8 +29,9 @@ Choose the best mix for the story:
 3. Add `<Bgm />` (ducked under voice-over) and frame-accurate `<SfxTrack />` cues.
 4. Run:
    - `npm run typecheck`
+   - `python scripts/ypp_audit.py --script <script.txt> --source "<Rijel hawla al rassoul/NN - Name.txt>" --tsx src/episodes/<slug>/<Name>.tsx --meta <meta.json>` *(mandatory YPP compliance gate: must return `ypp_ok: true` — `<VoxProStage />`, >= 5 shots & >= 1 VOX mechanic on Shorts, >= 8 shots & >= 3 mechanics on Longs, 0 modern-book prose copy, 0 modern-book credit)*
    - `npx remotion render src/index.ts <CompositionId> out/<slug>-raw.mp4`
    - `python scripts/master_audio.py out/<slug>-raw.mp4 out/<slug>-final.mp4`
    - `python scripts/review_sheet.py out/<slug>-final.mp4 out/<slug>-review.jpg`
    - `python scripts/verify_video.py out/<slug>-final.mp4 --out out/<slug>-verification.json`
-5. Inspect `out/<slug>-review.jpg` and `out/<slug>-verification.json` (`ok: true`, `av_sync_delta_s <= 0.25`, `lufs ≈ -14`) before presenting the final video.
+5. Inspect `out/<slug>-review.jpg` and `out/<slug>-verification.json` (`ok: true`, `av_sync_delta_s <= 0.25`, `lufs ≈ -14`) before presenting or uploading the final video (`upload_youtube.py` defaults to `made_for_kids=false` and `containsSyntheticMedia=true`).

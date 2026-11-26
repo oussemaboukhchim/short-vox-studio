@@ -64,7 +64,7 @@
    - **Sahabi Identity Upfront (`0–12 s`)**: Explicitly identify the protagonist as a Companion (**الصَّحَابِيُّ الجَلِيلُ <الاسم> رَضِيَ اللَّهُ عَنْهُ**) within the opening 10–15 seconds — never leave the viewer guessing for 30–60 seconds whether the story is about a Sahabi. Always honor Companions with **`رَضِيَ اللَّهُ عَنْهُ`**.
    - **Explicit Naming & *Adab* for the Prophet ﷺ**: Whenever attributing ANY action, statement, or scene to the Prophet ﷺ, **explicitly name him** (**`رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ`** or **`النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ`**) — **NEVER** use an ambiguous implicit pronoun that talks about the Prophet ﷺ without naming him (e.g., never say *"he told his companions to eat"* without explicitly saying *"فَقَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ لِأَصْحَابِهِ"*). Always write/speak the full blessing (`صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ`).
    - **Zero Visual Depiction of the Prophet ﷺ**: **NEVER** visually depict the Prophet ﷺ (no face, silhouette, or ambiguous human hand/body shot during lines describing his actions — use calligraphy, architecture, natural light, or archival paper/dossier graphics). Dignified, sober 35 mm cinema portrayals of Sahaba faces are permitted.
-   - **100 % Source Fidelity (`Rijel hawla al rassoul/NN - <Nom>.txt`)**: Every fact, chronological step, place name, and direct quote MUST match the source chapter — **NEVER** invent modern figures (e.g., distances in km), merge separate historical scenes inaccurately, distort character details, or fabricate dialogue. Cross-check every single script line against the source `.txt` before TTS.
+   - **100 % Source Fidelity & Original Rewriting (YPP Copyright-Safe)**: Use `Rijel hawla al rassoul/NN - <Nom>.txt` strictly as a factual reference — every fact, chronological step, place name, and classical quote MUST match, **NEVER** invent modern figures or fabricate dialogue. **HOWEVER**, Khaled Mohammed Khaled's modern literary prose (died 1996) is **NOT public domain**: **NEVER** copy verbatim phrases (>= 8 words) from his modern prose (direct classical hadiths/verses/historical quotes are fine), and **NEVER** credit *"من كتاب رجال حول الرسول لخالد محمد خالد"* on-screen or in descriptions — cite only the classical public-domain primary sources (*سيرة ابن هشام، الطبقات الكبرى لابن سعد، مسند الإمام أحمد، سير أعلام النبلاء للذهبي*). Always pass `python scripts/ypp_audit.py` before TTS and before upload.
    - **Authentic Islamic Vision (*الرؤية الإسلامية*)**: Preserve the spiritual core (*التوحيد، الإيمان، اتّباع السنة، الزهد لله*) of each biography — never rewrite a Companion's sacrifice into generic secular self-help clichés.
 2. **Unified VOX Visual Identity**:
    - **Unified VOX PRO v2 Visual Identity (Mandatory Baseline — see `references/10-vox-pro-tactile.jpg`)**:
@@ -107,8 +107,9 @@ python scripts/align_whisper.py --audio public/generated/01-short-01/narration.w
 python scripts/slice_grid.py raw/grid-a.jpg public/01-short-01/shots --grid 2x2 --start-index 1
 python scripts/cut_assets.py raw/sheet.png --auto-grid 2x2 --names a.png,b.png,c.png,d.png public/01-short-01/props --bg-remove auto
 
-# 4. Typecheck, render, master, verify, upload
+# 4. Typecheck, YPP compliance gate, render, master, verify, upload
 npm run typecheck
+python scripts/ypp_audit.py --script factory/stories/01/01-short-01.txt --source "Rijel hawla al rassoul/01 - خالد بن الوليد.txt" --tsx src/episodes/01-short-01/Episode.tsx --meta factory/stories/01/01-short-01-meta.json --format short
 npx remotion render src/index.ts <CompositionId> out/01-short-01-raw.mp4
 python scripts/master_audio.py out/01-short-01-raw.mp4 out/01-short-01-final.mp4
 python scripts/review_sheet.py out/01-short-01-final.mp4 out/01-short-01-review.jpg --cols 4 --rows 3
