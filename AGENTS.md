@@ -60,9 +60,12 @@
 ---
 
 ## 3. Non-Negotiable Content & Style Rules
-1. **Strict Historical & Religious Ethics**:
-   - **NEVER** visually depict the Prophet ﷺ, nor use ambiguous human hand/body gestures during narration lines mentioning him (use purely symbolic objects like a lamp, parchment, or architecture).
-   - Stay 100% faithful to `Rijel hawla al rassoul/` source texts and quotes; never invent dialogue.
+1. **Strict Islamic Vision, *Adab* & Source Fidelity Charter (Mandatory on All 60 Stories)**:
+   - **Sahabi Identity Upfront (`0–12 s`)**: Explicitly identify the protagonist as a Companion (**الصَّحَابِيُّ الجَلِيلُ <الاسم> رَضِيَ اللَّهُ عَنْهُ**) within the opening 10–15 seconds — never leave the viewer guessing for 30–60 seconds whether the story is about a Sahabi. Always honor Companions with **`رَضِيَ اللَّهُ عَنْهُ`**.
+   - **Explicit Naming & *Adab* for the Prophet ﷺ**: Whenever attributing ANY action, statement, or scene to the Prophet ﷺ, **explicitly name him** (**`رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ`** or **`النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ`**) — **NEVER** use an ambiguous implicit pronoun that talks about the Prophet ﷺ without naming him (e.g., never say *"he told his companions to eat"* without explicitly saying *"فَقَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ لِأَصْحَابِهِ"*). Always write/speak the full blessing (`صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ`).
+   - **Zero Visual Depiction of the Prophet ﷺ**: **NEVER** visually depict the Prophet ﷺ (no face, silhouette, or ambiguous human hand/body shot during lines describing his actions — use calligraphy, architecture, natural light, or archival paper/dossier graphics). Dignified, sober 35 mm cinema portrayals of Sahaba faces are permitted.
+   - **100 % Source Fidelity (`Rijel hawla al rassoul/NN - <Nom>.txt`)**: Every fact, chronological step, place name, and direct quote MUST match the source chapter — **NEVER** invent modern figures (e.g., distances in km), merge separate historical scenes inaccurately, distort character details, or fabricate dialogue. Cross-check every single script line against the source `.txt` before TTS.
+   - **Authentic Islamic Vision (*الرؤية الإسلامية*)**: Preserve the spiritual core (*التوحيد، الإيمان، اتّباع السنة، الزهد لله*) of each biography — never rewrite a Companion's sacrifice into generic secular self-help clichés.
 2. **Unified VOX Visual Identity**:
    - **Unified VOX PRO v2 Visual Identity (Mandatory Baseline — see `references/10-vox-pro-tactile.jpg`)**:
      - Wrap every composition in `<VoxProStage />` (which mounts live 6 fps `<CollageFilters />` + analog `<FilmLook />` grain/vignette).

@@ -4,11 +4,17 @@ Ce document standardise la création des **micro-documentaires 16:9 (`1920×1080
 
 ---
 
-## 1. Principes YPP & Originalité Éditoriale (Obligatoires)
-1. **Réécriture documentaire 100 % originale** : ne jamais lire mot à mot de longs paragraphes d'un livre moderne. Utiliser `Rijel hawla al rassoul/NN - <Nom>.txt` pour vérifier les faits et citations, puis réécrire avec un angle analytique, psychologique et narratif propre.
-2. **Sources historiques classiques citées** : intégrer les sources primaires dans la description YouTube **et** dans le bandeau d'archives de l'écran de fin (*سيرة ابن هشام، الطبقات الكبرى لابن سعد، مسند الإمام أحمد، سير أعلام النبلاء للذهبي*).
-3. **Éthique stricte** : jamais de représentation visuelle du Prophète ﷺ ni de geste ambigu lors de sa mention (objets symboliques, architecture ou calligraphie uniquement).
-4. **Anti-répétition (jamais le même template)** : garder 100 % la signature visuelle VOX × 35 mm, mais **ne jamais recopier la même séquence d'overlays que l'épisode précédent**.
+## 1. Charte Islamique, Fidélité Source & Principes YPP (Obligatoires)
+1. **Identité du Sahabi claire dès l'ouverture (`0–12 s`)** : nommer explicitement le compagnon (**الصَّحَابِيُّ الجَلِيلُ / أَحَدُ أَعْظَمِ الصَّحَابَةِ + رَضِيَ اللَّهُ عَنْهُ**) dans les 10–15 premières secondes. Ne jamais attendre le milieu de la vidéo pour faire comprendre qu'il s'agit d'un Sahabi.
+2. **Nommer explicitement le Prophète ﷺ avec *adab* complet** : à chaque parole, geste ou scène concernant le Prophète ﷺ, **prononcer explicitement `رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ` ou `النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ`** — **JAMAIS** de pronom implicite ou sujet grammatical ambigu parlant du Prophète ﷺ sans le nommer.
+3. **Fidélité absolue au texte source (`Rijel hawla al rassoul/NN - <Nom>.txt`)** :
+   - Vérifier **chaque phrase du script ligne par ligne** contre le chapitre source avant de générer l'audio.
+   - **Zéro fait ou chiffre inventé** (ex. distances en km, nombre inexact de personnes, compression trompeuse de deux lieux/moments distincts, dialogues fabriqués).
+   - **Réécriture documentaire 100 % originale (YPP)** : ne jamais réciter de longs blocs copiés-collés du livre moderne ; reformuler avec une narration documentaire originale tout en restant **100 % fidèle aux faits, à la chronologie et aux paroles authentiques** du texte source.
+4. **Vision islamique authentique (*الرؤية الإسلامية*)** : la problématique, le vocabulaire et la leçon finale (*العبرة*) doivent exprimer le cœur spirituel authentique de l'histoire (*التوحيد، الإيمان، عهد رسول الله ﷺ، الزهد لله*), jamais un slogan de développement personnel séculier.
+5. **Sources historiques classiques citées** : intégrer les sources primaires dans la description YouTube **et** dans le bandeau d'archives de l'écran de fin (*سيرة ابن هشام، الطبقات الكبرى لابن سعد، مسند الإمام أحمد، سير أعلام النبلاء للذهبي*).
+6. **Contrainte visuelle islamique stricte** : **JAMAIS** de représentation visuelle du Prophète ﷺ (ni visage, ni silhouette, ni plan ambigu de mains/corps pendant une phrase décrivant une action du Prophète ﷺ — utiliser calligraphie, architecture, nature ou dossier d'archives VOX). Les plans 35 mm sobres montrant le visage des Sahaba sont autorisés.
+7. **Anti-répétition (jamais le même template)** : garder 100 % la signature visuelle **VOX PRO v2** (`references/10-vox-pro-tactile.jpg`, `<VoxProStage />`), mais **ne jamais recopier la même séquence d'overlays que l'épisode précédent**.
 
 ---
 

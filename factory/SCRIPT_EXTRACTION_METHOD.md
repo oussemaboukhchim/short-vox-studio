@@ -17,8 +17,12 @@ Si aucun script n'existe encore pour l'histoire `NN` :
 2. Identifier les **10 moments les plus puissants, distincts et complets** de la biographie (chaque Short raconte un seul micro-drame autonome, sans redondance entre les 10).
 3. Rédiger chaque Short en **arabe classique fluide, vocalisé (tashkil complet)** :
    - **Durée cible** : **50 à 90 secondes** (~110 à 190 mots vocalisés).
-   - **Fidélité absolue à la source** : 100 % fidèle aux faits et citations du texte source — n'inventer aucun dialogue ni événement.
-   - **Éthique islamique stricte** : ne jamais prévoir de représentation visuelle du Prophète ﷺ.
+   - **Fidélité absolue à la source** : 100 % fidèle aux faits, à la chronologie, aux lieux et aux citations exactes de `Rijel hawla al rassoul/NN - <Nom>.txt` — **n'inventer aucun chiffre, dialogue ni événement** ; vérifier chaque phrase contre le texte source avant le TTS.
+   - **Charte Islamique & *Adab* obligatoires** :
+     - Identifier clairement le héros comme **Sahabi (`الصَّحَابِيُّ ... رَضِيَ اللَّهُ عَنْهُ`)** dès l'ouverture (jamais tardivement).
+     - Nommer **explicitement** le Prophète ﷺ (`رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ` / `النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ`) à chaque parole ou action qui lui est attribuée — **jamais** de pronom implicite ambigu sans le nommer.
+     - Garder une **vision islamique authentique** (foi, *tawhid*, *sunna*, *'ibra* spirituelle — jamais un angle « self-help » séculier).
+     - **Contrainte visuelle** : ne **jamais** représenter le Prophète ﷺ (ni visage, ni silhouette, ni geste ambigu de mains/corps lors de sa mention). Les visages des Sahaba en plans 35 mm sobres sont autorisés.
    - **Balises audio Gemini TTS** : insérer les indications de ton/rythme uniquement en **anglais court entre crochets `[...]`** (ex. `[warm dramatic tone]`, `[gentle respectful voice]`, `[fierce angry voice]`) — **jamais d'arabe dans `[...]`** car `gemini-3.8-flash-tts` peut lire à haute voix des balises arabes.
    - **CTA VOX unique obligatoire (anti-répétition YPP)** : prévoir une phrase CTA courte (~4–6 s) au moment d'un cliffhanger avant la chute finale (affichée avec `<VoxCtaCard />` personnalisé au compagnon, en gardant la fin 100 % en boucle infinie).
    - **Boucle infinie fluide (Seamless Loop)** : la dernière phrase doit s'enchaîner grammaticalement et dramatiquement avec la toute première phrase du Short.
