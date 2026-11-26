@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-26T11:24:11Z",
+  "updated_at": "2026-11-26T11:24:46Z",
   "stories": [
     {
       "id": "01",
@@ -182,6 +182,12 @@
               "type": "CHECKPOINT",
               "step": "MASTERED",
               "note": "Two-pass EBU R128 mastering applied to the final MP4"
+            },
+            {
+              "at": "2026-11-26T11:24:46Z",
+              "type": "CHECKPOINT",
+              "step": "MASTERED",
+              "note": "Visual QA found persistent transitions; composition corrected, corrected segments rendering before final verification"
             }
           ]
         },

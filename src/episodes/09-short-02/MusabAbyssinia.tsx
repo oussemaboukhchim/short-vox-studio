@@ -23,6 +23,8 @@ const cta = {from: 52.82, to: 56.7};
 const collage = {from: 57.0, to: 62.6};
 const loop = 70.09;
 const revelation = 29.58;
+const inkStart = toFrame(confinement.from) - 16;
+const paperStart = toFrame(collage.from) - 12;
 
 const cutStarts = [
   [0, 1, 1.06, 1.18, 12, -20],
@@ -76,7 +78,7 @@ const MusabAbyssinia = () => {
       }} />
 
       {time < 4.3 && (
-        <VoxProStrip bg="#efd34b" fontSize={72} rotate={-2} style={{position: 'absolute', top: 210, right: 106}}>
+        <VoxProStrip bg="#efd34b" fontSize={72} rotate={-2} style={{position: 'absolute', top: 106, right: 106}}>
           سِرُّ مُصْعَبٍ
         </VoxProStrip>
       )}
@@ -134,8 +136,12 @@ const MusabAbyssinia = () => {
         </AbsoluteFill>
       )}
 
-      <InkBlackout frame={frame} start={toFrame(confinement.from) - 7} dur={16} color="#1e120c" />
-      <SlantedSheet frame={frame} start={toFrame(collage.from) - 10} color="#e1c296" />
+      {frame >= inkStart && frame <= inkStart + 16 && (
+        <InkBlackout frame={frame} start={inkStart} dur={16} color="#1e120c" />
+      )}
+      {frame >= paperStart && frame <= paperStart + 13 && (
+        <SlantedSheet frame={frame} start={paperStart} color="#e1c296" />
+      )}
 
       <VoxCaptions cues={captions.cues} hideRanges={[cta]} tactile top={1270} fontSize={62} />
 
