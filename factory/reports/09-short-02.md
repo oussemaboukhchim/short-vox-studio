@@ -15,7 +15,7 @@
 - [x] `TTS_DONE`
 - [x] `ALIGNED`
 - [x] `ASSETS_READY`
-- [ ] `COMPOSED`
+- [x] `COMPOSED`
 - [ ] `RENDERED`
 - [ ] `MASTERED`
 - [ ] `VERIFIED`
@@ -27,3 +27,4 @@
 - `2026-11-26T11:10:28Z` — **CHECKPOINT** (`TTS_DONE`): Gemini Mako narration, 73.83 s, with opening identification and original mid-roll CTA
 - `2026-11-26T11:12:57Z` — **CHECKPOINT** (`ALIGNED`): Whisper timed, 153 vocalized words reconciled against narration; CTA and scene transitions timed
 - `2026-11-26T11:14:15Z` — **CHECKPOINT** (`ASSETS_READY`): Eight inspected 35 mm-style plates at native 305x619 plus transparent wooden latch
+- `2026-11-26T11:14:20Z` — **CHECKPOINT** (`COMPOSED`): MusabAbyssinia registered at 1080x1920; VOX PRO tactile scenes, dossier, route collage, CTA and sound cues

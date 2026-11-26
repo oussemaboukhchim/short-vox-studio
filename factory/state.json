@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-26T11:14:15Z",
+  "updated_at": "2026-11-26T11:14:20Z",
   "stories": [
     {
       "id": "01",
@@ -134,9 +134,10 @@
             "SCRIPT_READY",
             "TTS_DONE",
             "ALIGNED",
-            "ASSETS_READY"
+            "ASSETS_READY",
+            "COMPOSED"
           ],
-          "last_step": "ASSETS_READY",
+          "last_step": "COMPOSED",
           "log": [
             {
               "at": "2026-11-26T11:09:16Z",
@@ -161,6 +162,12 @@
               "type": "CHECKPOINT",
               "step": "ASSETS_READY",
               "note": "Eight inspected 35 mm-style plates at native 305x619 plus transparent wooden latch"
+            },
+            {
+              "at": "2026-11-26T11:14:20Z",
+              "type": "CHECKPOINT",
+              "step": "COMPOSED",
+              "note": "MusabAbyssinia registered at 1080x1920; VOX PRO tactile scenes, dossier, route collage, CTA and sound cues"
             }
           ]
         },

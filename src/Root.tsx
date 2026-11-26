@@ -3,6 +3,7 @@ import {Composition} from 'remotion';
 import {starterShort} from './episodes/starter-demo/StarterShort';
 import {shortMusabMother} from './episodes/09-short-04/ShortMusabMother';
 import {uhudStandard} from './episodes/09-short-06/UhudStandard';
+import {musabAbyssinia} from './episodes/09-short-02/MusabAbyssinia';
 
 export type Episode = {
   id: string;
@@ -14,7 +15,7 @@ export type Episode = {
 };
 
 // Register every new Short (1080x1920) or Long Video (1920x1080) here.
-export const episodes: Episode[] = [starterShort, shortMusabMother, uhudStandard];
+export const episodes: Episode[] = [starterShort, shortMusabMother, uhudStandard, musabAbyssinia];
 
 export const RemotionRoot: React.FC = () => (
   <>
