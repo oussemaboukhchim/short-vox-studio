@@ -14,3 +14,4 @@
 | 2026-11-25T21:47:34Z | **ENTRY** | `09-short-06` | `codex` | `IN_PROGRESS (TTS_DONE)` | [09-short-06.md](reports/09-short-06.md) | Entered work on Short |
 | 2026-11-25T22:16:23Z | **EXIT** | `09-short-06` | `codex` | `DONE` | [09-short-06.md](reports/09-short-06.md) | YouTube schedule confirmed at 2026-11-26T08:00:00Z. Final loudness -14.2 LUFS and A/V duration delta 0.067 seconds. |
 | 2026-11-26T11:09:16Z | **ENTRY** | `09-short-02` | `codex` | `IN_PROGRESS (TTS_DONE)` | [09-short-02.md](reports/09-short-02.md) | Entered work on Short |
+| 2026-11-26T11:29:38Z | **EXIT** | `09-short-02` | `codex` | `DONE` | [09-short-02.md](reports/09-short-02.md) | Published publicly immediately after visual QA. Final 1080x1920 at 30 fps, -14.1 LUFS, 0.067 s A/V delta. |

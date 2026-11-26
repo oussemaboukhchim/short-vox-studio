@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-26T11:29:36Z",
+  "updated_at": "2026-11-26T11:29:38Z",
   "stories": [
     {
       "id": "01",
@@ -125,11 +125,11 @@
           "title": "انكشاف السر والحبس والهجرة إلى الحبشة",
           "score": 8.0,
           "origin": "AI_GENERATED",
-          "status": "IN_PROGRESS",
+          "status": "DONE",
           "agent": "codex",
           "started_at": "2026-11-26T11:09:16Z",
-          "finished_at": null,
-          "delivery": null,
+          "finished_at": "2026-11-26T11:29:38Z",
+          "delivery": "https://youtube.com/shorts/z5OXCcxjvwA",
           "completed_steps": [
             "SCRIPT_READY",
             "TTS_DONE",
@@ -202,6 +202,12 @@
               "type": "CHECKPOINT",
               "step": "DELIVERED",
               "note": "YouTube API confirmed immediate public visibility and synthetic-media disclosure: https://youtube.com/shorts/z5OXCcxjvwA"
+            },
+            {
+              "at": "2026-11-26T11:29:38Z",
+              "type": "EXIT",
+              "step": "DONE",
+              "note": "Published publicly immediately after visual QA. Final 1080x1920 at 30 fps, -14.1 LUFS, 0.067 s A/V delta."
             }
           ]
         },

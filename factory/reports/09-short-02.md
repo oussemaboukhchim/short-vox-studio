@@ -3,11 +3,11 @@
 - **Story**: `09` — مصعب بن عمير (`Rijel hawla al rassoul/09 - مصعب بن عمير.txt`)
 - **Short Title**: انكشاف السر والحبس والهجرة إلى الحبشة
 - **Score**: `8.0/10` (Origin: `AI_GENERATED`)
-- **Status**: `IN_PROGRESS`
+- **Status**: `DONE`
 - **Current / Last Agent**: `codex`
 - **Entered (UTC)**: `2026-11-26T11:09:16Z`
-- **Exited (UTC)**: `-`
-- **Delivery / YouTube**: _pending_
+- **Exited (UTC)**: `2026-11-26T11:29:38Z`
+- **Delivery / YouTube**: https://youtube.com/shorts/z5OXCcxjvwA
 
 ## Checkpoints (Resume from the first unchecked item)
 
@@ -33,3 +33,4 @@
 - `2026-11-26T11:24:46Z` — **CHECKPOINT** (`MASTERED`): Visual QA found persistent transitions; composition corrected, corrected segments rendering before final verification
 - `2026-11-26T11:29:14Z` — **CHECKPOINT** (`VERIFIED`): Final visual sheet and targeted frames approved after transition correction; 2215 frames, 1080x1920 at 30 fps, -14.1 LUFS, 0.067 s A/V delta
 - `2026-11-26T11:29:36Z` — **CHECKPOINT** (`DELIVERED`): YouTube API confirmed immediate public visibility and synthetic-media disclosure: https://youtube.com/shorts/z5OXCcxjvwA
+- `2026-11-26T11:29:38Z` — **EXIT** (`DONE`): Published publicly immediately after visual QA. Final 1080x1920 at 30 fps, -14.1 LUFS, 0.067 s A/V delta.
