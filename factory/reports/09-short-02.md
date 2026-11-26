@@ -16,7 +16,7 @@
 - [x] `ALIGNED`
 - [x] `ASSETS_READY`
 - [x] `COMPOSED`
-- [ ] `RENDERED`
+- [x] `RENDERED`
 - [ ] `MASTERED`
 - [ ] `VERIFIED`
 - [ ] `DELIVERED`
@@ -28,3 +28,4 @@
 - `2026-11-26T11:12:57Z` — **CHECKPOINT** (`ALIGNED`): Whisper timed, 153 vocalized words reconciled against narration; CTA and scene transitions timed
 - `2026-11-26T11:14:15Z` — **CHECKPOINT** (`ASSETS_READY`): Eight inspected 35 mm-style plates at native 305x619 plus transparent wooden latch
 - `2026-11-26T11:14:20Z` — **CHECKPOINT** (`COMPOSED`): MusabAbyssinia registered at 1080x1920; VOX PRO tactile scenes, dossier, route collage, CTA and sound cues
+- `2026-11-26T11:23:52Z` — **CHECKPOINT** (`RENDERED`): Remotion completed all 2215 frames at 1080x1920, 30 fps

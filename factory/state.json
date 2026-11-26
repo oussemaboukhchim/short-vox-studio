@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-26T11:14:20Z",
+  "updated_at": "2026-11-26T11:23:52Z",
   "stories": [
     {
       "id": "01",
@@ -135,9 +135,10 @@
             "TTS_DONE",
             "ALIGNED",
             "ASSETS_READY",
-            "COMPOSED"
+            "COMPOSED",
+            "RENDERED"
           ],
-          "last_step": "COMPOSED",
+          "last_step": "RENDERED",
           "log": [
             {
               "at": "2026-11-26T11:09:16Z",
@@ -168,6 +169,12 @@
               "type": "CHECKPOINT",
               "step": "COMPOSED",
               "note": "MusabAbyssinia registered at 1080x1920; VOX PRO tactile scenes, dossier, route collage, CTA and sound cues"
+            },
+            {
+              "at": "2026-11-26T11:23:52Z",
+              "type": "CHECKPOINT",
+              "step": "RENDERED",
+              "note": "Remotion completed all 2215 frames at 1080x1920, 30 fps"
             }
           ]
         },
