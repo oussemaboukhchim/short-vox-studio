@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-26T11:09:16Z",
+  "updated_at": "2026-11-26T11:10:28Z",
   "stories": [
     {
       "id": "01",
@@ -131,15 +131,22 @@
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
-            "SCRIPT_READY"
+            "SCRIPT_READY",
+            "TTS_DONE"
           ],
-          "last_step": "SCRIPT_READY",
+          "last_step": "TTS_DONE",
           "log": [
             {
               "at": "2026-11-26T11:09:16Z",
               "type": "ENTRY",
               "step": "TTS_DONE",
               "note": "Entered work on Short"
+            },
+            {
+              "at": "2026-11-26T11:10:28Z",
+              "type": "CHECKPOINT",
+              "step": "TTS_DONE",
+              "note": "Gemini Mako narration, 73.83 s, with opening identification and original mid-roll CTA"
             }
           ]
         },
