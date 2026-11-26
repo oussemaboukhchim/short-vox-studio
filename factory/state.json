@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-26T11:12:57Z",
+  "updated_at": "2026-11-26T11:14:15Z",
   "stories": [
     {
       "id": "01",
@@ -133,9 +133,10 @@
           "completed_steps": [
             "SCRIPT_READY",
             "TTS_DONE",
-            "ALIGNED"
+            "ALIGNED",
+            "ASSETS_READY"
           ],
-          "last_step": "ALIGNED",
+          "last_step": "ASSETS_READY",
           "log": [
             {
               "at": "2026-11-26T11:09:16Z",
@@ -154,6 +155,12 @@
               "type": "CHECKPOINT",
               "step": "ALIGNED",
               "note": "Whisper timed, 153 vocalized words reconciled against narration; CTA and scene transitions timed"
+            },
+            {
+              "at": "2026-11-26T11:14:15Z",
+              "type": "CHECKPOINT",
+              "step": "ASSETS_READY",
+              "note": "Eight inspected 35 mm-style plates at native 305x619 plus transparent wooden latch"
             }
           ]
         },
