@@ -25,10 +25,10 @@ Durée cible par défaut : **`2 min 45 s – 2 min 55 s` (`< 3 min`)** (~300 à 
 | Acte | Timing (`< 3 min`) | Objectif narratif & rétention |
 | :--- | :---: | :--- |
 | **Acte 1 — Hook Paradoxe** | `0:00 – 0:28` | Répond immédiatement à la promesse du titre et de la miniature (conflit, contraste fort, enjeu humain). Aucune intro générique. |
-| **Acte 2 — Contexte / Voyage / Montée** | `0:28 – 1:15` | Pose le décor historique et la tension via un dispositif visuel VOX dédié (ex. `VoxAccordionTimeline`, carte Natural Earth ou carnet d'archives). |
-| **Acte 3 — Climax & Retournement** | `1:15 – 2:00` | Scène pivot, preuve, confrontation ou bascule émotionnelle + 1 à 3 punchs cramoisis `<VoxCaptions dramatic: true>`. |
-| **Acte 4 — Épilogue & Leçon (*العبرة*)** | `2:00 – 2:40` | Chute biographique forte + analyse/réflexion universelle reliant l'histoire au présent (valeur ajoutée humaine clé pour YPP). |
-| **Acte 5 — Écran de fin CTA** | `2:40 – 2:55` | Invitation orale courte (~12–14 s) : s'abonner + regarder l'épisode précédent + question en commentaire (`من الصحابي التالي؟`) + bandeau des sources classiques. |
+| **Acte 2 — Contexte / Voyage / Montée + CTA Mid-Roll** | `0:28 – 1:15` | Pose le décor historique et la tension via un dispositif visuel VOX dédié (ex. `VoxAccordionTimeline`, carte Natural Earth ou carnet d'archives), puis place un **CTA VOX court (`4–6 s`) au cliffhanger du milieu de la vidéo** (s'abonner / commentaire) **sans jamais citer le titre d'une autre vidéo spécifique**. |
+| **Acte 3 — Climax & Retournement** | `1:15 – 2:05` | Scène pivot, preuve, confrontation ou bascule émotionnelle + 1 à 3 punchs cramoisis `<VoxCaptions dramatic: true>`. |
+| **Acte 4 — Épilogue & Leçon (*العبرة*)** | `2:05 – 2:48` | Chute biographique forte + leçon spirituelle authentique (*الرؤية الإسلامية*) issue de la source (valeur ajoutée humaine clé pour YPP). |
+| **Clôture Archives (Sans long outro)** | `2:48 – 2:55` | Bref carton visuel d'archives (`4–6 s`) avec les sources historiques classiques (sans recommandation orale d'une autre vidéo spécifique afin de préserver la rétention et la flexibilité de publication). |
 
 **Règle TTS Gemini (`gemini-3.8-flash-tts`, voix `Mako`)** :
 - Toujours utiliser des indications de rythme/ton en **anglais court entre `[...]`** — jamais d'arabe dans `[...]`.
