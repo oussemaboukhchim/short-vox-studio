@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-26T11:10:28Z",
+  "updated_at": "2026-11-26T11:12:57Z",
   "stories": [
     {
       "id": "01",
@@ -132,9 +132,10 @@
           "delivery": null,
           "completed_steps": [
             "SCRIPT_READY",
-            "TTS_DONE"
+            "TTS_DONE",
+            "ALIGNED"
           ],
-          "last_step": "TTS_DONE",
+          "last_step": "ALIGNED",
           "log": [
             {
               "at": "2026-11-26T11:09:16Z",
@@ -147,6 +148,12 @@
               "type": "CHECKPOINT",
               "step": "TTS_DONE",
               "note": "Gemini Mako narration, 73.83 s, with opening identification and original mid-roll CTA"
+            },
+            {
+              "at": "2026-11-26T11:12:57Z",
+              "type": "CHECKPOINT",
+              "step": "ALIGNED",
+              "note": "Whisper timed, 153 vocalized words reconciled against narration; CTA and scene transitions timed"
             }
           ]
         },

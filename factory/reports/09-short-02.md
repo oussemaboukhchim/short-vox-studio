@@ -13,7 +13,7 @@
 
 - [x] `SCRIPT_READY`
 - [x] `TTS_DONE`
-- [ ] `ALIGNED`
+- [x] `ALIGNED`
 - [ ] `ASSETS_READY`
 - [ ] `COMPOSED`
 - [ ] `RENDERED`
@@ -25,3 +25,4 @@
 
 - `2026-11-26T11:09:16Z` — **ENTRY** (`TTS_DONE`): Entered work on Short
 - `2026-11-26T11:10:28Z` — **CHECKPOINT** (`TTS_DONE`): Gemini Mako narration, 73.83 s, with opening identification and original mid-roll CTA
+- `2026-11-26T11:12:57Z` — **CHECKPOINT** (`ALIGNED`): Whisper timed, 153 vocalized words reconciled against narration; CTA and scene transitions timed
