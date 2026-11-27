@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-27T04:06:40Z",
+  "updated_at": "2026-11-27T04:08:07Z",
   "stories": [
     {
       "id": "01",
@@ -23,9 +23,10 @@
           "delivery": null,
           "completed_steps": [
             "SCRIPT_READY",
-            "TTS_DONE"
+            "TTS_DONE",
+            "ALIGNED"
           ],
-          "last_step": "TTS_DONE",
+          "last_step": "ALIGNED",
           "log": [
             {
               "at": "2026-11-27T04:05:48Z",
@@ -38,6 +39,12 @@
               "type": "CHECKPOINT",
               "step": "TTS_DONE",
               "note": "Gemini Mako vocalized Arabic narration, 56.07 s; script passed pre-TTS audit"
+            },
+            {
+              "at": "2026-11-27T04:08:07Z",
+              "type": "CHECKPOINT",
+              "step": "ALIGNED",
+              "note": "121 vocalized Arabic words reconciled with Whisper; placement checked against recorded beats"
             }
           ]
         },
