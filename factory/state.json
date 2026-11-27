@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-27T04:08:07Z",
+  "updated_at": "2026-11-27T04:08:55Z",
   "stories": [
     {
       "id": "01",
@@ -24,9 +24,10 @@
           "completed_steps": [
             "SCRIPT_READY",
             "TTS_DONE",
-            "ALIGNED"
+            "ALIGNED",
+            "ASSETS_READY"
           ],
-          "last_step": "ALIGNED",
+          "last_step": "ASSETS_READY",
           "log": [
             {
               "at": "2026-11-27T04:05:48Z",
@@ -45,6 +46,12 @@
               "type": "CHECKPOINT",
               "step": "ALIGNED",
               "note": "121 vocalized Arabic words reconciled with Whisper; placement checked against recorded beats"
+            },
+            {
+              "at": "2026-11-27T04:08:55Z",
+              "type": "CHECKPOINT",
+              "step": "ASSETS_READY",
+              "note": "Six historically inspired cinema stills and an inspected transparent saddlebag"
             }
           ]
         },

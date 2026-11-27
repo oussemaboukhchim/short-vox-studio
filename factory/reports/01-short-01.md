@@ -14,7 +14,7 @@
 - [x] `SCRIPT_READY`
 - [x] `TTS_DONE`
 - [x] `ALIGNED`
-- [ ] `ASSETS_READY`
+- [x] `ASSETS_READY`
 - [ ] `COMPOSED`
 - [ ] `RENDERED`
 - [ ] `MASTERED`
@@ -26,3 +26,4 @@
 - `2026-11-27T04:05:48Z` — **ENTRY** (`TTS_DONE`): Conversion narrative, centered on the request for forgiveness
 - `2026-11-27T04:06:40Z` — **CHECKPOINT** (`TTS_DONE`): Gemini Mako vocalized Arabic narration, 56.07 s; script passed pre-TTS audit
 - `2026-11-27T04:08:07Z` — **CHECKPOINT** (`ALIGNED`): 121 vocalized Arabic words reconciled with Whisper; placement checked against recorded beats
+- `2026-11-27T04:08:55Z` — **CHECKPOINT** (`ASSETS_READY`): Six historically inspired cinema stills and an inspected transparent saddlebag
