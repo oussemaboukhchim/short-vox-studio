@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-27T04:14:10Z",
+  "updated_at": "2026-11-27T04:14:24Z",
   "stories": [
     {
       "id": "01",
@@ -27,9 +27,10 @@
             "ALIGNED",
             "ASSETS_READY",
             "COMPOSED",
-            "RENDERED"
+            "RENDERED",
+            "MASTERED"
           ],
-          "last_step": "RENDERED",
+          "last_step": "MASTERED",
           "log": [
             {
               "at": "2026-11-27T04:05:48Z",
@@ -66,6 +67,12 @@
               "type": "CHECKPOINT",
               "step": "RENDERED",
               "note": "Remotion produced 1683 frames in 1080×1920 at 30 fps"
+            },
+            {
+              "at": "2026-11-27T04:14:24Z",
+              "type": "CHECKPOINT",
+              "step": "MASTERED",
+              "note": "Two-pass normalization applied to the render"
             }
           ]
         },
