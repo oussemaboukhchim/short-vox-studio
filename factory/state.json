@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-27T04:14:24Z",
+  "updated_at": "2026-11-27T04:14:56Z",
   "stories": [
     {
       "id": "01",
@@ -28,9 +28,10 @@
             "ASSETS_READY",
             "COMPOSED",
             "RENDERED",
-            "MASTERED"
+            "MASTERED",
+            "VERIFIED"
           ],
-          "last_step": "MASTERED",
+          "last_step": "VERIFIED",
           "log": [
             {
               "at": "2026-11-27T04:05:48Z",
@@ -73,6 +74,12 @@
               "type": "CHECKPOINT",
               "step": "MASTERED",
               "note": "Two-pass normalization applied to the render"
+            },
+            {
+              "at": "2026-11-27T04:14:56Z",
+              "type": "CHECKPOINT",
+              "step": "VERIFIED",
+              "note": "Final date of validation: 2026-11-27T04:14:56+00:00 UTC. Visual review and audit passed; 1080×1920 at 30 fps, -14.1 LUFS, A/V delta 0.100 s"
             }
           ]
         },
