@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-27T04:15:19Z",
+  "updated_at": "2026-11-27T04:15:20Z",
   "stories": [
     {
       "id": "01",
@@ -16,11 +16,11 @@
           "title": "إسلام خالد بن الوليد | رحلة بدأت بسؤال",
           "score": 9.0,
           "origin": "AI_GENERATED",
-          "status": "IN_PROGRESS",
+          "status": "DONE",
           "agent": "codex-daily",
           "started_at": "2026-11-27T04:05:48Z",
-          "finished_at": null,
-          "delivery": null,
+          "finished_at": "2026-11-27T04:15:20Z",
+          "delivery": "https://youtube.com/shorts/uRp0XTsBCv4",
           "completed_steps": [
             "SCRIPT_READY",
             "TTS_DONE",
@@ -87,6 +87,12 @@
               "type": "CHECKPOINT",
               "step": "DELIVERED",
               "note": "YouTube confirmed private with publishAt 2026-11-27T17:29:56Z and synthetic-media disclosure: https://youtube.com/shorts/uRp0XTsBCv4"
+            },
+            {
+              "at": "2026-11-27T04:15:20Z",
+              "type": "EXIT",
+              "step": "DONE",
+              "note": "Publication confirmed for 2026-11-27 18:29:56 Africa/Tunis, exactly 13 h 15 after validation. -14.1 LUFS and A/V delta 0.100 s."
             }
           ]
         },
