@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-27T04:08:55Z",
+  "updated_at": "2026-11-27T04:09:01Z",
   "stories": [
     {
       "id": "01",
@@ -25,9 +25,10 @@
             "SCRIPT_READY",
             "TTS_DONE",
             "ALIGNED",
-            "ASSETS_READY"
+            "ASSETS_READY",
+            "COMPOSED"
           ],
-          "last_step": "ASSETS_READY",
+          "last_step": "COMPOSED",
           "log": [
             {
               "at": "2026-11-27T04:05:48Z",
@@ -52,6 +53,12 @@
               "type": "CHECKPOINT",
               "step": "ASSETS_READY",
               "note": "Six historically inspired cinema stills and an inspected transparent saddlebag"
+            },
+            {
+              "at": "2026-11-27T04:09:01Z",
+              "type": "CHECKPOINT",
+              "step": "COMPOSED",
+              "note": "KhalidConversion registered; scoped Root change and full editorial audit passed"
             }
           ]
         },

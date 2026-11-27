@@ -15,7 +15,7 @@
 - [x] `TTS_DONE`
 - [x] `ALIGNED`
 - [x] `ASSETS_READY`
-- [ ] `COMPOSED`
+- [x] `COMPOSED`
 - [ ] `RENDERED`
 - [ ] `MASTERED`
 - [ ] `VERIFIED`
@@ -27,3 +27,4 @@
 - `2026-11-27T04:06:40Z` — **CHECKPOINT** (`TTS_DONE`): Gemini Mako vocalized Arabic narration, 56.07 s; script passed pre-TTS audit
 - `2026-11-27T04:08:07Z` — **CHECKPOINT** (`ALIGNED`): 121 vocalized Arabic words reconciled with Whisper; placement checked against recorded beats
 - `2026-11-27T04:08:55Z` — **CHECKPOINT** (`ASSETS_READY`): Six historically inspired cinema stills and an inspected transparent saddlebag
+- `2026-11-27T04:09:01Z` — **CHECKPOINT** (`COMPOSED`): KhalidConversion registered; scoped Root change and full editorial audit passed
