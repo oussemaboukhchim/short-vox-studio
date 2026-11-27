@@ -1,16 +1,171 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-26T11:29:38Z",
+  "updated_at": "2026-11-27T04:05:29Z",
   "stories": [
     {
       "id": "01",
       "title": "خالد بن الوليد",
       "source_file": "Rijel hawla al rassoul/01 - خالد بن الوليد.txt",
-      "scripts_status": "PENDING",
-      "scripts_source": null,
+      "scripts_status": "READY",
+      "scripts_source": "AI_GENERATED",
       "scripts_file": "factory/stories/01/scripts.json",
-      "shorts": []
+      "shorts": [
+        {
+          "id": "01-short-01",
+          "title": "إسلام خالد بن الوليد | رحلة بدأت بسؤال",
+          "score": 9.0,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": []
+        },
+        {
+          "id": "01-short-02",
+          "title": "راية عرضها ثابت بن أقرم",
+          "score": 8.9,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": []
+        },
+        {
+          "id": "01-short-03",
+          "title": "خالد يدخل مكة من جديد",
+          "score": 8.6,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": []
+        },
+        {
+          "id": "01-short-04",
+          "title": "وصية خالد بترك أهل الزرع في عملهم",
+          "score": 7.5,
+          "origin": "AI_GENERATED",
+          "status": "SKIPPED",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [],
+          "last_step": null,
+          "log": []
+        },
+        {
+          "id": "01-short-05",
+          "title": "خطبة تخاطب نيات القادة",
+          "score": 7.6,
+          "origin": "AI_GENERATED",
+          "status": "SKIPPED",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [],
+          "last_step": null,
+          "log": []
+        },
+        {
+          "id": "01-short-06",
+          "title": "حين صار أبو عبيدة القائد",
+          "score": 8.7,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": []
+        },
+        {
+          "id": "01-short-07",
+          "title": "خالد وبنو جذيمة ومسؤولية الخطأ",
+          "score": 8.5,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": []
+        },
+        {
+          "id": "01-short-08",
+          "title": "ما الذي أوصى به خالد قبل رحيله؟",
+          "score": 8.3,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": []
+        },
+        {
+          "id": "01-short-09",
+          "title": "خالد في فراشه يتذكر عمره",
+          "score": 8.1,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": []
+        },
+        {
+          "id": "01-short-10",
+          "title": "رثاء خالد بن الوليد",
+          "score": 7.55,
+          "origin": "AI_GENERATED",
+          "status": "SKIPPED",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [],
+          "last_step": null,
+          "log": []
+        }
+      ]
     },
     {
       "id": "02",

@@ -1,0 +1,307 @@
+{
+  "story_id": "01",
+  "story_title": "خالد بن الوليد",
+  "manual": false,
+  "shorts": [
+    {
+      "id": "01-short-01",
+      "title": "إسلام خالد بن الوليد | رحلة بدأت بسؤال",
+      "score": 9.0,
+      "score_breakdown": {
+        "hook": 1.8,
+        "drama": 1.8,
+        "visual": 1.8,
+        "loop": 1.7,
+        "fidelity": 1.9
+      },
+      "reason": "Le regret est posé immédiatement et résolu par la demande de pardon.",
+      "visual_modes": [
+        "cinema_vox",
+        "vox_camera"
+      ],
+      "dramatic_words": [
+        "الْمَغْفِرَةِ"
+      ],
+      "script_file": "factory/stories/01/01-short-01.txt",
+      "youtube_meta": {
+        "title": "إسلام خالد بن الوليد | رحلة بدأت بسؤال",
+        "description": "من سيرة خالد بن الوليد رضي الله عنه. #قصص_الصحابة #Shorts",
+        "tags": [
+          "خالد بن الوليد",
+          "قصص الصحابة",
+          "Shorts"
+        ]
+      }
+    },
+    {
+      "id": "01-short-02",
+      "title": "راية عرضها ثابت بن أقرم",
+      "score": 8.9,
+      "score_breakdown": {
+        "hook": 1.9,
+        "drama": 1.8,
+        "visual": 1.8,
+        "loop": 1.6,
+        "fidelity": 1.8
+      },
+      "reason": "La remise de la bannière concentre le récit sur la reconnaissance mutuelle.",
+      "visual_modes": [
+        "cinema_vox",
+        "vox_torn_split_screen"
+      ],
+      "dramatic_words": [
+        "الرَّايَةُ"
+      ],
+      "script_file": "factory/stories/01/01-short-02.txt",
+      "youtube_meta": {
+        "title": "راية عرضها ثابت بن أقرم",
+        "description": "من سيرة خالد بن الوليد رضي الله عنه. #قصص_الصحابة #Shorts",
+        "tags": [
+          "خالد بن الوليد",
+          "قصص الصحابة",
+          "Shorts"
+        ]
+      }
+    },
+    {
+      "id": "01-short-03",
+      "title": "خالد يدخل مكة من جديد",
+      "score": 8.6,
+      "score_breakdown": {
+        "hook": 1.7,
+        "drama": 1.7,
+        "visual": 1.8,
+        "loop": 1.6,
+        "fidelity": 1.8
+      },
+      "reason": "Le retour au même lieu rend visible le changement de Khalid.",
+      "visual_modes": [
+        "cinema_vox",
+        "vox_camera"
+      ],
+      "dramatic_words": [
+        "الْفَتْحِ"
+      ],
+      "script_file": "factory/stories/01/01-short-03.txt",
+      "youtube_meta": {
+        "title": "خالد يدخل مكة من جديد",
+        "description": "من سيرة خالد بن الوليد رضي الله عنه. #قصص_الصحابة #Shorts",
+        "tags": [
+          "خالد بن الوليد",
+          "قصص الصحابة",
+          "Shorts"
+        ]
+      }
+    },
+    {
+      "id": "01-short-04",
+      "title": "وصية خالد بترك أهل الزرع في عملهم",
+      "score": 7.5,
+      "score_breakdown": {
+        "hook": 1.5,
+        "drama": 1.4,
+        "visual": 1.7,
+        "loop": 1.4,
+        "fidelity": 1.5
+      },
+      "reason": "La protection des cultivateurs est claire, avec peu de péripéties attestées.",
+      "visual_modes": [
+        "cinema_vox",
+        "cause_ribbon"
+      ],
+      "dramatic_words": [
+        "آمِنِينَ"
+      ],
+      "script_file": "factory/stories/01/01-short-04.txt",
+      "youtube_meta": {
+        "title": "وصية خالد بترك أهل الزرع في عملهم",
+        "description": "من سيرة خالد بن الوليد رضي الله عنه. #قصص_الصحابة #Shorts",
+        "tags": [
+          "خالد بن الوليد",
+          "قصص الصحابة",
+          "Shorts"
+        ]
+      }
+    },
+    {
+      "id": "01-short-05",
+      "title": "خطبة تخاطب نيات القادة",
+      "score": 7.6,
+      "score_breakdown": {
+        "hook": 1.5,
+        "drama": 1.5,
+        "visual": 1.5,
+        "loop": 1.6,
+        "fidelity": 1.5
+      },
+      "reason": "La question de l’intention est forte, mais l’arc repose sur une tradition historique rapportée.",
+      "visual_modes": [
+        "cinema_vox",
+        "manuscript_overlay"
+      ],
+      "dramatic_words": [
+        "النِّيَّةُ"
+      ],
+      "script_file": "factory/stories/01/01-short-05.txt",
+      "youtube_meta": {
+        "title": "خطبة تخاطب نيات القادة",
+        "description": "من سيرة خالد بن الوليد رضي الله عنه. #قصص_الصحابة #Shorts",
+        "tags": [
+          "خالد بن الوليد",
+          "قصص الصحابة",
+          "Shorts"
+        ]
+      }
+    },
+    {
+      "id": "01-short-06",
+      "title": "حين صار أبو عبيدة القائد",
+      "score": 8.7,
+      "score_breakdown": {
+        "hook": 1.7,
+        "drama": 1.8,
+        "visual": 1.8,
+        "loop": 1.6,
+        "fidelity": 1.8
+      },
+      "reason": "Le changement de responsabilité permet une chute solide et préserve les deux versions.",
+      "visual_modes": [
+        "cinema_vox",
+        "vox_wax_seal_dossier"
+      ],
+      "dramatic_words": [
+        "الْأَمِيرَ"
+      ],
+      "script_file": "factory/stories/01/01-short-06.txt",
+      "youtube_meta": {
+        "title": "حين صار أبو عبيدة القائد",
+        "description": "من سيرة خالد بن الوليد رضي الله عنه. #قصص_الصحابة #Shorts",
+        "tags": [
+          "خالد بن الوليد",
+          "قصص الصحابة",
+          "Shorts"
+        ]
+      }
+    },
+    {
+      "id": "01-short-07",
+      "title": "خالد وبنو جذيمة ومسؤولية الخطأ",
+      "score": 8.5,
+      "score_breakdown": {
+        "hook": 1.8,
+        "drama": 1.8,
+        "visual": 1.6,
+        "loop": 1.5,
+        "fidelity": 1.8
+      },
+      "reason": "Le récit mène de la faute à la réparation en traitant clairement la responsabilité.",
+      "visual_modes": [
+        "cinema_vox",
+        "manuscript_overlay"
+      ],
+      "dramatic_words": [
+        "الْحُقُوقِ"
+      ],
+      "script_file": "factory/stories/01/01-short-07.txt",
+      "youtube_meta": {
+        "title": "خالد وبنو جذيمة ومسؤولية الخطأ",
+        "description": "من سيرة خالد بن الوليد رضي الله عنه. #قصص_الصحابة #Shorts",
+        "tags": [
+          "خالد بن الوليد",
+          "قصص الصحابة",
+          "Shorts"
+        ]
+      }
+    },
+    {
+      "id": "01-short-08",
+      "title": "ما الذي أوصى به خالد قبل رحيله؟",
+      "score": 8.3,
+      "score_breakdown": {
+        "hook": 1.7,
+        "drama": 1.7,
+        "visual": 1.7,
+        "loop": 1.5,
+        "fidelity": 1.7
+      },
+      "reason": "Le testament fournit un dénouement visuel simple.",
+      "visual_modes": [
+        "cinema_vox",
+        "vox_camera"
+      ],
+      "dramatic_words": [
+        "وَصِيَّتُهُ"
+      ],
+      "script_file": "factory/stories/01/01-short-08.txt",
+      "youtube_meta": {
+        "title": "ما الذي أوصى به خالد قبل رحيله؟",
+        "description": "من سيرة خالد بن الوليد رضي الله عنه. #قصص_الصحابة #Shorts",
+        "tags": [
+          "خالد بن الوليد",
+          "قصص الصحابة",
+          "Shorts"
+        ]
+      }
+    },
+    {
+      "id": "01-short-09",
+      "title": "خالد في فراشه يتذكر عمره",
+      "score": 8.1,
+      "score_breakdown": {
+        "hook": 1.6,
+        "drama": 1.6,
+        "visual": 1.6,
+        "loop": 1.6,
+        "fidelity": 1.7
+      },
+      "reason": "Le lit de mort donne un point de vue fort et une résolution retenue.",
+      "visual_modes": [
+        "cinema_vox",
+        "vox_torn_split_screen"
+      ],
+      "dramatic_words": [
+        "الْأَجَلَ"
+      ],
+      "script_file": "factory/stories/01/01-short-09.txt",
+      "youtube_meta": {
+        "title": "خالد في فراشه يتذكر عمره",
+        "description": "من سيرة خالد بن الوليد رضي الله عنه. #قصص_الصحابة #Shorts",
+        "tags": [
+          "خالد بن الوليد",
+          "قصص الصحابة",
+          "Shorts"
+        ]
+      }
+    },
+    {
+      "id": "01-short-10",
+      "title": "رثاء خالد بن الوليد",
+      "score": 7.55,
+      "score_breakdown": {
+        "hook": 1.5,
+        "drama": 1.4,
+        "visual": 1.5,
+        "loop": 1.7,
+        "fidelity": 1.45
+      },
+      "reason": "Le deuil est distinct, mais le récit offre peu de changements de situation.",
+      "visual_modes": [
+        "cinema_vox",
+        "manuscript_overlay"
+      ],
+      "dramatic_words": [
+        "رَحِمَ اللَّهُ"
+      ],
+      "script_file": "factory/stories/01/01-short-10.txt",
+      "youtube_meta": {
+        "title": "رثاء خالد بن الوليد",
+        "description": "من سيرة خالد بن الوليد رضي الله عنه. #قصص_الصحابة #Shorts",
+        "tags": [
+          "خالد بن الوليد",
+          "قصص الصحابة",
+          "Shorts"
+        ]
+      }
+    }
+  ]
+}
