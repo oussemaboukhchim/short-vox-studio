@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-27T04:05:48Z",
+  "updated_at": "2026-11-27T04:06:40Z",
   "stories": [
     {
       "id": "01",
@@ -22,15 +22,22 @@
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
-            "SCRIPT_READY"
+            "SCRIPT_READY",
+            "TTS_DONE"
           ],
-          "last_step": "SCRIPT_READY",
+          "last_step": "TTS_DONE",
           "log": [
             {
               "at": "2026-11-27T04:05:48Z",
               "type": "ENTRY",
               "step": "TTS_DONE",
               "note": "Conversion narrative, centered on the request for forgiveness"
+            },
+            {
+              "at": "2026-11-27T04:06:40Z",
+              "type": "CHECKPOINT",
+              "step": "TTS_DONE",
+              "note": "Gemini Mako vocalized Arabic narration, 56.07 s; script passed pre-TTS audit"
             }
           ]
         },

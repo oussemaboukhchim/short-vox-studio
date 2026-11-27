@@ -12,7 +12,7 @@
 ## Checkpoints (Resume from the first unchecked item)
 
 - [x] `SCRIPT_READY`
-- [ ] `TTS_DONE`
+- [x] `TTS_DONE`
 - [ ] `ALIGNED`
 - [ ] `ASSETS_READY`
 - [ ] `COMPOSED`
@@ -24,3 +24,4 @@
 ## Activity Log
 
 - `2026-11-27T04:05:48Z` — **ENTRY** (`TTS_DONE`): Conversion narrative, centered on the request for forgiveness
+- `2026-11-27T04:06:40Z` — **CHECKPOINT** (`TTS_DONE`): Gemini Mako vocalized Arabic narration, 56.07 s; script passed pre-TTS audit
