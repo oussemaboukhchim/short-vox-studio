@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-27T04:09:01Z",
+  "updated_at": "2026-11-27T04:14:10Z",
   "stories": [
     {
       "id": "01",
@@ -26,9 +26,10 @@
             "TTS_DONE",
             "ALIGNED",
             "ASSETS_READY",
-            "COMPOSED"
+            "COMPOSED",
+            "RENDERED"
           ],
-          "last_step": "COMPOSED",
+          "last_step": "RENDERED",
           "log": [
             {
               "at": "2026-11-27T04:05:48Z",
@@ -59,6 +60,12 @@
               "type": "CHECKPOINT",
               "step": "COMPOSED",
               "note": "KhalidConversion registered; scoped Root change and full editorial audit passed"
+            },
+            {
+              "at": "2026-11-27T04:14:10Z",
+              "type": "CHECKPOINT",
+              "step": "RENDERED",
+              "note": "Remotion produced 1683 frames in 1080×1920 at 30 fps"
             }
           ]
         },
