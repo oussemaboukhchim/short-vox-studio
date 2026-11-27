@@ -1,0 +1,26 @@
+# Production Report — `01-short-01`
+
+- **Story**: `01` — خالد بن الوليد (`Rijel hawla al rassoul/01 - خالد بن الوليد.txt`)
+- **Short Title**: إسلام خالد بن الوليد | رحلة بدأت بسؤال
+- **Score**: `9.0/10` (Origin: `AI_GENERATED`)
+- **Status**: `IN_PROGRESS`
+- **Current / Last Agent**: `codex-daily`
+- **Entered (UTC)**: `2026-11-27T04:05:48Z`
+- **Exited (UTC)**: `-`
+- **Delivery / YouTube**: _pending_
+
+## Checkpoints (Resume from the first unchecked item)
+
+- [x] `SCRIPT_READY`
+- [ ] `TTS_DONE`
+- [ ] `ALIGNED`
+- [ ] `ASSETS_READY`
+- [ ] `COMPOSED`
+- [ ] `RENDERED`
+- [ ] `MASTERED`
+- [ ] `VERIFIED`
+- [ ] `DELIVERED`
+
+## Activity Log
+
+- `2026-11-27T04:05:48Z` — **ENTRY** (`TTS_DONE`): Conversion narrative, centered on the request for forgiveness

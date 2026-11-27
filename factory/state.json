@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-27T04:05:29Z",
+  "updated_at": "2026-11-27T04:05:48Z",
   "stories": [
     {
       "id": "01",
@@ -16,16 +16,23 @@
           "title": "إسلام خالد بن الوليد | رحلة بدأت بسؤال",
           "score": 9.0,
           "origin": "AI_GENERATED",
-          "status": "TODO",
-          "agent": null,
-          "started_at": null,
+          "status": "IN_PROGRESS",
+          "agent": "codex-daily",
+          "started_at": "2026-11-27T04:05:48Z",
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
             "SCRIPT_READY"
           ],
           "last_step": "SCRIPT_READY",
-          "log": []
+          "log": [
+            {
+              "at": "2026-11-27T04:05:48Z",
+              "type": "ENTRY",
+              "step": "TTS_DONE",
+              "note": "Conversion narrative, centered on the request for forgiveness"
+            }
+          ]
         },
         {
           "id": "01-short-02",
