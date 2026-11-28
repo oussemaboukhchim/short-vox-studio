@@ -47,6 +47,11 @@ CLASSICAL_SOURCE_KEYWORDS = [
 ]
 
 VOX_EDITORIAL_MECHANICS = [
+    "VoxThreeStage",
+    "ThreeCanvas",
+    "VoxProStrip",
+    "#markerEdge",
+    "#tornFibre",
     "VoxTornSplitScreen",
     "VoxAccordionTimeline",
     "VoxWaxSealDossier",

@@ -1,7 +1,8 @@
 # Short VOX Studio — Central Tools & Creative Components Catalog
 
-> **Single source of truth read by every agent at startup (and auto-summarized by `factory_cli.py next`).**
-> **Creative Mandate:** You are explicitly encouraged to **invent new reusable Remotion components or CLI scripts** whenever a story calls for a fresh visual idea (e.g. tilting justice scale, unfolding timeline, wax seal stamp, animated scroll, custom map callout).
+> **Technical API reference (read AFTER making your artistic direction decision and reviewing `src/engine/docs/ENGINE_CAPABILITIES.md`).**
+> **Anti-Template Rule:** Specialized episode components listed below (`VoxBalanceScale`, `VoxWaxSealDossier`, `VoxTornSplitScreen`, `VoxAccordionTimeline`, etc.) are **examples of past realizations, NOT mandatory templates to copy-paste**. Always keep the channel's **VOX PRO v2** identity, but build bespoke scenes from the engine's primitives whenever the story calls for something fresh.
+> **Creative Mandate:** You are explicitly encouraged to **invent new reusable Remotion components or CLI scripts** whenever a story calls for a fresh visual idea.
 > Whenever you create a new tool or creative component:
 > 1. Make it generic and export it from `src/engine/index.ts` (or put CLI scripts in `scripts/` with a clear 1-line module docstring).
 > 2. Append an entry below following the **exact template** (`### <Name>` + `- **Path**:` + `- **Use for**:` + `- **Reference**:` + mini snippet).

@@ -7,9 +7,9 @@ description: End-to-end production workflow for creating Arabic or multilingual 
 
 Follow this workflow whenever the user asks to create a new Short (`1080x1920`, `30 fps`) or Long Video (`1920x1080`, `24–30 fps`) in `short-vox-studio`.
 
-## Step 1 — Read Project Rules, Central Tool Catalog & Visual References
-1. Read `AGENTS.md`, `src/engine/docs/TOOLS_CATALOG.md`, and `src/engine/docs/MOTION_RECIPES.md`.
-2. Inspect relevant visual contact sheets listed in `references/INDEX.md` (and `public/audio/catalog.json` for SFX & BGM).
+## Step 1 — Understand Studio Identity & Engine Capabilities (Artistic-First)
+1. Read `AGENTS.md` and **`src/engine/docs/ENGINE_CAPABILITIES.md`** to understand the channel's fixed **VOX PRO v2** identity AND the full technical capabilities available (35 mm cinema, transparent cutout sheets, Three.js 3D, D3 maps, graphic typography, SVG tactile filters, 12 fps motion/transitions, 60 SFX + BGM, layered CTA).
+2. **Do NOT let `references/*.jpg` or pre-built components in `TOOLS_CATALOG.md` dictate your artistic choices.** Decide your artistic direction from the story/narration first, then consult `TOOLS_CATALOG.md` / `MOTION_RECIPES.md` / `public/audio/catalog.json` only as technical reference to build your vision cleanly without copy-pasting past components.
 3. If you invent a new reusable visual component or CLI tool during production, export it, add its entry to `src/engine/docs/TOOLS_CATALOG.md`, save a lightweight JPEG capture (`<= 300 KB`) in `references/`, and add a row to `references/INDEX.md`.
 
 ## Step 2 — Script & Audio

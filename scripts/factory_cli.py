@@ -271,12 +271,21 @@ def collect_studio_inventory() -> dict:
                 refs.append(f"references/{p.name}")
 
     return {
+        "capabilities_doc": "src/engine/docs/ENGINE_CAPABILITIES.md",
         "catalog_doc": "src/engine/docs/TOOLS_CATALOG.md",
+        "visual_hook_doc": "factory/VISUAL_HOOK_METHOD.md",
         "references_index": "references/INDEX.md",
         "visual_references": sorted(refs),
         "engine_components": components,
         "cli_tools": cli_tools,
         "audio": audio,
+        "artistic_workflow": (
+            "STORY-FIRST, ANTI-TEMPLATE: After choosing the narration, decide your artistic direction from the story "
+            "BEFORE looking at references/*.jpg or pre-built components. Read src/engine/docs/ENGINE_CAPABILITIES.md "
+            "to use the engine's 9 technical capabilities (35mm cinema, transparent cutouts, Three.js 3D, D3 maps, "
+            "graphic typography, VOX PRO v2 filters, 12fps/semantic motion, 60 SFX + BGM, layered CTA) to build bespoke "
+            "scenes that preserve the VOX PRO v2 channel identity WITHOUT copy-pasting past episode components."
+        ),
         "creative_rule": (
             "You may invent new reusable components in src/engine/ or scripts in scripts/. "
             "Always export them, document them in src/engine/docs/TOOLS_CATALOG.md, "

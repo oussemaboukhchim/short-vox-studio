@@ -44,12 +44,13 @@
 
 ---
 
-## 2. Self-Evolving Creative Engine (Discover & Invent Tools)
+## 2. Self-Evolving Creative Engine (Artistic-First, Anti-Template)
 
-1. **Zero Blind Spots on Turn 1**:
-   - `python scripts/factory_cli.py next` automatically prints `studio_inventory` (every CLI script in `scripts/*.py`, every component in `src/engine/docs/TOOLS_CATALOG.md`, all 22 SFX events & 4 BGM beds, and all visual reference contact sheets in `references/`).
-   - **Never read old completed `factory/reports/*.md` to discover tools** — all tools and creative effects live strictly in **`src/engine/docs/TOOLS_CATALOG.md`** and **`references/INDEX.md`**.
-   - Before designing a Short, inspect relevant contact sheets in `references/*.jpg` via `read_file`.
+1. **Know Every Technical Capability Without Copying Templates**:
+   - After locking the narration, **make your artistic direction decision FIRST from the story alone** (emotion, pacing, opening visual hook per `factory/VISUAL_HOOK_METHOD.md`, visual metaphors, spatial staging) — **BEFORE** browsing `references/*.jpg` or pre-built components.
+   - Read **`src/engine/docs/ENGINE_CAPABILITIES.md`** to see **everything the engine can do technically** across its 9 capabilities (35 mm cinema, transparent cutout sheets, Three.js 3D, D3 maps/data, graphic Arabic typography, VOX PRO v2 SVG filters/textures, 12 fps & semantic motion + physical transitions, 60 SFX + BGM audio, layered CTA) so you can execute **your own artistic vision** freely.
+   - `python scripts/factory_cli.py next` automatically prints `studio_inventory` (CLI scripts, engine capabilities doc, component reference, 22 SFX events & 4 BGM beds, visual references).
+   - **Never read old completed `factory/reports/*.md` to discover tools**, and **NEVER treat `references/*.jpg` or existing episode components in `TOOLS_CATALOG.md` as mandatory templates to copy-paste** — they exist only to show visual finish quality and technical APIs.
 2. **Creative Freedom & Mandatory Capitalization**:
    - You are **encouraged to invent new reusable Remotion components/effects** (e.g. tilting justice scale, unfolding timeline, wax seal stamp, custom animated diagram) or **new CLI tools** whenever a story deserves a fresh visual idea.
    - Whenever you create a new tool or creative component, you MUST immediately capitalize it so the next agent sees it on Turn 1:
@@ -77,7 +78,7 @@
    - **Short ending and CTA** — A loop is optional. A looping Short may omit the CTA. Insert the full CTA only at a suitable pause and keep the question and answer of a dialogue together. For a Short without a loop, use the ending CTA after the conclusion. Follow [the CTA guide](factory/cta/README.md) to compose the source video, voice, and timed captions as separate layers in the episode.
    - **Blur + golden-darken live backgrounds behind large overlays**: pass `overlayStrength` to `<CinemaStage />` whenever a large VOX Map, Manuscript, Dossier, Balance Scale, or Bar Chart floats on screen.
    - **No static slideshows**: combine 35 mm photorealistic cinema cuts (never flat cartoon slides or dark SaaS dashboards), transparent-background cutout sprite animations (`cut_assets.py` + `<BezierTraveler>`, `<CauseRibbon>`, `<SplitMergeGroup>`), archival overlays, and frame-accurate `<SfxTrack />`.
-   - **Anti-Repetition & Distinct Episode Structure (YPP-Critical)**: ALWAYS keep the channel's unified VOX × 35 mm visual DNA, **NEVER** copy the exact overlay sequence or staging formula of the previous episode. Before designing any Short or Long Video, inspect `references/*.jpg` and deliberately select a **fresh combination of VOX mechanics** tailored to that story (e.g. mix at least **2 distinct visual mechanics** from `TOOLS_CATALOG.md` such as `VoxTornSplitScreen`, `VoxAccordionTimeline`, `VoxWaxSealDossier`, `VoxBalanceScale`, `CauseRibbon`, `VoxManuscriptOverlay`, + **1 Mode-B full-paper collage beat** using `<VoxCamera>` or `<SplitMergeGroup>` + **1 story-specific visual invention**).
+   - **Same Channel Identity, Zero Copy-Paste of Components (Artistic Freedom & YPP)**: ALWAYS preserve the channel's unified **VOX PRO v2 × 35 mm** identity (palette, `<VoxProStage />` tactile filters/grain, offline `Amiri`/`Plex` typography, `<VoxCaptions tactile />`, Islamic ethics), **NEVER** copy-paste pre-built components (`VoxBalanceScale`, `VoxWaxSealDossier`, `VoxTornSplitScreen`, etc.) from previous episodes as a checklist. Let the story's artistic direction choose the exact mix of capabilities from **`src/engine/docs/ENGINE_CAPABILITIES.md`** (bespoke compositions built from primitives, 35 mm cinema, transparent cutouts, Three.js 3D, D3 maps, kinetic graphic text, custom SVG annotations) so every Short feels unmistakably from the same studio yet uniquely directed.
 3. **Security & Git Hygiene**:
    - **NEVER** commit API keys, `.env`, YouTube OAuth files (`client_secret*.json`, `youtube_token.json`), `node_modules/`, `.venv/`, or episode renders. Track the compact CTA source archive at `factory/cta/cta-sources.zip`.
 
