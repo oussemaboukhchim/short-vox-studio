@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-28T02:56:56Z",
+  "updated_at": "2026-11-28T03:44:51Z",
   "stories": [
     {
       "id": "01",
@@ -102,10 +102,10 @@
           "score": 8.9,
           "origin": "AI_GENERATED",
           "status": "DONE",
-          "agent": "cloud",
+          "agent": "antigravity",
           "started_at": "2026-11-28T02:21:11Z",
-          "finished_at": "2026-11-28T02:33:36Z",
-          "delivery": "out/01-short-02-delivery.mp4",
+          "finished_at": "2026-11-28T03:44:51Z",
+          "delivery": "https://youtube.com/shorts/9__7cASeVAM",
           "completed_steps": [
             "SCRIPT_READY",
             "TTS_DONE",
@@ -178,11 +178,29 @@
               "type": "EXIT",
               "step": "DONE",
               "note": "Completed and delivered locally"
+            },
+            {
+              "at": "2026-11-28T03:29:12Z",
+              "type": "CHECKPOINT",
+              "step": "VERIFIED",
+              "note": "Superseded with user-approved VOX PRO v2 + Three.js 3D Mu'ta breach Short + official layered <ShortCta /> (90.42s, 1080x1920 @ 30fps, -14.4 LUFS, A/V delta 0.077s)"
+            },
+            {
+              "at": "2026-11-28T03:44:51Z",
+              "type": "CHECKPOINT",
+              "step": "DELIVERED",
+              "note": "Published publicly to YouTube (madeForKids=false, containsSyntheticMedia=true): https://youtube.com/shorts/9__7cASeVAM"
+            },
+            {
+              "at": "2026-11-28T03:44:51Z",
+              "type": "EXIT",
+              "step": "DONE",
+              "note": "Published publicly on YouTube: https://youtube.com/shorts/9__7cASeVAM (-14.4 LUFS, 0.077s A/V delta)."
             }
           ],
           "verification": {
-            "sha256": "40868a225dc0dcd712a70d527c33ba034c0ee8bc7b25c8a6fe51541b94034198",
-            "verified_at": "2026-11-28T02:33:19Z"
+            "sha256": "c2649830cc2a037b4fa709cde13f376a9afa54d7934de8299c7eeab09ab5c7b1",
+            "verified_at": "2026-11-28T03:29:12Z"
           },
           "delivery_proof": {
             "kind": "local",

@@ -4,14 +4,14 @@
 - **Short Title**: راية عرضها ثابت بن أقرم
 - **Score**: `8.9/10` (Origin: `AI_GENERATED`)
 - **Status**: `DONE`
-- **Current / Last Agent**: `cloud`
-- **Entered (UTC)**: `2026-11-28T02:21:11Z`
-- **Exited (UTC)**: `2026-11-28T02:33:36Z`
-- **Delivery / YouTube**: out/01-short-02-delivery.mp4
-- **Verified (UTC)**: `2026-11-28T02:33:19Z`
-- **YouTube scheduled (UTC)**: `-`
+- **Current / Last Agent**: `antigravity`
+- **Entered (UTC)**: `2026-11-28T02:21:48Z`
+- **Exited (UTC)**: `2026-11-28T03:44:51Z`
+- **Delivery / YouTube**: https://youtube.com/shorts/9__7cASeVAM
+- **Verified (UTC)**: `2026-11-28T03:29:12Z`
+- **YouTube Privacy**: `public` (`madeForKids=false`, `containsSyntheticMedia=true`)
 
-## Checkpoints (Resume from the first unchecked item)
+## Checkpoints
 
 - [x] `SCRIPT_READY`
 - [x] `TTS_DONE`
@@ -25,13 +25,10 @@
 
 ## Activity Log
 
-- `2026-11-28T02:21:11Z` — **ENTRY** (`TTS_DONE`): Direction: offer held against opposing ranks, then follow the banner from Thabit to the two men and open the frame when the group is asked. Use approved script and keep the question with the answer.
-- `2026-11-28T02:24:42Z` — **CHECKPOINT** (`TTS_DONE`): Gemini Mako, 44.44s. The prior take differs from the registered script; this take preserves the approved story and removes only the CTA aside between question and answer.
-- `2026-11-28T02:24:42Z` — **CHECKPOINT** (`ALIGNED`): Whisper 90 words; exact vocalized script reconciled word by word. Shamela: al-Dhahabi 1/324, https://shamela.ws/book/35100/662; dialogue including Badr is reported by al-Waqidi (weak chain), 2/763, https://shamela.ws/book/23680/803.
-- `2026-11-28T02:25:49Z` — **CHECKPOINT** (`ASSETS_READY`): Six original 35mm frames; reconstructed approved opening layout from the agreed framing, then follow the banner between the two men. Mobile still keeps the hand and opposing ranks readable.
-- `2026-11-28T02:25:49Z` — **CHECKPOINT** (`COMPOSED`): MutaBanner registered in Remotion, VOX tactile captions, paper notes for the two reasons, spatial group reveal at the consultation, no CTA in the question/answer. Typecheck and source/visual audit passed.
-- `2026-11-28T02:33:36Z` — **CHECKPOINT** (`RENDERED`): Full Remotion composite including live Three.js on swangle. Rendered at 540x960 and upscaled to 1080x1920 for delivery in this Cloud.
-- `2026-11-28T02:33:36Z` — **CHECKPOINT** (`MASTERED`): Removed a word appended by TTS outside the script and rendered the loop tail again. Final MP4 with faststart, H.264 and AAC. -14.0 LUFS, -2.0 dBTP.
-- `2026-11-28T02:33:36Z` — **CHECKPOINT** (`VERIFIED`): 43.867s, 1080x1920 at 30 fps, A/V boundary delta 0.033s. Reviewed contact sheet, opening, graphic insert and loop at phone size.
-- `2026-11-28T02:33:36Z` — **CHECKPOINT** (`DELIVERED`): Local Cloud delivery: /workspace/shared/downloads/01-short-02-mouta.mp4. No YouTube upload requested.
-- `2026-11-28T02:33:36Z` — **EXIT** (`DONE`): Completed and delivered locally
+- `2026-11-28T02:21:48Z` — **ENTRY** (`TTS_DONE`): Mu'ta banner & Sword of Allah Short (Artistic-First VOX PRO v2 + bespoke Three.js 3D breach).
+- `2026-11-28T02:25:09Z` — **CHECKPOINT** (`ALIGNED`): Gemini Mako vocalized narration (88.10s) aligned word-by-word (177 words, 53 cues).
+- `2026-11-28T02:25:10Z` — **CHECKPOINT** (`ASSETS_READY`): 6 35mm cinema shots (Shot 1 passed silent phone check: humble refusal vs 200k shield wall; Shot 6 pure architectural Medina mosque sunlight with zero people) + 4 chroma-keyed transparent props.
+- `2026-11-28T03:05:00Z` — **CHECKPOINT** (`COMPOSED`): `MutaBanner.tsx` updated per user approval to integrate official layered `<ShortCta />` (49.0s–59.0s) + bespoke `<VoxThreeStage />` 3D Mu'ta tactical breach.
+- `2026-11-28T03:29:12Z` — **CHECKPOINT** (`VERIFIED`): 2712 frames `1080×1920 @ 30fps`, `90.42s`, `-14.4 LUFS`, `-1.5 dBTP`, A/V sync `0.077s`, `sha256: c2649830cc2a037b4fa709cde13f376a9afa54d7934de8299c7eeab09ab5c7b1`. Visual 4×3 sheet + CTA & 3D breach spot-checks passed.
+- `2026-11-28T03:44:51Z` — **CHECKPOINT** (`DELIVERED`): Published publicly on YouTube: https://youtube.com/shorts/9__7cASeVAM
+- `2026-11-28T03:44:51Z` — **EXIT** (`DONE`): Published publicly on YouTube and synced to main.

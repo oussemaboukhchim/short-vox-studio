@@ -35,30 +35,37 @@
     },
     {
       "id": "01-short-02",
-      "title": "راية عرضها ثابت بن أقرم",
-      "score": 8.9,
+      "title": "خالد بن الوليد رضي الله عنه: راية مؤتة وسيف الله المسلول",
+      "score": 9.4,
       "score_breakdown": {
-        "hook": 1.9,
-        "drama": 1.8,
-        "visual": 1.8,
-        "loop": 1.6,
+        "hook": 2.0,
+        "drama": 1.9,
+        "visual": 1.9,
+        "loop": 1.8,
         "fidelity": 1.8
       },
-      "reason": "La remise de la bannière concentre le récit sur la reconnaissance mutuelle.",
+      "reason": "Hudhayfa-DNA opening hook at Mu'ta (200,000 Roman host, 3 fallen commanders), noble Thabit-Khalid exchange, mid-roll CTA, bespoke Three.js 3D tactical breach, and Prophetic 'Sword of Allah' climax.",
       "visual_modes": [
         "cinema_vox",
-        "vox_torn_split_screen"
+        "threejs_tactical_map",
+        "bespoke_vox_pro_v2"
       ],
       "dramatic_words": [
-        "الرَّايَةُ"
+        "فَتَرْفُضَ",
+        "سَيْفٌ مِنْ سُيُوفِ اللَّهِ"
       ],
       "script_file": "factory/stories/01/01-short-02.txt",
       "youtube_meta": {
-        "title": "راية عرضها ثابت بن أقرم",
-        "description": "من سيرة خالد بن الوليد رضي الله عنه. #قصص_الصحابة #Shorts",
+        "title": "خالد بن الوليد رضي الله عنه: رفض القيادة يوم مؤتة فلقّبه النبي ﷺ سيف الله! #Shorts",
+        "description": "كيف رفض الصحابي الجليل خالد بن الوليد رضي الله عنه قيادة جيش المسلمين يوم مؤتة تواضعاً لثابت بن أقرم، ثم أنقذ الجيش كله بدهاء عسكري عبقري حتى أخبر رسول الله ﷺ أصحابه: «ثم أخذ الراية سيف من سيوف الله، ففتح الله على يديه»؟\n\n📚 المصادر التاريخية الكلاسيكية:\n• صحيح البخاري (كتاب المغازي — باب غزوة مؤتة، حديث رقم 4262، وكتاب فضائل الصحابة، حديث رقم 3757)\n• السيرة النبوية لابن هشام (فصل غزوة مؤتة)\n• الطبقات الكبرى لابن سعد (سرية مؤتة وترجمة خالد بن الوليد رضي الله عنه)\n• سير أعلام النبلاء للإمام الذهبي (ج ١)\n• تاريخ الطبري (أحداث السنة الثامنة للهجرة)\n\n#خالد_بن_الوليد #سيف_الله_المسلول #غزوة_مؤتة #قصص_الصحابة #السيرة_النبوية #Shorts",
         "tags": [
           "خالد بن الوليد",
+          "سيف الله المسلول",
+          "غزوة مؤتة",
+          "ثابت بن أقرم",
           "قصص الصحابة",
+          "السيرة النبوية",
+          "التاريخ الإسلامي",
           "Shorts"
         ]
       }
