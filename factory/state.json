@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-28T03:44:51Z",
+  "updated_at": "2026-11-28T03:58:33Z",
   "stories": [
     {
       "id": "01",
@@ -218,15 +218,29 @@
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
-            "SCRIPT_READY"
+            "SCRIPT_READY",
+            "TTS_DONE",
+            "ALIGNED"
           ],
-          "last_step": "SCRIPT_READY",
+          "last_step": "ALIGNED",
           "log": [
             {
               "at": "2026-11-28T02:56:56Z",
               "type": "ENTRY",
               "step": "TTS_DONE",
               "note": "Direction from registered project script: the same city threshold seen during departure and return, with a distinct horizon and movement; rendered captions carry the narration."
+            },
+            {
+              "at": "2026-11-28T03:58:33Z",
+              "type": "CHECKPOINT",
+              "step": "TTS_DONE",
+              "note": "88 words, 46.12 s, Gemini Mako, registered narration preserved with optional subscription aside omitted for its scripted loop."
+            },
+            {
+              "at": "2026-11-28T03:58:33Z",
+              "type": "CHECKPOINT",
+              "step": "ALIGNED",
+              "note": "Local Whisper timing reconciled with project wording. Verified primary narrative in the local Khalid biography; Ibn Hisham 2/407 and Ibn al-Mundhir 2/457 corroborate his role on the day of the conquest."
             }
           ]
         },
