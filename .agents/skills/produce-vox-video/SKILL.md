@@ -13,7 +13,7 @@ Follow this workflow whenever the user asks to create a new Short (`1080x1920`, 
 3. If you invent a new reusable visual component or CLI tool during production, export it, add its entry to `src/engine/docs/TOOLS_CATALOG.md`, save a lightweight JPEG capture (`<= 300 KB`) in `references/`, and add a row to `references/INDEX.md`.
 
 ## Step 2 — Script & Audio
-1. Prepare the narration script faithful to the source material. For a Short, use the scriptwriter brief and style references in `factory/SCRIPT_EXTRACTION_METHOD.md`. Verify each factual sentence and quote against the indicated source before TTS. For Arabic, include proper tashkil and place acting/pacing instructions inside `[square brackets]`.
+1. Prepare the narration script faithful to the source material. For a Short, read **`factory/SCRIPT_EXTRACTION_METHOD.md`** and the studio's primary narrative benchmarks in **`factory/references/`** (**`khalid-muta-banner.txt`** and **`hudhayfa-ibn-mihsan-v2.txt`**). Never ship flat encyclopedia summaries (*«تروي السيرة / تنقل الكتب»*) or spoken inline subscription CTAs — reserve natural pauses for the layered `<ShortCta />`. Verify each factual sentence and quote against the source before TTS. For Arabic, include full tashkil and place acting/pacing cues inside English `[square brackets]`.
 2. Generate narration audio with `scripts/tts_gemini.py` (default: `--model gemini-3.8-flash-tts --voice Mako --temperature 2.0`, or `--model gemini-2.5-flash-preview-tts --voice Sadaltager --temperature 1.2`).
 3. Align word timestamps with `scripts/align_whisper.py --lang ar --max-words 4` and verify the Arabic text in `captions.json` matches the source script word-for-word.
 

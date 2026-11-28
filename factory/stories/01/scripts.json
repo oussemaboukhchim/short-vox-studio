@@ -14,18 +14,14 @@
         "loop": 1.7,
         "fidelity": 1.9
       },
-      "reason": "Le regret est posé immédiatement et résolu par la demande de pardon.",
-      "visual_modes": [
-        "cinema_vox",
-        "vox_camera"
-      ],
+      "reason": "DONE — Conversion narrative centered on the request for forgiveness (published on YouTube).",
       "dramatic_words": [
         "الْمَغْفِرَةِ"
       ],
       "script_file": "factory/stories/01/01-short-01.txt",
       "youtube_meta": {
-        "title": "إسلام خالد بن الوليد | رحلة بدأت بسؤال",
-        "description": "من سيرة خالد بن الوليد رضي الله عنه. #قصص_الصحابة #Shorts",
+        "title": "إسلام خالد بن الوليد | رحلة بدأت بسؤال #Shorts",
+        "description": "من سيرة الصحابي الجليل خالد بن الوليد رضي الله عنه. #قصص_الصحابة #Shorts",
         "tags": [
           "خالد بن الوليد",
           "قصص الصحابة",
@@ -44,12 +40,7 @@
         "loop": 1.8,
         "fidelity": 1.8
       },
-      "reason": "Hudhayfa-DNA opening hook at Mu'ta (200,000 Roman host, 3 fallen commanders), noble Thabit-Khalid exchange, mid-roll CTA, bespoke Three.js 3D tactical breach, and Prophetic 'Sword of Allah' climax.",
-      "visual_modes": [
-        "cinema_vox",
-        "threejs_tactical_map",
-        "bespoke_vox_pro_v2"
-      ],
+      "reason": "DONE — Gold-standard VOX PRO v2 + Three.js 3D Mu'ta breach Short with official ShortCta (published on YouTube).",
       "dramatic_words": [
         "فَتَرْفُضَ",
         "سَيْفٌ مِنْ سُيُوفِ اللَّهِ"
@@ -81,78 +72,14 @@
         "loop": 1.6,
         "fidelity": 1.8
       },
-      "reason": "Le retour au même lieu rend visible le changement de Khalid.",
-      "visual_modes": [
-        "cinema_vox",
-        "vox_camera"
-      ],
+      "reason": "DONE — Already produced and scheduled on YouTube.",
       "dramatic_words": [
         "الْفَتْحِ"
       ],
       "script_file": "factory/stories/01/01-short-03.txt",
       "youtube_meta": {
-        "title": "خالد يدخل مكة من جديد",
-        "description": "من سيرة خالد بن الوليد رضي الله عنه. #قصص_الصحابة #Shorts",
-        "tags": [
-          "خالد بن الوليد",
-          "قصص الصحابة",
-          "Shorts"
-        ]
-      }
-    },
-    {
-      "id": "01-short-04",
-      "title": "وصية خالد بترك أهل الزرع في عملهم",
-      "score": 7.5,
-      "score_breakdown": {
-        "hook": 1.5,
-        "drama": 1.4,
-        "visual": 1.7,
-        "loop": 1.4,
-        "fidelity": 1.5
-      },
-      "reason": "La protection des cultivateurs est claire, avec peu de péripéties attestées.",
-      "visual_modes": [
-        "cinema_vox",
-        "cause_ribbon"
-      ],
-      "dramatic_words": [
-        "آمِنِينَ"
-      ],
-      "script_file": "factory/stories/01/01-short-04.txt",
-      "youtube_meta": {
-        "title": "وصية خالد بترك أهل الزرع في عملهم",
-        "description": "من سيرة خالد بن الوليد رضي الله عنه. #قصص_الصحابة #Shorts",
-        "tags": [
-          "خالد بن الوليد",
-          "قصص الصحابة",
-          "Shorts"
-        ]
-      }
-    },
-    {
-      "id": "01-short-05",
-      "title": "خطبة تخاطب نيات القادة",
-      "score": 7.6,
-      "score_breakdown": {
-        "hook": 1.5,
-        "drama": 1.5,
-        "visual": 1.5,
-        "loop": 1.6,
-        "fidelity": 1.5
-      },
-      "reason": "La question de l’intention est forte, mais l’arc repose sur une tradition historique rapportée.",
-      "visual_modes": [
-        "cinema_vox",
-        "manuscript_overlay"
-      ],
-      "dramatic_words": [
-        "النِّيَّةُ"
-      ],
-      "script_file": "factory/stories/01/01-short-05.txt",
-      "youtube_meta": {
-        "title": "خطبة تخاطب نيات القادة",
-        "description": "من سيرة خالد بن الوليد رضي الله عنه. #قصص_الصحابة #Shorts",
+        "title": "خالد يدخل مكة من جديد #Shorts",
+        "description": "من سيرة الصحابي الجليل خالد بن الوليد رضي الله عنه يوم فتح مكة. #قصص_الصحابة #Shorts",
         "tags": [
           "خالد بن الوليد",
           "قصص الصحابة",
@@ -162,150 +89,62 @@
     },
     {
       "id": "01-short-06",
-      "title": "حين صار أبو عبيدة القائد",
-      "score": 8.7,
+      "title": "عزل خالد في قلب اليرموك: جندي تحت أبي عبيدة!",
+      "score": 9.4,
       "score_breakdown": {
-        "hook": 1.7,
-        "drama": 1.8,
-        "visual": 1.8,
-        "loop": 1.6,
+        "hook": 2.0,
+        "drama": 1.9,
+        "visual": 1.9,
+        "loop": 1.8,
         "fidelity": 1.8
       },
-      "reason": "Le changement de responsabilité permet une chute solide et préserve les deux versions.",
-      "visual_modes": [
-        "cinema_vox",
-        "vox_wax_seal_dossier"
-      ],
+      "reason": "Cinematic peak of sincerity at Yarmouk: dismissal letter received mid-battle, kept secret until victory, then saluting Abu Ubayda as an ordinary soldier. Ready for bespoke VOX PRO v2 staging + layered ShortCta.",
       "dramatic_words": [
-        "الْأَمِيرَ"
+        "يَعْزِلُكَ",
+        "لِرَبِّ عُمَرَ"
       ],
       "script_file": "factory/stories/01/01-short-06.txt",
       "youtube_meta": {
-        "title": "حين صار أبو عبيدة القائد",
-        "description": "من سيرة خالد بن الوليد رضي الله عنه. #قصص_الصحابة #Shorts",
+        "title": "خالد بن الوليد رضي الله عنه: وصله قرار عزله في قلب اليرموك فماذا فعل؟ #Shorts",
+        "description": "في ذروة معركة اليرموك أمام جيوش الروم، وصل كتاب أمير المؤمنين عمر بن الخطاب رضي الله عنه بعزل خالد بن الوليد وتولية أبي عبيدة بن الجراح رضي الله عنهما.. كيف أخفى الخبر حتى تحقق النصر ثم وقف أمام أبي عبيدة وقفة الجندي المطيع؟\n\n📚 المصادر التاريخية الكلاسيكية:\n• تاريخ الطبري (أحداث السنة الثالثة عشرة للهجرة — فتح الشام واليرموك)\n• سير أعلام النبلاء للإمام الذهبي (ترجمة خالد بن الوليد رضي الله عنه)\n• البداية والنهاية لابن كثير (أخبار وقعة اليرموك وتولية أبي عبيدة)\n• الطبقات الكبرى لابن سعد\n\n#خالد_بن_الوليد #معركة_اليرموك #أبو_عبيدة_بن_الجراح #عمر_بن_الخطاب #قصص_الصحابة #Shorts",
         "tags": [
           "خالد بن الوليد",
+          "معركة اليرموك",
+          "أبو عبيدة بن الجراح",
+          "عمر بن الخطاب",
           "قصص الصحابة",
-          "Shorts"
-        ]
-      }
-    },
-    {
-      "id": "01-short-07",
-      "title": "خالد وبنو جذيمة ومسؤولية الخطأ",
-      "score": 8.5,
-      "score_breakdown": {
-        "hook": 1.8,
-        "drama": 1.8,
-        "visual": 1.6,
-        "loop": 1.5,
-        "fidelity": 1.8
-      },
-      "reason": "Le récit mène de la faute à la réparation en traitant clairement la responsabilité.",
-      "visual_modes": [
-        "cinema_vox",
-        "manuscript_overlay"
-      ],
-      "dramatic_words": [
-        "الْحُقُوقِ"
-      ],
-      "script_file": "factory/stories/01/01-short-07.txt",
-      "youtube_meta": {
-        "title": "خالد وبنو جذيمة ومسؤولية الخطأ",
-        "description": "من سيرة خالد بن الوليد رضي الله عنه. #قصص_الصحابة #Shorts",
-        "tags": [
-          "خالد بن الوليد",
-          "قصص الصحابة",
+          "التاريخ الإسلامي",
           "Shorts"
         ]
       }
     },
     {
       "id": "01-short-08",
-      "title": "ما الذي أوصى به خالد قبل رحيله؟",
-      "score": 8.3,
+      "title": "دموع سيف الله على فراش الموت ووصيته لعمر!",
+      "score": 9.5,
       "score_breakdown": {
-        "hook": 1.7,
-        "drama": 1.7,
-        "visual": 1.7,
-        "loop": 1.5,
-        "fidelity": 1.7
+        "hook": 2.0,
+        "drama": 2.0,
+        "visual": 1.9,
+        "loop": 1.8,
+        "fidelity": 1.8
       },
-      "reason": "Le testament fournit un dénouement visuel simple.",
-      "visual_modes": [
-        "cinema_vox",
-        "vox_camera"
-      ],
+      "reason": "Unforgettable emotional climax: unconquered commander weeping on his deathbed ('فلا نامت أعين الجبناء'), appointing Umar as executor, leaving only horse, sword, and his blessed cap. Ready for bespoke VOX PRO v2 staging + layered ShortCta.",
       "dramatic_words": [
-        "وَصِيَّتُهُ"
+        "فَلَا نَامَتْ أَعْيُنُ الْجُبَنَاءِ!",
+        "عَجَزَتِ النِّسَاءُ"
       ],
       "script_file": "factory/stories/01/01-short-08.txt",
       "youtube_meta": {
-        "title": "ما الذي أوصى به خالد قبل رحيله؟",
-        "description": "من سيرة خالد بن الوليد رضي الله عنه. #قصص_الصحابة #Shorts",
+        "title": "خالد بن الوليد رضي الله عنه على فراش الموت: لا نامت أعين الجبناء ووصيته لعمر! #Shorts",
+        "description": "قاهر فارس والروم الذي لم يُهزم في معركة قط، بكى على فراش الموت قائلاً: «فلا نامت أعين الجبناء»، وجعل عمر بن الخطاب رضي الله عنه وصياً على تركته.. فماذا وجدوا في بيت فاتح العراق والشام؟\n\n📚 المصادر التاريخية الكلاسيكية:\n• الطبقات الكبرى لابن سعد (ترجمة خالد بن الوليد رضي الله عنه)\n• سير أعلام النبلاء للإمام الذهبي (ج ١ — قصة وفاة خالد وقلنسوته)\n• الإصابة في تمييز الصحابة لابن حجر العسقلاني\n• المستدرك للحاكم وتاريخ دمشق لابن عساكر (قصة القلنسوة وشعر النبي ﷺ)\n\n#خالد_بن_الوليد #سيف_الله_المسلول #عمر_بن_الخطاب #قصص_الصحابة #السيرة_النبوية #Shorts",
         "tags": [
           "خالد بن الوليد",
+          "سيف الله المسلول",
+          "عمر بن الخطاب",
           "قصص الصحابة",
-          "Shorts"
-        ]
-      }
-    },
-    {
-      "id": "01-short-09",
-      "title": "خالد في فراشه يتذكر عمره",
-      "score": 8.1,
-      "score_breakdown": {
-        "hook": 1.6,
-        "drama": 1.6,
-        "visual": 1.6,
-        "loop": 1.6,
-        "fidelity": 1.7
-      },
-      "reason": "Le lit de mort donne un point de vue fort et une résolution retenue.",
-      "visual_modes": [
-        "cinema_vox",
-        "vox_torn_split_screen"
-      ],
-      "dramatic_words": [
-        "الْأَجَلَ"
-      ],
-      "script_file": "factory/stories/01/01-short-09.txt",
-      "youtube_meta": {
-        "title": "خالد في فراشه يتذكر عمره",
-        "description": "من سيرة خالد بن الوليد رضي الله عنه. #قصص_الصحابة #Shorts",
-        "tags": [
-          "خالد بن الوليد",
-          "قصص الصحابة",
-          "Shorts"
-        ]
-      }
-    },
-    {
-      "id": "01-short-10",
-      "title": "رثاء خالد بن الوليد",
-      "score": 7.55,
-      "score_breakdown": {
-        "hook": 1.5,
-        "drama": 1.4,
-        "visual": 1.5,
-        "loop": 1.7,
-        "fidelity": 1.45
-      },
-      "reason": "Le deuil est distinct, mais le récit offre peu de changements de situation.",
-      "visual_modes": [
-        "cinema_vox",
-        "manuscript_overlay"
-      ],
-      "dramatic_words": [
-        "رَحِمَ اللَّهُ"
-      ],
-      "script_file": "factory/stories/01/01-short-10.txt",
-      "youtube_meta": {
-        "title": "رثاء خالد بن الوليد",
-        "description": "من سيرة خالد بن الوليد رضي الله عنه. #قصص_الصحابة #Shorts",
-        "tags": [
-          "خالد بن الوليد",
-          "قصص الصحابة",
+          "السيرة النبوية",
+          "التاريخ الإسلامي",
           "Shorts"
         ]
       }

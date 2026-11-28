@@ -27,8 +27,10 @@ Si aucun script n'existe encore pour l'histoire `NN` :
      - **Contrainte visuelle** : ne **jamais** représenter le Prophète ﷺ (ni visage, ni silhouette, ni geste ambigu de mains/corps lors de sa mention). Les visages des Sahaba en plans 35 mm sobres sont autorisés.
    - **Balises audio Gemini TTS** : une fois le récit relu et validé, ajouter les indications de ton ou de rythme aux endroits où elles aident l'interprétation. Utiliser des indications courtes en anglais entre crochets `[...]` (ex. `[warm dramatic tone]`). `gemini-3.8-flash-tts` peut lire à haute voix les balises en arabe.
    - **Boucle facultative** : si le récit boucle, lire la fin et le début à la suite pour vérifier l'enchaînement. Le CTA au milieu du récit s'insère uniquement à une pause naturelle. Un Short en boucle peut sortir sans CTA.
-   - **CTA de fin obligatoire sans boucle** — Prévoir le [CTA de fin](cta/README.md) après la conclusion. Le montage combine l'image, la voix et les sous-titres à partir de leurs fichiers séparés. Préserver la continuité d'un échange et le rythme du dénouement.
-   - **Note de mise en scène VOX** : après validation du texte, préciser pour chaque Short les 1 à 3 moments clés où utiliser le **Mode Cinéma × VOX**, le **Collage Transparent Explicatif** (`BezierTraveler` / `CauseRibbon` / `SplitMergeGroup`), ou une **Archive Manuscrite / Carte / Graphique** (avec flou doré en arrière-plan).
+   - **CTA officiel `<ShortCta />` (jamais de CTA parlé bricolé dans la narration)** : ne pas écrire de phrase d'abonnement générique lue par le narrateur à l'intérieur du `.txt` de narration — prévoir à la place une pause dramatique naturelle (mid-roll) ou la fin du récit (sans boucle) pour insérer le composant officiel en couches [`<ShortCta />`](cta/README.md) (vidéo + voix + sous-titres synchronisés).
+   - **Interdiction absolue du style « fiche Wikipédia / rapport académique »** : ne **JAMAIS** rédiger à distance avec des formules plates comme *« تَرْوِي السِّيرَةُ... »*, *« تَنْقُلُ كُتُبُ التَّرَاجِمِ... »*, *« ذَكَرَتِ الرِّوَايَةُ... »*, *« تَخْتَلِفُ الْأَخْبَارُ فِي... »*. Raconte une **scène vécue, cinématographique et incarnée** (gestes, tensions, dialogues authentiques vérifiés, bascule dramatique) qui donne de la vraie matière visuelle au moteur VOX PRO v2.
+   - **Respect de `manual: true` vs révision des brouillons `AI_GENERATED`** : un script manuel (`manual: true`) ne doit jamais être réécrit. En revanche, un brouillon `AI_GENERATED` déjà en file qui sonne plat/scolaire ou contient un ancien CTA parlé inline DOIT être retravaillé au niveau des références ci-dessous avant Gemini TTS.
+   - **Liberté artistique (zéro `visual_modes` imposé)** : ne pas figer de composants Remotion dans `scripts.json` — après verrouillage de la narration, l'agent choisit sa direction artistique librement à partir de l'histoire puis mobilise `src/engine/docs/ENGINE_CAPABILITIES.md`.
 
 ### 2B. Consigne du scripteur YouTube Shorts
 Confier la rédaction à un **scripteur YouTube Shorts spécialisé dans le récit historique en arabe**. Si un agent dédié est disponible, lui transmettre le brief, le passage du chapitre et les références de style ci-dessous. Sinon, appliquer ce rôle dans le cycle de production. Le coordinateur contrôle le résultat phrase par phrase avant la synthèse.
@@ -37,11 +39,12 @@ Confier la rédaction à un **scripteur YouTube Shorts spécialisé dans le réc
 >
 > Reformule les faits du chapitre en préservant leur sens et leur chronologie. Si l'ouverture montre un moment ultérieur, rends le retour au début clair. Appuie l'émotion sur les détails que donne le texte. N'invente ni dialogue, ni motif, ni sentiment, ni lien de cause à effet. Réserve les guillemets aux citations dont le libellé a été vérifié. Lis le texte à voix haute et reprends les passages qui sonnent comme une fiche, une série de questions ou une morale plaquée.
 
-**Références de style fournies par l'utilisateur** pour l'accroche, la progression et l'oralité :
+**Références de style officielles (à lire obligatoirement avant d'écrire ou de valider un script)** pour l'accroche, la tension dramatique, le dialogue authentique et l'oralité :
 
-Lis ces exemples pour comprendre comment ils captent l'attention et font avancer le récit à l'oreille. Le passage choisi guide la forme et la cadence du nouveau texte.
+Lis ces exemples pour calibrer le niveau d'exigence du studio — ils doivent inspirer l'intensité, la clarté visuelle et la cadence orale de tout nouveau Short (sans jamais recopier une structure mécanique).
 
-- [Hudhayfa ibn Mihsan devant Rostam — version finale](references/hudhayfa-ibn-mihsan-v2.txt), repère principal. L'utilisateur indique que le Short correspondant a dépassé 300 000 vues sur sa chaîne.
+- **[Khalid ibn al-Walid — La bannière de Mu'ta et l'Épée d'Allah](references/khalid-muta-banner.txt)** — **étalon narratif principal du studio** (accroche choc en 2 secondes, identification immédiate du Sahabi `رضي الله عنه`, dialogue noble vérifié, bascule tactique visuelle, climax prophétique `ﷺ` + boucle fluide ; en montage vidéo final, la pause mid-roll laisse place au composant officiel `<ShortCta />`).
+- **[Hudhayfa ibn Mihsan devant Rostam — version finale](references/hudhayfa-ibn-mihsan-v2.txt)** — **co-étalon principal** (le Short correspondant a dépassé 300 000 vues sur la chaîne).
 - [Hudhayfa ibn Mihsan devant Rostam — première version](references/hudhayfa-ibn-mihsan.txt).
 - [Abu Talha et le jardin de Bayruha](references/abu-talha.txt).
 - [Al-Qaʿqāʿ ibn ʿAmr à al-Qādisiyya](references/al-qaqaa.txt).
@@ -92,9 +95,8 @@ Noter honnêtement chacun des 10 Shorts selon ces **5 critères (2 points chacun
         "fidelity": 2.0
       },
       "reason": "Courte justification de la note",
-      "visual_modes": ["cinema_vox", "manuscript_overlay", "bezier_map"],
       "dramatic_words": ["كلمة_الذروة!"],
-      "script": "[fast dynamic pace, gripping urgent Shorts historical narrator, zero monotony] نص القصة الكامل بالتشكيل مع الجملة الأخيرة التي تعود بسلاسة إلى البداية...",
+      "script_file": "factory/stories/01/01-short-01.txt",
       "youtube_meta": {
         "title": "Titre YouTube Shorts accrocheur #Shorts",
         "description": "Accroche, puis références classiques vérifiées pour cet événement, numéros ou pages et liens Shamela, puis hashtags",

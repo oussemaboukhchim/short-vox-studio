@@ -306,53 +306,9 @@
           }
         },
         {
-          "id": "01-short-04",
-          "title": "وصية خالد بترك أهل الزرع في عملهم",
-          "score": 7.5,
-          "origin": "AI_GENERATED",
-          "status": "SKIPPED",
-          "agent": null,
-          "started_at": null,
-          "finished_at": null,
-          "delivery": null,
-          "completed_steps": [],
-          "last_step": null,
-          "log": []
-        },
-        {
-          "id": "01-short-05",
-          "title": "خطبة تخاطب نيات القادة",
-          "score": 7.6,
-          "origin": "AI_GENERATED",
-          "status": "SKIPPED",
-          "agent": null,
-          "started_at": null,
-          "finished_at": null,
-          "delivery": null,
-          "completed_steps": [],
-          "last_step": null,
-          "log": []
-        },
-        {
           "id": "01-short-06",
-          "title": "حين صار أبو عبيدة القائد",
-          "score": 8.7,
-          "origin": "AI_GENERATED",
-          "status": "TODO",
-          "agent": null,
-          "started_at": null,
-          "finished_at": null,
-          "delivery": null,
-          "completed_steps": [
-            "SCRIPT_READY"
-          ],
-          "last_step": "SCRIPT_READY",
-          "log": []
-        },
-        {
-          "id": "01-short-07",
-          "title": "خالد وبنو جذيمة ومسؤولية الخطأ",
-          "score": 8.5,
+          "title": "عزل خالد في قلب اليرموك: جندي تحت أبي عبيدة!",
+          "score": 9.4,
           "origin": "AI_GENERATED",
           "status": "TODO",
           "agent": null,
@@ -367,8 +323,8 @@
         },
         {
           "id": "01-short-08",
-          "title": "ما الذي أوصى به خالد قبل رحيله؟",
-          "score": 8.3,
+          "title": "دموع سيف الله على فراش الموت ووصيته لعمر!",
+          "score": 9.5,
           "origin": "AI_GENERATED",
           "status": "TODO",
           "agent": null,
@@ -379,36 +335,6 @@
             "SCRIPT_READY"
           ],
           "last_step": "SCRIPT_READY",
-          "log": []
-        },
-        {
-          "id": "01-short-09",
-          "title": "خالد في فراشه يتذكر عمره",
-          "score": 8.1,
-          "origin": "AI_GENERATED",
-          "status": "TODO",
-          "agent": null,
-          "started_at": null,
-          "finished_at": null,
-          "delivery": null,
-          "completed_steps": [
-            "SCRIPT_READY"
-          ],
-          "last_step": "SCRIPT_READY",
-          "log": []
-        },
-        {
-          "id": "01-short-10",
-          "title": "رثاء خالد بن الوليد",
-          "score": 7.55,
-          "origin": "AI_GENERATED",
-          "status": "SKIPPED",
-          "agent": null,
-          "started_at": null,
-          "finished_at": null,
-          "delivery": null,
-          "completed_steps": [],
-          "last_step": null,
           "log": []
         }
       ]

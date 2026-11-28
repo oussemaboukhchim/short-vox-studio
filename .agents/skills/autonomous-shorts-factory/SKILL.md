@@ -29,15 +29,16 @@ If a scene deserves a new reusable effect or helper script:
 2. **`REGISTER_MANUAL_SCRIPTS`**:
    - The user pushed manual scripts into `factory/stories/NN/`. Preserve them untouched (`manual: true`), ensure valid `scripts.json`, run `factory_cli.py register-scripts --story NN --file factory/stories/NN/scripts.json`, push, and call `factory_cli.py next` again.
 3. **`GENERATE_SCRIPTS`**:
-   - Read `factory/SCRIPT_EXTRACTION_METHOD.md` and the full biography `Rijel hawla al rassoul/NN - <Name>.txt`.
-   - Generate 10 distinct, source-faithful vocalized Arabic Shorts with `[...]` Gemini TTS cues. Use a loop when it serves the story. For a Short without a loop, reserve the ending CTA at the editing stage.
+   - Read `factory/SCRIPT_EXTRACTION_METHOD.md`, the narrative gold-standard references in `factory/references/` (**`khalid-muta-banner.txt`** and **`hudhayfa-ibn-mihsan-v2.txt`**), and the full biography `Rijel hawla al rassoul/NN - <Name>.txt`.
+   - Generate distinct, source-faithful, cinematic vocalized Arabic Shorts with `[...]` Gemini TTS cues (NO flat Wikipedia/report framing like *«تروي السيرة / تنقل الكتب»*, NO spoken subscription CTAs inline — reserve pauses for `<ShortCta />`, and NO forced `visual_modes` in `scripts.json`).
    - Rate each `/10` honestly across the 5 rubric criteria.
-   - Write `factory/stories/NN/scripts.json`, run `factory_cli.py register-scripts --story NN --file factory/stories/NN/scripts.json` (auto-keeps `>= 8/10`), and immediately push:
+   - Write `factory/stories/NN/scripts.json` (referencing each `script_file`), run `factory_cli.py register-scripts --story NN --file factory/stories/NN/scripts.json` (auto-keeps `>= 8/10`), and immediately push:
      ```bash
-     python scripts/factory_cli.py push-checkpoint -m "scripts(NN): 10 rated Shorts (filtered >= 8/10)"
+     python scripts/factory_cli.py push-checkpoint -m "scripts(NN): rated Shorts (filtered >= 8/10)"
      ```
    - Then run `python scripts/factory_cli.py next` to pick the first `TODO` Short.
 4. **`START_SHORT`**:
+   - Read `script_file` and `script_origin` returned directly by `factory_cli.py next`. Preserve `MANUAL` scripts untouched; if `AI_GENERATED` reads flat or contains an old spoken CTA inline, elevate it to the **`factory/references/khalid-muta-banner.txt`** & **`hudhayfa-ibn-mihsan-v2.txt`** benchmark before TTS.
    - Claim it immediately with an **ENTRY** trace and push **before** generating audio or assets:
      ```bash
      python scripts/factory_cli.py enter <short-id> --agent cloud-agent --note "Starting production"

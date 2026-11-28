@@ -351,18 +351,44 @@ def cmd_next(_args: argparse.Namespace) -> None:
     for st in state.get("stories", []):
         for sh in st.get("shorts", []):
             if sh["status"] == "TODO":
+                scripts_file_rel = st.get("scripts_file")
+                script_file_rel = None
+                if scripts_file_rel:
+                    sp = ROOT / scripts_file_rel
+                    if sp.exists():
+                        try:
+                            sdata = json.loads(sp.read_text(encoding="utf-8"))
+                            for item in sdata.get("shorts", []):
+                                if item.get("id") == sh["id"]:
+                                    script_file_rel = item.get("script_file")
+                                    break
+                        except Exception:
+                            script_file_rel = None
+                if not script_file_rel:
+                    candidate = STORY_SCRIPTS_DIR / st["id"] / f"{sh['id']}.txt"
+                    if candidate.exists():
+                        script_file_rel = str(candidate.relative_to(ROOT)).replace("\\", "/")
+                origin = sh.get("origin", "AI_GENERATED")
                 print(json.dumps({
                     "action": "START_SHORT",
                     "story_id": st["id"],
                     "story_title": st["title"],
                     "source_file": st["source_file"],
-                    "scripts_file": st.get("scripts_file"),
+                    "scripts_file": scripts_file_rel,
+                    "script_file": script_file_rel,
+                    "script_origin": origin,
+                    "script_method_doc": "factory/SCRIPT_EXTRACTION_METHOD.md",
+                    "narrative_benchmarks": [
+                        "factory/references/khalid-muta-banner.txt",
+                        "factory/references/hudhayfa-ibn-mihsan-v2.txt",
+                    ],
                     "short_id": sh["id"],
                     "short_title": sh.get("title"),
                     "score": sh.get("score"),
                     "instruction": (
-                        f"Run: python scripts/factory_cli.py enter {sh['id']} --agent <your-agent-id> "
-                        f"and push immediately before producing the Short."
+                        f"Read script '{script_file_rel or scripts_file_rel}' (origin={origin}; keep untouched if MANUAL, "
+                        f"or verify/elevate against factory/SCRIPT_EXTRACTION_METHOD.md and factory/references/khalid-muta-banner.txt + hudhayfa-ibn-mihsan-v2.txt if AI_GENERATED). "
+                        f"Run: python scripts/factory_cli.py enter {sh['id']} --agent <your-agent-id> and push immediately before producing the Short."
                     ),
                     "studio_inventory": inv,
                 }, ensure_ascii=False, indent=2))

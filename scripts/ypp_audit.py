@@ -14,7 +14,7 @@ import sys
 
 ARABIC_DIACRITICS_RE = re.compile(r"[\u064B-\u065F\u0670\u0640]")
 BRACKET_CUE_RE = re.compile(r"\[[^\]]*\]")
-QUOTED_SPAN_RE = re.compile(r'(?:"[^"]*"|«[^»]*»|\([^)]*\)|\[[^\]]*\])')
+QUOTED_SPAN_RE = re.compile(r'(?:"[^"\n]*"|«[^»\n]*»|\([^)\n]*\)|\[[^\]\n]*\])')
 
 MODERN_BOOK_PATTERNS = [
     (r"خالد\s+محمد\s+خالد", "Credits modern author Khaled Mohammed Khaled (died 1996, not public domain)"),
@@ -181,6 +181,23 @@ def audit_script(
         if re.search(pat, light):
             errors.append(f"Narration script issue: {reason}.")
 
+    # 3b. Academic/Wikipedia meta-prose warning (breaks cinematic oral storytelling)
+    academic_hits = [
+        pat for pat in (
+            r"تروي\s+السيره",
+            r"تنقل\s+كتب\s+التراجم",
+            r"تذكر\s+السيره",
+            r"ذكرت\s+الروايه",
+            r"تختلف\s+الاخبار",
+        )
+        if re.search(pat, light)
+    ]
+    if academic_hits:
+        warnings.append(
+            "Script uses distant encyclopedia/report framing (e.g. 'تروي السيرة / تنقل كتب التراجم / تختلف الأخبار'). "
+            "Rewrite as vivid, immersive storytelling matching factory/references/khalid-muta-banner.txt & hudhayfa-ibn-mihsan-v2.txt."
+        )
+
     # 4. Copyright / verbatim modern prose overlap against source biography
     if source_path:
         raw_source = source_path.read_text(encoding="utf-8")
@@ -245,6 +262,11 @@ def audit_tsx(
             f"{tsx_path.name} does not wrap the composition in <VoxProStage /> "
             "(VOX PRO v2 tactile boil + film look is mandatory to avoid generic AI slideshow appearance)."
         )
+    if re.search(r"<VoxProStage\b[^>]*showFilmLook\s*=\s*\{\s*false\s*\}", tsx):
+        errors.append(
+            f"{tsx_path.name} disables analog film grain via showFilmLook={{false}} on <VoxProStage />. "
+            "Keep VOX PRO v2 FilmLook enabled to preserve the unified channel visual identity."
+        )
 
     # 3. Editorial & tactile mechanics count
     found_mechanics = [m for m in VOX_EDITORIAL_MECHANICS if m in tsx]
@@ -267,7 +289,12 @@ def audit_tsx(
         if len(found_mechanics) < 1:
             errors.append(
                 f"Short {tsx_path.name} uses 0 VOX editorial/tactile mechanics (pure slideshow + captions). "
-                "Add at least 1 reusable VOX mechanic (e.g. VoxTornSplitScreen, VoxBalanceScale, VoxStickerProp, CauseRibbon)."
+                "Add bespoke VOX PRO v2 visual mechanics from src/engine/docs/ENGINE_CAPABILITIES.md."
+            )
+        elif found_mechanics == ["VoxProStrip"] and len(found_transitions) == 0:
+            errors.append(
+                f"Short {tsx_path.name} only adds a bare VoxProStrip over slides with 0 physical VOX transitions or tactile/spatial mechanics. "
+                "Elevate the staging using src/engine/docs/ENGINE_CAPABILITIES.md (transparent cutouts, pencil annotations, 3D, maps, tactile transitions)."
             )
         elif len(found_mechanics) < 2:
             warnings.append(
