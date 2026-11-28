@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-28T02:21:11Z",
+  "updated_at": "2026-11-28T02:24:42Z",
   "stories": [
     {
       "id": "01",
@@ -107,15 +107,29 @@
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
-            "SCRIPT_READY"
+            "SCRIPT_READY",
+            "TTS_DONE",
+            "ALIGNED"
           ],
-          "last_step": "SCRIPT_READY",
+          "last_step": "ALIGNED",
           "log": [
             {
               "at": "2026-11-28T02:21:11Z",
               "type": "ENTRY",
               "step": "TTS_DONE",
               "note": "Direction: offer held against opposing ranks, then follow the banner from Thabit to the two men and open the frame when the group is asked. Use approved script and keep the question with the answer."
+            },
+            {
+              "at": "2026-11-28T02:24:42Z",
+              "type": "CHECKPOINT",
+              "step": "TTS_DONE",
+              "note": "Gemini Mako, 44.44s. The prior take differs from the registered script; this take preserves the approved story and removes only the CTA aside between question and answer."
+            },
+            {
+              "at": "2026-11-28T02:24:42Z",
+              "type": "CHECKPOINT",
+              "step": "ALIGNED",
+              "note": "Whisper 90 words; exact vocalized script reconciled word by word. Shamela: al-Dhahabi 1/324, https://shamela.ws/book/35100/662; dialogue including Badr is reported by al-Waqidi (weak chain), 2/763, https://shamela.ws/book/23680/803."
             }
           ]
         },

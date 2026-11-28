@@ -14,8 +14,8 @@
 ## Checkpoints (Resume from the first unchecked item)
 
 - [x] `SCRIPT_READY`
-- [ ] `TTS_DONE`
-- [ ] `ALIGNED`
+- [x] `TTS_DONE`
+- [x] `ALIGNED`
 - [ ] `ASSETS_READY`
 - [ ] `COMPOSED`
 - [ ] `RENDERED`
@@ -26,3 +26,5 @@
 ## Activity Log
 
 - `2026-11-28T02:21:11Z` — **ENTRY** (`TTS_DONE`): Direction: offer held against opposing ranks, then follow the banner from Thabit to the two men and open the frame when the group is asked. Use approved script and keep the question with the answer.
+- `2026-11-28T02:24:42Z` — **CHECKPOINT** (`TTS_DONE`): Gemini Mako, 44.44s. The prior take differs from the registered script; this take preserves the approved story and removes only the CTA aside between question and answer.
+- `2026-11-28T02:24:42Z` — **CHECKPOINT** (`ALIGNED`): Whisper 90 words; exact vocalized script reconciled word by word. Shamela: al-Dhahabi 1/324, https://shamela.ws/book/35100/662; dialogue including Badr is reported by al-Waqidi (weak chain), 2/763, https://shamela.ws/book/23680/803.
