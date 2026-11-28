@@ -1,0 +1,28 @@
+# Production Report — `01-short-08`
+
+- **Story**: `01` — خالد بن الوليد (`Rijel hawla al rassoul/01 - خالد بن الوليد.txt`)
+- **Short Title**: دموع سيف الله على فراش الموت ووصيته لعمر!
+- **Score**: `9.5/10` (Origin: `AI_GENERATED`)
+- **Status**: `IN_PROGRESS`
+- **Current / Last Agent**: `cloud`
+- **Entered (UTC)**: `2026-11-28T10:57:03Z`
+- **Exited (UTC)**: `-`
+- **Delivery / YouTube**: _pending_
+- **Verified (UTC)**: `-`
+- **YouTube scheduled (UTC)**: `-`
+
+## Checkpoints (Resume from the first unchecked item)
+
+- [x] `SCRIPT_READY`
+- [ ] `TTS_DONE`
+- [ ] `ALIGNED`
+- [ ] `ASSETS_READY`
+- [ ] `COMPOSED`
+- [ ] `RENDERED`
+- [ ] `MASTERED`
+- [ ] `VERIFIED`
+- [ ] `DELIVERED`
+
+## Activity Log
+
+- `2026-11-28T10:57:03Z` — **ENTRY** (`TTS_DONE`): Direction from the biography: the empty saddle beside the deathbed; the suspense follows who will receive the entrusted will and what the commander leaves behind.
