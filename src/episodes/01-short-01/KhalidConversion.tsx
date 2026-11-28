@@ -1,4 +1,5 @@
-import {AbsoluteFill, Audio, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {NarrationTrack} from '../../engine/vox/NarrationTrack';
+import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {Bgm, SfxTrack} from '../../engine/collage/audio';
 import {VoxCamera} from '../../engine/collage/camera';
 import {SlantedSheet} from '../../engine/collage/transitions';
@@ -96,7 +97,7 @@ const KhalidConversion = () => {
         subline="تَابِعْ سِيَرَ الصَّحَابَةِ" buttonLabel="اشْتَرِكْ الآنَ"
         accentProp={<VoxStickerProp src={bag} height={136} enterFrame={frameAt(cta.from + 0.27)} />} />
       <VoxCaptions cues={captions.cues} hideRanges={[cta]} tactile top={1270} fontSize={60} />
-      <Audio src={staticFile('generated/01-short-01/narration.wav')} />
+      <NarrationTrack file="01-short-01/narration.flac" />
       <Bgm src="audio/bgm/desert_history_calm.mp3" levelDb={-22} duckDb={-6}
         duck={[{from: 0, to: durationInFrames}]} fadeIn={10} fadeOut={16} />
       <SfxTrack cues={[

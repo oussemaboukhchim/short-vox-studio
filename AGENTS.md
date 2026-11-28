@@ -34,10 +34,11 @@
    python scripts/factory_cli.py checkpoint <short-id> --step <STEP> --note "concise detail"
    python scripts/factory_cli.py push-checkpoint -m "checkpoint(<short-id>): <STEP>"
    ```
+   Attach `--verification <verification.json>` to `VERIFIED` and `--receipt <private-receipt.json>` to `DELIVERED` for YouTube. Use `--local-delivery <final.mp4>` only for local-only delivery. Keep private resumable receipts outside Git.
 4. **Mandatory EXIT Trace**:
    Once the Short is rendered, mastered (`-14 LUFS`), visually verified, and uploaded/delivered:
    ```bash
-   python scripts/factory_cli.py exit <short-id> --status DONE --delivery "<youtube-url-or-delivery-link>" --note "verified -14 LUFS, 0.0s sync"
+   python scripts/factory_cli.py exit <short-id> --status DONE --note "All checkpoints and delivery confirmed"
    python scripts/factory_cli.py push-checkpoint -m "exit(<short-id>): DONE"
    ```
 
@@ -114,6 +115,6 @@ python scripts/ypp_audit.py --script factory/stories/01/01-short-01.txt --source
 npx remotion render src/index.ts <CompositionId> out/01-short-01-raw.mp4
 python scripts/master_audio.py out/01-short-01-raw.mp4 out/01-short-01-final.mp4
 python scripts/review_sheet.py out/01-short-01-final.mp4 out/01-short-01-review.jpg --cols 4 --rows 3
-python scripts/verify_video.py out/01-short-01-final.mp4 --out out/01-short-01-verification.json
-python scripts/upload_youtube.py --video out/01-short-01-final.mp4 --meta factory/stories/01/01-short-01-meta.json --privacy private
+python scripts/verify_video.py out/01-short-01-final.mp4 --profile short --out out/01-short-01-verification.json
+python scripts/upload_youtube.py --video out/01-short-01-final.mp4 --meta factory/stories/01/01-short-01-meta.json --verification out/01-short-01-verification.json --schedule-after-verification
 ```

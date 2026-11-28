@@ -1,4 +1,5 @@
-import {AbsoluteFill, Audio, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {NarrationTrack} from '../../engine/vox/NarrationTrack';
+import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {Bgm, SfxTrack} from '../../engine/collage/audio';
 import {VoxCamera} from '../../engine/collage/camera';
 import {InkBlackout, SlantedSheet} from '../../engine/collage/transitions';
@@ -145,7 +146,7 @@ const MusabAbyssinia = () => {
 
       <VoxCaptions cues={captions.cues} hideRanges={[cta]} tactile top={1270} fontSize={62} />
 
-      <Audio src={staticFile('generated/09-short-02/narration.wav')} />
+      <NarrationTrack file="09-short-02/narration.flac" />
       <Bgm src="audio/bgm/documentary_atelier.mp3" levelDb={-19} loop
         duck={[{from: 0, to: durationInFrames}]} duckDb={-7} fadeIn={12} fadeOut={20} />
       <SfxTrack cues={[

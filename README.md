@@ -43,6 +43,27 @@ python scripts/factory_cli.py status   # Overall progress across all 60 stories
 python scripts/factory_cli.py next     # Next action (RESUME / START / GENERATE_SCRIPTS)
 ```
 
+### Restore and verify an episode
+
+Run the Python commands below from the environment set up by `scripts/setup.sh` or `scripts/setup.ps1`.
+
+The approved narration for `01-short-01`, `09-short-02`, `09-short-06`, and `15-long-01` is versioned as `public/<episode-id>/narration.flac`. Remotion reads these lossless sources directly. The historical cut `09-short-04` still requires its original `public/generated/09-short-04/narration-with-cta.wav`, which includes the voice edit timed to the composition. Rendering that episode stops with the missing path until the original is restored.
+
+```bash
+python scripts/verify_video.py out/<id>-final.mp4 --profile short --out out/<id>-verified.json
+python scripts/factory_cli.py checkpoint <id> --step VERIFIED --verification out/<id>-verified.json
+python scripts/upload_youtube.py --video out/<id>-final.mp4 --meta <meta.json> \
+  --verification out/<id>-verified.json --schedule-after-verification --receipt out/<id>-youtube-receipt-v1.json
+python scripts/factory_cli.py checkpoint <id> --step DELIVERED --receipt out/<id>-youtube-receipt-v1.json
+python scripts/factory_cli.py exit <id> --status DONE
+```
+
+For a long video use `--profile long`. Use `--publish-at <RFC3339>` for a fixed time. The relative option schedules 13 hours and 15 minutes after verification, with a new 13-hour-15-minute window from the upload attempt when the original slot is within one minute. The verifier requires the expected size, frame rate, H.264, AAC at 48 kHz, audible audio and an A/V boundary difference of at most 0.25 s. Final Short and Long exports must be within 1 LUFS of −14. Review the frames and captions separately.
+
+The Cloud uploader reads `OAUTH_YOUTUBE_CLIENT` and `YOUTUBE_TOKEN` in memory. Local OAuth paths remain available. Keep the receipt in private persistent storage, outside Git. Retry with the same MP4, metadata, scheduling arguments and receipt. If a session has expired, recover the existing YouTube ID before restarting. With `--existing-video-id <id>`, the uploader checks the existing video without creating a duplicate. When recovering without a saved receipt, pass the original scheduled time with `--publish-at`. The factory records only the confirmed status, URL, verification timestamp, and video fingerprint. For intentionally local delivery, use `checkpoint <id> --step DELIVERED --local-delivery out/<id>-final.mp4` after verification.
+
+Run `python -m unittest discover -s tests` for upload recovery and delivery checkpoint tests. These tests use mocked API responses.
+
 ---
 
 ## Included Libraries & Tools

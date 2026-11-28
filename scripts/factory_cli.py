@@ -26,6 +26,9 @@ import re
 import subprocess
 import sys
 
+from verify_video import file_sha256
+from youtube_transfer import confirmed_delivery, read_timestamp, save_receipt
+
 ROOT = Path(__file__).resolve().parent.parent
 STORIES_DIR = ROOT / "Rijel hawla al rassoul"
 FACTORY_DIR = ROOT / "factory"
@@ -65,7 +68,7 @@ def load_state() -> dict:
 def save_state(state: dict) -> None:
     FACTORY_DIR.mkdir(parents=True, exist_ok=True)
     state["updated_at"] = utc_now()
-    STATE_PATH.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    save_receipt(STATE_PATH, state)
 
 
 def ensure_ledger() -> None:
@@ -142,6 +145,8 @@ def render_report(story: dict, short: dict) -> str:
         f"- **Entered (UTC)**: `{short.get('started_at') or '-'}`",
         f"- **Exited (UTC)**: `{short.get('finished_at') or '-'}`",
         f"- **Delivery / YouTube**: {short.get('delivery') or '_pending_'}",
+        f"- **Verified (UTC)**: `{short.get('verification', {}).get('verified_at', '-')}`",
+        f"- **YouTube scheduled (UTC)**: `{short.get('delivery_proof', {}).get('publish_at') or '-'}`",
         "",
         "## Checkpoints (Resume from the first unchecked item)",
         "",
@@ -468,6 +473,43 @@ def cmd_checkpoint(args: argparse.Namespace) -> None:
         raise SystemExit(f"ERROR: Unknown step '{args.step}'. Choose from: {', '.join(STEPS)}")
     state = load_state()
     story, short = find_short(state, args.short_id)
+    if short["status"] == "DONE":
+        raise SystemExit(f"ERROR: '{short['id']}' is already DONE.")
+    if args.step == "VERIFIED":
+        if not args.verification:
+            raise SystemExit("ERROR: VERIFIED requires --verification from verify_video.py.")
+        report = json.loads(args.verification.read_text(encoding="utf-8"))
+        digest = report.get("sha256", "")
+        if report.get("ok") is not True or report.get("profile") != "short" or not re.fullmatch(r"[0-9a-f]{64}", digest):
+            raise SystemExit("ERROR: Expected a successful final Short verification report.")
+        read_timestamp(report.get("verified_at"))
+        proof = {"sha256": digest, "verified_at": report["verified_at"]}
+        if short.get("delivery_proof") and proof != short.get("verification"):
+            raise SystemExit("ERROR: Cannot change the verified file after delivery.")
+        short["verification"] = proof
+    if args.step == "DELIVERED":
+        verification = short.get("verification")
+        if not verification or "VERIFIED" not in short.get("completed_steps", []):
+            raise SystemExit("ERROR: Finish VERIFIED before DELIVERED.")
+        if args.receipt:
+            receipt = json.loads(args.receipt.read_text(encoding="utf-8"))
+            proof = confirmed_delivery(receipt)
+            if (proof["video_sha256"] != verification["sha256"] or receipt.get("profile") != "short"
+                    or read_timestamp(receipt.get("verified_at")) != read_timestamp(verification["verified_at"])):
+                raise SystemExit("ERROR: Receipt does not match the verified Short.")
+            proof["kind"] = "youtube"
+            delivery = proof["url"]
+        elif args.local_delivery:
+            if file_sha256(args.local_delivery) != verification["sha256"]:
+                raise SystemExit("ERROR: Local delivery does not match the verified Short.")
+            delivery = str(args.local_delivery)
+            proof = {"kind": "local", "video_sha256": verification["sha256"]}
+        else:
+            raise SystemExit("ERROR: DELIVERED requires --receipt, or --local-delivery for a local-only delivery.")
+        if short.get("delivery_proof") and short["delivery_proof"] != proof:
+            raise SystemExit("ERROR: A different delivery is already recorded.")
+        short["delivery_proof"] = proof
+        short["delivery"] = delivery
     done = short.setdefault("completed_steps", [])
     if args.step not in done:
         done.append(args.step)
@@ -484,19 +526,23 @@ def cmd_checkpoint(args: argparse.Namespace) -> None:
 def cmd_exit(args: argparse.Namespace) -> None:
     state = load_state()
     story, short = find_short(state, args.short_id)
+    if short["status"] == "DONE":
+        if args.status == "DONE" and args.delivery in (None, short.get("delivery")):
+            print(f"{short['id']} is already DONE.")
+            return
+        raise SystemExit("ERROR: Cannot alter a finished Short.")
+    if args.status == "DONE":
+        missing = [step for step in STEPS if step not in short.get("completed_steps", [])]
+        if missing or not short.get("delivery_proof"):
+            raise SystemExit(f"ERROR: DONE requires all checkpoints and delivery evidence. Missing: {', '.join(missing) or 'delivery evidence'}.")
+        if args.delivery and args.delivery != short.get("delivery"):
+            raise SystemExit("ERROR: Delivery must match the recorded receipt or local file.")
     short["status"] = args.status
     if args.agent:
         short["agent"] = args.agent
     if args.delivery:
         short["delivery"] = args.delivery
     short["finished_at"] = utc_now()
-    if args.status == "DONE":
-        done = short.setdefault("completed_steps", [])
-        for s in STEPS:
-            if s not in done:
-                done.append(s)
-        short["last_step"] = "DELIVERED"
-
     note = args.note or f"Exited with status {args.status}"
     short.setdefault("log", []).append({"at": utc_now(), "type": "EXIT", "step": args.status, "note": note})
     report_rel = write_report(story, short)
@@ -544,6 +590,10 @@ def main() -> None:
     p_cp.add_argument("--step", required=True, choices=STEPS)
     p_cp.add_argument("--agent", default=None)
     p_cp.add_argument("--note", default="")
+    p_cp.add_argument("--verification", type=Path, help="Successful verify_video.py report, required for VERIFIED")
+    delivery = p_cp.add_mutually_exclusive_group()
+    delivery.add_argument("--receipt", type=Path, help="Confirmed YouTube receipt, required for YouTube DELIVERED")
+    delivery.add_argument("--local-delivery", type=Path, help="Explicit local-only delivery of the verified MP4")
 
     p_ex = sub.add_parser("exit", help="Write mandatory EXIT trace when a Short is finished or blocked")
     p_ex.add_argument("short_id")
@@ -567,7 +617,10 @@ def main() -> None:
         "exit": cmd_exit,
         "push-checkpoint": cmd_push_checkpoint,
     }
-    handlers[args.cmd](args)
+    try:
+        handlers[args.cmd](args)
+    except (KeyError, OSError, ValueError) as error:
+        raise SystemExit(f"ERROR: {error}") from None
 
 
 if __name__ == "__main__":

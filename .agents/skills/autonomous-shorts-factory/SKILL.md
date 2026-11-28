@@ -52,12 +52,12 @@ Follow `.agents/skills/produce-vox-video/SKILL.md` and record + push checkpoints
 - After Remotion TSX created + `npm run typecheck` + `python scripts/ypp_audit.py ...` (`ypp_ok: true`) passes → `checkpoint <id> --step COMPOSED` + `push-checkpoint`
 - After Remotion render → `checkpoint <id> --step RENDERED`
 - After `master_audio.py` (`-14 LUFS`) → `checkpoint <id> --step MASTERED`
-- After `review_sheet.py` visual inspection + `verify_video.py` (`ok: true`) → `checkpoint <id> --step VERIFIED`
-- After `upload_youtube.py` (with `made_for_kids=false`, `containsSyntheticMedia=true`, default `private`) → `checkpoint <id> --step DELIVERED`
+- After visual inspection and `verify_video.py --profile short --out <verification.json>` succeeds → `checkpoint <id> --step VERIFIED --verification <verification.json>`
+- For scheduled production, use `upload_youtube.py --verification <verification.json> --schedule-after-verification --receipt <private-receipt.json>`. Once YouTube confirms the requested timestamp and privacy → `checkpoint <id> --step DELIVERED --receipt <private-receipt.json>`. Retry interrupted uploads with the same receipt and original inputs.
 
 ## Step 4 — Mandatory EXIT Trace & Final Push
 ```bash
-python scripts/factory_cli.py exit <short-id> --status DONE --delivery "<youtube-url-or-path>" --note "Mastered -14 LUFS & verified"
+python scripts/factory_cli.py exit <short-id> --status DONE --note "All checkpoints and delivery confirmed"
 python scripts/factory_cli.py push-checkpoint -m "exit(<short-id>): DONE"
 ```
 If blocked (missing API key / missing OAuth token), keep status `IN_PROGRESS` (or `BLOCKED` if unrecoverable) with a clear checkpoint note and push everything done so far so the next agent finishes effortlessly.

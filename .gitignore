@@ -14,6 +14,8 @@ client_secret*.json
 youtube_token.json
 credentials.json
 token.json
+*-youtube-receipt-v1.json
+*-youtube-receipt-v1.json.lock
 
 # Generated renders & episode outputs
 out/

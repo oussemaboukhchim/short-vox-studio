@@ -1,4 +1,5 @@
-import {AbsoluteFill, Audio, Img, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {NarrationTrack} from '../../engine/vox/NarrationTrack';
+import {AbsoluteFill, Img, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import capData from './captions-with-cta.json';
 import type {Episode} from '../../Root';
 import {
@@ -273,7 +274,7 @@ const ShortMusabMotherComp: React.FC = () => {
       <VoxCaptions cues={cues} hideRanges={[CTA_WINDOW, QUOTE_WINDOW]} dramaticFontSize={96} />
 
       {/* Audio Layers: Spliced Mako Narration + Looped Ducked Documentary BGM + Frame-Accurate SFX */}
-      <Audio src={staticFile('generated/09-short-04/narration-with-cta.wav')} />
+      <NarrationTrack file="generated/09-short-04/narration-with-cta.wav" />
       <Bgm src="audio/bgm/desert_history_calm.mp3" levelDb={-12} duck={duckRanges} duckDb={-8} fadeIn={12} fadeOut={30} />
       <SfxTrack
         cues={[

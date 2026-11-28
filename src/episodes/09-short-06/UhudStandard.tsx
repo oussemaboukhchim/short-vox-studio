@@ -1,4 +1,5 @@
-import {AbsoluteFill, Audio, Easing, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {NarrationTrack} from '../../engine/vox/NarrationTrack';
+import {AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {Bgm, SfxTrack} from '../../engine/collage/audio';
 import {ArabicText} from '../../engine/vox/ArabicText';
 import {CinemaStage, windowEnvelope, type CinemaShotCut} from '../../engine/vox/CinemaStage';
@@ -168,7 +169,7 @@ const UhudStandard = () => {
       />
       <VoxCaptions cues={captions.cues} hideRanges={[cta, archive]} top={1270} fontSize={63} />
 
-      <Audio src={staticFile('generated/09-short-06/narration.wav')} />
+      <NarrationTrack file="09-short-06/narration.flac" />
       <Bgm
         src="audio/bgm/dramatic_tension_pulse.mp3"
         levelDb={-17}

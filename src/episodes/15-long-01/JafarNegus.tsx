@@ -1,4 +1,5 @@
-import {AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {NarrationTrack} from '../../engine/vox/NarrationTrack';
+import {AbsoluteFill, Img, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {Bgm, SfxTrack} from '../../engine/collage/audio';
 import {VoxCamera} from '../../engine/collage/camera';
 import {InkBlackout, SlantedSheet} from '../../engine/collage/transitions';
@@ -184,7 +185,7 @@ const JafarNegus = () => {
       {frame >= paperStart && frame <= paperStart + 13 && <SlantedSheet frame={frame} start={paperStart} color="#ebdcb9" />}
       <VoxCaptions cues={captions.cues} hideRanges={[cta, quote, archives]} tactile top={860} fontSize={56} />
 
-      <Audio src={staticFile('generated/15-long-01/narration.wav')} />
+      <NarrationTrack file="15-long-01/narration.flac" />
       <Sequence durationInFrames={frameAt(timing.secondHearing) + 16}>
         <Bgm src="audio/bgm/dramatic_tension_pulse.mp3" levelDb={-22} fadeIn={12} fadeOut={32}
           duck={[{from: 0, to: frameAt(timing.secondHearing) + 16}]} duckDb={-5} />
