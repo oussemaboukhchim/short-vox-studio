@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-28T11:13:39Z",
+  "updated_at": "2026-11-28T11:14:19Z",
   "stories": [
     {
       "id": "01",
@@ -334,11 +334,11 @@
           "title": "دموع سيف الله على فراش الموت ووصيته لعمر!",
           "score": 9.5,
           "origin": "AI_GENERATED",
-          "status": "IN_PROGRESS",
+          "status": "DONE",
           "agent": "cloud",
           "started_at": "2026-11-28T10:57:03Z",
-          "finished_at": null,
-          "delivery": null,
+          "finished_at": "2026-11-28T11:14:19Z",
+          "delivery": "https://youtube.com/shorts/fTDOqwNRr6M",
           "completed_steps": [
             "SCRIPT_READY",
             "TTS_DONE",
@@ -347,9 +347,10 @@
             "COMPOSED",
             "RENDERED",
             "MASTERED",
-            "VERIFIED"
+            "VERIFIED",
+            "DELIVERED"
           ],
-          "last_step": "VERIFIED",
+          "last_step": "DELIVERED",
           "log": [
             {
               "at": "2026-11-28T10:57:03Z",
@@ -428,11 +429,32 @@
               "type": "CHECKPOINT",
               "step": "VERIFIED",
               "note": "Final MP4 passed visual contact sheet and mobile frame checks (hook, caption hierarchy, testament reveal, CTA audio/text preceding picture), YPP PASS, and the short technical profile."
+            },
+            {
+              "at": "2026-11-28T11:14:19Z",
+              "type": "CHECKPOINT",
+              "step": "DELIVERED",
+              "note": "YouTube API confirmed private status, containsSyntheticMedia=true and publishAt 2026-11-29T00:28:39Z (01:28:39 Africa/Tunis), exactly 13h15 after verification."
+            },
+            {
+              "at": "2026-11-28T11:14:19Z",
+              "type": "EXIT",
+              "step": "DONE",
+              "note": "One Arabic Short verified and scheduled. YouTube ID fTDOqwNRr6M. Official end CTA follows the final line; the sources are in the YouTube description."
             }
           ],
           "verification": {
             "sha256": "ad1153644886bc9c541b3f17a39f7239cf70bb58653594112dd84e5862075666",
             "verified_at": "2026-11-28T11:13:39Z"
+          },
+          "delivery_proof": {
+            "video_id": "fTDOqwNRr6M",
+            "url": "https://youtube.com/shorts/fTDOqwNRr6M",
+            "privacy": "private",
+            "publish_at": "2026-11-29T00:28:39Z",
+            "confirmed_at": "2026-11-28T11:14:00Z",
+            "video_sha256": "ad1153644886bc9c541b3f17a39f7239cf70bb58653594112dd84e5862075666",
+            "kind": "youtube"
           }
         }
       ]

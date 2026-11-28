@@ -3,13 +3,13 @@
 - **Story**: `01` — خالد بن الوليد (`Rijel hawla al rassoul/01 - خالد بن الوليد.txt`)
 - **Short Title**: دموع سيف الله على فراش الموت ووصيته لعمر!
 - **Score**: `9.5/10` (Origin: `AI_GENERATED`)
-- **Status**: `IN_PROGRESS`
+- **Status**: `DONE`
 - **Current / Last Agent**: `cloud`
 - **Entered (UTC)**: `2026-11-28T10:57:03Z`
-- **Exited (UTC)**: `-`
-- **Delivery / YouTube**: _pending_
+- **Exited (UTC)**: `2026-11-28T11:14:19Z`
+- **Delivery / YouTube**: https://youtube.com/shorts/fTDOqwNRr6M
 - **Verified (UTC)**: `2026-11-28T11:13:39Z`
-- **YouTube scheduled (UTC)**: `-`
+- **YouTube scheduled (UTC)**: `2026-11-29T00:28:39Z`
 
 ## Checkpoints (Resume from the first unchecked item)
 
@@ -21,7 +21,7 @@
 - [x] `RENDERED`
 - [x] `MASTERED`
 - [x] `VERIFIED`
-- [ ] `DELIVERED`
+- [x] `DELIVERED`
 
 ## Activity Log
 
@@ -38,3 +38,5 @@
 - `2026-11-28T11:13:04Z` — **CHECKPOINT** (`RENDERED`): Final 1,643-frame Remotion render, 1080×1920 at 30 fps, plus the layered CTA.
 - `2026-11-28T11:13:18Z` — **CHECKPOINT** (`MASTERED`): EBU R128 two-pass master targeting −14 LUFS and −2 dBTP. The final H.264/AAC MP4 is fast-start enabled.
 - `2026-11-28T11:13:39Z` — **CHECKPOINT** (`VERIFIED`): Final MP4 passed visual contact sheet and mobile frame checks (hook, caption hierarchy, testament reveal, CTA audio/text preceding picture), YPP PASS, and the short technical profile.
+- `2026-11-28T11:14:19Z` — **CHECKPOINT** (`DELIVERED`): YouTube API confirmed private status, containsSyntheticMedia=true and publishAt 2026-11-29T00:28:39Z (01:28:39 Africa/Tunis), exactly 13h15 after verification.
+- `2026-11-28T11:14:19Z` — **EXIT** (`DONE`): One Arabic Short verified and scheduled. YouTube ID fTDOqwNRr6M. Official end CTA follows the final line; the sources are in the YouTube description.
