@@ -5,6 +5,7 @@ import {voxThreeDemo} from './episodes/starter-demo/VoxThreeDemo';
 import {shortMusabMother} from './episodes/09-short-04/ShortMusabMother';
 import {uhudStandard} from './episodes/09-short-06/UhudStandard';
 import {musabAbyssinia} from './episodes/09-short-02/MusabAbyssinia';
+import {mutaBanner} from './episodes/01-short-02/MutaBanner';
 import {khalidConversion} from './episodes/01-short-01/KhalidConversion';
 import {jafarNegus} from './episodes/15-long-01/JafarNegus';
 
@@ -18,7 +19,7 @@ export type Episode = {
 };
 
 // Register every new Short (1080x1920) or Long Video (1920x1080) here.
-export const episodes: Episode[] = [starterShort, shortMusabMother, uhudStandard, musabAbyssinia, khalidConversion, jafarNegus];
+export const episodes: Episode[] = [starterShort, shortMusabMother, uhudStandard, musabAbyssinia, khalidConversion, mutaBanner, jafarNegus];
 
 export const RemotionRoot: React.FC = () => (
   <>
