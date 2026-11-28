@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-28T11:07:52Z",
+  "updated_at": "2026-11-28T11:09:21Z",
   "stories": [
     {
       "id": "01",
@@ -401,6 +401,12 @@
               "type": "CHECKPOINT",
               "step": "COMPOSED",
               "note": "Tightened closing montage after voice QA. Inspected opening without subtitles, mobile crops, testament lettering and the CTA picture switch in draft. Final YPP audit PASS with no warnings."
+            },
+            {
+              "at": "2026-11-28T11:09:21Z",
+              "type": "CHECKPOINT",
+              "step": "COMPOSED",
+              "note": "The opening title identifies Khalid as a Companion in the same beat as his narrated name and honorific. TypeScript and final YPP audit passed again."
             }
           ]
         }

@@ -75,6 +75,7 @@ const KhalidWill = () => {
   const frame = useCurrentFrame();
   const time = frame / fps;
   const teaser = windowEnvelope(time, {from: 5.2, to: 7.54}, 0.16, 0.24);
+  const companion = windowEnvelope(time, {from: 10.3, to: 13.96}, 0.22, 0.27);
   const storyGrainOffset = (frame * 37) % 120;
   const inkBackground = windowEnvelope(time, {from: revealName, to: 36.18}, 0.25, 0.3) * 0.22;
 
@@ -86,6 +87,13 @@ const KhalidWill = () => {
           style={{position: 'absolute', right: 120, top: 463, opacity: teaser}}>
           الْوَصِيَّةُ
         </VoxProStrip>
+      )}
+      {companion > 0 && (
+        <ArabicText face="plex" style={{
+          position: 'absolute', right: 104, top: 1050, padding: '10px 30px 16px',
+          borderRight: '7px solid #efd34b', background: '#28180fe8', color: '#f5e9cc',
+          fontSize: 48, fontWeight: 600, opacity: companion,
+        }}>الصَّحَابِيُّ الْجَلِيلُ</ArabicText>
       )}
       <TestamentInk time={time} />
       <AbsoluteFill style={{

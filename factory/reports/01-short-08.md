@@ -34,3 +34,4 @@
 - `2026-11-28T11:07:51Z` — **CHECKPOINT** (`TTS_DONE`): Voice QA isolated a misread word in the redundant final sentence; shortened the closure at the previous complete sentence. Final narration 45.64 s.
 - `2026-11-28T11:07:51Z` — **CHECKPOINT** (`ALIGNED`): Aligned final script to 81 vocalized words and checked the last completed sentence and the CTA handoff.
 - `2026-11-28T11:07:52Z` — **CHECKPOINT** (`COMPOSED`): Tightened closing montage after voice QA. Inspected opening without subtitles, mobile crops, testament lettering and the CTA picture switch in draft. Final YPP audit PASS with no warnings.
+- `2026-11-28T11:09:21Z` — **CHECKPOINT** (`COMPOSED`): The opening title identifies Khalid as a Companion in the same beat as his narrated name and honorific. TypeScript and final YPP audit passed again.
