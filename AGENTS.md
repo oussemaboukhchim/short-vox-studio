@@ -86,14 +86,15 @@
 
 ## 4. Repository Map
 - `Rijel hawla al rassoul/` — All 60 Arabic biography source files (`01` → `60`).
-- `factory/` — Autonomous state (`state.json`), ENTRY/EXIT ledger (`LEDGER.md`), per-Short reports (`reports/*.md`, only for resuming interrupted Shorts), story scripts (`stories/NN/scripts.json`), Shorts script development and scoring (`SCRIPT_EXTRACTION_METHOD.md`), and 16:9 Long-Form Documentary blueprint (`LONG_VIDEO_METHOD.md`).
-- `references/` — Lightweight JPEG contact sheets (`01`..`04` + agent-created showcase captures) and living `INDEX.md`.
-- `src/engine/docs/TOOLS_CATALOG.md` — Central, self-updating catalog of ALL engine components & CLI tools.
-- `src/engine/docs/MOTION_RECIPES.md` — Concrete JSX patterns for every storytelling beat.
-- `src/engine/vox/` — VOX × Cinema & Arabic toolkit (`ArabicText`, `VoxCaptions`, `CinemaStage`, `VoxOverlays`, `SemanticMotion`, `PathReveal`).
-- `src/engine/collage/` — Tactile paper collage engine (`VoxCamera`, `SLAP`, `FilmLook`, `ColorField`, `editorial`, `map`, `transitions`, `voxbold`, `Bgm`, `SfxTrack`).
-- `public/audio/catalog.json` — Machine-readable index of **60 SFX (20 events × 3 variants)** and **4 BGM beds**.
-- `scripts/` — Cross-platform Python CLI pipeline (`factory_cli.py`, `tts_gemini.py`, `align_whisper.py`, `cut_assets.py`, `slice_grid.py`, `master_audio.py`, `review_sheet.py`, `verify_video.py`, `upload_youtube.py`).
+- `factory/` — Autonomous state (`state.json`), ENTRY/EXIT ledger (`LEDGER.md`), per-Short reports (`reports/*.md`, only for resuming interrupted Shorts), story scripts (`stories/NN/scripts.json`), narrative style references (`references/*.txt`), reusable layered CTA source archive (`cta/README.md`, `cta/cta-sources.zip`), opening image guide (`VISUAL_HOOK_METHOD.md`), Shorts script method (`SCRIPT_EXTRACTION_METHOD.md`), and 16:9 Long-Form blueprint (`LONG_VIDEO_METHOD.md`).
+- `src/engine/docs/ENGINE_CAPABILITIES.md` — **Artistic-First guide to all 9 technical capabilities of the engine** (read after choosing narration to build bespoke scenes in VOX PRO v2 identity without copy-pasting components).
+- `src/engine/docs/TOOLS_CATALOG.md` & `MOTION_RECIPES.md` — Technical API reference & staging recipes for engine primitives, components, and CLI tools.
+- `references/` — Lightweight JPEG finish-quality references (`01`..`11` + agent captures) and living `INDEX.md`.
+- `src/engine/vox/` — VOX PRO v2, Cinema, 3D & Arabic toolkit (`VoxProTactile`, `VoxThreeStage`, `ArabicText`, `VoxCaptions`, `CinemaStage`, `VoxOverlays`, `SemanticMotion`, `PathReveal`, plus past episode component examples).
+- `src/engine/collage/` — Tactile paper collage engine (`filters`, `VoxCamera`, `SLAP`, `POP`/`STAMP`, `FilmLook`, `ColorField`, `editorial`, `map`, `data`, `transitions`, `voxbold`, `Bgm`, `SfxTrack`).
+- `src/cta/` — Reusable layered Short CTA (`ShortCta.tsx`, `captions.json`).
+- `public/` — Shared offline fonts (`fonts/`), vintage paper textures (`textures/paper-vintage.jpg`), Hijaz GeoJSON (`geo/hijaz-map.json`), and `audio/catalog.json` (**60 SFX: 22 events × 3 variants** + **4 BGM beds**).
+- `scripts/` — Cross-platform Python CLI pipeline (`factory_cli.py`, `tts_gemini.py`, `align_whisper.py`, `sync_captions_text.py`, `cut_assets.py`, `slice_grid.py`, `generate_bgm.py`, `master_audio.py`, `review_sheet.py`, `verify_video.py`, `ypp_audit.py`, `upload_youtube.py`).
 
 ---
 

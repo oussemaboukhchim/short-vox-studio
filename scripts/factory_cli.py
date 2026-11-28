@@ -270,11 +270,36 @@ def collect_studio_inventory() -> dict:
             for p in sorted(REFERENCES_DIR.glob(ext)):
                 refs.append(f"references/{p.name}")
 
+    shared_assets = {}
+    for bucket, rel in (("textures", "public/textures"), ("geo", "public/geo"), ("fonts", "public/fonts")):
+        d = ROOT / rel
+        if d.exists():
+            shared_assets[bucket] = [f"{rel}/{p.name}" for p in sorted(d.iterdir()) if p.is_file() and not p.name.startswith("LICENSE")]
+
+    narrative_refs = []
+    nref_dir = FACTORY_DIR / "references"
+    if nref_dir.exists():
+        narrative_refs = [f"factory/references/{p.name}" for p in sorted(nref_dir.glob("*.txt"))]
+
     return {
         "capabilities_doc": "src/engine/docs/ENGINE_CAPABILITIES.md",
         "catalog_doc": "src/engine/docs/TOOLS_CATALOG.md",
         "visual_hook_doc": "factory/VISUAL_HOOK_METHOD.md",
+        "cta_doc": "factory/cta/README.md",
         "references_index": "references/INDEX.md",
+        "capabilities_summary": [
+            "1. 35mm Cinema Shots (slice_grid.py, CinemaStage, Ken Burns, rackFocus, shake, overlayStrength, GoldenDustMotes)",
+            "2. Transparent Cutout Props (cut_assets.py --bg-remove auto|green|white, VoxStickerProp #stickerTorn)",
+            "3. Three.js 3D Spatial Graphics (VoxThreeStage, three, @remotion/three, @react-three/fiber, --gl=swangle)",
+            "4. Real D3/TopoJSON Maps & Vector Data (d3-geo, world-atlas, public/geo/hijaz-map.json, collage/map, PathReveal, collage/data)",
+            "5. Graphic Arabic Typography (ArabicText offline Amiri/Plex, VoxProStrip, #markerEdge multiply highlight, voxbold, VoxCaptions tactile)",
+            "6. VOX PRO v2 Organic Tactile Style (VoxProStage 6fps SVG boil: #tornFibre, #stickerTorn, #markerEdge, #pencil, #crayon, #warp, #duoRed + FilmLook)",
+            "7. 12fps Motion, Camera & Physical Transitions (POP/STAMP/SLAP, spring, VoxCamera, BezierTraveler/CauseRibbon/SplitMergeGroup, CutCamera/SlantedSheet/InkBlackout/TileMosaic/WhipBoard)",
+            "8. Broadcast Sound Design (Gemini Mako TTS, Whisper+sync_captions_text, 4 ducked BGM beds, 60 SFX across 22 events, -14 LUFS mastering)",
+            "9. Layered Modular CTA & Quality Gates (ShortCta.tsx + cta-sources.zip, ypp_audit.py, review_sheet.py, verify_video.py)",
+        ],
+        "shared_assets": shared_assets,
+        "narrative_references": narrative_refs,
         "visual_references": sorted(refs),
         "engine_components": components,
         "cli_tools": cli_tools,
@@ -282,9 +307,8 @@ def collect_studio_inventory() -> dict:
         "artistic_workflow": (
             "STORY-FIRST, ANTI-TEMPLATE: After choosing the narration, decide your artistic direction from the story "
             "BEFORE looking at references/*.jpg or pre-built components. Read src/engine/docs/ENGINE_CAPABILITIES.md "
-            "to use the engine's 9 technical capabilities (35mm cinema, transparent cutouts, Three.js 3D, D3 maps, "
-            "graphic typography, VOX PRO v2 filters, 12fps/semantic motion, 60 SFX + BGM, layered CTA) to build bespoke "
-            "scenes that preserve the VOX PRO v2 channel identity WITHOUT copy-pasting past episode components."
+            "to use the engine's 9 technical capabilities to build bespoke scenes that preserve the VOX PRO v2 channel "
+            "identity WITHOUT copy-pasting past episode components."
         ),
         "creative_rule": (
             "You may invent new reusable components in src/engine/ or scripts in scripts/. "

@@ -12,8 +12,8 @@ Use this skill when asked to run the cloud Shorts factory on the 60 biographies 
 git pull
 python scripts/factory_cli.py next
 ```
-- Notice `studio_inventory` in the output: it lists **every current CLI script, engine component, SFX/BGM, and visual reference JPEG** automatically.
-- Before designing visuals, inspect the relevant `references/*.jpg` sheets via `read_file`. Never read old completed `factory/reports/*.md` just to discover tools — use `src/engine/docs/TOOLS_CATALOG.md` and `references/INDEX.md`.
+- Notice `studio_inventory` in the output: it lists **all 9 technical capabilities, shared assets (textures/geo/fonts), layered CTA, CLI scripts, engine components, SFX/BGM, and visual references** automatically.
+- **Story-First, Anti-Template**: Decide your artistic direction from the narration FIRST (`factory/VISUAL_HOOK_METHOD.md` for Shot 1), then consult **`src/engine/docs/ENGINE_CAPABILITIES.md`** to execute your vision with the engine's capabilities — never let `references/*.jpg` or existing episode components force a copy-paste template. Never read old completed `factory/reports/*.md` just to discover tools.
 
 ## Step 1B — Inventing New Creative Components or Tools (Encouraged!)
 If a scene deserves a new reusable effect or helper script:
