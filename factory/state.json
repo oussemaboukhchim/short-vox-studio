@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-28T10:57:03Z",
+  "updated_at": "2026-11-28T10:59:53Z",
   "stories": [
     {
       "id": "01",
@@ -349,6 +349,12 @@
               "type": "ENTRY",
               "step": "TTS_DONE",
               "note": "Direction from the biography: the empty saddle beside the deathbed; the suspense follows who will receive the entrusted will and what the commander leaves behind."
+            },
+            {
+              "at": "2026-11-28T10:59:53Z",
+              "type": "CHECKPOINT",
+              "step": "SCRIPT_READY",
+              "note": "Narration adapted from the biography and corroborated in تاريخ دمشق ٧٣/١٧٢ and سير أعلام النبلاء ٣/٢٣٣. No inferred motive or exclusive list of the estate. Classical references checked via Shamela."
             }
           ]
         }

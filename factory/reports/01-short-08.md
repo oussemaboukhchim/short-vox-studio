@@ -26,3 +26,4 @@
 ## Activity Log
 
 - `2026-11-28T10:57:03Z` — **ENTRY** (`TTS_DONE`): Direction from the biography: the empty saddle beside the deathbed; the suspense follows who will receive the entrusted will and what the commander leaves behind.
+- `2026-11-28T10:59:53Z` — **CHECKPOINT** (`SCRIPT_READY`): Narration adapted from the biography and corroborated in تاريخ دمشق ٧٣/١٧٢ and سير أعلام النبلاء ٣/٢٣٣. No inferred motive or exclusive list of the estate. Classical references checked via Shamela.
