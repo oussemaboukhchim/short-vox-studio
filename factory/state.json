@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-28T11:01:59Z",
+  "updated_at": "2026-11-28T11:03:20Z",
   "stories": [
     {
       "id": "01",
@@ -342,9 +342,11 @@
           "completed_steps": [
             "SCRIPT_READY",
             "TTS_DONE",
-            "ALIGNED"
+            "ALIGNED",
+            "ASSETS_READY",
+            "COMPOSED"
           ],
-          "last_step": "ALIGNED",
+          "last_step": "COMPOSED",
           "log": [
             {
               "at": "2026-11-28T10:57:03Z",
@@ -369,6 +371,18 @@
               "type": "CHECKPOINT",
               "step": "ALIGNED",
               "note": "Whisper word times reviewed against the 88 vocalized script tokens. End-of-story caption typography retains quote attribution and original Arabic."
+            },
+            {
+              "at": "2026-11-28T11:03:20Z",
+              "type": "CHECKPOINT",
+              "step": "ASSETS_READY",
+              "note": "Seven original, inspected 35 mm-style visuals: empty saddle, bedside portrait, old scar, reed-and-parchment insert, distant riders, and two courtyard angles. The horse and the empty saddle carry the story, with no battle reenactment."
+            },
+            {
+              "at": "2026-11-28T11:03:20Z",
+              "type": "CHECKPOINT",
+              "step": "COMPOSED",
+              "note": "1080×1920 Remotion composition, framed portrait and wide memory cut, tactile paper and animated ink on the testament reveal, sampled moving grain with engine vignette, 6 sound cues, and the layered end CTA after the resolution. TypeScript and YPP audit --format short passed without warnings."
             }
           ]
         }

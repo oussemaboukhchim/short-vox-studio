@@ -16,8 +16,8 @@
 - [x] `SCRIPT_READY`
 - [x] `TTS_DONE`
 - [x] `ALIGNED`
-- [ ] `ASSETS_READY`
-- [ ] `COMPOSED`
+- [x] `ASSETS_READY`
+- [x] `COMPOSED`
 - [ ] `RENDERED`
 - [ ] `MASTERED`
 - [ ] `VERIFIED`
@@ -29,3 +29,5 @@
 - `2026-11-28T10:59:53Z` — **CHECKPOINT** (`SCRIPT_READY`): Narration adapted from the biography and corroborated in تاريخ دمشق ٧٣/١٧٢ and سير أعلام النبلاء ٣/٢٣٣. No inferred motive or exclusive list of the estate. Classical references checked via Shamela.
 - `2026-11-28T11:01:59Z` — **CHECKPOINT** (`TTS_DONE`): Gemini 3.8 Flash TTS, Mako, 49.72 s. Reproducible FLAC narration.
 - `2026-11-28T11:01:59Z` — **CHECKPOINT** (`ALIGNED`): Whisper word times reviewed against the 88 vocalized script tokens. End-of-story caption typography retains quote attribution and original Arabic.
+- `2026-11-28T11:03:20Z` — **CHECKPOINT** (`ASSETS_READY`): Seven original, inspected 35 mm-style visuals: empty saddle, bedside portrait, old scar, reed-and-parchment insert, distant riders, and two courtyard angles. The horse and the empty saddle carry the story, with no battle reenactment.
+- `2026-11-28T11:03:20Z` — **CHECKPOINT** (`COMPOSED`): 1080×1920 Remotion composition, framed portrait and wide memory cut, tactile paper and animated ink on the testament reveal, sampled moving grain with engine vignette, 6 sound cues, and the layered end CTA after the resolution. TypeScript and YPP audit --format short passed without warnings.
