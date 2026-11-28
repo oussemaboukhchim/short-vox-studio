@@ -310,16 +310,24 @@
           "title": "عزل خالد في قلب اليرموك: جندي تحت أبي عبيدة!",
           "score": 9.4,
           "origin": "AI_GENERATED",
-          "status": "TODO",
-          "agent": null,
+          "status": "DONE",
+          "agent": "external-published",
           "started_at": null,
           "finished_at": null,
-          "delivery": null,
+          "delivery": "Already produced and published externally on YouTube (skip duplicate)",
           "completed_steps": [
-            "SCRIPT_READY"
+            "SCRIPT_READY",
+            "DELIVERED"
           ],
-          "last_step": "SCRIPT_READY",
-          "log": []
+          "last_step": "DELIVERED",
+          "log": [
+            {
+              "at": "2026-11-28T10:29:00Z",
+              "type": "EXIT",
+              "step": "DONE",
+              "note": "Marked DONE per user: dismissal at Yarmouk (Abu Ubayda) was already produced and published externally."
+            }
+          ]
         },
         {
           "id": "01-short-08",

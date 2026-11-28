@@ -91,32 +91,8 @@
       "id": "01-short-06",
       "title": "عزل خالد في قلب اليرموك: جندي تحت أبي عبيدة!",
       "score": 9.4,
-      "score_breakdown": {
-        "hook": 2.0,
-        "drama": 1.9,
-        "visual": 1.9,
-        "loop": 1.8,
-        "fidelity": 1.8
-      },
-      "reason": "Cinematic peak of sincerity at Yarmouk: dismissal letter received mid-battle, kept secret until victory, then saluting Abu Ubayda as an ordinary soldier. Ready for bespoke VOX PRO v2 staging + layered ShortCta.",
-      "dramatic_words": [
-        "يَعْزِلُكَ",
-        "لِرَبِّ عُمَرَ"
-      ],
-      "script_file": "factory/stories/01/01-short-06.txt",
-      "youtube_meta": {
-        "title": "خالد بن الوليد رضي الله عنه: وصله قرار عزله في قلب اليرموك فماذا فعل؟ #Shorts",
-        "description": "في ذروة معركة اليرموك أمام جيوش الروم، وصل كتاب أمير المؤمنين عمر بن الخطاب رضي الله عنه بعزل خالد بن الوليد وتولية أبي عبيدة بن الجراح رضي الله عنهما.. كيف أخفى الخبر حتى تحقق النصر ثم وقف أمام أبي عبيدة وقفة الجندي المطيع؟\n\n📚 المصادر التاريخية الكلاسيكية:\n• تاريخ الطبري (أحداث السنة الثالثة عشرة للهجرة — فتح الشام واليرموك)\n• سير أعلام النبلاء للإمام الذهبي (ترجمة خالد بن الوليد رضي الله عنه)\n• البداية والنهاية لابن كثير (أخبار وقعة اليرموك وتولية أبي عبيدة)\n• الطبقات الكبرى لابن سعد\n\n#خالد_بن_الوليد #معركة_اليرموك #أبو_عبيدة_بن_الجراح #عمر_بن_الخطاب #قصص_الصحابة #Shorts",
-        "tags": [
-          "خالد بن الوليد",
-          "معركة اليرموك",
-          "أبو عبيدة بن الجراح",
-          "عمر بن الخطاب",
-          "قصص الصحابة",
-          "التاريخ الإسلامي",
-          "Shorts"
-        ]
-      }
+      "reason": "DONE — Already produced and published externally on the channel (do not duplicate).",
+      "script_file": null
     },
     {
       "id": "01-short-08",
