@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-28T10:59:53Z",
+  "updated_at": "2026-11-28T11:01:59Z",
   "stories": [
     {
       "id": "01",
@@ -340,9 +340,11 @@
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
-            "SCRIPT_READY"
+            "SCRIPT_READY",
+            "TTS_DONE",
+            "ALIGNED"
           ],
-          "last_step": "SCRIPT_READY",
+          "last_step": "ALIGNED",
           "log": [
             {
               "at": "2026-11-28T10:57:03Z",
@@ -355,6 +357,18 @@
               "type": "CHECKPOINT",
               "step": "SCRIPT_READY",
               "note": "Narration adapted from the biography and corroborated in تاريخ دمشق ٧٣/١٧٢ and سير أعلام النبلاء ٣/٢٣٣. No inferred motive or exclusive list of the estate. Classical references checked via Shamela."
+            },
+            {
+              "at": "2026-11-28T11:01:59Z",
+              "type": "CHECKPOINT",
+              "step": "TTS_DONE",
+              "note": "Gemini 3.8 Flash TTS, Mako, 49.72 s. Reproducible FLAC narration."
+            },
+            {
+              "at": "2026-11-28T11:01:59Z",
+              "type": "CHECKPOINT",
+              "step": "ALIGNED",
+              "note": "Whisper word times reviewed against the 88 vocalized script tokens. End-of-story caption typography retains quote attribution and original Arabic."
             }
           ]
         }

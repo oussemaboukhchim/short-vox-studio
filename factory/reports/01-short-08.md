@@ -14,8 +14,8 @@
 ## Checkpoints (Resume from the first unchecked item)
 
 - [x] `SCRIPT_READY`
-- [ ] `TTS_DONE`
-- [ ] `ALIGNED`
+- [x] `TTS_DONE`
+- [x] `ALIGNED`
 - [ ] `ASSETS_READY`
 - [ ] `COMPOSED`
 - [ ] `RENDERED`
@@ -27,3 +27,5 @@
 
 - `2026-11-28T10:57:03Z` — **ENTRY** (`TTS_DONE`): Direction from the biography: the empty saddle beside the deathbed; the suspense follows who will receive the entrusted will and what the commander leaves behind.
 - `2026-11-28T10:59:53Z` — **CHECKPOINT** (`SCRIPT_READY`): Narration adapted from the biography and corroborated in تاريخ دمشق ٧٣/١٧٢ and سير أعلام النبلاء ٣/٢٣٣. No inferred motive or exclusive list of the estate. Classical references checked via Shamela.
+- `2026-11-28T11:01:59Z` — **CHECKPOINT** (`TTS_DONE`): Gemini 3.8 Flash TTS, Mako, 49.72 s. Reproducible FLAC narration.
+- `2026-11-28T11:01:59Z` — **CHECKPOINT** (`ALIGNED`): Whisper word times reviewed against the 88 vocalized script tokens. End-of-story caption typography retains quote attribution and original Arabic.
