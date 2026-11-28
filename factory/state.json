@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-28T02:33:36Z",
+  "updated_at": "2026-11-28T02:56:56Z",
   "stories": [
     {
       "id": "01",
@@ -194,16 +194,23 @@
           "title": "خالد يدخل مكة من جديد",
           "score": 8.6,
           "origin": "AI_GENERATED",
-          "status": "TODO",
-          "agent": null,
-          "started_at": null,
+          "status": "IN_PROGRESS",
+          "agent": "cloud",
+          "started_at": "2026-11-28T02:56:56Z",
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
             "SCRIPT_READY"
           ],
           "last_step": "SCRIPT_READY",
-          "log": []
+          "log": [
+            {
+              "at": "2026-11-28T02:56:56Z",
+              "type": "ENTRY",
+              "step": "TTS_DONE",
+              "note": "Direction from registered project script: the same city threshold seen during departure and return, with a distinct horizon and movement; rendered captions carry the narration."
+            }
+          ]
         },
         {
           "id": "01-short-04",
