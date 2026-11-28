@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-28T11:03:20Z",
+  "updated_at": "2026-11-28T11:07:52Z",
   "stories": [
     {
       "id": "01",
@@ -383,6 +383,24 @@
               "type": "CHECKPOINT",
               "step": "COMPOSED",
               "note": "1080×1920 Remotion composition, framed portrait and wide memory cut, tactile paper and animated ink on the testament reveal, sampled moving grain with engine vignette, 6 sound cues, and the layered end CTA after the resolution. TypeScript and YPP audit --format short passed without warnings."
+            },
+            {
+              "at": "2026-11-28T11:07:51Z",
+              "type": "CHECKPOINT",
+              "step": "TTS_DONE",
+              "note": "Voice QA isolated a misread word in the redundant final sentence; shortened the closure at the previous complete sentence. Final narration 45.64 s."
+            },
+            {
+              "at": "2026-11-28T11:07:51Z",
+              "type": "CHECKPOINT",
+              "step": "ALIGNED",
+              "note": "Aligned final script to 81 vocalized words and checked the last completed sentence and the CTA handoff."
+            },
+            {
+              "at": "2026-11-28T11:07:52Z",
+              "type": "CHECKPOINT",
+              "step": "COMPOSED",
+              "note": "Tightened closing montage after voice QA. Inspected opening without subtitles, mobile crops, testament lettering and the CTA picture switch in draft. Final YPP audit PASS with no warnings."
             }
           ]
         }

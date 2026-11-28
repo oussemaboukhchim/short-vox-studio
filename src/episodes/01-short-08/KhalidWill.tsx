@@ -27,8 +27,8 @@ const cuts: CinemaShotCut[] = [
   {from: 27.92, to: revealName, src: shot(4), s0: 1.03, s1: 1.115, y1: -26},
   {from: revealName, to: 36.18, src: shot(4), s0: 1.32, s1: 1.18, x0: 72, y0: -52, y1: -25},
   {from: 36.18, to: 41.08, src: shot(1), s0: 1.16, s1: 1.02, x0: -32},
-  {from: 41.08, to: 45.64, src: shot(5), s0: 1.13, s1: 1.045, x0: -25, y0: 22},
-  {from: 45.64, to: (ctaStart + 15) / fps, src: shot(6), s0: 1.075, s1: 1.027, x0: 16},
+  {from: 41.08, to: 43.5, src: shot(5), s0: 1.13, s1: 1.045, x0: -25, y0: 22},
+  {from: 43.5, to: (ctaStart + 15) / fps, src: shot(6), s0: 1.075, s1: 1.027, x0: 16},
 ];
 
 const TestamentInk = ({time}: {time: number}) => {
