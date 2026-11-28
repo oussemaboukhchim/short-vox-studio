@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-28T11:09:21Z",
+  "updated_at": "2026-11-28T11:13:39Z",
   "stories": [
     {
       "id": "01",
@@ -344,9 +344,12 @@
             "TTS_DONE",
             "ALIGNED",
             "ASSETS_READY",
-            "COMPOSED"
+            "COMPOSED",
+            "RENDERED",
+            "MASTERED",
+            "VERIFIED"
           ],
-          "last_step": "COMPOSED",
+          "last_step": "VERIFIED",
           "log": [
             {
               "at": "2026-11-28T10:57:03Z",
@@ -407,8 +410,30 @@
               "type": "CHECKPOINT",
               "step": "COMPOSED",
               "note": "The opening title identifies Khalid as a Companion in the same beat as his narrated name and honorific. TypeScript and final YPP audit passed again."
+            },
+            {
+              "at": "2026-11-28T11:13:04Z",
+              "type": "CHECKPOINT",
+              "step": "RENDERED",
+              "note": "Final 1,643-frame Remotion render, 1080×1920 at 30 fps, plus the layered CTA."
+            },
+            {
+              "at": "2026-11-28T11:13:18Z",
+              "type": "CHECKPOINT",
+              "step": "MASTERED",
+              "note": "EBU R128 two-pass master targeting −14 LUFS and −2 dBTP. The final H.264/AAC MP4 is fast-start enabled."
+            },
+            {
+              "at": "2026-11-28T11:13:39Z",
+              "type": "CHECKPOINT",
+              "step": "VERIFIED",
+              "note": "Final MP4 passed visual contact sheet and mobile frame checks (hook, caption hierarchy, testament reveal, CTA audio/text preceding picture), YPP PASS, and the short technical profile."
             }
-          ]
+          ],
+          "verification": {
+            "sha256": "ad1153644886bc9c541b3f17a39f7239cf70bb58653594112dd84e5862075666",
+            "verified_at": "2026-11-28T11:13:39Z"
+          }
         }
       ]
     },

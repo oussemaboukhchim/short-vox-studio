@@ -8,7 +8,7 @@
 - **Entered (UTC)**: `2026-11-28T10:57:03Z`
 - **Exited (UTC)**: `-`
 - **Delivery / YouTube**: _pending_
-- **Verified (UTC)**: `-`
+- **Verified (UTC)**: `2026-11-28T11:13:39Z`
 - **YouTube scheduled (UTC)**: `-`
 
 ## Checkpoints (Resume from the first unchecked item)
@@ -18,9 +18,9 @@
 - [x] `ALIGNED`
 - [x] `ASSETS_READY`
 - [x] `COMPOSED`
-- [ ] `RENDERED`
-- [ ] `MASTERED`
-- [ ] `VERIFIED`
+- [x] `RENDERED`
+- [x] `MASTERED`
+- [x] `VERIFIED`
 - [ ] `DELIVERED`
 
 ## Activity Log
@@ -35,3 +35,6 @@
 - `2026-11-28T11:07:51Z` — **CHECKPOINT** (`ALIGNED`): Aligned final script to 81 vocalized words and checked the last completed sentence and the CTA handoff.
 - `2026-11-28T11:07:52Z` — **CHECKPOINT** (`COMPOSED`): Tightened closing montage after voice QA. Inspected opening without subtitles, mobile crops, testament lettering and the CTA picture switch in draft. Final YPP audit PASS with no warnings.
 - `2026-11-28T11:09:21Z` — **CHECKPOINT** (`COMPOSED`): The opening title identifies Khalid as a Companion in the same beat as his narrated name and honorific. TypeScript and final YPP audit passed again.
+- `2026-11-28T11:13:04Z` — **CHECKPOINT** (`RENDERED`): Final 1,643-frame Remotion render, 1080×1920 at 30 fps, plus the layered CTA.
+- `2026-11-28T11:13:18Z` — **CHECKPOINT** (`MASTERED`): EBU R128 two-pass master targeting −14 LUFS and −2 dBTP. The final H.264/AAC MP4 is fast-start enabled.
+- `2026-11-28T11:13:39Z` — **CHECKPOINT** (`VERIFIED`): Final MP4 passed visual contact sheet and mobile frame checks (hook, caption hierarchy, testament reveal, CTA audio/text preceding picture), YPP PASS, and the short technical profile.
