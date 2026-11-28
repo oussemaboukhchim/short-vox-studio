@@ -1,7 +1,7 @@
 # Visual References & Creative Showcase (`references/`)
 
 Lightweight JPEG contact sheets (never commit `.mp4` files here).
-Every agent SHOULD inspect relevant contact sheets via `read_file` before designing a new Short — and **MUST add a new capture here whenever it invents a new reusable creative effect or component**.
+**Story-First, Anti-Template**: Decide your artistic direction from the narration FIRST, then use `src/engine/docs/ENGINE_CAPABILITIES.md` to build bespoke scenes. Inspect captures below **only as a visual finish-quality & density benchmark — NEVER copy-paste an episode's layout or components** — and **MUST add a new capture here whenever you invent a new reusable creative effect or component**.
 
 | Capture | Style / Effect | Key Components | When to Use |
 | :--- | :--- | :--- | :--- |
@@ -16,6 +16,7 @@ Every agent SHOULD inspect relevant contact sheets via `read_file` before design
 | [09-vox-wax-seal-dossier.jpg](09-vox-wax-seal-dossier.jpg) | **Archival Case-File Dossier with Slamming Wax Seals** | `VoxWaxSealDossier`, `VoxWaxSealStamp`, `CinemaStage` | Investigative proofs, secret signs, conditions, or treaty clauses verified live with slamming crimson & gold scalloped wax seal stamps. |
 | [10-vox-pro-tactile.jpg](10-vox-pro-tactile.jpg) | **VOX PRO v2 Tactile Motion Standard (Default Quality Bar!)** | `VoxProStage`, `VoxProStrip`, `VoxStickerProp`, `VoxHandDrawnCircle`, `VoxHandDrawnArrow`, `InkBlackout`, `SlantedSheet`, `TileMosaic`, `WhipBoard`, `CutCamera`, `FilmLook` | **Mandatory baseline for ALL new Shorts & Long Videos**: live 6 fps `<CollageFilters />` boil (`#tornFibre`, `#stickerTorn`, `#markerEdge`, `#pencil`, `#duoRed`), physical paper/ink transitions (zero bland crossfades), 12 fps `POP`/`STAMP` cutouts, 2.5D parallax & 3D tilted desks. |
 | [11-vox-three-stage.jpg](11-vox-three-stage.jpg) | **Three.js spatial reveal** | `VoxThreeStage` | Reveal the order and depth of three layers as the stack opens in perspective. |
+| [12-vox-pro-benchmark-muta.jpg](12-vox-pro-benchmark-muta.jpg) | **Studio Gold-Standard Short Benchmark (`01-short-02` — 12-tile finish & visual density bar)** | `VoxProStage`, `CinemaStage`, `VoxThreeStage`, `ShortCta`, `VoxStickerProp`, `VoxHandDrawnCircle`, `VoxHandDrawnArrow`, `VoxProStrip`, `VoxCaptions tactile` | **Inspiration of quality & editorial richness ONLY (NEVER copy-paste its exact acts or components)**: shows the studio's target bar for an Arabic VOX PRO v2 Short — 35 mm opening hook + waxy pencil annotation, Polaroid archival reveal, transparent cutout props, dramatic dialogue staging, seamless layered `<ShortCta />`, bespoke 3D tactical explanation, pure architectural Medina sunlight Hadith plaque (zero depiction of Prophet ﷺ), and heroic climax. |
 
 ---
 
