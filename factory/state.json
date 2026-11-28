@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-27T04:15:20Z",
+  "updated_at": "2026-11-28T02:21:11Z",
   "stories": [
     {
       "id": "01",
@@ -101,16 +101,23 @@
           "title": "راية عرضها ثابت بن أقرم",
           "score": 8.9,
           "origin": "AI_GENERATED",
-          "status": "TODO",
-          "agent": null,
-          "started_at": null,
+          "status": "IN_PROGRESS",
+          "agent": "cloud",
+          "started_at": "2026-11-28T02:21:11Z",
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
             "SCRIPT_READY"
           ],
           "last_step": "SCRIPT_READY",
-          "log": []
+          "log": [
+            {
+              "at": "2026-11-28T02:21:11Z",
+              "type": "ENTRY",
+              "step": "TTS_DONE",
+              "note": "Direction: offer held against opposing ranks, then follow the banner from Thabit to the two men and open the frame when the group is asked. Use approved script and keep the question with the answer."
+            }
+          ]
         },
         {
           "id": "01-short-03",
