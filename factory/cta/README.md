@@ -1,0 +1,30 @@
+# CTA réutilisable pour les Shorts
+
+Le [ZIP compact](cta-sources.zip) contient le plan brut à 432 × 768 et 24 i/s, la voix en AAC mono et le SRT d'origine. Le montage utilise les [repères mot à mot](../../src/cta/captions.json) avec `VoxCaptions`. Le présentateur tient un livre dans un intérieur éclairé par une lumière chaude. Les sous-titres arabes sont en Amiri sur papier déchiré, avec le mot prononcé en jaune.
+
+| Variante | Ouverture | Durée à 30 i/s |
+| --- | --- | --- |
+| Pendant le récit | « قبل أن نكمل أصدقائي » | 10 s, 300 images |
+| Après la conclusion | « أصدقائي، نبذل جهداً كبيراً » | 9,1 s, 273 images |
+
+Le CTA est facultatif si le Short boucle. Utiliser la version complète à une pause naturelle, en gardant ensemble la question et la réponse. Si le Short ne boucle pas, placer la version de fin après la conclusion.
+
+## Montage dans Remotion
+
+```bash
+unzip -o factory/cta/cta-sources.zip -d public/generated/short-cta
+```
+
+Dans le `VoxProStage` de l'épisode, importer `ShortCta` et `shortCtaDurationInFrames` depuis `src/cta/ShortCta.tsx`. Placer la séquence au premier mot du CTA, après la dernière phrase du récit ou à la pause choisie. Par exemple, pour une conclusion à 30 i/s où la voix et les sous-titres précèdent l'image d'une demi-seconde :
+
+```tsx
+const ctaDuration = shortCtaDurationInFrames(true);
+
+<Sequence from={ctaStart} durationInFrames={ctaDuration}>
+  <ShortCta ending pictureDelayFrames={15} />
+</Sequence>
+```
+
+Prolonger le plan du récit jusqu'au changement d'image. La voix et les sous-titres du CTA démarrent ensemble. L'image du présentateur apparaît à `pictureDelayFrames` au point correspondant de la vidéo source, en gardant la synchro labiale. Régler ce délai selon la coupe. Par défaut, la version complète montre le présentateur après les 27 premières images de voix, et la version de fin le montre dès son premier mot. La valeur `0` affiche l'image dès le début du CTA.
+
+Réserver toute la fenêtre audio du CTA dans `VoxCaptions.hideRanges` pour masquer les sous-titres du récit. Mettre la narration en pause et baisser le fond sonore pendant cette fenêtre. Pour un nouveau style, adapter le cadrage et les sous-titres dans la composition, puis vérifier la jonction, la synchronisation et la lisibilité dans le rendu de l'épisode. Documenter le style réutilisable dans ce guide.

@@ -4,7 +4,7 @@ Use these patterns to match every narration beat with **meaningful, monetization
 
 ---
 
-## 1. Three Combinable Scene Modes
+## 1. Combinable Scene Modes
 
 ### Mode A — Unified VOX × Cinema (`<CinemaStage>` + `<VoxOverlays>`)
 Best for dramatic historical storytelling.
@@ -28,6 +28,13 @@ Best for explaining a process, journey, structure, or cause-and-effect using cut
   - **Rule**: ALWAYS pass the manuscript window into `<VoxCaptions hideRanges={[QUOTE_WINDOW]} />` so bottom captions do NOT duplicate the full-page quote.
 - **Data Comparison**: Use `<VoxBarChartOverlay>` (multiply bars + animated Arabic digits + `{event: 'pump'}`).
 - **Historical Map**: Use `public/geo/hijaz-map.json` (or `d3-geo` + `world-atlas` via `src/engine/collage/map.tsx`) with `<PathReveal>` + moving golden dot + `{event: 'mapFly'}`.
+
+### Mode D — Spatial VOX Graphics (`VoxThreeStage`)
+
+- Decide what depth should reveal in the storyboard. Use relative positions, occlusion, scale, or a change of viewpoint to make the intended relationship clear.
+- Mount `<VoxThreeStage>` in a `Sequence` inside the episode's `VoxProStage`. Its transparent canvas can sit above a live shot and below 2D labels or captions. Set the camera, lights, and geometry or models for the scene.
+- Drive animation with `useCurrentFrame()` and `useVideoConfig().fps`, so any frame can render on its own. Reserve enough time on the narration timeline for the viewer to read the reveal.
+- Preview `VoxThreeDemo` in Remotion Studio. To test headless WebGL with software rendering, run `npm run render -- VoxThreeDemo out/vox-three-demo.mp4 --gl=swangle --concurrency=1`.
 
 ---
 

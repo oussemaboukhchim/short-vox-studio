@@ -23,6 +23,12 @@
 - **Reference**: `references/04-vox-captions-style.jpg`
 - **Example**: `<VoxCaptions cues={capData.cues} hideRanges={[QUOTE_WINDOW]} />`
 
+### VoxThreeStage
+- **Path**: `src/engine/vox/VoxThreeStage.tsx`
+- **Use for**: Render Three.js geometry, lights, and a perspective camera on a transparent canvas in the Remotion timeline. Use depth to show a spatial relationship, a change in scale, or how an object is put together.
+- **Reference**: `references/11-vox-three-stage.jpg`
+- **Example**: `<Sequence from={revealFrame} durationInFrames={60}><VoxThreeStage><SpatialReveal /></VoxThreeStage></Sequence>`
+
 ### VoxManuscriptOverlay
 - **Path**: `src/engine/vox/VoxOverlays.tsx`
 - **Use for**: Full-page archival parchment quote floating over blurred golden cinema, with sequential yellow `multiply` highlighter wipes. Always hide `VoxCaptions` during its window.

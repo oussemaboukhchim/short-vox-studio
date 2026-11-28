@@ -30,7 +30,7 @@ If a scene deserves a new reusable effect or helper script:
    - The user pushed manual scripts into `factory/stories/NN/`. Preserve them untouched (`manual: true`), ensure valid `scripts.json`, run `factory_cli.py register-scripts --story NN --file factory/stories/NN/scripts.json`, push, and call `factory_cli.py next` again.
 3. **`GENERATE_SCRIPTS`**:
    - Read `factory/SCRIPT_EXTRACTION_METHOD.md` and the full biography `Rijel hawla al rassoul/NN - <Name>.txt`.
-   - Generate 10 distinct, source-faithful vocalized Arabic Shorts with `[...]` Gemini TTS cues and seamless loops.
+   - Generate 10 distinct, source-faithful vocalized Arabic Shorts with `[...]` Gemini TTS cues. Use a loop when it serves the story. For a Short without a loop, reserve the ending CTA at the editing stage.
    - Rate each `/10` honestly across the 5 rubric criteria.
    - Write `factory/stories/NN/scripts.json`, run `factory_cli.py register-scripts --story NN --file factory/stories/NN/scripts.json` (auto-keeps `>= 8/10`), and immediately push:
      ```bash
@@ -48,7 +48,7 @@ If a scene deserves a new reusable effect or helper script:
 Follow `.agents/skills/produce-vox-video/SKILL.md` and record + push checkpoints after each milestone so quota limits never lose progress:
 - After TTS WAV generated → `checkpoint <id> --step TTS_DONE`
 - After Whisper alignment + Arabic text check → `checkpoint <id> --step ALIGNED` + `push-checkpoint`
-- After cinema shots / transparent cutouts verified → `checkpoint <id> --step ASSETS_READY` + `push-checkpoint`
+- After cinema shots / transparent cutouts verified, record the opening image's intended effect and the result of the standalone phone-size check from [`factory/VISUAL_HOOK_METHOD.md`](../../../factory/VISUAL_HOOK_METHOD.md) → `checkpoint <id> --step ASSETS_READY` + `push-checkpoint`
 - After Remotion TSX created + `npm run typecheck` + `python scripts/ypp_audit.py ...` (`ypp_ok: true`) passes → `checkpoint <id> --step COMPOSED` + `push-checkpoint`
 - After Remotion render → `checkpoint <id> --step RENDERED`
 - After `master_audio.py` (`-14 LUFS`) → `checkpoint <id> --step MASTERED`

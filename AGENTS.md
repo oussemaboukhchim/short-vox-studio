@@ -20,7 +20,7 @@
    - **`REGISTER_MANUAL_SCRIPTS`** *(User manually pushed scripts for a story)*:
      - Respect the user's manual scripts (`manual: true`), never overwrite them, register via `factory_cli.py register-scripts`, and push.
    - **`GENERATE_SCRIPTS`** *(No scripts exist yet for the next story `01..60`)*:
-     - Read `factory/SCRIPT_EXTRACTION_METHOD.md` and the full source file `Rijel hawla al rassoul/NN - <Name>.txt`.
+     - Read `factory/SCRIPT_EXTRACTION_METHOD.md` and the full source file `Rijel hawla al rassoul/NN - <Name>.txt`. Write from the chapter and check each factual sentence against it before TTS, including for queued drafts. Record whether the same event is found in classical Sunni sources through Al-Maktaba al-Shamela in the verification note. Cite the verified passages in the YouTube description.
      - Generate **10 faithful vocalized Arabic Short scripts**, score each `/10`, save `factory/stories/NN/scripts.json`, register via `factory_cli.py register-scripts` (automatically keeps **`>= 8/10`** as `TODO` and skips `< 8/10`), and **push immediately**.
    - **`START_SHORT`** *(Next `TODO` Short is ready)*:
      - Log the mandatory **ENTRY trace** and push **before** doing heavy work:
@@ -67,23 +67,24 @@
    - **100 % Source Fidelity & Original Rewriting (YPP Copyright-Safe)**: Use `Rijel hawla al rassoul/NN - <Nom>.txt` strictly as a factual reference — every fact, chronological step, place name, and classical quote MUST match, **NEVER** invent modern figures or fabricate dialogue. **HOWEVER**, Khaled Mohammed Khaled's modern literary prose (died 1996) is **NOT public domain**: **NEVER** copy verbatim phrases (>= 8 words) from his modern prose (direct classical hadiths/verses/historical quotes are fine), and **NEVER** credit *"من كتاب رجال حول الرسول لخالد محمد خالد"* on-screen or in descriptions — cite only the classical public-domain primary sources (*سيرة ابن هشام، الطبقات الكبرى لابن سعد، مسند الإمام أحمد، سير أعلام النبلاء للذهبي*). Always pass `python scripts/ypp_audit.py` before TTS and before upload.
    - **Authentic Islamic Vision (*الرؤية الإسلامية*)**: Preserve the spiritual core (*التوحيد، الإيمان، اتّباع السنة، الزهد لله*) of each biography — never rewrite a Companion's sacrifice into generic secular self-help clichés.
 2. **Unified VOX Visual Identity**:
+   - **Opening image for Shorts**: Follow [`factory/VISUAL_HOOK_METHOD.md`](factory/VISUAL_HOOK_METHOD.md) before choosing shots or effects. Validate frame zero by itself, then check it with the first spoken line.
    - **Unified VOX PRO v2 Visual Identity (Mandatory Baseline — see `references/10-vox-pro-tactile.jpg`)**:
      - Wrap every composition in `<VoxProStage />` (which mounts live 6 fps `<CollageFilters />` + analog `<FilmLook />` grain/vignette).
      - Use **one consistent VOX torn-paper subtitle style** (`<VoxCaptions tactile />` — `Amiri` bold with real `#tornFibre` frayed paper edges, enlarged active spoken word in `#efd34b` yellow with 12 fps wobble, dramatic single-word climax in `#9e2f21` crimson).
      - **Real tactile motion over bland CSS**: give transparent cutout props hand-torn sticker borders (`<VoxStickerProp />` / `#stickerTorn`), draw live waxy pencil circles/arrows (`<VoxHandDrawnCircle />`, `<VoxHandDrawnArrow />`), use rough `#markerEdge` highlighters, animate paper/collage layers on a stepped **12 fps clock** (`POP`, `STAMP`), and cut between major acts with **physical VOX transitions** (`<SlantedSheet>`, `<InkBlackout>`, `<TileMosaic>`, `<WhipBoard>`, `<CutCamera>` pre-cut push) instead of generic soft fades.
    - **Never duplicate subtitles during full-page quotes or CTA cards**: whenever `<VoxManuscriptOverlay />` or `<VoxCtaCard />` is visible, pass its `{from, to}` window to `<VoxCaptions hideRanges={[...]} />`.
-   - **Mandatory Unique VOX CTA (YPP-Safe)**: every Short MUST include a short mid-roll spoken CTA (~4–6 s, placed at a cliffhanger pause right before the climax so the ending loop stays seamless) paired with `<VoxCtaCard />` customized with that story's headline and transparent prop (never recycle an identical pre-recorded video clip across Shorts).
+   - **Short ending and CTA** — A loop is optional. A looping Short may omit the CTA. Insert the full CTA only at a suitable pause and keep the question and answer of a dialogue together. For a Short without a loop, use the ending CTA after the conclusion. Follow [the CTA guide](factory/cta/README.md) to compose the source video, voice, and timed captions as separate layers in the episode.
    - **Blur + golden-darken live backgrounds behind large overlays**: pass `overlayStrength` to `<CinemaStage />` whenever a large VOX Map, Manuscript, Dossier, Balance Scale, or Bar Chart floats on screen.
    - **No static slideshows**: combine 35 mm photorealistic cinema cuts (never flat cartoon slides or dark SaaS dashboards), transparent-background cutout sprite animations (`cut_assets.py` + `<BezierTraveler>`, `<CauseRibbon>`, `<SplitMergeGroup>`), archival overlays, and frame-accurate `<SfxTrack />`.
    - **Anti-Repetition & Distinct Episode Structure (YPP-Critical)**: ALWAYS keep the channel's unified VOX × 35 mm visual DNA, **NEVER** copy the exact overlay sequence or staging formula of the previous episode. Before designing any Short or Long Video, inspect `references/*.jpg` and deliberately select a **fresh combination of VOX mechanics** tailored to that story (e.g. mix at least **2 distinct visual mechanics** from `TOOLS_CATALOG.md` such as `VoxTornSplitScreen`, `VoxAccordionTimeline`, `VoxWaxSealDossier`, `VoxBalanceScale`, `CauseRibbon`, `VoxManuscriptOverlay`, + **1 Mode-B full-paper collage beat** using `<VoxCamera>` or `<SplitMergeGroup>` + **1 story-specific visual invention**).
 3. **Security & Git Hygiene**:
-   - **NEVER** commit API keys, `.env`, YouTube OAuth files (`client_secret*.json`, `youtube_token.json`), `node_modules/`, `.venv/`, or rendered `.mp4` files.
+   - **NEVER** commit API keys, `.env`, YouTube OAuth files (`client_secret*.json`, `youtube_token.json`), `node_modules/`, `.venv/`, or episode renders. Track the compact CTA source archive at `factory/cta/cta-sources.zip`.
 
 ---
 
 ## 4. Repository Map
 - `Rijel hawla al rassoul/` — All 60 Arabic biography source files (`01` → `60`).
-- `factory/` — Autonomous state (`state.json`), ENTRY/EXIT ledger (`LEDGER.md`), per-Short reports (`reports/*.md`, only for resuming interrupted Shorts), story scripts (`stories/NN/scripts.json`), Shorts extraction & Hudhayfa viral DNA (`SCRIPT_EXTRACTION_METHOD.md`), and 16:9 Long-Form Documentary blueprint (`LONG_VIDEO_METHOD.md`).
+- `factory/` — Autonomous state (`state.json`), ENTRY/EXIT ledger (`LEDGER.md`), per-Short reports (`reports/*.md`, only for resuming interrupted Shorts), story scripts (`stories/NN/scripts.json`), Shorts script development and scoring (`SCRIPT_EXTRACTION_METHOD.md`), and 16:9 Long-Form Documentary blueprint (`LONG_VIDEO_METHOD.md`).
 - `references/` — Lightweight JPEG contact sheets (`01`..`04` + agent-created showcase captures) and living `INDEX.md`.
 - `src/engine/docs/TOOLS_CATALOG.md` — Central, self-updating catalog of ALL engine components & CLI tools.
 - `src/engine/docs/MOTION_RECIPES.md` — Concrete JSX patterns for every storytelling beat.
