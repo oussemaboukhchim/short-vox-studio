@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-28T02:25:49Z",
+  "updated_at": "2026-11-28T02:33:36Z",
   "stories": [
     {
       "id": "01",
@@ -101,19 +101,23 @@
           "title": "راية عرضها ثابت بن أقرم",
           "score": 8.9,
           "origin": "AI_GENERATED",
-          "status": "IN_PROGRESS",
+          "status": "DONE",
           "agent": "cloud",
           "started_at": "2026-11-28T02:21:11Z",
-          "finished_at": null,
-          "delivery": null,
+          "finished_at": "2026-11-28T02:33:36Z",
+          "delivery": "out/01-short-02-delivery.mp4",
           "completed_steps": [
             "SCRIPT_READY",
             "TTS_DONE",
             "ALIGNED",
             "ASSETS_READY",
-            "COMPOSED"
+            "COMPOSED",
+            "RENDERED",
+            "MASTERED",
+            "VERIFIED",
+            "DELIVERED"
           ],
-          "last_step": "COMPOSED",
+          "last_step": "DELIVERED",
           "log": [
             {
               "at": "2026-11-28T02:21:11Z",
@@ -144,8 +148,46 @@
               "type": "CHECKPOINT",
               "step": "COMPOSED",
               "note": "MutaBanner registered in Remotion, VOX tactile captions, paper notes for the two reasons, spatial group reveal at the consultation, no CTA in the question/answer. Typecheck and source/visual audit passed."
+            },
+            {
+              "at": "2026-11-28T02:33:36Z",
+              "type": "CHECKPOINT",
+              "step": "RENDERED",
+              "note": "Full Remotion composite including live Three.js on swangle. Rendered at 540x960 and upscaled to 1080x1920 for delivery in this Cloud."
+            },
+            {
+              "at": "2026-11-28T02:33:36Z",
+              "type": "CHECKPOINT",
+              "step": "MASTERED",
+              "note": "Removed a word appended by TTS outside the script and rendered the loop tail again. Final MP4 with faststart, H.264 and AAC. -14.0 LUFS, -2.0 dBTP."
+            },
+            {
+              "at": "2026-11-28T02:33:36Z",
+              "type": "CHECKPOINT",
+              "step": "VERIFIED",
+              "note": "43.867s, 1080x1920 at 30 fps, A/V boundary delta 0.033s. Reviewed contact sheet, opening, graphic insert and loop at phone size."
+            },
+            {
+              "at": "2026-11-28T02:33:36Z",
+              "type": "CHECKPOINT",
+              "step": "DELIVERED",
+              "note": "Local Cloud delivery: /workspace/shared/downloads/01-short-02-mouta.mp4. No YouTube upload requested."
+            },
+            {
+              "at": "2026-11-28T02:33:36Z",
+              "type": "EXIT",
+              "step": "DONE",
+              "note": "Completed and delivered locally"
             }
-          ]
+          ],
+          "verification": {
+            "sha256": "40868a225dc0dcd712a70d527c33ba034c0ee8bc7b25c8a6fe51541b94034198",
+            "verified_at": "2026-11-28T02:33:19Z"
+          },
+          "delivery_proof": {
+            "kind": "local",
+            "video_sha256": "40868a225dc0dcd712a70d527c33ba034c0ee8bc7b25c8a6fe51541b94034198"
+          }
         },
         {
           "id": "01-short-03",

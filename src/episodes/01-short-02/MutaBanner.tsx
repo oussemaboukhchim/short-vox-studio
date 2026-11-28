@@ -83,9 +83,9 @@ const MutaBanner = () => {
   const assemblyStart = Math.min(t.consult + 0.7, t.answer - 0.6);
   const assemblyFrames = frameAt(t.answer) - frameAt(assemblyStart);
   return (
-    <VoxProStage filmGrain={0.05} filmVignette={0.30}>
+    <VoxProStage showFilmLook={false}>
       <CinemaStage cuts={cuts} dust={false} />
-      <AbsoluteFill style={{background: 'linear-gradient(0deg, #16100b90, transparent 44%)', pointerEvents: 'none'}} />
+      <AbsoluteFill style={{background: 'linear-gradient(0deg, #16100b90, transparent 44%), radial-gradient(ellipse 82% 72% at 50% 47%, transparent 62%, #16100b44)', pointerEvents: 'none'}} />
       {labels.map(({from, to, text, bg}) => (
         <Sequence key={text} from={frameAt(from)} durationInFrames={frameAt(to) - frameAt(from)}>
           <VoxProStrip bg={bg} enterFrame={0} entrance="pop" fontSize={50} rotate={-3}
