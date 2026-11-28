@@ -21,3 +21,4 @@
 | 2026-11-28T02:33:36Z | **EXIT** | `01-short-02` | `cloud` | `DONE` | [01-short-02.md](reports/01-short-02.md) | Completed and delivered locally |
 | 2026-11-28T02:56:56Z | **ENTRY** | `01-short-03` | `cloud` | `IN_PROGRESS (TTS_DONE)` | [01-short-03.md](reports/01-short-03.md) | Direction from registered project script: the same city threshold seen during departure and return, with a distinct horizon and movement; rendered captions carry the narration. |
 | 2026-11-28T03:44:51Z | **EXIT** | `01-short-02` | `antigravity` | `DONE` | [01-short-02.md](reports/01-short-02.md) | Published publicly on YouTube (https://youtube.com/shorts/9__7cASeVAM): VOX PRO v2 + Three.js 3D breach + official ShortCta, -14.4 LUFS, 0.077s A/V delta. |
+| 2026-11-28T04:04:22Z | **EXIT** | `01-short-03` | `cloud` | `DONE` | [01-short-03.md](reports/01-short-03.md) | Scheduled on YouTube; status and time confirmed by API. |

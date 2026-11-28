@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-28T04:03:52Z",
+  "updated_at": "2026-11-28T04:04:22Z",
   "stories": [
     {
       "id": "01",
@@ -212,11 +212,11 @@
           "title": "خالد يدخل مكة من جديد",
           "score": 8.6,
           "origin": "AI_GENERATED",
-          "status": "IN_PROGRESS",
+          "status": "DONE",
           "agent": "cloud",
           "started_at": "2026-11-28T02:56:56Z",
-          "finished_at": null,
-          "delivery": null,
+          "finished_at": "2026-11-28T04:04:22Z",
+          "delivery": "https://youtube.com/shorts/7LqXhASoBhk",
           "completed_steps": [
             "SCRIPT_READY",
             "TTS_DONE",
@@ -225,9 +225,10 @@
             "COMPOSED",
             "RENDERED",
             "MASTERED",
-            "VERIFIED"
+            "VERIFIED",
+            "DELIVERED"
           ],
-          "last_step": "VERIFIED",
+          "last_step": "DELIVERED",
           "log": [
             {
               "at": "2026-11-28T02:56:56Z",
@@ -276,11 +277,32 @@
               "type": "CHECKPOINT",
               "step": "VERIFIED",
               "note": "Reviewed the final export and visual sheet. Scripted ending يوم joins the opening عاد إلى مكة. Final SHA-256 and UTC verification time persisted."
+            },
+            {
+              "at": "2026-11-28T04:04:22Z",
+              "type": "CHECKPOINT",
+              "step": "DELIVERED",
+              "note": "YouTube confirmed private visibility, synthetic disclosure and publishAt 2026-11-28T17:18:52Z, exactly 13h15 after VERIFIED."
+            },
+            {
+              "at": "2026-11-28T04:04:22Z",
+              "type": "EXIT",
+              "step": "DONE",
+              "note": "Scheduled on YouTube; status and time confirmed by API."
             }
           ],
           "verification": {
             "sha256": "a1e32296368852266bc71a40305d447ee6edac845149b0c0e753a3deb16a537e",
             "verified_at": "2026-11-28T04:03:52Z"
+          },
+          "delivery_proof": {
+            "video_id": "7LqXhASoBhk",
+            "url": "https://youtube.com/shorts/7LqXhASoBhk",
+            "privacy": "private",
+            "publish_at": "2026-11-28T17:18:52Z",
+            "confirmed_at": "2026-11-28T04:04:09Z",
+            "video_sha256": "a1e32296368852266bc71a40305d447ee6edac845149b0c0e753a3deb16a537e",
+            "kind": "youtube"
           }
         },
         {

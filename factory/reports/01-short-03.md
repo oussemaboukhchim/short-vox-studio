@@ -3,13 +3,13 @@
 - **Story**: `01` — خالد بن الوليد (`Rijel hawla al rassoul/01 - خالد بن الوليد.txt`)
 - **Short Title**: خالد يدخل مكة من جديد
 - **Score**: `8.6/10` (Origin: `AI_GENERATED`)
-- **Status**: `IN_PROGRESS`
+- **Status**: `DONE`
 - **Current / Last Agent**: `cloud`
 - **Entered (UTC)**: `2026-11-28T02:56:56Z`
-- **Exited (UTC)**: `-`
-- **Delivery / YouTube**: _pending_
+- **Exited (UTC)**: `2026-11-28T04:04:22Z`
+- **Delivery / YouTube**: https://youtube.com/shorts/7LqXhASoBhk
 - **Verified (UTC)**: `2026-11-28T04:03:52Z`
-- **YouTube scheduled (UTC)**: `-`
+- **YouTube scheduled (UTC)**: `2026-11-28T17:18:52Z`
 
 ## Checkpoints (Resume from the first unchecked item)
 
@@ -21,7 +21,7 @@
 - [x] `RENDERED`
 - [x] `MASTERED`
 - [x] `VERIFIED`
-- [ ] `DELIVERED`
+- [x] `DELIVERED`
 
 ## Activity Log
 
@@ -33,3 +33,5 @@
 - `2026-11-28T04:03:52Z` — **CHECKPOINT** (`RENDERED`): Native 1080x1920 Remotion H.264. Visual review on phone-scale sheet confirms the opening, the departure and return, the Medina locator and legible Arabic captions.
 - `2026-11-28T04:03:52Z` — **CHECKPOINT** (`MASTERED`): EBU R128 mastering, AAC 48 kHz, final faststart MP4.
 - `2026-11-28T04:03:52Z` — **CHECKPOINT** (`VERIFIED`): Reviewed the final export and visual sheet. Scripted ending يوم joins the opening عاد إلى مكة. Final SHA-256 and UTC verification time persisted.
+- `2026-11-28T04:04:22Z` — **CHECKPOINT** (`DELIVERED`): YouTube confirmed private visibility, synthetic disclosure and publishAt 2026-11-28T17:18:52Z, exactly 13h15 after VERIFIED.
+- `2026-11-28T04:04:22Z` — **EXIT** (`DONE`): Scheduled on YouTube; status and time confirmed by API.
