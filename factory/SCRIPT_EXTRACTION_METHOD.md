@@ -16,7 +16,7 @@ Avant de générer quoi que ce soit pour une histoire `NN` :
 ## 2. Génération de 10 Shorts à partir du texte source
 Si aucun script n'existe encore pour l'histoire `NN` :
 1. Lire **l'intégralité** du fichier `Rijel hawla al rassoul/NN - <Nom>.txt`.
-2. Identifier les **10 moments les plus puissants, distincts et complets** de la biographie (chaque Short raconte un seul micro-drame autonome, sans redondance entre les 10).
+2. Sélectionner **jusqu'à 10 récits autonomes** et distincts dans la biographie. Pour chaque sujet, remonter de l'événement marquant jusqu'au contexte qui lui donne son poids, puis suivre les faits jusqu'à leur conséquence. Si les sources ne permettent pas de raconter cet arc, chercher un autre sujet dans le chapitre.
 3. Rédiger chaque Short en **arabe classique fluide, vocalisé (tashkil complet)** :
    - **Durée cible** : **50 à 90 secondes** à titre indicatif (~110 à 190 mots vocalisés). Accepter un récit complet plus court.
    - **Fidélité factuelle + Réécriture 100 % originale (YPP / Droit d'auteur)** : utiliser `Rijel hawla al rassoul/NN - <Nom>.txt` uniquement comme **fiche factuelle** (zéro fait, chiffre ou dialogue inventé). Le texte moderne de Khaled Mohammed Khaled (décédé en 1996) n'est **pas dans le domaine public** : ne copier **aucune tournure littéraire >= 8 mots** de sa prose moderne (seules les citations/hadiths classiques sont conservés fidèlement), et **ne jamais créditer** *« من كتاب رجال حول الرسول لخالد محمد خالد »* à l'écran ou en description (citer les sources historiques classiques : *ابن سعد، ابن هشام، أحمد، الذهبي*). Valider via `python scripts/ypp_audit.py --script ... --source ...` avant TTS.
@@ -35,9 +35,13 @@ Si aucun script n'existe encore pour l'histoire `NN` :
 ### 2B. Consigne du scripteur YouTube Shorts
 Confier la rédaction à un **scripteur YouTube Shorts spécialisé dans le récit historique en arabe**. Si un agent dédié est disponible, lui transmettre le brief, le passage du chapitre et les références de style ci-dessous. Sinon, appliquer ce rôle dans le cycle de production. Le coordinateur contrôle le résultat phrase par phrase avant la synthèse.
 
-> Choisis un seul événement du chapitre fourni de `Rijel hawla al rassoul/`. Repère le geste, la parole ou le détail qui en porte le sens et décide où placer l'auditeur dans le récit. Écris une ouverture qui donne envie d'écouter la suite. Un détail, un contraste ou une action en cours peut suffire. Pose une question à voix haute si elle vient naturellement. Nomme tôt le personnage. Varie la longueur des phrases et laisse respirer les moments qui le méritent. Termine sur un geste, une conséquence ou une parole qui donne à l'épisode sa portée. La boucle reste possible si elle vient naturellement à l'oreille.
+> Raconte une histoire entière à quelqu'un qui la découvre dans le fil des Shorts. Donne-lui dès l'ouverture une raison concrète de rester. Situe rapidement le personnage, le lieu et ce qu'il cherche ou risque. Choisis les détails qui changent la compréhension de ses actes et répartis-les là où ils deviennent nécessaires. Fais avancer le récit par des gestes, des paroles et des conséquences. Donne sa place à la décision ou à la bascule, puis montre ce qui a changé. Fais sentir ce que l'auditeur peut retenir de l'histoire dans le dénouement, par un fait, un geste ou une parole.
 >
 > Reformule les faits du chapitre en préservant leur sens et leur chronologie. Si l'ouverture montre un moment ultérieur, rends le retour au début clair. Appuie l'émotion sur les détails que donne le texte. N'invente ni dialogue, ni motif, ni sentiment, ni lien de cause à effet. Réserve les guillemets aux citations dont le libellé a été vérifié. Lis le texte à voix haute et reprends les passages qui sonnent comme une fiche, une série de questions ou une morale plaquée.
+
+**Contexte qui sert l'action.** Chez Rostam, l'apparat de la cour et le protocole qu'elle impose donnent son poids au refus du cavalier de descendre. Pour le premier récit d'Abu Dharr, sa situation d'étranger à La Mecque et le signal convenu avec Ali expliquent la prudence du trajet vers la rencontre. Le public comprend alors la portée du choix de proclamer sa foi dans le sanctuaire. Le retour à Ghifar referme le récit d'un homme venu chercher une réponse et repartant porter ce qu'il a entendu.
+
+**Objectif de diffusion sur YouTube.** Choisir le sujet et écrire le titre, le premier plan et la première phrase autour de la même promesse, fidèle aux faits. Viser l'arrêt du défilement avec une situation immédiatement lisible, puis le maintien de l'attention par des avancées concrètes, une réponse au moment attendu et une fin qui donne envie de raconter ou de partager l'histoire. Vérifier que chaque détail de contexte éclaire un enjeu, une décision ou une conséquence. Proscrire les titres trompeurs, les enjeux grossis, le choc gratuit et les ajouts invérifiables. Les principes d'adab, de fidélité et de représentation s'appliquent aussi au titre et aux images.
 
 **Références de style officielles (à lire obligatoirement avant d'écrire ou de valider un script)** pour l'accroche, la tension dramatique, le dialogue authentique et l'oralité :
 
@@ -50,7 +54,7 @@ Lis ces exemples pour calibrer le niveau d'exigence du studio — ils doivent in
 - [Al-Qaʿqāʿ ibn ʿAmr à al-Qādisiyya](references/al-qaqaa.txt).
 - [Ribʿī ibn ʿĀmir devant Rostam](references/ribi-ibn-amir.txt).
 
-**Avant Gemini** : rattacher chaque phrase factuelle au passage précis du chapitre et identifier les transitions écrites pour le récit. Appliquer ce contrôle aux brouillons automatiques déjà en file avant leur première synthèse. Consigner les choix dans le rapport, puis vérifier l'oralité et l'audit YPP.
+**Avant Gemini et à la reprise d'un Short non livré** : rattacher chaque phrase factuelle au passage précis du chapitre et identifier les transitions écrites pour le récit. Appliquer la grille ci-dessous aux brouillons automatiques déjà en file et consigner dans le rapport la promesse du titre, le contexte utile, la bascule, le dénouement et la note. Relire à voix haute et vérifier l'audit YPP. Si la relecture d'une production en cours exige une modification de la narration, refaire la synthèse et les étapes qui dépendent de l'ancien texte. Préserver le texte des scripts manuels et consigner les points à signaler à l'auteur.
 
 **Note de vérification des sources** : après rédaction, rechercher la même scène dans les ouvrages sunnites classiques sur [Al-Maktaba al-Shamela](https://shamela.ws/), à partir des noms, du lieu et d'expressions distinctives. Lire le passage et sa suite si nécessaire. Noter dans le rapport si l'événement a été retrouvé, avec le titre du livre, le numéro du hadith ou le tome et la page, et le lien exact. Indiquer quels détails sont corroborés et quels éléments n'ont pas été retrouvés ou divergent. Préciser le degré de fiabilité lorsqu'il est connu. Les résultats alimentent la note et la description. Le chapitre du projet reste la source des faits racontés dans le script.
 
@@ -58,20 +62,26 @@ Lis ces exemples pour calibrer le niveau d'exigence du studio — ils doivent in
 
 ---
 
-## 3. Grille de Notation Stricte (`/10`) & Filtre `>= 8/10`
-Noter honnêtement chacun des 10 Shorts selon ces **5 critères (2 points chacun = 10 points)** :
+## 3. Grille de notation sur 10 et seuil de production
 
-| Critère | Points | Ce qui est évalué |
+Évaluer le potentiel de diffusion avant production. Pour chaque critère, **0** signifie absent ou défaillant, **1** présent mais partiel, et **2** convaincant. Justifier la note à partir de passages précis du script.
+
+| Clé JSON | Points | Ce qui est évalué |
 | :--- | :---: | :--- |
-| **1. Accroche** | `/2` | Dès les premières secondes, un détail, une tension ou une émotion ancrée dans le récit donne envie d'écouter la suite |
-| **2. Arc dramatique & émotion** | `/2` | Montée en tension claire + retournement / chute mémorable |
-| **3. Potentiel visuel VOX & Collage** | `/2` | Moments qui restent clairs à l’oral et offrent des images utiles au récit |
-| **4. Conclusion et enchaînement** | `/2` | Réponse nette à la question initiale et enchaînement naturel si une boucle est prévue |
-| **5. Fidélité source & clarté** | `/2` | 100 % fidèle au texte source, rythme parfait pour un Short |
+| `hook` | /2 | Le titre, le premier plan envisagé et les premiers mots font la même promesse. En quelques secondes, quelqu'un qui découvre l'histoire comprend ce qui mérite son attention. |
+| `drama` | /2 | Le cadre situe le personnage et son enjeu. Chaque étape prépare la suivante, jusqu'à une décision ou une bascule dont l'auditeur comprend le poids. |
+| `visual` | /2 | Les gestes et les lieux facilitent la compréhension sur mobile. Le rythme de la narration et la succession d'images entretiennent l'attention. |
+| `loop` | /2 | Le dénouement répond à la promesse d'ouverture et montre une conséquence. L'auditeur retient quelque chose qui mérite d'être transmis. La clé historique `loop` mesure la qualité de la fin, avec ou sans boucle. |
+| `fidelity` | /2 | Les faits, les citations et les enchaînements sont vérifiés. La portée islamique de l'histoire ressort des actes racontés. La narration, le titre et la mise en scène prévue respectent la charte du projet. |
 
-**Règle de sélection automatique :**
-- **`score >= 8.0`** → retenu en production (`status: TODO`).
-- **`score < 8.0`** → archivé non produit (`status: SKIPPED`).
+**Conditions de production.** Pour un script généré, renseigner `editorial_pass` après avoir vérifié trois conditions. Le récit se comprend seul et va du contexte au dénouement. Le titre et l'ouverture promettent ce que le récit tient. Les faits essentiels sont vérifiés et la charte du projet est respectée. Un seul échec donne `editorial_pass: false`, quel que soit le total. Corriger le brouillon avant de le retenir ou justifier son classement dans `reason`.
+
+- **`score >= 8.0` et `editorial_pass: true`** → retenu en production (`TODO`).
+- **`score < 8.0` ou `editorial_pass: false`** → archivé (`SKIPPED`).
+
+Les anciens manifestes restent lisibles sans `editorial_pass`. Pour leurs brouillons automatiques déjà en file, la relecture avant production ou reprise fournit la validation éditoriale. Les scripts manuels gardent leur procédure d'enregistrement.
+
+Le score est une estimation éditoriale. Si les données YouTube sont disponibles après publication publique, comparer les hypothèses au taux de spectateurs qui ont choisi de regarder plutôt que de passer, à la rétention aux étapes du récit et aux partages. Utiliser les résultats pour calibrer les scripts suivants.
 
 ---
 
@@ -87,6 +97,7 @@ Noter honnêtement chacun des 10 Shorts selon ces **5 critères (2 points chacun
       "id": "01-short-01",
       "title": "Titre court arabe du Short",
       "score": 9.5,
+      "editorial_pass": true,
       "score_breakdown": {
         "hook": 2.0,
         "drama": 2.0,
@@ -94,7 +105,7 @@ Noter honnêtement chacun des 10 Shorts selon ces **5 critères (2 points chacun
         "loop": 1.5,
         "fidelity": 2.0
       },
-      "reason": "Courte justification de la note",
+      "reason": "Promesse tenue, contexte utile, décision, conséquence et portée vérifiées",
       "dramatic_words": ["كلمة_الذروة!"],
       "script_file": "factory/stories/01/01-short-01.txt",
       "youtube_meta": {

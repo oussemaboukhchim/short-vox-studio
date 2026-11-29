@@ -32,7 +32,7 @@ GEMINI_API_KEY=your_key_here
 1. **60 source biographies**: `Rijel hawla al rassoul/01 - ...` → `60 - ...`.
 2. **Human + AI hybrid scripts**:
    - You can manually push scripts for any story `NN` into `factory/stories/NN/scripts.json` (with `"manual": true`).
-   - Otherwise, an agent reads the biography, extracts **10 Shorts** following [`factory/SCRIPT_EXTRACTION_METHOD.md`](./factory/SCRIPT_EXTRACTION_METHOD.md), rates each `/10`, and automatically keeps only **`>= 8/10`**.
+   - Otherwise, an agent reads the biography and writes up to **10 complete stories** for YouTube Shorts. The [writing and evaluation guide](./factory/SCRIPT_EXTRACTION_METHOD.md) sets the criteria for narrative completeness, reach, source fidelity and adab. Generated scripts with an editorial review enter production when they pass the review and score **at least 8/10**.
 3. **Quota-resilient handoff (ENTRY / Checkpoints / EXIT)**:
    - Every agent starts with `git pull && python scripts/factory_cli.py next`.
    - If a previous agent stopped mid-Short (has an **ENTRY** trace in [`factory/LEDGER.md`](./factory/LEDGER.md) without an **EXIT** trace), the next agent resumes directly from the last completed checkpoint in `factory/reports/<short-id>.md`.

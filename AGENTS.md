@@ -17,11 +17,12 @@
    - **`RESUME_SHORT`** *(Priority 1 — previous agent hit quota/limit before EXIT trace!)*:
      - Open the linked report `factory/reports/<short-id>.md`.
      - **DO NOT start a new Short from scratch.** Resume strictly from `next_step` (first unchecked box).
+     - Review the undelivered script against the current story and YouTube criteria in `factory/SCRIPT_EXTRACTION_METHOD.md`. Record the review in the report. If an AI-generated narration needs revision, redo the narration and the checkpoints that depend on it.
    - **`REGISTER_MANUAL_SCRIPTS`** *(User manually pushed scripts for a story)*:
      - Respect the user's manual scripts (`manual: true`), never overwrite them, register via `factory_cli.py register-scripts`, and push.
    - **`GENERATE_SCRIPTS`** *(No scripts exist yet for the next story `01..60`)*:
      - Read `factory/SCRIPT_EXTRACTION_METHOD.md`, the narrative gold-standard references in `factory/references/` (especially **`khalid-muta-banner.txt`** and **`hudhayfa-ibn-mihsan-v2.txt`**), and the full source file `Rijel hawla al rassoul/NN - <Name>.txt`. Write vivid, cinematic Arabic storytelling (NEVER flat encyclopedia prose like *«تروي السيرة / تنقل الكتب / تختلف الأخبار»*), never embed spoken subscription CTAs inline (reserve pauses for `<ShortCta />`), and check each factual sentence against the source before TTS. Record classical Sunni corroboration via Al-Maktaba al-Shamela in the verification note and cite verified passages in the YouTube description.
-     - Generate **up to 10 faithful vocalized Arabic Short scripts**, score each `/10`, save `factory/stories/NN/scripts.json` (using `script_file`, without forcing `visual_modes`), register via `factory_cli.py register-scripts` (automatically keeps **`>= 8/10`** as `TODO` and skips `< 8/10`), and **push immediately**.
+     - Generate **up to 10 complete, faithful stories in vocalized Arabic**. Score each for YouTube reach using the method's `/10` rubric and record `editorial_pass`. Save `factory/stories/NN/scripts.json` using `script_file` without forcing `visual_modes`. Register via `factory_cli.py register-scripts`, which requires both **`>= 8/10`** and a passed editorial review for new evaluated drafts, and **push immediately**.
    - **`START_SHORT`** *(Next `TODO` Short is ready)*:
      - Check `script_file` and `script_origin` returned by `factory_cli.py next`. If `script_origin == "MANUAL"`, keep the script untouched. If `script_origin == "AI_GENERATED"` and the queued `.txt` reads flat/academic or contains an old spoken CTA inline, elevate it to the **`factory/references/khalid-muta-banner.txt`** & **`hudhayfa-ibn-mihsan-v2.txt`** narrative standard before TTS.
      - Log the mandatory **ENTRY trace** and push **before** doing heavy work:
@@ -29,6 +30,7 @@
        python scripts/factory_cli.py enter <short-id> --agent <your-agent-name>
        python scripts/factory_cli.py push-checkpoint -m "enter(<short-id>): claim Short"
        ```
+     - Before TTS, review the queued draft for a complete story, a title and opening that make a promise the ending fulfils, and fidelity to the studio charter. Record the review in the report. Revise and rescore AI-generated drafts that fail. If the draft still fails the review or falls below 8/10, record a `BLOCKED` exit with the reason.
 3. **Checkpoint + Git Push After EVERY Major Stage** *(so quota exhaustion NEVER loses work)*:
    After each stage (`TTS_DONE`, `ALIGNED`, `ASSETS_READY`, `COMPOSED`, `RENDERED`, `MASTERED`, `VERIFIED`, `DELIVERED`):
    ```bash

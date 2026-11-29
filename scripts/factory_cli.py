@@ -341,7 +341,8 @@ def cmd_next(_args: argparse.Namespace) -> None:
                     "next_step": next_step_for(sh),
                     "instruction": (
                         f"Previous agent did NOT finish '{sh['id']}'. Read factory/reports/{sh['id']}.md "
-                        f"and resume from '{next_step_for(sh)}'. Do NOT start a new Short from scratch."
+                        f"and resume from '{next_step_for(sh)}'. Review the undelivered script against "
+                        "factory/SCRIPT_EXTRACTION_METHOD.md before continuing. Keep manual scripts untouched."
                     ),
                     "studio_inventory": inv,
                 }, ensure_ascii=False, indent=2))
@@ -387,7 +388,8 @@ def cmd_next(_args: argparse.Namespace) -> None:
                     "score": sh.get("score"),
                     "instruction": (
                         f"Read script '{script_file_rel or scripts_file_rel}' (origin={origin}; keep untouched if MANUAL, "
-                        f"or verify/elevate against factory/SCRIPT_EXTRACTION_METHOD.md and factory/references/khalid-muta-banner.txt + hudhayfa-ibn-mihsan-v2.txt if AI_GENERATED). "
+                        "or review it for story completeness, YouTube reach and fidelity under "
+                        "factory/SCRIPT_EXTRACTION_METHOD.md before TTS if AI_GENERATED). "
                         f"Run: python scripts/factory_cli.py enter {sh['id']} --agent <your-agent-id> and push immediately before producing the Short."
                     ),
                     "studio_inventory": inv,
@@ -421,7 +423,8 @@ def cmd_next(_args: argparse.Namespace) -> None:
                 "min_score": state.get("min_score", MIN_SCORE),
                 "instruction": (
                     f"Read '{st['source_file']}' and 'factory/SCRIPT_EXTRACTION_METHOD.md'. "
-                    f"Generate 10 faithful Arabic Short scripts, rate each /10, save to factory/stories/{st['id']}/scripts.json, "
+                    f"Generate up to 10 complete Arabic stories, rate each /10 for YouTube reach and record editorial_pass, "
+                    f"then save to factory/stories/{st['id']}/scripts.json "
                     f"then run: python scripts/factory_cli.py register-scripts --story {st['id']} --file factory/stories/{st['id']}/scripts.json "
                     f"and git push."
                 ),
@@ -455,7 +458,11 @@ def cmd_register_scripts(args: argparse.Namespace) -> None:
             continue
         manual_item = is_manual or bool(raw.get("manual", False))
         score = float(raw.get("score", 10.0 if manual_item else 0.0))
-        keep = manual_item or score >= min_score
+        # Older script files predate the editorial review field.
+        editorial_pass = raw.get("editorial_pass", True)
+        if not isinstance(editorial_pass, bool):
+            raise SystemExit(f"ERROR: {short_id} editorial_pass must be a JSON boolean")
+        keep = manual_item or (editorial_pass and score >= min_score)
         status = "TODO" if keep else "SKIPPED"
         if keep:
             selected += 1
@@ -634,7 +641,7 @@ def main() -> None:
     sub.add_parser("inventory", help="Print live inventory of all CLI tools, engine components, SFX/BGM, and references")
     sub.add_parser("next", help="Determine the exact next action AND print the live studio inventory")
 
-    p_reg = sub.add_parser("register-scripts", help="Register 10 AI-rated or manual scripts for a story (keeps >= 8/10)")
+    p_reg = sub.add_parser("register-scripts", help="Register manual or rated scripts (score and editorial review determine selection)")
     p_reg.add_argument("--story", required=True, help="Story number, e.g. 01")
     p_reg.add_argument("--file", required=True, help="Path to scripts.json")
 
