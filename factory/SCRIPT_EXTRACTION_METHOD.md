@@ -15,7 +15,7 @@ Avant de générer quoi que ce soit pour une histoire `NN` :
 
 ## 2. Génération de 10 Shorts à partir du texte source
 Si aucun script n'existe encore pour l'histoire `NN` :
-1. Lire **l'intégralité** du fichier `Rijel hawla al rassoul/NN - <Nom>.txt`.
+1. Lire **l'intégralité** du fichier `Rijel hawla al rassoul/NN - <Nom>.txt`. Ce chapitre détermine le choix de l'épisode, son contexte et la matière du récit. Réécrire cette matière dans une prose originale.
 2. Sélectionner **jusqu'à 10 récits autonomes** et distincts dans la biographie. Pour chaque sujet, remonter de l'événement marquant jusqu'au contexte qui lui donne son poids, puis suivre les faits jusqu'à leur conséquence. Si les sources ne permettent pas de raconter cet arc, chercher un autre sujet dans le chapitre.
 3. Rédiger chaque Short en **arabe classique fluide, vocalisé (tashkil complet)** :
    - **Durée cible** : **50 à 90 secondes** à titre indicatif (~110 à 190 mots vocalisés). Accepter un récit complet plus court.
@@ -60,9 +60,9 @@ Lis ces exemples pour calibrer le niveau d'exigence du studio — ils doivent in
 
 **Avant Gemini et à la reprise d'un Short non livré** : rattacher chaque phrase factuelle au passage précis du chapitre et identifier les transitions écrites pour le récit. Appliquer la grille ci-dessous aux brouillons automatiques déjà en file et consigner dans le rapport la promesse du titre, le contexte utile, la bascule, le dénouement et la note. Relire à voix haute et vérifier l'audit YPP. Si la relecture d'une production en cours exige une modification de la narration, refaire la synthèse et les étapes qui dépendent de l'ancien texte. Préserver le texte des scripts manuels et consigner les points à signaler à l'auteur.
 
-**Note de vérification des sources** : après rédaction, rechercher la même scène dans les ouvrages sunnites classiques sur [Al-Maktaba al-Shamela](https://shamela.ws/), à partir des noms, du lieu et d'expressions distinctives. Lire le passage et sa suite si nécessaire. Noter dans le rapport si l'événement a été retrouvé, avec le titre du livre, le numéro du hadith ou le tome et la page, et le lien exact. Indiquer quels détails sont corroborés et quels éléments n'ont pas été retrouvés ou divergent. Préciser le degré de fiabilité lorsqu'il est connu. Les résultats alimentent la note et la description. Le chapitre du projet reste la source des faits racontés dans le script.
+**Vérification des sources classiques.** Rechercher les scènes et les paroles retenues dans le chapitre sur Al-Maktaba al-Shamela. Utiliser les passages retrouvés pour corroborer le récit et fournir les références de la description. En cas de divergence, garder les éléments du chapitre que la vérification permet de soutenir. Écarter du script les faits contredits ou restés sans appui, ainsi que les paroles attribuées au Prophète ou aux Compagnons dont l'attribution ou le libellé ne sont pas établis. Si le sens d'une parole est attesté, on peut le rapporter au discours indirect. Si l'élément écarté portait l'histoire, reprendre le choix d'un épisode dans le chapitre.
 
-**Sources de la description YouTube** : citer dans `youtube_meta.description` les passages de Shamela effectivement vérifiés et préciser ce que chacun rapporte. Privilégier les hadiths authentifiés lorsqu'ils portent sur l'événement.
+**Rapport et description YouTube.** Consigner les éléments corroborés, ceux qui ont été écartés et le degré de fiabilité lorsqu'il est connu. Dans `youtube_meta.description`, citer les passages classiques effectivement vérifiés, avec le titre de l'ouvrage, le numéro du hadith ou le tome et la page, et le lien Shamela exact. Préciser ce que chaque passage corrobore. Privilégier les hadiths authentifiés lorsqu'ils portent sur l'événement. [Al-Maktaba al-Shamela](https://shamela.ws/)
 
 ---
 
