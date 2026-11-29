@@ -2,6 +2,8 @@
 
 Chaque histoire dans `Rijel hawla al rassoul/NN - <Nom>.txt` suit exactement ce protocole avant toute production vidéo.
 
+**Les Compagnons comme exemples pour le public musulman.** Choisis dans le chapitre une situation où l'auditeur peut reconnaître une qualité du Compagnon dans ce qu'il dit, dans le choix qu'il fait et dans la suite des événements. Laisse les paroles attestées et les actes porter ce sens. Dans le récit approuvé d'Abu Dharr, son retour à Ghifar et la transmission de ce qu'il a entendu rendent visible sa fidélité à la mission confiée. Le récit s'achève sur cette conséquence. La qualité guide le choix et la révision du récit et reste implicite dans la narration.
+
 **L'écriture du récit est un travail littéraire.** Lis le passage comme un auteur, choisis ce qui mérite d'être raconté et écris un premier jet en arabe pour la voix humaine. Relis-le à voix haute et retravaille ses images, son rythme et ses silences. La notation, les balises de synthèse et la mise en scène interviennent après cette révision.
 
 ---
@@ -64,7 +66,7 @@ Lis ces exemples pour calibrer le niveau d'exigence du studio — ils doivent in
 1. La première image et les premiers mots donnent une raison de rester. Le premier mouvement situe le personnage, le lieu et l'enjeu à l'oreille.
 2. Les repères arrivent quand ils éclairent l'action. Chaque passage fait avancer la situation ou modifie ce que l'auditeur comprend.
 3. La parole ou la décision qui fait basculer le récit se repère à l'écoute. Les silences et la longueur des phrases lui donnent le temps de porter.
-4. Le dernier geste ou la dernière conséquence tient la promesse du titre et fait sentir la portée du récit. Si l'arc dépend d'un fait écarté à la vérification, retourner au chapitre pour choisir un épisode qui se tient.
+4. Le dernier geste ou la dernière conséquence tient la promesse du titre. Après l'écoute, on peut nommer la qualité du Compagnon qui ressort du récit et citer l'acte qui la montre. Si seule une morale ajoutée la rend perceptible, revoir les scènes. Si l'arc dépend d'un fait écarté à la vérification, retourner au chapitre pour choisir un épisode qui se tient.
 
 Comparer le résultat aux références et reprendre les passages qui échouent à cette écoute avant d'appliquer la grille de notation.
 
