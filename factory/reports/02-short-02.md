@@ -14,7 +14,7 @@
 ## Checkpoints (Resume from the first unchecked item)
 
 - [x] `SCRIPT_READY`
-- [ ] `TTS_DONE`
+- [x] `TTS_DONE`
 - [ ] `ALIGNED`
 - [ ] `ASSETS_READY`
 - [ ] `COMPOSED`
@@ -26,3 +26,4 @@
 ## Activity Log
 
 - `2026-11-29T16:59:22Z` — **ENTRY** (`TTS_DONE`): Entered work on Short
+- `2026-11-29T17:01:59Z` — **CHECKPOINT** (`TTS_DONE`): Mako, 46.42 s, lossless FLAC. Sahih Muslim 2473 (Shamela 711/7589) corroborates Mecca, return and conversion chronology; 2514 (711/7676) corroborates exact invocation. Pre-TTS YPP audit passed.
