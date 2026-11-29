@@ -26,3 +26,4 @@
 | 2026-11-28T11:14:19Z | **EXIT** | `01-short-08` | `cloud` | `DONE` | [01-short-08.md](reports/01-short-08.md) | One Arabic Short verified and scheduled. YouTube ID fTDOqwNRr6M. Official end CTA follows the final line; the sources are in the YouTube description. |
 | 2026-11-29T11:06:50Z | **ENTRY** | `02-short-01` | `cloud` | `IN_PROGRESS (TTS_DONE)` | [02-short-01.md](reports/02-short-01.md) | Source-checked opening: one man speaks and surrounding eyes turn toward him. Follow the rescue into a trade-road diagram, then return for his second call. Later drafts remain in the queue. |
 | 2026-11-29T11:16:31Z | **EXIT** | `02-short-01` | `cloud` | `DONE` | [02-short-01.md](reports/02-short-01.md) | One Short scheduled and confirmed on YouTube (ghSM4tsmbJc). Related scripts remain queued for future production. |
+| 2026-11-29T16:59:22Z | **ENTRY** | `02-short-02` | `codex` | `IN_PROGRESS (TTS_DONE)` | [02-short-02.md](reports/02-short-02.md) | Entered work on Short |
