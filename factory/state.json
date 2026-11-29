@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-29T11:11:17Z",
+  "updated_at": "2026-11-29T11:15:58Z",
   "stories": [
     {
       "id": "01",
@@ -482,9 +482,12 @@
             "TTS_DONE",
             "ALIGNED",
             "ASSETS_READY",
-            "COMPOSED"
+            "COMPOSED",
+            "RENDERED",
+            "MASTERED",
+            "VERIFIED"
           ],
-          "last_step": "COMPOSED",
+          "last_step": "VERIFIED",
           "log": [
             {
               "at": "2026-11-29T11:06:50Z",
@@ -521,8 +524,30 @@
               "type": "CHECKPOINT",
               "step": "COMPOSED",
               "note": "Eleven cuts across eight original plans, close-up and silence for the testimony, short cut push to the ring of feet, and a bespoke tactile schematic of the traders route. Preview verified map legibility at phone size. Layered ending CTA, six sound cues, animated film grain and tactile captions. TypeScript and final YPP audit passed without warnings."
+            },
+            {
+              "at": "2026-11-29T11:15:23Z",
+              "type": "CHECKPOINT",
+              "step": "RENDERED",
+              "note": "Final Remotion render, 1,579 frames at 1080 × 1920 and 30 fps."
+            },
+            {
+              "at": "2026-11-29T11:15:37Z",
+              "type": "CHECKPOINT",
+              "step": "MASTERED",
+              "note": "EBU R128 two-pass audio master targeting −14 LUFS and −2 dBTP. Fast-start H.264/AAC MP4."
+            },
+            {
+              "at": "2026-11-29T11:15:58Z",
+              "type": "CHECKPOINT",
+              "step": "VERIFIED",
+              "note": "Passed mobile visual contact sheet and spot checks of frame zero, testimony, trade schematic, returning speaker and layered CTA handoff. YPP PASS without warnings. Short technical profile passed."
             }
-          ]
+          ],
+          "verification": {
+            "sha256": "7a999cea3a0a3edbcb3aad0a5f61d8737c8b01df3ff5306080377f3af89ba3d7",
+            "verified_at": "2026-11-29T11:15:58Z"
+          }
         },
         {
           "id": "02-short-02",

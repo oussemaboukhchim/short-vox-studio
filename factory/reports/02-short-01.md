@@ -8,7 +8,7 @@
 - **Entered (UTC)**: `2026-11-29T11:06:50Z`
 - **Exited (UTC)**: `-`
 - **Delivery / YouTube**: _pending_
-- **Verified (UTC)**: `-`
+- **Verified (UTC)**: `2026-11-29T11:15:58Z`
 - **YouTube scheduled (UTC)**: `-`
 
 ## Checkpoints (Resume from the first unchecked item)
@@ -18,9 +18,9 @@
 - [x] `ALIGNED`
 - [x] `ASSETS_READY`
 - [x] `COMPOSED`
-- [ ] `RENDERED`
-- [ ] `MASTERED`
-- [ ] `VERIFIED`
+- [x] `RENDERED`
+- [x] `MASTERED`
+- [x] `VERIFIED`
 - [ ] `DELIVERED`
 
 ## Activity Log
@@ -31,3 +31,6 @@
 - `2026-11-29T11:08:27Z` — **CHECKPOINT** (`ALIGNED`): Whisper timing projected onto the 93 vocalized narration words. Reviewed quote 17.54–22.18 and al-Abbas’s intervention 25.96–34.44 against playback transcript.
 - `2026-11-29T11:11:12Z` — **CHECKPOINT** (`ASSETS_READY`): Eight original 35 mm-style stills and silent phone-size check of opening: the two near profiles point the eye toward the single lit speaker, whose face and open palm remain above captions. The walking figure and wide valley resolve the ending.
 - `2026-11-29T11:11:17Z` — **CHECKPOINT** (`COMPOSED`): Eleven cuts across eight original plans, close-up and silence for the testimony, short cut push to the ring of feet, and a bespoke tactile schematic of the traders route. Preview verified map legibility at phone size. Layered ending CTA, six sound cues, animated film grain and tactile captions. TypeScript and final YPP audit passed without warnings.
+- `2026-11-29T11:15:23Z` — **CHECKPOINT** (`RENDERED`): Final Remotion render, 1,579 frames at 1080 × 1920 and 30 fps.
+- `2026-11-29T11:15:37Z` — **CHECKPOINT** (`MASTERED`): EBU R128 two-pass audio master targeting −14 LUFS and −2 dBTP. Fast-start H.264/AAC MP4.
+- `2026-11-29T11:15:58Z` — **CHECKPOINT** (`VERIFIED`): Passed mobile visual contact sheet and spot checks of frame zero, testimony, trade schematic, returning speaker and layered CTA handoff. YPP PASS without warnings. Short technical profile passed.
