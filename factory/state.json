@@ -472,16 +472,29 @@
           "title": "جهر بالشهادة في مكة… فعاد وقالها مرة أخرى",
           "score": 9.7,
           "origin": "AI_GENERATED",
-          "status": "TODO",
-          "agent": null,
-          "started_at": null,
+          "status": "IN_PROGRESS",
+          "agent": "cloud",
+          "started_at": "2026-11-29T11:06:50Z",
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
             "SCRIPT_READY"
           ],
           "last_step": "SCRIPT_READY",
-          "log": []
+          "log": [
+            {
+              "at": "2026-11-29T11:06:50Z",
+              "type": "ENTRY",
+              "step": "TTS_DONE",
+              "note": "Source-checked opening: one man speaks and surrounding eyes turn toward him. Follow the rescue into a trade-road diagram, then return for his second call. Later drafts remain in the queue."
+            },
+            {
+              "at": "2026-11-29T11:06:50Z",
+              "type": "CHECKPOINT",
+              "step": "SCRIPT_READY",
+              "note": "Source chapter lines 4–32, 51–60 and 64. Checked al-Bukhari 3861 (https://shamela.ws/book/1681/5842): conversion, audible testimony in the sanctuary, hostility, al-Abbas and the traders road, and the second call. Ibn Hibban (https://shamela.ws/book/1729/10504) corroborates the return to Ghifar. The chapter and Bukhari differ in the details of the second encounter, so the Short retains only the repeated proclamation."
+            }
+          ]
         },
         {
           "id": "02-short-02",
