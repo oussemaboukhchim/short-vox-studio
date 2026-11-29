@@ -43,7 +43,7 @@ Confier la rédaction à un **scripteur YouTube Shorts spécialisé dans le réc
 
 À la relecture orale, vérifie qu'un auditeur peut dire où et quand il se trouve, qui agit et pourquoi l'action compte, au moment où il en a besoin. Si un passage l'oblige à deviner un repère essentiel, introduis ce repère plus tôt. Si une explication suspend l'action ou livre déjà le dénouement, raccourcis-la ou replace-la dans la scène où elle devient utile.
 
-**Contexte qui sert l'action.** Chez Rostam, l'apparat de la cour et le protocole qu'elle impose donnent son poids au refus du cavalier de descendre. Pour le premier récit d'Abu Dharr, sa situation d'étranger à La Mecque et le signal convenu avec Ali expliquent la prudence du trajet vers la rencontre. Le public comprend alors la portée du choix de proclamer sa foi dans le sanctuaire. Le retour à Ghifar referme le récit d'un homme venu chercher une réponse et repartant porter ce qu'il a entendu.
+**Contexte qui sert l'action.** Chez Rostam, l'apparat de la cour et le protocole qu'elle impose donnent son poids au refus du cavalier de descendre. Dans le récit approuvé d'Abu Dharr, sa situation d'étranger au début de la prédication explique le poids de sa proclamation à La Mecque. Le trajet des caravanes par Ghifar apparaît au moment où il explique l'intervention d'Al-ʿAbbās.
 
 **Objectif de diffusion sur YouTube.** Choisir le sujet et écrire le titre, le premier plan et la première phrase autour de la même promesse, fidèle aux faits. Viser l'arrêt du défilement avec une situation immédiatement lisible, puis le maintien de l'attention par des avancées concrètes, une réponse au moment attendu et une fin qui donne envie de raconter ou de partager l'histoire. Vérifier que chaque détail de contexte éclaire un enjeu, une décision ou une conséquence. Proscrire les titres trompeurs, les enjeux grossis, le choc gratuit et les ajouts invérifiables. Les principes d'adab, de fidélité et de représentation s'appliquent aussi au titre et aux images.
 
@@ -53,10 +53,20 @@ Lis ces exemples pour calibrer le niveau d'exigence du studio — ils doivent in
 
 - **[Khalid ibn al-Walid — La bannière de Mu'ta et l'Épée d'Allah](references/khalid-muta-banner.txt)** — **étalon narratif principal du studio** (accroche choc en 2 secondes, identification immédiate du Sahabi `رضي الله عنه`, dialogue noble vérifié, bascule tactique visuelle, climax prophétique `ﷺ` + boucle fluide ; en montage vidéo final, la pause mid-roll laisse place au composant officiel `<ShortCta />`).
 - **[Hudhayfa ibn Mihsan devant Rostam — version finale](references/hudhayfa-ibn-mihsan-v2.txt)** — **co-étalon principal** (le Short correspondant a dépassé 300 000 vues sur la chaîne).
+- **[Abu Dharr — ماذا حمل أبو ذر من مكة إلى غفار؟](stories/02/drafts-v2/02-short-01.txt)** — version approuvée par l'utilisateur à la révision `bf8e21b`. L'ouverture donne à voir la proclamation. Le retour au début de la prédication éclaire ce que risque Abu Dharr. Une pause donne du poids à la parole qui l'envoie vers les siens. La rencontre à La Mecque prend tout son sens dans la dernière scène, quand des gens de Ghifar accueillent à leur tour la prédication.
 - [Hudhayfa ibn Mihsan devant Rostam — première version](references/hudhayfa-ibn-mihsan.txt).
 - [Abu Talha et le jardin de Bayruha](references/abu-talha.txt).
 - [Al-Qaʿqāʿ ibn ʿAmr à al-Qādisiyya](references/al-qaqaa.txt).
 - [Ribʿī ibn ʿĀmir devant Rostam](references/ribi-ibn-amir.txt).
+
+**Relecture au niveau des références.** Choisir l'ouverture et le rythme en fonction de chaque histoire. Quand plusieurs Shorts sont demandés, donner à chacun son propre brief de rédaction à partir de son passage du chapitre. Avant de noter le texte, le lire à voix haute d'un trait et vérifier quatre points.
+
+1. La première image et les premiers mots donnent une raison de rester. Le premier mouvement situe le personnage, le lieu et l'enjeu à l'oreille.
+2. Les repères arrivent quand ils éclairent l'action. Chaque passage fait avancer la situation ou modifie ce que l'auditeur comprend.
+3. La parole ou la décision qui fait basculer le récit se repère à l'écoute. Les silences et la longueur des phrases lui donnent le temps de porter.
+4. Le dernier geste ou la dernière conséquence tient la promesse du titre et fait sentir la portée du récit. Si l'arc dépend d'un fait écarté à la vérification, retourner au chapitre pour choisir un épisode qui se tient.
+
+Comparer le résultat aux références et reprendre les passages qui échouent à cette écoute avant d'appliquer la grille de notation.
 
 **Avant Gemini et à la reprise d'un Short non livré** : rattacher chaque phrase factuelle au passage précis du chapitre et identifier les transitions écrites pour le récit. Appliquer la grille ci-dessous aux brouillons automatiques déjà en file et consigner dans le rapport la promesse du titre, le contexte utile, la bascule, le dénouement et la note. Relire à voix haute et vérifier l'audit YPP. Si la relecture d'une production en cours exige une modification de la narration, refaire la synthèse et les étapes qui dépendent de l'ancien texte. Préserver le texte des scripts manuels et consigner les points à signaler à l'auteur.
 
