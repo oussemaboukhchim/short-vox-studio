@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-29T11:15:58Z",
+  "updated_at": "2026-11-29T11:16:31Z",
   "stories": [
     {
       "id": "01",
@@ -472,11 +472,11 @@
           "title": "جهر بالشهادة في مكة… فعاد وقالها مرة أخرى",
           "score": 9.7,
           "origin": "AI_GENERATED",
-          "status": "IN_PROGRESS",
+          "status": "DONE",
           "agent": "cloud",
           "started_at": "2026-11-29T11:06:50Z",
-          "finished_at": null,
-          "delivery": null,
+          "finished_at": "2026-11-29T11:16:31Z",
+          "delivery": "https://youtube.com/shorts/ghSM4tsmbJc",
           "completed_steps": [
             "SCRIPT_READY",
             "TTS_DONE",
@@ -485,9 +485,10 @@
             "COMPOSED",
             "RENDERED",
             "MASTERED",
-            "VERIFIED"
+            "VERIFIED",
+            "DELIVERED"
           ],
-          "last_step": "VERIFIED",
+          "last_step": "DELIVERED",
           "log": [
             {
               "at": "2026-11-29T11:06:50Z",
@@ -542,11 +543,32 @@
               "type": "CHECKPOINT",
               "step": "VERIFIED",
               "note": "Passed mobile visual contact sheet and spot checks of frame zero, testimony, trade schematic, returning speaker and layered CTA handoff. YPP PASS without warnings. Short technical profile passed."
+            },
+            {
+              "at": "2026-11-29T11:16:31Z",
+              "type": "CHECKPOINT",
+              "step": "DELIVERED",
+              "note": "YouTube confirmed private visibility, synthetic media disclosure and publishAt 2026-11-30T00:30:58Z (+13h15 after verification)."
+            },
+            {
+              "at": "2026-11-29T11:16:31Z",
+              "type": "EXIT",
+              "step": "DONE",
+              "note": "One Short scheduled and confirmed on YouTube (ghSM4tsmbJc). Related scripts remain queued for future production."
             }
           ],
           "verification": {
             "sha256": "7a999cea3a0a3edbcb3aad0a5f61d8737c8b01df3ff5306080377f3af89ba3d7",
             "verified_at": "2026-11-29T11:15:58Z"
+          },
+          "delivery_proof": {
+            "video_id": "ghSM4tsmbJc",
+            "url": "https://youtube.com/shorts/ghSM4tsmbJc",
+            "privacy": "private",
+            "publish_at": "2026-11-30T00:30:58Z",
+            "confirmed_at": "2026-11-29T11:16:18Z",
+            "video_sha256": "7a999cea3a0a3edbcb3aad0a5f61d8737c8b01df3ff5306080377f3af89ba3d7",
+            "kind": "youtube"
           }
         },
         {

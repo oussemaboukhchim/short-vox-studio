@@ -3,13 +3,13 @@
 - **Story**: `02` — أبو ذر الغفاري (`Rijel hawla al rassoul/02 - أبو ذر الغفاري.txt`)
 - **Short Title**: جهر بالشهادة في مكة… فعاد وقالها مرة أخرى
 - **Score**: `9.7/10` (Origin: `AI_GENERATED`)
-- **Status**: `IN_PROGRESS`
+- **Status**: `DONE`
 - **Current / Last Agent**: `cloud`
 - **Entered (UTC)**: `2026-11-29T11:06:50Z`
-- **Exited (UTC)**: `-`
-- **Delivery / YouTube**: _pending_
+- **Exited (UTC)**: `2026-11-29T11:16:31Z`
+- **Delivery / YouTube**: https://youtube.com/shorts/ghSM4tsmbJc
 - **Verified (UTC)**: `2026-11-29T11:15:58Z`
-- **YouTube scheduled (UTC)**: `-`
+- **YouTube scheduled (UTC)**: `2026-11-30T00:30:58Z`
 
 ## Checkpoints (Resume from the first unchecked item)
 
@@ -21,7 +21,7 @@
 - [x] `RENDERED`
 - [x] `MASTERED`
 - [x] `VERIFIED`
-- [ ] `DELIVERED`
+- [x] `DELIVERED`
 
 ## Activity Log
 
@@ -34,3 +34,5 @@
 - `2026-11-29T11:15:23Z` — **CHECKPOINT** (`RENDERED`): Final Remotion render, 1,579 frames at 1080 × 1920 and 30 fps.
 - `2026-11-29T11:15:37Z` — **CHECKPOINT** (`MASTERED`): EBU R128 two-pass audio master targeting −14 LUFS and −2 dBTP. Fast-start H.264/AAC MP4.
 - `2026-11-29T11:15:58Z` — **CHECKPOINT** (`VERIFIED`): Passed mobile visual contact sheet and spot checks of frame zero, testimony, trade schematic, returning speaker and layered CTA handoff. YPP PASS without warnings. Short technical profile passed.
+- `2026-11-29T11:16:31Z` — **CHECKPOINT** (`DELIVERED`): YouTube confirmed private visibility, synthetic media disclosure and publishAt 2026-11-30T00:30:58Z (+13h15 after verification).
+- `2026-11-29T11:16:31Z` — **EXIT** (`DONE`): One Short scheduled and confirmed on YouTube (ghSM4tsmbJc). Related scripts remain queued for future production.
