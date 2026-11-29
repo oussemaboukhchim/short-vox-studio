@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-28T11:14:19Z",
+  "updated_at": "2026-11-29T11:06:50Z",
   "stories": [
     {
       "id": "01",
@@ -463,10 +463,167 @@
       "id": "02",
       "title": "أبو ذر الغفاري",
       "source_file": "Rijel hawla al rassoul/02 - أبو ذر الغفاري.txt",
-      "scripts_status": "PENDING",
-      "scripts_source": null,
+      "scripts_status": "READY",
+      "scripts_source": "AI_GENERATED",
       "scripts_file": "factory/stories/02/scripts.json",
-      "shorts": []
+      "shorts": [
+        {
+          "id": "02-short-01",
+          "title": "جهر بالشهادة في مكة… فعاد وقالها مرة أخرى",
+          "score": 9.7,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": []
+        },
+        {
+          "id": "02-short-02",
+          "title": "من غفار إلى المدينة",
+          "score": 8.85,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": []
+        },
+        {
+          "id": "02-short-03",
+          "title": "وصية بالصبر قبل أن يأتي الامتحان",
+          "score": 8.75,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": []
+        },
+        {
+          "id": "02-short-04",
+          "title": "آية في الشام وصل خبرها إلى المدينة",
+          "score": 8.9,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": []
+        },
+        {
+          "id": "02-short-05",
+          "title": "حين اختار أبو ذر الربذة",
+          "score": 7.9,
+          "origin": "AI_GENERATED",
+          "status": "SKIPPED",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [],
+          "last_step": null,
+          "log": []
+        },
+        {
+          "id": "02-short-06",
+          "title": "أين ذهب الثوبان الجديدان؟",
+          "score": 8.65,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": []
+        },
+        {
+          "id": "02-short-07",
+          "title": "سبع وصايا حفظها أبو ذر",
+          "score": 7.95,
+          "origin": "AI_GENERATED",
+          "status": "SKIPPED",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [],
+          "last_step": null,
+          "log": []
+        },
+        {
+          "id": "02-short-08",
+          "title": "كلمة قبل أن يمضي السيف",
+          "score": 9.05,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": []
+        },
+        {
+          "id": "02-short-09",
+          "title": "في الطريق إلى تبوك… رجل يمشي وحده",
+          "score": 8.65,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": []
+        },
+        {
+          "id": "02-short-10",
+          "title": "زوجته ترقب الطريق في الربذة",
+          "score": 8.85,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": []
+        }
+      ]
     },
     {
       "id": "03",
