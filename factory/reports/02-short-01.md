@@ -14,8 +14,8 @@
 ## Checkpoints (Resume from the first unchecked item)
 
 - [x] `SCRIPT_READY`
-- [ ] `TTS_DONE`
-- [ ] `ALIGNED`
+- [x] `TTS_DONE`
+- [x] `ALIGNED`
 - [ ] `ASSETS_READY`
 - [ ] `COMPOSED`
 - [ ] `RENDERED`
@@ -27,3 +27,5 @@
 
 - `2026-11-29T11:06:50Z` — **ENTRY** (`TTS_DONE`): Source-checked opening: one man speaks and surrounding eyes turn toward him. Follow the rescue into a trade-road diagram, then return for his second call. Later drafts remain in the queue.
 - `2026-11-29T11:06:50Z` — **CHECKPOINT** (`SCRIPT_READY`): Source chapter lines 4–32, 51–60 and 64. Checked al-Bukhari 3861 (https://shamela.ws/book/1681/5842): conversion, audible testimony in the sanctuary, hostility, al-Abbas and the traders road, and the second call. Ibn Hibban (https://shamela.ws/book/1729/10504) corroborates the return to Ghifar. The chapter and Bukhari differ in the details of the second encounter, so the Short retains only the repeated proclamation.
+- `2026-11-29T11:08:26Z` — **CHECKPOINT** (`TTS_DONE`): Gemini 3.8 Flash TTS, Mako, 43.53 s, durable episode FLAC. Reverent delivery of the Bukhari wording.
+- `2026-11-29T11:08:27Z` — **CHECKPOINT** (`ALIGNED`): Whisper timing projected onto the 93 vocalized narration words. Reviewed quote 17.54–22.18 and al-Abbas’s intervention 25.96–34.44 against playback transcript.
