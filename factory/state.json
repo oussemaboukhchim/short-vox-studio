@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-29T11:08:27Z",
+  "updated_at": "2026-11-29T11:11:17Z",
   "stories": [
     {
       "id": "01",
@@ -480,9 +480,11 @@
           "completed_steps": [
             "SCRIPT_READY",
             "TTS_DONE",
-            "ALIGNED"
+            "ALIGNED",
+            "ASSETS_READY",
+            "COMPOSED"
           ],
-          "last_step": "ALIGNED",
+          "last_step": "COMPOSED",
           "log": [
             {
               "at": "2026-11-29T11:06:50Z",
@@ -507,6 +509,18 @@
               "type": "CHECKPOINT",
               "step": "ALIGNED",
               "note": "Whisper timing projected onto the 93 vocalized narration words. Reviewed quote 17.54–22.18 and al-Abbas’s intervention 25.96–34.44 against playback transcript."
+            },
+            {
+              "at": "2026-11-29T11:11:12Z",
+              "type": "CHECKPOINT",
+              "step": "ASSETS_READY",
+              "note": "Eight original 35 mm-style stills and silent phone-size check of opening: the two near profiles point the eye toward the single lit speaker, whose face and open palm remain above captions. The walking figure and wide valley resolve the ending."
+            },
+            {
+              "at": "2026-11-29T11:11:17Z",
+              "type": "CHECKPOINT",
+              "step": "COMPOSED",
+              "note": "Eleven cuts across eight original plans, close-up and silence for the testimony, short cut push to the ring of feet, and a bespoke tactile schematic of the traders route. Preview verified map legibility at phone size. Layered ending CTA, six sound cues, animated film grain and tactile captions. TypeScript and final YPP audit passed without warnings."
             }
           ]
         },
