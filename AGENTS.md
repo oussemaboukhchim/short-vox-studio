@@ -30,7 +30,7 @@
        python scripts/factory_cli.py enter <short-id> --agent <your-agent-name>
        python scripts/factory_cli.py push-checkpoint -m "enter(<short-id>): claim Short"
        ```
-     - Before TTS, review the queued draft for a complete story, a title and opening that make a promise the ending fulfils, and fidelity to the studio charter. Record the review in the report. Revise and rescore AI-generated drafts that fail. If the draft still fails the review or falls below 8/10, record a `BLOCKED` exit with the reason.
+     - Before TTS, read the draft aloud. Check that a Muslim listener unfamiliar with the episode can follow it on first listen, with time, place and context introduced as the action needs them. Also check the complete story, the promise made by its title and opening, and fidelity to the studio charter. Record the review in the report. Revise and rescore AI-generated drafts that fail. If the draft still fails the review or falls below 8/10, record a `BLOCKED` exit with the reason.
 3. **Checkpoint + Git Push After EVERY Major Stage** *(so quota exhaustion NEVER loses work)*:
    After each stage (`TTS_DONE`, `ALIGNED`, `ASSETS_READY`, `COMPOSED`, `RENDERED`, `MASTERED`, `VERIFIED`, `DELIVERED`):
    ```bash
