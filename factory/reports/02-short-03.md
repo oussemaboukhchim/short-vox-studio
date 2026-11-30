@@ -8,7 +8,7 @@
 - **Entered (UTC)**: `2026-11-30T22:46:36Z`
 - **Exited (UTC)**: `-`
 - **Delivery / YouTube**: _pending_
-- **Verified (UTC)**: `-`
+- **Verified (UTC)**: `2026-11-30T23:01:15Z`
 - **YouTube scheduled (UTC)**: `-`
 
 ## Checkpoints (Resume from the first unchecked item)
@@ -18,9 +18,9 @@
 - [x] `ALIGNED`
 - [x] `ASSETS_READY`
 - [x] `COMPOSED`
-- [ ] `RENDERED`
-- [ ] `MASTERED`
-- [ ] `VERIFIED`
+- [x] `RENDERED`
+- [x] `MASTERED`
+- [x] `VERIFIED`
 - [ ] `DELIVERED`
 
 ## Activity Log
@@ -31,3 +31,6 @@
 - `2026-11-30T22:53:52Z` — **CHECKPOINT** (`TTS_DONE`): Three exact-text takes compared; selected Gemini 2.5 Flash Preview TTS Sadaltager, 67.291 s, for the clearer question and closing quotation. Original MANUAL text is byte-identical to the claimed version (SHA-256 58ef5e2a26ccbb0a55d52e5d41a9bc863ae720a5e7e5aa26ff4eb6c14b15c9fb).
 - `2026-11-30T22:53:52Z` — **CHECKPOINT** (`ALIGNED`): Aligned 113 exact vocalized script tokens. The full layered CTA is inserted in the measured silence between the well scene and the meeting. The main captions resume with the same voice and the next complete sentence.
 - `2026-11-30T22:54:15Z` — **CHECKPOINT** (`COMPOSED`): 19 story cuts. Archival full-bleed 30-night marker board, transparent bowl and hand-drawn arrows. InkBlackout and SlantedSheet are physical cuts tied to the events. 15 frame-timed SFX, Amiri tactile captions at y=1450, full official layered CTA with caption suppression in the pause, and the approved closing loop. TypeScript and Short YPP audit passed without warnings.
+- `2026-11-30T23:00:29Z` — **CHECKPOINT** (`RENDERED`): Final Remotion render: 2,319 video frames, 1080 × 1920, 30 fps, including the full ten-second layered CTA.
+- `2026-11-30T23:00:50Z` — **CHECKPOINT** (`MASTERED`): Two-pass EBU R128 master targeting −14 LUFS and −2 dBTP. H.264/AAC fast-start export.
+- `2026-11-30T23:01:15Z` — **CHECKPOINT** (`VERIFIED`): Inspected 4×3 contact sheet against benchmark finish and separate frame-zero, CTA, counter, bowl and quotation samples. Lower-third captions clear; no visual overlap at CTA. Signals matched the original story and CTA sources before and after insertion with sub-frame offsets. TypeScript, Short YPP and technical profile passed.
