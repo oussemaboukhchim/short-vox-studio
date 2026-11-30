@@ -304,11 +304,16 @@ def collect_studio_inventory() -> dict:
         "engine_components": components,
         "cli_tools": cli_tools,
         "audio": audio,
+        "visual_benchmark": "references/12-vox-pro-benchmark-muta.jpg",
         "artistic_workflow": (
-            "STORY-FIRST, ANTI-TEMPLATE: After choosing the narration, decide your artistic direction from the story "
-            "BEFORE looking at references/*.jpg or pre-built components. Read src/engine/docs/ENGINE_CAPABILITIES.md "
-            "to use the engine's 9 technical capabilities to build bespoke scenes that preserve the VOX PRO v2 channel "
-            "identity WITHOUT copy-pasting past episode components."
+            "STORY-FIRST, ANTI-TEMPLATE, ANTI-SLIDESHOW: After locking the narration, decide your artistic direction "
+            "from the story FIRST (opening shot must be a 0.3s scroll-stopper per factory/VISUAL_HOOK_METHOD.md — "
+            "NEVER a calm back-view or empty landscape). Then read src/engine/docs/ENGINE_CAPABILITIES.md AND visually "
+            "inspect references/12-vox-pro-benchmark-muta.jpg (plus relevant captures among all 12 references/*.jpg) "
+            "ONLY as a finish-quality and visual-density benchmark — NEVER copy-paste any episode's layout or components. "
+            "Every Short must freely combine >= 2 capability pillars (transparent props, pencil annotations, 3D/D3 map, "
+            "or full-bleed Mode-B archival board), >= 2 physical VOX transitions, >= 12 SFX, lower-third captions "
+            "(top 1420..1480), and default layered <ShortCta />."
         ),
         "creative_rule": (
             "You may invent new reusable components in src/engine/ or scripts in scripts/. "

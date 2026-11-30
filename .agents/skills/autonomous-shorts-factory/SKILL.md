@@ -13,7 +13,7 @@ git pull
 python scripts/factory_cli.py next
 ```
 - Notice `studio_inventory` in the output: it lists **all 9 technical capabilities, shared assets (textures/geo/fonts), layered CTA, CLI scripts, engine components, SFX/BGM, and visual references** automatically.
-- **Story-First, Anti-Template**: Decide your artistic direction from the narration FIRST (`factory/VISUAL_HOOK_METHOD.md` for Shot 1), then consult **`src/engine/docs/ENGINE_CAPABILITIES.md`** to execute your vision with the engine's capabilities — never let `references/*.jpg` or existing episode components force a copy-paste template. Never read old completed `factory/reports/*.md` just to discover tools.
+- **Story-First, Anti-Template, Anti-Slideshow**: Decide your artistic direction from the narration FIRST (`factory/VISUAL_HOOK_METHOD.md` for Shot 1 — NEVER a calm back-view walking shot or empty vista), then consult **`src/engine/docs/ENGINE_CAPABILITIES.md`** and **visually inspect `references/12-vox-pro-benchmark-muta.jpg` (plus relevant captures among the 12 files in `references/`)** ONLY to calibrate VOX PRO v2 visual density and finish quality — NEVER copy-paste an episode's layout or components, and NEVER ship a bare photo slideshow. Every Short MUST pass `ypp_audit.py --format short` (`>= 2` capability pillars, `>= 2` physical VOX transitions, `>= 10` SFX, lower-third `top >= 1380` captions, and `<ShortCta />` default). Never read old completed `factory/reports/*.md` just to discover tools.
 
 ## Step 1B — Inventing New Creative Components or Tools (Encouraged!)
 If a scene deserves a new reusable effect or helper script:

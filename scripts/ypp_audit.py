@@ -268,38 +268,62 @@ def audit_tsx(
             "Keep VOX PRO v2 FilmLook enabled to preserve the unified channel visual identity."
         )
 
-    # 3. Editorial & tactile mechanics count
+    # 3. Editorial & tactile mechanics + capability pillar diversity (prevents slideshow loopholes without forcing any template)
     found_mechanics = [m for m in VOX_EDITORIAL_MECHANICS if m in tsx]
     found_transitions = [t for t in PHYSICAL_TRANSITIONS if t in tsx]
+
+    pillars: list[str] = []
+    if any(tok in tsx for tok in ("props/", "VoxStickerProp", "#stickerTorn", "BezierTraveler", "CauseRibbon", "SplitMergeGroup")):
+        pillars.append("cutout_props")
+    if any(tok in tsx for tok in ("VoxHandDrawnCircle", "VoxHandDrawnArrow", "#markerEdge")):
+        pillars.append("hand_drawn_annotations")
+    if any(tok in tsx for tok in ("VoxThreeStage", "ThreeCanvas", "hijaz-map.json", "geoConicEqualArea", "PathReveal", "VoxCamera")):
+        pillars.append("spatial_3d_or_map")
+    has_full_bleed_paper = bool(
+        "textures/paper-vintage.jpg" in tsx
+        and re.search(r"inset\s*:\s*0|width\s*:\s*['\"]100%['\"]", tsx)
+    )
+    if has_full_bleed_paper or any(
+        tok in tsx
+        for tok in (
+            "VoxManuscriptOverlay",
+            "VoxTornSplitScreen",
+            "VoxAccordionTimeline",
+            "VoxWaxSealDossier",
+            "VoxBalanceScale",
+            "VoxBarChartOverlay",
+        )
+    ):
+        pillars.append("archival_mode_b")
+
     metrics["vox_mechanics"] = found_mechanics
+    metrics["capability_pillars"] = pillars
     metrics["physical_transitions"] = found_transitions
 
     if fmt == "long":
-        if len(found_mechanics) < 3:
+        if len(found_mechanics) < 3 or len(pillars) < 2:
             errors.append(
-                f"Long video {tsx_path.name} uses only {len(found_mechanics)} VOX editorial mechanics "
-                f"({found_mechanics}); minimum 3 required for YPP anti-repetition."
+                f"Long video {tsx_path.name} lacks VOX PRO v2 visual richness "
+                f"(mechanics={found_mechanics}, pillars={pillars}); need >= 3 mechanics and >= 2 capability pillars."
             )
         if len(found_transitions) < 2:
-            warnings.append(
-                f"Long video {tsx_path.name} uses {len(found_transitions)} physical VOX transitions; "
-                "use at least 2 (SlantedSheet, InkBlackout, TileMosaic, WhipBoard, CutCamera)."
+            errors.append(
+                f"Long video {tsx_path.name} uses only {len(found_transitions)} physical VOX transitions ({found_transitions}); "
+                "minimum 2 required (SlantedSheet, InkBlackout, TileMosaic, WhipBoard, CutCamera)."
             )
     else:
-        if len(found_mechanics) < 1:
+        if len(pillars) < 2:
             errors.append(
-                f"Short {tsx_path.name} uses 0 VOX editorial/tactile mechanics (pure slideshow + captions). "
-                "Add bespoke VOX PRO v2 visual mechanics from src/engine/docs/ENGINE_CAPABILITIES.md."
+                f"Short {tsx_path.name} only activates {len(pillars)} visual capability pillar(s) ({pillars}) beyond bare cinema + strips. "
+                "To match the VOX PRO v2 benchmark (references/12-vox-pro-benchmark-muta.jpg) without copy-pasting any template, "
+                "freely combine at least 2 distinct pillars from src/engine/docs/ENGINE_CAPABILITIES.md: "
+                "cutout_props (props/*.png + VoxStickerProp), hand_drawn_annotations (VoxHandDrawnCircle/Arrow/#markerEdge), "
+                "spatial_3d_or_map (VoxThreeStage / D3 map / PathReveal / VoxCamera), or archival_mode_b (full-bleed parchment/Polaroid/overlay)."
             )
-        elif found_mechanics == ["VoxProStrip"] and len(found_transitions) == 0:
+        if len(found_transitions) < 2:
             errors.append(
-                f"Short {tsx_path.name} only adds a bare VoxProStrip over slides with 0 physical VOX transitions or tactile/spatial mechanics. "
-                "Elevate the staging using src/engine/docs/ENGINE_CAPABILITIES.md (transparent cutouts, pencil annotations, 3D, maps, tactile transitions)."
-            )
-        elif len(found_mechanics) < 2:
-            warnings.append(
-                f"Short {tsx_path.name} uses only 1 VOX mechanic ({found_mechanics[0]}); "
-                "combining 2+ mechanics strengthens YPP originality."
+                f"Short {tsx_path.name} uses only {len(found_transitions)} physical VOX transitions ({found_transitions}); "
+                "minimum 2 required (SlantedSheet, InkBlackout, TileMosaic, WhipBoard, CutCamera) — avoid bare hard-cut/fade slideshows."
             )
 
     # 4. Distinct cinema shot diversity (prevents 4-image loop regressions like 09-short-06)
@@ -320,12 +344,28 @@ def audit_tsx(
             f"{tsx_path.name} references {len(shot_ids)} distinct cinema shots (recommended >= {rec_shots})."
         )
 
-    # 5. Captions tactile + hideRanges hygiene
+    # 5. Captions tactile + mobile lower-third safe zone + hideRanges hygiene
     if "<VoxCaptions" in tsx:
-        if not re.search(r"<VoxCaptions\b[^>]*\btactile\b", tsx, flags=re.DOTALL):
-            warnings.append(f"{tsx_path.name}: <VoxCaptions /> is missing the `tactile` prop (VOX PRO v2 standard).")
-        if ("<VoxCtaCard" in tsx or "<VoxManuscriptOverlay" in tsx) and "hideRanges" not in tsx:
-            warnings.append(f"{tsx_path.name}: Pass `hideRanges` to <VoxCaptions /> during CTA or full-page overlays.")
+        cap_match = re.search(r"<VoxCaptions\b([^>]*)>", tsx, flags=re.DOTALL)
+        cap_attrs = cap_match.group(1) if cap_match else ""
+        if not re.search(r"\btactile\b", cap_attrs):
+            errors.append(f"{tsx_path.name}: <VoxCaptions /> is missing the `tactile` prop (VOX PRO v2 standard).")
+        top_match = re.search(r"\btop\s*=\s*\{\s*(\d+)\s*\}", cap_attrs)
+        if fmt == "short" and top_match:
+            cap_top = int(top_match.group(1))
+            metrics["captions_top"] = cap_top
+            if cap_top < 1380:
+                errors.append(
+                    f"{tsx_path.name}: <VoxCaptions top={{{cap_top}}} /> sits too high (cuts across hero/subject center). "
+                    "Place Shorts captions cleanly in the lower-third safe band (top={1420..1480})."
+                )
+        if ("<ShortCta" in tsx or "<VoxCtaCard" in tsx or "<VoxManuscriptOverlay" in tsx) and "hideRanges" not in tsx:
+            errors.append(f"{tsx_path.name}: Pass `hideRanges` to <VoxCaptions /> during ShortCta or full-page overlays so subtitles never double.")
+
+    if fmt == "short" and "<ShortCta" not in tsx and "<VoxCtaCard" not in tsx:
+        warnings.append(
+            f"{tsx_path.name}: No <ShortCta /> detected. Include the layered <ShortCta /> at a natural mid-roll pause or after the conclusion (factory/cta/README.md)."
+        )
 
     # 6. Sound design & long static overlay check
     has_bgm = "<Bgm" in tsx
@@ -333,10 +373,15 @@ def audit_tsx(
     metrics["has_bgm"] = has_bgm
     metrics["sfx_cue_count"] = sfx_events
     if not has_bgm:
-        warnings.append(f"{tsx_path.name}: No <Bgm /> track detected.")
-    min_sfx = 15 if fmt == "long" else 6
-    if sfx_events < min_sfx:
-        warnings.append(f"{tsx_path.name}: Only {sfx_events} SFX cues detected (recommended >= {min_sfx} for {fmt}).")
+        errors.append(f"{tsx_path.name}: No <Bgm /> track detected.")
+    hard_min_sfx = 15 if fmt == "long" else 10
+    rec_sfx = 22 if fmt == "long" else 14
+    if sfx_events < hard_min_sfx:
+        errors.append(
+            f"{tsx_path.name}: Only {sfx_events} SFX cues detected (minimum {hard_min_sfx} required for {fmt} VOX PRO v2 pacing)."
+        )
+    elif sfx_events < rec_sfx:
+        warnings.append(f"{tsx_path.name}: {sfx_events} SFX cues detected (recommended >= {rec_sfx} for {fmt}).")
 
     # Detect overly long continuous windowEnvelope overlays (> 35s)
     for m in re.finditer(r"from\s*:\s*([\d.]+)\s*,\s*to\s*:\s*([\d.]+)", tsx):
