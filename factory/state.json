@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-30T22:53:09Z",
+  "updated_at": "2026-11-30T22:53:52Z",
   "stories": [
     {
       "id": "01",
@@ -681,9 +681,11 @@
           "delivery": null,
           "completed_steps": [
             "SCRIPT_READY",
-            "ASSETS_READY"
+            "ASSETS_READY",
+            "TTS_DONE",
+            "ALIGNED"
           ],
-          "last_step": "ASSETS_READY",
+          "last_step": "ALIGNED",
           "log": [
             {
               "at": "2026-11-30T22:46:36Z",
@@ -702,6 +704,18 @@
               "type": "CHECKPOINT",
               "step": "ASSETS_READY",
               "note": "Seven original cinema shots plus a hand-inspected transparent terracotta bowl. Silent mobile opening test passed: three-quarter expression and clear water through the hands read immediately. No harm shown. Inspected benchmark 12 plus tactile and timeline reference for finish after direction."
+            },
+            {
+              "at": "2026-11-30T22:53:52Z",
+              "type": "CHECKPOINT",
+              "step": "TTS_DONE",
+              "note": "Three exact-text takes compared; selected Gemini 2.5 Flash Preview TTS Sadaltager, 67.291 s, for the clearer question and closing quotation. Original MANUAL text is byte-identical to the claimed version (SHA-256 58ef5e2a26ccbb0a55d52e5d41a9bc863ae720a5e7e5aa26ff4eb6c14b15c9fb)."
+            },
+            {
+              "at": "2026-11-30T22:53:52Z",
+              "type": "CHECKPOINT",
+              "step": "ALIGNED",
+              "note": "Aligned 113 exact vocalized script tokens. The full layered CTA is inserted in the measured silence between the well scene and the meeting. The main captions resume with the same voice and the next complete sentence."
             }
           ]
         },
