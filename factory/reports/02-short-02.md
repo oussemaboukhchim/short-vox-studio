@@ -8,7 +8,7 @@
 - **Entered (UTC)**: `2026-11-29T16:59:22Z`
 - **Exited (UTC)**: `-`
 - **Delivery / YouTube**: _pending_
-- **Verified (UTC)**: `-`
+- **Verified (UTC)**: `2026-11-30T11:11:31Z`
 - **YouTube scheduled (UTC)**: `-`
 
 ## Checkpoints (Resume from the first unchecked item)
@@ -18,9 +18,9 @@
 - [x] `ALIGNED`
 - [x] `ASSETS_READY`
 - [x] `COMPOSED`
-- [ ] `RENDERED`
-- [ ] `MASTERED`
-- [ ] `VERIFIED`
+- [x] `RENDERED`
+- [x] `MASTERED`
+- [x] `VERIFIED`
 - [ ] `DELIVERED`
 
 ## Activity Log
@@ -30,3 +30,6 @@
 - `2026-11-30T11:02:16Z` — **CHECKPOINT** (`ALIGNED`): Resumed existing 46.42 s narration from TTS_DONE. 97 vocalized words aligned and reviewed. Editorial review retained the 8.85/10 score (hook 1.70, drama 1.75, visual 1.80, ending 1.65, fidelity 1.95): lone arrival, invitation to worship Allah, the two stages of Ghifar’s conversion, Islam’s acceptance by Aslam and the concluding supplication. The final question returns directly to the opening. Biography lines 64–80 and Sahih Muslim 2473/2514 substantiate the spoken account. The film uses separate scenes and omits a simultaneous mass arrival.
 - `2026-11-30T11:07:27Z` — **CHECKPOINT** (`ASSETS_READY`): Eight original 35 mm-style shots. Silent mobile check: a single moving figure is framed by dark stone walls and the layered settlement, legible at phone size. Caption preview leaves the silhouette and horizon readable. Empty lanes and palms during attributed actions preserve visual adab.
 - `2026-11-30T11:07:34Z` — **CHECKPOINT** (`COMPOSED`): Twelve camera beats across eight shots, two-stage bespoke animated oil-lamp graphic, tactile motif and prayer lettering, with sound clearing before the supplication. The final question and matching gate return provide the loop; no CTA under the looping rule. TypeScript and YPP audit PASS without warnings.
+- `2026-11-30T11:10:54Z` — **CHECKPOINT** (`RENDERED`): Final Remotion render, 1,393 frames at 1080 × 1920 and 30 fps.
+- `2026-11-30T11:11:07Z` — **CHECKPOINT** (`MASTERED`): EBU R128 two-pass audio master targeting −14 LUFS and −2 dBTP. Fast-start H.264/AAC MP4.
+- `2026-11-30T11:11:31Z` — **CHECKPOINT** (`VERIFIED`): Reviewed the contact sheet and the exported opening, both lamp states, Aslam group, full invocation and last-to-first visual match at phone size. YPP PASS and Short technical profile passed.

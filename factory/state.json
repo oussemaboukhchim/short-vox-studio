@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-30T11:07:34Z",
+  "updated_at": "2026-11-30T11:11:31Z",
   "stories": [
     {
       "id": "01",
@@ -586,9 +586,12 @@
             "TTS_DONE",
             "ALIGNED",
             "ASSETS_READY",
-            "COMPOSED"
+            "COMPOSED",
+            "RENDERED",
+            "MASTERED",
+            "VERIFIED"
           ],
-          "last_step": "COMPOSED",
+          "last_step": "VERIFIED",
           "log": [
             {
               "at": "2026-11-29T16:59:22Z",
@@ -619,8 +622,30 @@
               "type": "CHECKPOINT",
               "step": "COMPOSED",
               "note": "Twelve camera beats across eight shots, two-stage bespoke animated oil-lamp graphic, tactile motif and prayer lettering, with sound clearing before the supplication. The final question and matching gate return provide the loop; no CTA under the looping rule. TypeScript and YPP audit PASS without warnings."
+            },
+            {
+              "at": "2026-11-30T11:10:54Z",
+              "type": "CHECKPOINT",
+              "step": "RENDERED",
+              "note": "Final Remotion render, 1,393 frames at 1080 × 1920 and 30 fps."
+            },
+            {
+              "at": "2026-11-30T11:11:07Z",
+              "type": "CHECKPOINT",
+              "step": "MASTERED",
+              "note": "EBU R128 two-pass audio master targeting −14 LUFS and −2 dBTP. Fast-start H.264/AAC MP4."
+            },
+            {
+              "at": "2026-11-30T11:11:31Z",
+              "type": "CHECKPOINT",
+              "step": "VERIFIED",
+              "note": "Reviewed the contact sheet and the exported opening, both lamp states, Aslam group, full invocation and last-to-first visual match at phone size. YPP PASS and Short technical profile passed."
             }
-          ]
+          ],
+          "verification": {
+            "sha256": "50c27b45a13afbfc97b9b28cd25fe3d246052a0dad64ee3437ad4ee4227e9133",
+            "verified_at": "2026-11-30T11:11:31Z"
+          }
         },
         {
           "id": "02-short-03",
