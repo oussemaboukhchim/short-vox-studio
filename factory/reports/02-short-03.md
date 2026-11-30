@@ -3,13 +3,13 @@
 - **Story**: `02` — أبو ذر الغفاري (`Rijel hawla al rassoul/02 - أبو ذر الغفاري.txt`)
 - **Short Title**: ثلاثون ليلة على ماء زمزم
 - **Score**: `10.0/10` (Origin: `MANUAL`)
-- **Status**: `IN_PROGRESS`
+- **Status**: `DONE`
 - **Current / Last Agent**: `cloud`
 - **Entered (UTC)**: `2026-11-30T22:46:36Z`
-- **Exited (UTC)**: `-`
-- **Delivery / YouTube**: _pending_
+- **Exited (UTC)**: `2026-11-30T23:01:53Z`
+- **Delivery / YouTube**: https://youtube.com/shorts/C5c5RmZN_J4
 - **Verified (UTC)**: `2026-11-30T23:01:15Z`
-- **YouTube scheduled (UTC)**: `-`
+- **YouTube scheduled (UTC)**: `2026-12-01T12:16:15Z`
 
 ## Checkpoints (Resume from the first unchecked item)
 
@@ -21,7 +21,7 @@
 - [x] `RENDERED`
 - [x] `MASTERED`
 - [x] `VERIFIED`
-- [ ] `DELIVERED`
+- [x] `DELIVERED`
 
 ## Activity Log
 
@@ -34,3 +34,5 @@
 - `2026-11-30T23:00:29Z` — **CHECKPOINT** (`RENDERED`): Final Remotion render: 2,319 video frames, 1080 × 1920, 30 fps, including the full ten-second layered CTA.
 - `2026-11-30T23:00:50Z` — **CHECKPOINT** (`MASTERED`): Two-pass EBU R128 master targeting −14 LUFS and −2 dBTP. H.264/AAC fast-start export.
 - `2026-11-30T23:01:15Z` — **CHECKPOINT** (`VERIFIED`): Inspected 4×3 contact sheet against benchmark finish and separate frame-zero, CTA, counter, bowl and quotation samples. Lower-third captions clear; no visual overlap at CTA. Signals matched the original story and CTA sources before and after insertion with sub-frame offsets. TypeScript, Short YPP and technical profile passed.
+- `2026-11-30T23:01:53Z` — **CHECKPOINT** (`DELIVERED`): YouTube confirmed private visibility, declared synthetic media and publishAt 2026-12-01T12:16:15Z, exactly 13 h 15 after verification.
+- `2026-11-30T23:01:53Z` — **EXIT** (`DONE`): One manual Arabic Short validated and scheduled on YouTube (C5c5RmZN_J4). Approved Arabic text unchanged.

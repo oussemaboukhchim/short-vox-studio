@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-30T23:01:15Z",
+  "updated_at": "2026-11-30T23:01:53Z",
   "stories": [
     {
       "id": "01",
@@ -674,11 +674,11 @@
           "title": "ثلاثون ليلة على ماء زمزم",
           "score": 10.0,
           "origin": "MANUAL",
-          "status": "IN_PROGRESS",
+          "status": "DONE",
           "agent": "cloud",
           "started_at": "2026-11-30T22:46:36Z",
-          "finished_at": null,
-          "delivery": null,
+          "finished_at": "2026-11-30T23:01:53Z",
+          "delivery": "https://youtube.com/shorts/C5c5RmZN_J4",
           "completed_steps": [
             "SCRIPT_READY",
             "ASSETS_READY",
@@ -687,9 +687,10 @@
             "COMPOSED",
             "RENDERED",
             "MASTERED",
-            "VERIFIED"
+            "VERIFIED",
+            "DELIVERED"
           ],
-          "last_step": "VERIFIED",
+          "last_step": "DELIVERED",
           "log": [
             {
               "at": "2026-11-30T22:46:36Z",
@@ -744,11 +745,32 @@
               "type": "CHECKPOINT",
               "step": "VERIFIED",
               "note": "Inspected 4×3 contact sheet against benchmark finish and separate frame-zero, CTA, counter, bowl and quotation samples. Lower-third captions clear; no visual overlap at CTA. Signals matched the original story and CTA sources before and after insertion with sub-frame offsets. TypeScript, Short YPP and technical profile passed."
+            },
+            {
+              "at": "2026-11-30T23:01:53Z",
+              "type": "CHECKPOINT",
+              "step": "DELIVERED",
+              "note": "YouTube confirmed private visibility, declared synthetic media and publishAt 2026-12-01T12:16:15Z, exactly 13 h 15 after verification."
+            },
+            {
+              "at": "2026-11-30T23:01:53Z",
+              "type": "EXIT",
+              "step": "DONE",
+              "note": "One manual Arabic Short validated and scheduled on YouTube (C5c5RmZN_J4). Approved Arabic text unchanged."
             }
           ],
           "verification": {
             "sha256": "a921fafe521ce5df9870c96dbb1a5f4dea95c6cd4483e298b36981cfe275282d",
             "verified_at": "2026-11-30T23:01:15Z"
+          },
+          "delivery_proof": {
+            "video_id": "C5c5RmZN_J4",
+            "url": "https://youtube.com/shorts/C5c5RmZN_J4",
+            "privacy": "private",
+            "publish_at": "2026-12-01T12:16:15Z",
+            "confirmed_at": "2026-11-30T23:01:38Z",
+            "video_sha256": "a921fafe521ce5df9870c96dbb1a5f4dea95c6cd4483e298b36981cfe275282d",
+            "kind": "youtube"
           }
         },
         {
