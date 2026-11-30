@@ -17,7 +17,7 @@
 - [x] `TTS_DONE`
 - [x] `ALIGNED`
 - [x] `ASSETS_READY`
-- [ ] `COMPOSED`
+- [x] `COMPOSED`
 - [ ] `RENDERED`
 - [ ] `MASTERED`
 - [ ] `VERIFIED`
@@ -30,3 +30,4 @@
 - `2026-11-30T22:53:09Z` — **CHECKPOINT** (`ASSETS_READY`): Seven original cinema shots plus a hand-inspected transparent terracotta bowl. Silent mobile opening test passed: three-quarter expression and clear water through the hands read immediately. No harm shown. Inspected benchmark 12 plus tactile and timeline reference for finish after direction.
 - `2026-11-30T22:53:52Z` — **CHECKPOINT** (`TTS_DONE`): Three exact-text takes compared; selected Gemini 2.5 Flash Preview TTS Sadaltager, 67.291 s, for the clearer question and closing quotation. Original MANUAL text is byte-identical to the claimed version (SHA-256 58ef5e2a26ccbb0a55d52e5d41a9bc863ae720a5e7e5aa26ff4eb6c14b15c9fb).
 - `2026-11-30T22:53:52Z` — **CHECKPOINT** (`ALIGNED`): Aligned 113 exact vocalized script tokens. The full layered CTA is inserted in the measured silence between the well scene and the meeting. The main captions resume with the same voice and the next complete sentence.
+- `2026-11-30T22:54:15Z` — **CHECKPOINT** (`COMPOSED`): 19 story cuts. Archival full-bleed 30-night marker board, transparent bowl and hand-drawn arrows. InkBlackout and SlantedSheet are physical cuts tied to the events. 15 frame-timed SFX, Amiri tactile captions at y=1450, full official layered CTA with caption suppression in the pause, and the approved closing loop. TypeScript and Short YPP audit passed without warnings.
