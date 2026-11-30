@@ -1,277 +1,164 @@
 {
   "story_id": "02",
   "story_title": "أبو ذر الغفاري",
-  "manual": false,
+  "manual": true,
+  "validated_by": "user",
+  "publish_order_note": "ترتيب النشر المعتمد: 02-short-01 (منشور)، ثم 02-short-03 (زمزم)، 02-short-04 (إسلام القبيلتين)، 02-short-05 (البحث عن الحق)، 02-short-06 (إنقاذ العباس — مفصول عن الأول)، 02-short-07 (الربذة). ملحق الثوبين مستبعد لعدم اكتمال التحقق.",
   "shorts": [
     {
       "id": "02-short-01",
-      "title": "جهر بالشهادة في مكة… فعاد وقالها مرة أخرى",
-      "score": 7.45,
-      "score_breakdown": {
-        "hook": 1.4,
-        "drama": 1.2,
-        "visual": 1.8,
-        "loop": 1.25,
-        "fidelity": 1.8
-      },
-      "reason": "Le titre annonce le retour, tandis que la question initiale promet le sauvetage. Le contexte avant la proclamation, le choix de parler et la seconde confrontation passent trop vite. Le retour au pays clôt toutefois la quête. Le signal convenu avec Ali et la réaction du lendemain sont documentés. https://shamela.ws/book/1681/5842 https://shamela.ws/book/711/7589",
-      "dramatic_words": [
-        "الشَّهَادَة"
-      ],
+      "title": "ضربته قريش فعاد إليها في اليوم التالي",
+      "score": 10.0,
+      "manual": true,
+      "editorial_pass": true,
+      "reason": "DONE — Already published on YouTube (ghSM4tsmbJc). Source: صحيح البخاري 3861.",
       "script_file": "factory/stories/02/02-short-01.txt",
       "youtube_meta": {
-        "title": "جهر بالشهادة في مكة… فعاد وقالها مرة أخرى #Shorts",
-        "description": "أبو ذر الغفاري رضي الله عنه يجهر بالشهادة في مكة ثم يعود فيقولها. ورد أصل القصة في صحيح البخاري، الحديث 3861: https://shamela.ws/book/1681/5842\n\n#قصص_الصحابة #Shorts",
+        "title": "ضربته قريش فعاد إليها في اليوم التالي | أبو ذر الغفاري #Shorts",
+        "description": "ضربته قريش فعاد إليها في اليوم التالي | من سيرة أبي ذر الغفاري رضي الله عنه. المصدر: صحيح البخاري، 3861 (sunnah.com/bukhari:3861) #أبو_ذر #الصحابة #Shorts",
         "tags": [
           "أبو ذر الغفاري",
+          "الصحابة",
           "قصص الصحابة",
+          "صحيح البخاري",
           "Shorts"
         ]
-      },
-      "editorial_pass": false
+      }
     },
     {
       "id": "02-short-02",
-      "title": "من غفار إلى المدينة",
-      "score": 8.3,
-      "score_breakdown": {
-        "hook": 1.55,
-        "drama": 1.6,
-        "visual": 1.55,
-        "loop": 1.7,
-        "fidelity": 1.9
-      },
-      "reason": "L’ouverture situe à La Mecque un homme de Ghifar et demande comment la daʿwa a atteint les siens. Le retour, la conversion en deux temps et l’arrivée des Aslam mènent à l’invocation pour les deux tribus. L’ouverture gagnerait à rendre le contraste perceptible plus tôt. Un premier plan du voyageur seul peut préparer cette échelle. https://shamela.ws/book/711/7589 https://shamela.ws/book/711/7676",
-      "dramatic_words": [
-        "غِفَار"
-      ],
-      "script_file": "factory/stories/02/02-short-02.txt",
-      "youtube_meta": {
-        "title": "من غفار إلى المدينة #Shorts",
-        "description": "عاد أبو ذر الغفاري رضي الله عنه إلى قومه حاملًا خبر الدعوة.\n\n#قصص_الصحابة #Shorts",
-        "tags": [
-          "أبو ذر الغفاري",
-          "قصص الصحابة",
-          "Shorts"
-        ]
-      },
-      "editorial_pass": true
+      "title": "من غفار إلى المدينة (نسخة سابقة)",
+      "score": 8.85,
+      "manual": false,
+      "editorial_pass": true,
+      "reason": "Previous Cloud run (4fpqu3qkbsQ). Superseded in queue by user-validated 02-short-04 (رجل واحد ورحلة انتهت بإسلام قبيلتين).",
+      "script_file": "factory/stories/02/02-short-02.txt"
     },
     {
       "id": "02-short-03",
-      "title": "وصية بالصبر قبل أن يأتي الامتحان",
-      "score": 6.55,
-      "score_breakdown": {
-        "hook": 1.5,
-        "drama": 1.25,
-        "visual": 1.35,
-        "loop": 1.35,
-        "fidelity": 1.1
-      },
-      "reason": "Le choix entre l’épée et la patience crée une tension. Après le saut dans le temps, le script affirme que la scène se réalise sans raconter une décision située ni établir le lien avec le conseil. L’édition consultée du Musnad qualifie la chaîne de ce dialogue de faible. https://shamela.ws/book/25794/17774",
-      "dramatic_words": [
-        "الصَّبْر"
-      ],
+      "title": "ثلاثون ليلة على ماء زمزم",
+      "score": 10.0,
+      "manual": true,
+      "editorial_pass": true,
+      "moral": "الصبر في طلب الحق",
+      "cover_hook": "٣٠ لَيْلَةً... مَاءٌ فَقَطْ!",
+      "source_ref": "صحيح مسلم، 2473 (sunnah.com/muslim:2473)",
+      "guardrail": "تفصيل زمزم من صحيح مسلم؛ لا يُقدّم كتجربة صحية قابلة للتكرار. النص معتمد حرفياً (manual: true) — لا تُغيّر نص السرد.",
+      "suggested_visuals": "بئر زمزم وماء، تعاقب الليل والنهار، عداد ٣٠، لقطة ماء هادئة مع هوية VOX PRO v2.",
       "script_file": "factory/stories/02/02-short-03.txt",
       "youtube_meta": {
-        "title": "وصية بالصبر قبل أن يأتي الامتحان #Shorts",
-        "description": "وصية في الصبر والنصيحة عند الاختلاف على أمر المال.\n\n#قصص_الصحابة #Shorts",
+        "title": "ثلاثون ليلة على ماء زمزم | أبو ذر الغفاري رضي الله عنه #Shorts",
+        "description": "ثلاثون ليلة على ماء زمزم | من سيرة أبي ذر الغفاري رضي الله عنه.\nالمصدر: صحيح مسلم، 2473 (https://sunnah.com/muslim:2473)\n\n#أبو_ذر #الصحابة #ماء_زمزم #قصص_الصحابة #Shorts",
         "tags": [
           "أبو ذر الغفاري",
+          "ماء زمزم",
+          "الصحابة",
           "قصص الصحابة",
+          "صحيح مسلم",
           "Shorts"
         ]
-      },
-      "editorial_pass": false
+      }
     },
     {
       "id": "02-short-04",
-      "title": "آية في الشام وصل خبرها إلى المدينة",
-      "score": 8.5,
-      "score_breakdown": {
-        "hook": 1.7,
-        "drama": 1.7,
-        "visual": 1.55,
-        "loop": 1.55,
-        "fidelity": 2.0
-      },
-      "reason": "L’ouverture annonce un désaccord précis entre le Shām et Médine. Les deux lectures sont formulées avec adab, puis la lettre et la convocation montrent la conséquence. Le premier plan peut situer le débat ou la lettre. La dernière question reprend un point déjà expliqué. https://shamela.ws/book/1681/2261",
-      "dramatic_words": [
-        "الذَّهَب"
-      ],
+      "title": "رجل واحد ورحلة انتهت بإسلام قبيلتين",
+      "score": 10.0,
+      "manual": true,
+      "editorial_pass": true,
+      "moral": "أثر الدعوة",
+      "cover_hook": "مِنْ رَجُلٍ إِلَى قَبِيلَتَيْنِ",
+      "source_ref": "صحيح مسلم، 2473 (sunnah.com/muslim:2473)",
+      "guardrail": "لا تجزم بأن أبا ذر قاد موكب القبيلتين معاً؛ مسلم يذكر إسلامهما دون هذا التفصيل. النص معتمد حرفياً (manual: true) — لا تُغيّر نص السرد.",
+      "suggested_visuals": "خريطة تفاعلية، نقاط تتزايد، غفار نصف ثم كامل، ظهور اسم أسلم، الدعاء النبوي الشريف مكتوباً على لوحة أرشيفية.",
       "script_file": "factory/stories/02/02-short-04.txt",
       "youtube_meta": {
-        "title": "آية في الشام وصل خبرها إلى المدينة #Shorts",
-        "description": "اختلف أبو ذر ومعاوية رضي الله عنهما فيمن نزل فيه الوعيد الوارد في آية الكنز.\n\n#قصص_الصحابة #Shorts",
+        "title": "رجل واحد ورحلة انتهت بإسلام قبيلتين | أبو ذر الغفاري رضي الله عنه #Shorts",
+        "description": "رجل واحد ورحلة انتهت بإسلام قبيلتين | من سيرة أبي ذر الغفاري رضي الله عنه.\nالمصدر: صحيح مسلم، 2473 (https://sunnah.com/muslim:2473)\n\n#أبو_ذر #الصحابة #غفار #أسلم #قصص_الصحابة #Shorts",
         "tags": [
           "أبو ذر الغفاري",
+          "غفار",
+          "أسلم",
+          "الصحابة",
           "قصص الصحابة",
+          "صحيح مسلم",
           "Shorts"
         ]
-      },
-      "editorial_pass": true
+      }
     },
     {
       "id": "02-short-05",
-      "title": "حين اختار أبو ذر الربذة",
-      "score": 6.65,
-      "score_breakdown": {
-        "hook": 1.25,
-        "drama": 1.05,
-        "visual": 1.25,
-        "loop": 1.1,
-        "fidelity": 2.0
-      },
-      "reason": "Le trajet jusqu’à al-Rabadha est compréhensible. Le script retire toutefois les circonstances de la décision annoncée par le titre. Le récit de Bukhari rapporte l’affluence à Médine, la démarche d’Abu Dharr auprès de ʿUthmān et la réponse qui lui laisse le choix de se retirer à proximité. https://shamela.ws/book/1681/2261",
-      "dramatic_words": [
-        "الرَّبَذَة"
-      ],
+      "title": "لماذا لم يكتف بما أخبره به أخوه؟",
+      "score": 10.0,
+      "manual": true,
+      "editorial_pass": true,
+      "moral": "البحث عن الحق",
+      "cover_hook": "أَرْسَلَ أَخَاهُ... ثُمَّ ذَهَبَ بِنَفْسِهِ!",
+      "source_ref": "صحيح البخاري، 3861 (sunnah.com/bukhari:3861)",
+      "guardrail": "لا تُضف تفاصيل اللقاء الأدبية المخالفة لرواية البخاري. النص معتمد حرفياً (manual: true) — لا تُغيّر نص السرد.",
+      "suggested_visuals": "مساران على خريطة الحجاز، زاد السفر كعنصر مفرغ، طريق مكة، ضوء الفجر.",
       "script_file": "factory/stories/02/02-short-05.txt",
       "youtube_meta": {
-        "title": "حين اختار أبو ذر الربذة #Shorts",
-        "description": "انتقال أبي ذر الغفاري رضي الله عنه إلى الربذة.\n\n#قصص_الصحابة #Shorts",
+        "title": "لماذا لم يكتف بما أخبره به أخوه؟ | أبو ذر الغفاري رضي الله عنه #Shorts",
+        "description": "لماذا لم يكتف بما أخبره به أخوه؟ | من سيرة أبي ذر الغفاري رضي الله عنه.\nالمصدر: صحيح البخاري، 3861 (https://sunnah.com/bukhari:3861)\n\n#أبو_ذر #الصحابة #البحث_عن_الحق #قصص_الصحابة #Shorts",
         "tags": [
           "أبو ذر الغفاري",
+          "الصحابة",
           "قصص الصحابة",
+          "صحيح البخاري",
           "Shorts"
         ]
-      },
-      "editorial_pass": false
+      }
     },
     {
       "id": "02-short-06",
-      "title": "أين ذهب الثوبان الجديدان؟",
-      "score": 7.8,
-      "score_breakdown": {
-        "hook": 1.75,
-        "drama": 1.45,
-        "visual": 1.65,
-        "loop": 1.65,
-        "fidelity": 1.3
-      },
-      "reason": "Le contraste entre le vêtement usé et les deux habits neufs crée une vraie question. Le don et la réponse sur ce qui lui suffit ferment la scène. Le récit retrouvé chez Ibn Saʿd passe par Muḥammad ibn ʿUmar al-Wāqidī. La version consultée dit « pour la mosquée » et décrit les biens au pluriel. L’attestation de la version racontée demande à être renforcée. https://shamela.ws/book/146/1605 https://shamela.ws/book/71/30369",
-      "dramatic_words": [
-        "الثَّوْبَان"
-      ],
+      "title": "كيف أنقذه العباس بكلمات قليلة؟",
+      "score": 10.0,
+      "manual": true,
+      "editorial_pass": true,
+      "moral": "الحكمة في مواجهة الخطر",
+      "cover_hook": "أَنْقَذَهُ بِكَلِمَاتٍ!",
+      "source_ref": "صحيح البخاري، 3861 (sunnah.com/bukhari:3861)",
+      "guardrail": "محور مختلف عن الشورت الأول؛ مفصول عنه في ترتيب النشر لتقليل التكرار. النص معتمد حرفياً (manual: true) — لا تُغيّر نص السرد.",
+      "suggested_visuals": "ساحة مكة، قافلة تجارة، خريطة تخطيطية لمكة وغفار والشام، توقف الحركة عند حكمة العباس رضي الله عنه.",
       "script_file": "factory/stories/02/02-short-06.txt",
       "youtube_meta": {
-        "title": "أين ذهب الثوبان الجديدان؟ #Shorts",
-        "description": "ثوب قديم يفتح حكاية عن القناعة والإيثار.\n\n#قصص_الصحابة #Shorts",
+        "title": "كيف أنقذه العباس بكلمات قليلة؟ | أبو ذر الغفاري رضي الله عنه #Shorts",
+        "description": "كيف أنقذه العباس بكلمات قليلة؟ | من سيرة أبي ذر الغفاري رضي الله عنه.\nالمصدر: صحيح البخاري، 3861 (https://sunnah.com/bukhari:3861)\n\n#أبو_ذر #العباس_بن_عبد_المطلب #الصحابة #قصص_الصحابة #Shorts",
         "tags": [
           "أبو ذر الغفاري",
+          "العباس بن عبد المطلب",
+          "الصحابة",
           "قصص الصحابة",
+          "صحيح البخاري",
           "Shorts"
         ]
-      },
-      "editorial_pass": false
+      }
     },
     {
       "id": "02-short-07",
-      "title": "سبع وصايا حفظها أبو ذر",
-      "score": 6.45,
-      "score_breakdown": {
-        "hook": 1.35,
-        "drama": 0.65,
-        "visual": 1.0,
-        "loop": 1.45,
-        "fidelity": 2.0
-      },
-      "reason": "Les sept conseils sont bien transmis et la dernière formule a de la valeur pour l’auditeur. Le script reste une énumération. Il manque une situation attestée, un choix et une conséquence qui permettent au public de voir un conseil à l’œuvre. https://shamela.ws/book/146/1599",
-      "dramatic_words": [
-        "وَصَايَا"
-      ],
+      "title": "لماذا اختار أبو ذر العيش في الربذة؟",
+      "score": 10.0,
+      "manual": true,
+      "editorial_pass": true,
+      "moral": "الاختلاف دون فتنة",
+      "cover_hook": "لِمَاذَا غَادَرَ الْمَدِينَةَ؟",
+      "source_ref": "صحيح البخاري، 1406 (sunnah.com/bukhari:1406) — سورة التوبة: 34",
+      "guardrail": "لا تُنسب دوافع سياسية أو اتهامات لأي صحابي؛ الآية من سورة التوبة 34. النص معتمد حرفياً (manual: true) — لا تُغيّر نص السرد.",
+      "suggested_visuals": "خريطة الشام والمدينة والربذة، لوحة مرجع الآية الكريمة (التوبة 34)، طريق صحراوي، منزل بسيط.",
       "script_file": "factory/stories/02/02-short-07.txt",
       "youtube_meta": {
-        "title": "سبع وصايا حفظها أبو ذر #Shorts",
-        "description": "سبع وصايا يرويها أبو ذر الغفاري رضي الله عنه.\n\n#قصص_الصحابة #Shorts",
+        "title": "لماذا اختار أبو ذر العيش في الربذة؟ | أبو ذر الغفاري رضي الله عنه #Shorts",
+        "description": "لماذا اختار أبو ذر العيش في الربذة؟ | من سيرة أبي ذر الغفاري رضي الله عنه.\nالمصدر: صحيح البخاري، 1406 (https://sunnah.com/bukhari:1406) — سورة التوبة: الآية 34\n\n#أبو_ذر #الربذة #الصحابة #قصص_الصحابة #Shorts",
         "tags": [
           "أبو ذر الغفاري",
+          "الربذة",
+          "عثمان بن عفان",
+          "الصحابة",
           "قصص الصحابة",
+          "صحيح البخاري",
           "Shorts"
         ]
-      },
-      "editorial_pass": false
-    },
-    {
-      "id": "02-short-08",
-      "title": "كلمة قبل أن يمضي السيف",
-      "score": 7.25,
-      "score_breakdown": {
-        "hook": 1.4,
-        "drama": 1.0,
-        "visual": 1.65,
-        "loop": 1.25,
-        "fidelity": 1.95
-      },
-      "reason": "Le geste et la citation sont attestés. Le titre doit rendre le caractère hypothétique de l’épée plus clair. Le script omet la scène qui donne du poids à la parole. Des gens consultent Abu Dharr près de la jamra médiane et un homme lui demande si on lui a interdit de prononcer des avis. La fin actuelle répète le sens de la citation. https://shamela.ws/book/25800/6080 https://shamela.ws/book/347/75",
-      "dramatic_words": [
-        "كَلِمَة"
-      ],
-      "script_file": "factory/stories/02/02-short-08.txt",
-      "youtube_meta": {
-        "title": "كلمة قبل أن يمضي السيف #Shorts",
-        "description": "أثر أبي ذر رضي الله عنه في تبليغ ما سمع. جامع الأصول، ج 8، ص 24، رقم 5858، نقلاً عن ترجمة باب في صحيح البخاري: https://shamela.ws/book/25800/6080\n\n#قصص_الصحابة #Shorts",
-        "tags": [
-          "أبو ذر الغفاري",
-          "قصص الصحابة",
-          "Shorts"
-        ]
-      },
-      "editorial_pass": false
-    },
-    {
-      "id": "02-short-09",
-      "title": "في الطريق إلى تبوك… رجل يمشي وحده",
-      "score": 7.8,
-      "score_breakdown": {
-        "hook": 1.75,
-        "drama": 1.6,
-        "visual": 1.95,
-        "loop": 1.45,
-        "fidelity": 1.05
-      },
-      "reason": "Le retard de la monture, la marche et la silhouette qui rejoint le groupe composent un récit lisible et très visuel. La fin répond à la question d’ouverture. L’édition des Dalāʾil signale que Burayda ibn Sufyān, dans la chaîne consultée, a été affaibli par plusieurs critiques. L’attestation disponible ne suffit pas à présenter cette version sans réserve. https://shamela.ws/book/7478/2191 https://shamela.ws/book/7478/2192",
-      "dramatic_words": [
-        "وَحْدَهُ"
-      ],
-      "script_file": "factory/stories/02/02-short-09.txt",
-      "youtube_meta": {
-        "title": "في الطريق إلى تبوك… رجل يمشي وحده #Shorts",
-        "description": "أبو ذر يلحق بالركب على قدميه في رواية الطريق إلى تبوك. انظر دلائل النبوة للبيهقي، ج 5، ص 221–222: https://shamela.ws/book/7478/2192\n\n#قصص_الصحابة #Shorts",
-        "tags": [
-          "أبو ذر الغفاري",
-          "قصص الصحابة",
-          "Shorts"
-        ]
-      },
-      "editorial_pass": false
-    },
-    {
-      "id": "02-short-10",
-      "title": "زوجته ترقب الطريق في الربذة",
-      "score": 8.25,
-      "score_breakdown": {
-        "hook": 1.85,
-        "drama": 1.75,
-        "visual": 1.85,
-        "loop": 1.5,
-        "fidelity": 1.3
-      },
-      "reason": "L’attente de l’épouse crée une promesse forte et l’arrivée du groupe y répond. Le manque de linceul, omis, rendrait son inquiétude concrète. Le script place l’arrivée après la mort et dit que les voyageurs ont assisté au décès. Ibn Saʿd rapporte une arrivée avant le décès dans une version et une arrivée après dans une autre. Choisir une version vérifiée et en respecter l’ordre. https://shamela.ws/book/146/1603 https://shamela.ws/book/146/1604 https://shamela.ws/book/146/1605",
-      "dramatic_words": [
-        "الطَّرِيق"
-      ],
-      "script_file": "factory/stories/02/02-short-10.txt",
-      "youtube_meta": {
-        "title": "زوجته ترقب الطريق في الربذة #Shorts",
-        "description": "الوصية الأخيرة لأبي ذر الغفاري رضي الله عنه في الربذة.\n\n#قصص_الصحابة #Shorts",
-        "tags": [
-          "أبو ذر الغفاري",
-          "قصص الصحابة",
-          "Shorts"
-        ]
-      },
-      "editorial_pass": false
+      }
     }
   ]
 }
