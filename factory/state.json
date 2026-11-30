@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-30T11:02:16Z",
+  "updated_at": "2026-11-30T11:07:34Z",
   "stories": [
     {
       "id": "01",
@@ -584,9 +584,11 @@
           "completed_steps": [
             "SCRIPT_READY",
             "TTS_DONE",
-            "ALIGNED"
+            "ALIGNED",
+            "ASSETS_READY",
+            "COMPOSED"
           ],
-          "last_step": "ALIGNED",
+          "last_step": "COMPOSED",
           "log": [
             {
               "at": "2026-11-29T16:59:22Z",
@@ -605,6 +607,18 @@
               "type": "CHECKPOINT",
               "step": "ALIGNED",
               "note": "Resumed existing 46.42 s narration from TTS_DONE. 97 vocalized words aligned and reviewed. Editorial review retained the 8.85/10 score (hook 1.70, drama 1.75, visual 1.80, ending 1.65, fidelity 1.95): lone arrival, invitation to worship Allah, the two stages of Ghifar’s conversion, Islam’s acceptance by Aslam and the concluding supplication. The final question returns directly to the opening. Biography lines 64–80 and Sahih Muslim 2473/2514 substantiate the spoken account. The film uses separate scenes and omits a simultaneous mass arrival."
+            },
+            {
+              "at": "2026-11-30T11:07:27Z",
+              "type": "CHECKPOINT",
+              "step": "ASSETS_READY",
+              "note": "Eight original 35 mm-style shots. Silent mobile check: a single moving figure is framed by dark stone walls and the layered settlement, legible at phone size. Caption preview leaves the silhouette and horizon readable. Empty lanes and palms during attributed actions preserve visual adab."
+            },
+            {
+              "at": "2026-11-30T11:07:34Z",
+              "type": "CHECKPOINT",
+              "step": "COMPOSED",
+              "note": "Twelve camera beats across eight shots, two-stage bespoke animated oil-lamp graphic, tactile motif and prayer lettering, with sound clearing before the supplication. The final question and matching gate return provide the loop; no CTA under the looping rule. TypeScript and YPP audit PASS without warnings."
             }
           ]
         },
