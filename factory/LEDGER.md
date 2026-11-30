@@ -27,3 +27,4 @@
 | 2026-11-29T11:06:50Z | **ENTRY** | `02-short-01` | `cloud` | `IN_PROGRESS (TTS_DONE)` | [02-short-01.md](reports/02-short-01.md) | Source-checked opening: one man speaks and surrounding eyes turn toward him. Follow the rescue into a trade-road diagram, then return for his second call. Later drafts remain in the queue. |
 | 2026-11-29T11:16:31Z | **EXIT** | `02-short-01` | `cloud` | `DONE` | [02-short-01.md](reports/02-short-01.md) | One Short scheduled and confirmed on YouTube (ghSM4tsmbJc). Related scripts remain queued for future production. |
 | 2026-11-29T16:59:22Z | **ENTRY** | `02-short-02` | `codex` | `IN_PROGRESS (TTS_DONE)` | [02-short-02.md](reports/02-short-02.md) | Entered work on Short |
+| 2026-11-30T11:12:07Z | **EXIT** | `02-short-02` | `cloud` | `DONE` | [02-short-02.md](reports/02-short-02.md) | One resumed Short validated and scheduled. YouTube ID 4fpqu3qkbsQ. The final question loops back to the opening shot. |

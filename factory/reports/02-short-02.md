@@ -3,13 +3,13 @@
 - **Story**: `02` — أبو ذر الغفاري (`Rijel hawla al rassoul/02 - أبو ذر الغفاري.txt`)
 - **Short Title**: من غفار إلى المدينة
 - **Score**: `8.85/10` (Origin: `AI_GENERATED`)
-- **Status**: `IN_PROGRESS`
+- **Status**: `DONE`
 - **Current / Last Agent**: `cloud`
 - **Entered (UTC)**: `2026-11-29T16:59:22Z`
-- **Exited (UTC)**: `-`
-- **Delivery / YouTube**: _pending_
+- **Exited (UTC)**: `2026-11-30T11:12:07Z`
+- **Delivery / YouTube**: https://youtube.com/shorts/4fpqu3qkbsQ
 - **Verified (UTC)**: `2026-11-30T11:11:31Z`
-- **YouTube scheduled (UTC)**: `-`
+- **YouTube scheduled (UTC)**: `2026-12-01T00:26:31Z`
 
 ## Checkpoints (Resume from the first unchecked item)
 
@@ -21,7 +21,7 @@
 - [x] `RENDERED`
 - [x] `MASTERED`
 - [x] `VERIFIED`
-- [ ] `DELIVERED`
+- [x] `DELIVERED`
 
 ## Activity Log
 
@@ -33,3 +33,5 @@
 - `2026-11-30T11:10:54Z` — **CHECKPOINT** (`RENDERED`): Final Remotion render, 1,393 frames at 1080 × 1920 and 30 fps.
 - `2026-11-30T11:11:07Z` — **CHECKPOINT** (`MASTERED`): EBU R128 two-pass audio master targeting −14 LUFS and −2 dBTP. Fast-start H.264/AAC MP4.
 - `2026-11-30T11:11:31Z` — **CHECKPOINT** (`VERIFIED`): Reviewed the contact sheet and the exported opening, both lamp states, Aslam group, full invocation and last-to-first visual match at phone size. YPP PASS and Short technical profile passed.
+- `2026-11-30T11:12:07Z` — **CHECKPOINT** (`DELIVERED`): YouTube confirmed private visibility, synthetic media disclosure and publishAt 2026-12-01T00:26:31Z, exactly 13 h 15 after the reported verification.
+- `2026-11-30T11:12:07Z` — **EXIT** (`DONE`): One resumed Short validated and scheduled. YouTube ID 4fpqu3qkbsQ. The final question loops back to the opening shot.

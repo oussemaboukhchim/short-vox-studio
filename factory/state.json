@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-30T11:11:31Z",
+  "updated_at": "2026-11-30T11:12:07Z",
   "stories": [
     {
       "id": "01",
@@ -576,11 +576,11 @@
           "title": "من غفار إلى المدينة",
           "score": 8.85,
           "origin": "AI_GENERATED",
-          "status": "IN_PROGRESS",
+          "status": "DONE",
           "agent": "cloud",
           "started_at": "2026-11-29T16:59:22Z",
-          "finished_at": null,
-          "delivery": null,
+          "finished_at": "2026-11-30T11:12:07Z",
+          "delivery": "https://youtube.com/shorts/4fpqu3qkbsQ",
           "completed_steps": [
             "SCRIPT_READY",
             "TTS_DONE",
@@ -589,9 +589,10 @@
             "COMPOSED",
             "RENDERED",
             "MASTERED",
-            "VERIFIED"
+            "VERIFIED",
+            "DELIVERED"
           ],
-          "last_step": "VERIFIED",
+          "last_step": "DELIVERED",
           "log": [
             {
               "at": "2026-11-29T16:59:22Z",
@@ -640,11 +641,32 @@
               "type": "CHECKPOINT",
               "step": "VERIFIED",
               "note": "Reviewed the contact sheet and the exported opening, both lamp states, Aslam group, full invocation and last-to-first visual match at phone size. YPP PASS and Short technical profile passed."
+            },
+            {
+              "at": "2026-11-30T11:12:07Z",
+              "type": "CHECKPOINT",
+              "step": "DELIVERED",
+              "note": "YouTube confirmed private visibility, synthetic media disclosure and publishAt 2026-12-01T00:26:31Z, exactly 13 h 15 after the reported verification."
+            },
+            {
+              "at": "2026-11-30T11:12:07Z",
+              "type": "EXIT",
+              "step": "DONE",
+              "note": "One resumed Short validated and scheduled. YouTube ID 4fpqu3qkbsQ. The final question loops back to the opening shot."
             }
           ],
           "verification": {
             "sha256": "50c27b45a13afbfc97b9b28cd25fe3d246052a0dad64ee3437ad4ee4227e9133",
             "verified_at": "2026-11-30T11:11:31Z"
+          },
+          "delivery_proof": {
+            "video_id": "4fpqu3qkbsQ",
+            "url": "https://youtube.com/shorts/4fpqu3qkbsQ",
+            "privacy": "private",
+            "publish_at": "2026-12-01T00:26:31Z",
+            "confirmed_at": "2026-11-30T11:11:51Z",
+            "video_sha256": "50c27b45a13afbfc97b9b28cd25fe3d246052a0dad64ee3437ad4ee4227e9133",
+            "kind": "youtube"
           }
         },
         {
