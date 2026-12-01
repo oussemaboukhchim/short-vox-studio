@@ -8,7 +8,7 @@
 - **Entered (UTC)**: `2026-12-01T22:45:57Z`
 - **Exited (UTC)**: `-`
 - **Delivery / YouTube**: _pending_
-- **Verified (UTC)**: `-`
+- **Verified (UTC)**: `2026-12-01T22:58:52Z`
 - **YouTube scheduled (UTC)**: `-`
 
 ## Checkpoints (Resume from the first unchecked item)
@@ -18,9 +18,9 @@
 - [x] `ALIGNED`
 - [x] `ASSETS_READY`
 - [x] `COMPOSED`
-- [ ] `RENDERED`
-- [ ] `MASTERED`
-- [ ] `VERIFIED`
+- [x] `RENDERED`
+- [x] `MASTERED`
+- [x] `VERIFIED`
 - [ ] `DELIVERED`
 
 ## Activity Log
@@ -31,3 +31,6 @@
 - `2026-12-01T22:51:25Z` — **CHECKPOINT** (`ALIGNED`): 110 exact vocalized script words. CTA split at 36.033 s within measured silence between two complete clauses after the first conversion. Story captions and timings remain intact across the CTA.
 - `2026-12-01T22:52:04Z` — **CHECKPOINT** (`ASSETS_READY`): Eight distinct original 35 mm shots. Phone-size silent opening check passed: the lifted tent flap and two eyelines read at a glance. Family member portraits build the first act; Aslam has separate blocking, clothing and camera axis, with no identified leader. Inspected references 12, 07 and 02 visually after defining the direction.
 - `2026-12-01T22:52:04Z` — **CHECKPOINT** (`COMPOSED`): Original half-to-full Ghifar seal, geographic locator with verified Mecca and Medina points (no invented itinerary), handwritten opening emphasis, 19 cuts, SlantedSheet and CutCamera, 15 frame-timed SFX, tactile y=1460 captions and layered mid-roll CTA with hideRanges. TypeScript and Short YPP audit passed without warnings.
+- `2026-12-01T22:58:11Z` — **CHECKPOINT** (`RENDERED`): Final 2,288-frame Remotion render at 1080 × 1920 and 30 fps, with a ten-second layered CTA.
+- `2026-12-01T22:58:31Z` — **CHECKPOINT** (`MASTERED`): EBU R128 two-pass master targeting −14 LUFS and −2 dBTP. H.264/AAC fast-start export.
+- `2026-12-01T22:58:52Z` — **CHECKPOINT** (`VERIFIED`): Inspected the 4×3 review against the VOX finish benchmark, plus phone-size opening, family, half/full seal, map and separate Aslam arrival. Checked both CTA boundaries and final invocation by waveform correlation with original sources; all sampled shifts below one millisecond. Short YPP and technical profile passed.

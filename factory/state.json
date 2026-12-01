@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-01T22:52:04Z",
+  "updated_at": "2026-12-01T22:58:52Z",
   "stories": [
     {
       "id": "01",
@@ -788,9 +788,12 @@
             "TTS_DONE",
             "ALIGNED",
             "ASSETS_READY",
-            "COMPOSED"
+            "COMPOSED",
+            "RENDERED",
+            "MASTERED",
+            "VERIFIED"
           ],
-          "last_step": "COMPOSED",
+          "last_step": "VERIFIED",
           "log": [
             {
               "at": "2026-12-01T22:45:57Z",
@@ -827,8 +830,30 @@
               "type": "CHECKPOINT",
               "step": "COMPOSED",
               "note": "Original half-to-full Ghifar seal, geographic locator with verified Mecca and Medina points (no invented itinerary), handwritten opening emphasis, 19 cuts, SlantedSheet and CutCamera, 15 frame-timed SFX, tactile y=1460 captions and layered mid-roll CTA with hideRanges. TypeScript and Short YPP audit passed without warnings."
+            },
+            {
+              "at": "2026-12-01T22:58:11Z",
+              "type": "CHECKPOINT",
+              "step": "RENDERED",
+              "note": "Final 2,288-frame Remotion render at 1080 × 1920 and 30 fps, with a ten-second layered CTA."
+            },
+            {
+              "at": "2026-12-01T22:58:31Z",
+              "type": "CHECKPOINT",
+              "step": "MASTERED",
+              "note": "EBU R128 two-pass master targeting −14 LUFS and −2 dBTP. H.264/AAC fast-start export."
+            },
+            {
+              "at": "2026-12-01T22:58:52Z",
+              "type": "CHECKPOINT",
+              "step": "VERIFIED",
+              "note": "Inspected the 4×3 review against the VOX finish benchmark, plus phone-size opening, family, half/full seal, map and separate Aslam arrival. Checked both CTA boundaries and final invocation by waveform correlation with original sources; all sampled shifts below one millisecond. Short YPP and technical profile passed."
             }
-          ]
+          ],
+          "verification": {
+            "sha256": "bec8ab54d8c2d92c5cb7708bfe882ca31c1b332c2c20e5a6cafa523324896697",
+            "verified_at": "2026-12-01T22:58:52Z"
+          }
         },
         {
           "id": "02-short-05",
