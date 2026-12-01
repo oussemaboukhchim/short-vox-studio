@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-01T22:45:57Z",
+  "updated_at": "2026-12-01T22:51:25Z",
   "stories": [
     {
       "id": "01",
@@ -784,9 +784,11 @@
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
-            "SCRIPT_READY"
+            "SCRIPT_READY",
+            "TTS_DONE",
+            "ALIGNED"
           ],
-          "last_step": "SCRIPT_READY",
+          "last_step": "ALIGNED",
           "log": [
             {
               "at": "2026-12-01T22:45:57Z",
@@ -799,6 +801,18 @@
               "type": "CHECKPOINT",
               "step": "SCRIPT_READY",
               "note": "Preserved the validated MANUAL script and manifest title/cover. Sahih Muslim 2473 corroborates the instruction, Unays and their mother, conversion in two stages and Aslam separately. The film will not imply a joint procession led by Abu Dharr."
+            },
+            {
+              "at": "2026-12-01T22:51:25Z",
+              "type": "CHECKPOINT",
+              "step": "TTS_DONE",
+              "note": "Two unmodified source-text takes compared. Retained Gemini 2.5 Flash Preview TTS Sadaltager (66.251 s) for the correctly articulated closing invocation. MANUAL file verified byte-for-byte against the original."
+            },
+            {
+              "at": "2026-12-01T22:51:25Z",
+              "type": "CHECKPOINT",
+              "step": "ALIGNED",
+              "note": "110 exact vocalized script words. CTA split at 36.033 s within measured silence between two complete clauses after the first conversion. Story captions and timings remain intact across the CTA."
             }
           ]
         },
