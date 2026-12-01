@@ -3,13 +3,13 @@
 - **Story**: `02` — أبو ذر الغفاري (`Rijel hawla al rassoul/02 - أبو ذر الغفاري.txt`)
 - **Short Title**: رجل واحد ورحلة انتهت بإسلام قبيلتين
 - **Score**: `10.0/10` (Origin: `MANUAL`)
-- **Status**: `IN_PROGRESS`
+- **Status**: `DONE`
 - **Current / Last Agent**: `cloud`
 - **Entered (UTC)**: `2026-12-01T22:45:57Z`
-- **Exited (UTC)**: `-`
-- **Delivery / YouTube**: _pending_
+- **Exited (UTC)**: `2026-12-01T22:59:27Z`
+- **Delivery / YouTube**: https://youtube.com/shorts/t5XfLFPq3xs
 - **Verified (UTC)**: `2026-12-01T22:58:52Z`
-- **YouTube scheduled (UTC)**: `-`
+- **YouTube scheduled (UTC)**: `2026-12-02T12:13:52Z`
 
 ## Checkpoints (Resume from the first unchecked item)
 
@@ -21,7 +21,7 @@
 - [x] `RENDERED`
 - [x] `MASTERED`
 - [x] `VERIFIED`
-- [ ] `DELIVERED`
+- [x] `DELIVERED`
 
 ## Activity Log
 
@@ -34,3 +34,5 @@
 - `2026-12-01T22:58:11Z` — **CHECKPOINT** (`RENDERED`): Final 2,288-frame Remotion render at 1080 × 1920 and 30 fps, with a ten-second layered CTA.
 - `2026-12-01T22:58:31Z` — **CHECKPOINT** (`MASTERED`): EBU R128 two-pass master targeting −14 LUFS and −2 dBTP. H.264/AAC fast-start export.
 - `2026-12-01T22:58:52Z` — **CHECKPOINT** (`VERIFIED`): Inspected the 4×3 review against the VOX finish benchmark, plus phone-size opening, family, half/full seal, map and separate Aslam arrival. Checked both CTA boundaries and final invocation by waveform correlation with original sources; all sampled shifts below one millisecond. Short YPP and technical profile passed.
+- `2026-12-01T22:59:27Z` — **CHECKPOINT** (`DELIVERED`): YouTube confirmed private visibility, the synthetic media declaration and publishAt 2026-12-02T12:13:52Z, 13 h 15 after verification.
+- `2026-12-01T22:59:27Z` — **EXIT** (`DONE`): One MANUAL Arabic Short validated and scheduled; YouTube ID t5XfLFPq3xs. The approved script and manuscript guardrail are preserved.

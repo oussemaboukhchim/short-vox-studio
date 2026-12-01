@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-01T22:58:52Z",
+  "updated_at": "2026-12-01T22:59:27Z",
   "stories": [
     {
       "id": "01",
@@ -778,11 +778,11 @@
           "title": "رجل واحد ورحلة انتهت بإسلام قبيلتين",
           "score": 10.0,
           "origin": "MANUAL",
-          "status": "IN_PROGRESS",
+          "status": "DONE",
           "agent": "cloud",
           "started_at": "2026-12-01T22:45:57Z",
-          "finished_at": null,
-          "delivery": null,
+          "finished_at": "2026-12-01T22:59:27Z",
+          "delivery": "https://youtube.com/shorts/t5XfLFPq3xs",
           "completed_steps": [
             "SCRIPT_READY",
             "TTS_DONE",
@@ -791,9 +791,10 @@
             "COMPOSED",
             "RENDERED",
             "MASTERED",
-            "VERIFIED"
+            "VERIFIED",
+            "DELIVERED"
           ],
-          "last_step": "VERIFIED",
+          "last_step": "DELIVERED",
           "log": [
             {
               "at": "2026-12-01T22:45:57Z",
@@ -848,11 +849,32 @@
               "type": "CHECKPOINT",
               "step": "VERIFIED",
               "note": "Inspected the 4×3 review against the VOX finish benchmark, plus phone-size opening, family, half/full seal, map and separate Aslam arrival. Checked both CTA boundaries and final invocation by waveform correlation with original sources; all sampled shifts below one millisecond. Short YPP and technical profile passed."
+            },
+            {
+              "at": "2026-12-01T22:59:27Z",
+              "type": "CHECKPOINT",
+              "step": "DELIVERED",
+              "note": "YouTube confirmed private visibility, the synthetic media declaration and publishAt 2026-12-02T12:13:52Z, 13 h 15 after verification."
+            },
+            {
+              "at": "2026-12-01T22:59:27Z",
+              "type": "EXIT",
+              "step": "DONE",
+              "note": "One MANUAL Arabic Short validated and scheduled; YouTube ID t5XfLFPq3xs. The approved script and manuscript guardrail are preserved."
             }
           ],
           "verification": {
             "sha256": "bec8ab54d8c2d92c5cb7708bfe882ca31c1b332c2c20e5a6cafa523324896697",
             "verified_at": "2026-12-01T22:58:52Z"
+          },
+          "delivery_proof": {
+            "video_id": "t5XfLFPq3xs",
+            "url": "https://youtube.com/shorts/t5XfLFPq3xs",
+            "privacy": "private",
+            "publish_at": "2026-12-02T12:13:52Z",
+            "confirmed_at": "2026-12-01T22:59:13Z",
+            "video_sha256": "bec8ab54d8c2d92c5cb7708bfe882ca31c1b332c2c20e5a6cafa523324896697",
+            "kind": "youtube"
           }
         },
         {
