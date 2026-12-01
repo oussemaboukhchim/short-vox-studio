@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-11-30T23:01:53Z",
+  "updated_at": "2026-12-01T22:45:57Z",
   "stories": [
     {
       "id": "01",
@@ -778,16 +778,29 @@
           "title": "رجل واحد ورحلة انتهت بإسلام قبيلتين",
           "score": 10.0,
           "origin": "MANUAL",
-          "status": "TODO",
-          "agent": null,
-          "started_at": null,
+          "status": "IN_PROGRESS",
+          "agent": "cloud",
+          "started_at": "2026-12-01T22:45:57Z",
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
             "SCRIPT_READY"
           ],
           "last_step": "SCRIPT_READY",
-          "log": []
+          "log": [
+            {
+              "at": "2026-12-01T22:45:57Z",
+              "type": "ENTRY",
+              "step": "TTS_DONE",
+              "note": "MANUAL narration preserved verbatim. Opening: a traveler face-to-face with family at the threshold. Follow the story out from that encounter to the community, the two stages at Ghifar and the distinct arrival of Aslam."
+            },
+            {
+              "at": "2026-12-01T22:45:57Z",
+              "type": "CHECKPOINT",
+              "step": "SCRIPT_READY",
+              "note": "Preserved the validated MANUAL script and manifest title/cover. Sahih Muslim 2473 corroborates the instruction, Unays and their mother, conversion in two stages and Aslam separately. The film will not imply a joint procession led by Abu Dharr."
+            }
+          ]
         },
         {
           "id": "02-short-05",
