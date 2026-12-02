@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-02T22:47:05Z",
+  "updated_at": "2026-12-02T22:51:25Z",
   "stories": [
     {
       "id": "01",
@@ -888,9 +888,11 @@
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
-            "SCRIPT_READY"
+            "SCRIPT_READY",
+            "TTS_DONE",
+            "ALIGNED"
           ],
-          "last_step": "SCRIPT_READY",
+          "last_step": "ALIGNED",
           "log": [
             {
               "at": "2026-12-02T22:47:05Z",
@@ -903,6 +905,18 @@
               "type": "CHECKPOINT",
               "step": "SCRIPT_READY",
               "note": "Approved MANUAL script and cover preserved. Sahih al-Bukhari 3861 corroborates the brother’s report, water provisions, Ali’s help and Abu Dharr’s acceptance of Islam. Visual staging omits literary details of the meeting not attested in the account."
+            },
+            {
+              "at": "2026-12-02T22:51:25Z",
+              "type": "CHECKPOINT",
+              "step": "TTS_DONE",
+              "note": "Gemini 2.5 Flash Preview TTS, Sadaltager, 66.651 s. The manual text remained byte-identical (SHA-256 cf23201425c886bbbbf05859af67ec6250eb84a531c2777adb1789f5a23d3143)."
+            },
+            {
+              "at": "2026-12-02T22:51:25Z",
+              "type": "CHECKPOINT",
+              "step": "ALIGNED",
+              "note": "104 vocalized words. The layered CTA occupies the measured silent gap after the brother’s report, with only 1.30 seconds of inter-clause silence removed and both source sentences retained."
             }
           ]
         },
