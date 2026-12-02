@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-01T22:59:27Z",
+  "updated_at": "2026-12-02T22:47:05Z",
   "stories": [
     {
       "id": "01",
@@ -882,16 +882,29 @@
           "title": "لماذا لم يكتف بما أخبره به أخوه؟",
           "score": 10.0,
           "origin": "MANUAL",
-          "status": "TODO",
-          "agent": null,
-          "started_at": null,
+          "status": "IN_PROGRESS",
+          "agent": "cloud",
+          "started_at": "2026-12-02T22:47:05Z",
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
             "SCRIPT_READY"
           ],
           "last_step": "SCRIPT_READY",
-          "log": []
+          "log": [
+            {
+              "at": "2026-12-02T22:47:05Z",
+              "type": "ENTRY",
+              "step": "TTS_DONE",
+              "note": "MANUAL text locked. Opening decision: Abū Dharr’s gaze shifts toward the travel provisions as his brother speaks. Follow that change through a visual comparison of the two journeys, then let the light of the empty threshold close the story."
+            },
+            {
+              "at": "2026-12-02T22:47:05Z",
+              "type": "CHECKPOINT",
+              "step": "SCRIPT_READY",
+              "note": "Approved MANUAL script and cover preserved. Sahih al-Bukhari 3861 corroborates the brother’s report, water provisions, Ali’s help and Abu Dharr’s acceptance of Islam. Visual staging omits literary details of the meeting not attested in the account."
+            }
+          ]
         },
         {
           "id": "02-short-06",
