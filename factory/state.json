@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-02T22:51:25Z",
+  "updated_at": "2026-12-02T22:52:08Z",
   "stories": [
     {
       "id": "01",
@@ -890,9 +890,11 @@
           "completed_steps": [
             "SCRIPT_READY",
             "TTS_DONE",
-            "ALIGNED"
+            "ALIGNED",
+            "ASSETS_READY",
+            "COMPOSED"
           ],
-          "last_step": "ALIGNED",
+          "last_step": "COMPOSED",
           "log": [
             {
               "at": "2026-12-02T22:47:05Z",
@@ -917,6 +919,18 @@
               "type": "CHECKPOINT",
               "step": "ALIGNED",
               "note": "104 vocalized words. The layered CTA occupies the measured silent gap after the brother’s report, with only 1.30 seconds of inter-clause silence removed and both source sentences retained."
+            },
+            {
+              "at": "2026-12-02T22:52:08Z",
+              "type": "CHECKPOINT",
+              "step": "ASSETS_READY",
+              "note": "Eight new cinema frames and inspected alpha waterskin prop. Silent phone-size opening check: both the raised strap and Abu Dharr’s directed gaze resolve quickly. The meeting passages use empty historical architecture."
+            },
+            {
+              "at": "2026-12-02T22:52:08Z",
+              "type": "CHECKPOINT",
+              "step": "COMPOSED",
+              "note": "Two-stage animated journey board uses a geographic Mecca locator and separately labeled chronology threads. Leather prop, hand-drawn annotation, TileMosaic, CutCamera, fifteen frame-specific sound cues, tactile captions y=1460, layered official mid-roll CTA with hideRanges. Visually consulted 12, 03 and 10 after choosing the direction. TypeScript and YPP passed without warnings."
             }
           ]
         },

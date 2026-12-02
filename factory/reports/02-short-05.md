@@ -16,8 +16,8 @@
 - [x] `SCRIPT_READY`
 - [x] `TTS_DONE`
 - [x] `ALIGNED`
-- [ ] `ASSETS_READY`
-- [ ] `COMPOSED`
+- [x] `ASSETS_READY`
+- [x] `COMPOSED`
 - [ ] `RENDERED`
 - [ ] `MASTERED`
 - [ ] `VERIFIED`
@@ -29,3 +29,5 @@
 - `2026-12-02T22:47:05Z` — **CHECKPOINT** (`SCRIPT_READY`): Approved MANUAL script and cover preserved. Sahih al-Bukhari 3861 corroborates the brother’s report, water provisions, Ali’s help and Abu Dharr’s acceptance of Islam. Visual staging omits literary details of the meeting not attested in the account.
 - `2026-12-02T22:51:25Z` — **CHECKPOINT** (`TTS_DONE`): Gemini 2.5 Flash Preview TTS, Sadaltager, 66.651 s. The manual text remained byte-identical (SHA-256 cf23201425c886bbbbf05859af67ec6250eb84a531c2777adb1789f5a23d3143).
 - `2026-12-02T22:51:25Z` — **CHECKPOINT** (`ALIGNED`): 104 vocalized words. The layered CTA occupies the measured silent gap after the brother’s report, with only 1.30 seconds of inter-clause silence removed and both source sentences retained.
+- `2026-12-02T22:52:08Z` — **CHECKPOINT** (`ASSETS_READY`): Eight new cinema frames and inspected alpha waterskin prop. Silent phone-size opening check: both the raised strap and Abu Dharr’s directed gaze resolve quickly. The meeting passages use empty historical architecture.
+- `2026-12-02T22:52:08Z` — **CHECKPOINT** (`COMPOSED`): Two-stage animated journey board uses a geographic Mecca locator and separately labeled chronology threads. Leather prop, hand-drawn annotation, TileMosaic, CutCamera, fifteen frame-specific sound cues, tactile captions y=1460, layered official mid-roll CTA with hideRanges. Visually consulted 12, 03 and 10 after choosing the direction. TypeScript and YPP passed without warnings.
