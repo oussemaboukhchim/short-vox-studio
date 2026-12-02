@@ -156,7 +156,7 @@ const Story = () => {
       )}
       {honor > 0 && (
         <ArabicText face="plex" style={{
-          position: 'absolute', right: 129, top: 465, color: '#f7e9cc', background: '#271914ea',
+          position: 'absolute', left: 105, top: 405, color: '#f7e9cc', background: '#271914ea',
           borderRight: '7px solid #efd34b', padding: '8px 27px 14px', opacity: honor, fontWeight: 600, fontSize: 48,
         }}>الصَّحَابِيُّ الْجَلِيلُ</ArabicText>
       )}

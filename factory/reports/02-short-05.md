@@ -8,7 +8,7 @@
 - **Entered (UTC)**: `2026-12-02T22:47:05Z`
 - **Exited (UTC)**: `-`
 - **Delivery / YouTube**: _pending_
-- **Verified (UTC)**: `-`
+- **Verified (UTC)**: `2026-12-02T23:00:29Z`
 - **YouTube scheduled (UTC)**: `-`
 
 ## Checkpoints (Resume from the first unchecked item)
@@ -18,9 +18,9 @@
 - [x] `ALIGNED`
 - [x] `ASSETS_READY`
 - [x] `COMPOSED`
-- [ ] `RENDERED`
-- [ ] `MASTERED`
-- [ ] `VERIFIED`
+- [x] `RENDERED`
+- [x] `MASTERED`
+- [x] `VERIFIED`
 - [ ] `DELIVERED`
 
 ## Activity Log
@@ -31,3 +31,8 @@
 - `2026-12-02T22:51:25Z` — **CHECKPOINT** (`ALIGNED`): 104 vocalized words. The layered CTA occupies the measured silent gap after the brother’s report, with only 1.30 seconds of inter-clause silence removed and both source sentences retained.
 - `2026-12-02T22:52:08Z` — **CHECKPOINT** (`ASSETS_READY`): Eight new cinema frames and inspected alpha waterskin prop. Silent phone-size opening check: both the raised strap and Abu Dharr’s directed gaze resolve quickly. The meeting passages use empty historical architecture.
 - `2026-12-02T22:52:08Z` — **CHECKPOINT** (`COMPOSED`): Two-stage animated journey board uses a geographic Mecca locator and separately labeled chronology threads. Leather prop, hand-drawn annotation, TileMosaic, CutCamera, fifteen frame-specific sound cues, tactile captions y=1460, layered official mid-roll CTA with hideRanges. Visually consulted 12, 03 and 10 after choosing the direction. TypeScript and YPP passed without warnings.
+- `2026-12-02T22:57:48Z` — **CHECKPOINT** (`RENDERED`): Final 2,261-frame Remotion export at 1080 × 1920 and 30 fps with the official layered CTA.
+- `2026-12-02T22:58:06Z` — **CHECKPOINT** (`MASTERED`): Two-pass EBU R128 master targeting −14 LUFS and −2 dBTP, H.264/AAC fast-start export.
+- `2026-12-02T23:00:28Z` — **CHECKPOINT** (`RENDERED`): Moved the identity label away from the face after the initial review and re-rendered frames 375–501 in Remotion. The final concatenation keeps all 2,261 video frames and the identical mastered AAC stream.
+- `2026-12-02T23:00:28Z` — **CHECKPOINT** (`MASTERED`): Reconfirmed the identical mastered AAC stream after the portrait fix.
+- `2026-12-02T23:00:29Z` — **CHECKPOINT** (`VERIFIED`): Inspected the final 4×3 sheet against the VOX finish benchmark and the corrected portrait, plus opening, journey board, waterskin and both CTA boundaries. Original story and CTA audio matched at sub-frame offsets. Typecheck, YPP and the Short technical profile passed.
