@@ -3,13 +3,13 @@
 - **Story**: `02` — أبو ذر الغفاري (`Rijel hawla al rassoul/02 - أبو ذر الغفاري.txt`)
 - **Short Title**: لماذا لم يكتف بما أخبره به أخوه؟
 - **Score**: `10.0/10` (Origin: `MANUAL`)
-- **Status**: `IN_PROGRESS`
+- **Status**: `DONE`
 - **Current / Last Agent**: `cloud`
 - **Entered (UTC)**: `2026-12-02T22:47:05Z`
-- **Exited (UTC)**: `-`
-- **Delivery / YouTube**: _pending_
+- **Exited (UTC)**: `2026-12-02T23:01:03Z`
+- **Delivery / YouTube**: https://youtube.com/shorts/uehKzOcMOvM
 - **Verified (UTC)**: `2026-12-02T23:00:29Z`
-- **YouTube scheduled (UTC)**: `-`
+- **YouTube scheduled (UTC)**: `2026-12-03T12:15:29Z`
 
 ## Checkpoints (Resume from the first unchecked item)
 
@@ -21,7 +21,7 @@
 - [x] `RENDERED`
 - [x] `MASTERED`
 - [x] `VERIFIED`
-- [ ] `DELIVERED`
+- [x] `DELIVERED`
 
 ## Activity Log
 
@@ -36,3 +36,5 @@
 - `2026-12-02T23:00:28Z` — **CHECKPOINT** (`RENDERED`): Moved the identity label away from the face after the initial review and re-rendered frames 375–501 in Remotion. The final concatenation keeps all 2,261 video frames and the identical mastered AAC stream.
 - `2026-12-02T23:00:28Z` — **CHECKPOINT** (`MASTERED`): Reconfirmed the identical mastered AAC stream after the portrait fix.
 - `2026-12-02T23:00:29Z` — **CHECKPOINT** (`VERIFIED`): Inspected the final 4×3 sheet against the VOX finish benchmark and the corrected portrait, plus opening, journey board, waterskin and both CTA boundaries. Original story and CTA audio matched at sub-frame offsets. Typecheck, YPP and the Short technical profile passed.
+- `2026-12-02T23:01:03Z` — **CHECKPOINT** (`DELIVERED`): YouTube confirmed private visibility, marked synthetic media and scheduled 2026-12-03T12:15:29Z, 13 h 15 after verification.
+- `2026-12-02T23:01:03Z` — **EXIT** (`DONE`): One manual Arabic Short validated and scheduled, YouTube ID uehKzOcMOvM. Approved narration text remains byte-identical.

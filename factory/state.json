@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-02T23:00:29Z",
+  "updated_at": "2026-12-02T23:01:03Z",
   "stories": [
     {
       "id": "01",
@@ -882,11 +882,11 @@
           "title": "لماذا لم يكتف بما أخبره به أخوه؟",
           "score": 10.0,
           "origin": "MANUAL",
-          "status": "IN_PROGRESS",
+          "status": "DONE",
           "agent": "cloud",
           "started_at": "2026-12-02T22:47:05Z",
-          "finished_at": null,
-          "delivery": null,
+          "finished_at": "2026-12-02T23:01:03Z",
+          "delivery": "https://youtube.com/shorts/uehKzOcMOvM",
           "completed_steps": [
             "SCRIPT_READY",
             "TTS_DONE",
@@ -895,9 +895,10 @@
             "COMPOSED",
             "RENDERED",
             "MASTERED",
-            "VERIFIED"
+            "VERIFIED",
+            "DELIVERED"
           ],
-          "last_step": "VERIFIED",
+          "last_step": "DELIVERED",
           "log": [
             {
               "at": "2026-12-02T22:47:05Z",
@@ -964,11 +965,32 @@
               "type": "CHECKPOINT",
               "step": "VERIFIED",
               "note": "Inspected the final 4×3 sheet against the VOX finish benchmark and the corrected portrait, plus opening, journey board, waterskin and both CTA boundaries. Original story and CTA audio matched at sub-frame offsets. Typecheck, YPP and the Short technical profile passed."
+            },
+            {
+              "at": "2026-12-02T23:01:03Z",
+              "type": "CHECKPOINT",
+              "step": "DELIVERED",
+              "note": "YouTube confirmed private visibility, marked synthetic media and scheduled 2026-12-03T12:15:29Z, 13 h 15 after verification."
+            },
+            {
+              "at": "2026-12-02T23:01:03Z",
+              "type": "EXIT",
+              "step": "DONE",
+              "note": "One manual Arabic Short validated and scheduled, YouTube ID uehKzOcMOvM. Approved narration text remains byte-identical."
             }
           ],
           "verification": {
             "sha256": "2e3bc0ee11fa96912e299f16a926a2aa7de3542813c1602dafb9f120cc768264",
             "verified_at": "2026-12-02T23:00:29Z"
+          },
+          "delivery_proof": {
+            "video_id": "uehKzOcMOvM",
+            "url": "https://youtube.com/shorts/uehKzOcMOvM",
+            "privacy": "private",
+            "publish_at": "2026-12-03T12:15:29Z",
+            "confirmed_at": "2026-12-02T23:00:52Z",
+            "video_sha256": "2e3bc0ee11fa96912e299f16a926a2aa7de3542813c1602dafb9f120cc768264",
+            "kind": "youtube"
           }
         },
         {
