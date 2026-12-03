@@ -1006,9 +1006,11 @@
           "completed_steps": [
             "SCRIPT_READY",
             "TTS_DONE",
-            "ALIGNED"
+            "ALIGNED",
+            "ASSETS_READY",
+            "COMPOSED"
           ],
-          "last_step": "ALIGNED",
+          "last_step": "COMPOSED",
           "log": [
             {
               "at": "2026-12-03T22:46:16Z",
@@ -1033,6 +1035,18 @@
               "type": "CHECKPOINT",
               "step": "ALIGNED",
               "note": "Aligned all 122 exact vocalized words. The CTA pause at 47.200 s is measured silence after the protective gesture, before the question and reply."
+            },
+            {
+              "at": "2026-12-03T22:52:40Z",
+              "type": "CHECKPOINT",
+              "step": "ASSETS_READY",
+              "note": "Eight new cinema shots and inspected transparent trade pannier. Frame-zero mobile test: the shielding arm and both faces read immediately. The crowd is suggested with footsteps and spectators. Benchmarks 12, 03 and 10 checked visually after direction."
+            },
+            {
+              "at": "2026-12-03T22:52:40Z",
+              "type": "CHECKPOINT",
+              "step": "COMPOSED",
+              "note": "Original trade-rope board with three schematically connected place labels, cutout pannier and pencil details. InkBlackout and SlantedSheet, 16 timed SFX, tactile y=1460 captions and official layered mid-roll CTA with hideRanges. TypeScript and YPP passed. YPP retains the manual-script honorific warning; both Companion honorifics appear on-screen."
             }
           ]
         },
