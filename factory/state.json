@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-03T22:46:16Z",
+  "updated_at": "2026-12-03T22:52:40Z",
   "stories": [
     {
       "id": "01",
@@ -1004,9 +1004,11 @@
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
-            "SCRIPT_READY"
+            "SCRIPT_READY",
+            "TTS_DONE",
+            "ALIGNED"
           ],
-          "last_step": "SCRIPT_READY",
+          "last_step": "ALIGNED",
           "log": [
             {
               "at": "2026-12-03T22:46:16Z",
@@ -1019,6 +1021,18 @@
               "type": "CHECKPOINT",
               "step": "SCRIPT_READY",
               "note": "Preserved MANUAL narration and cover hook. Sahih al-Bukhari 3861 corroborates the testimony, al-Abbas shielding Abu Dharr, the reference to Ghifar and the Syrian trade, and the next-day intervention. Kept the focus on al-Abbas’s wisdom, separately from 02-short-01."
+            },
+            {
+              "at": "2026-12-03T22:52:40Z",
+              "type": "CHECKPOINT",
+              "step": "TTS_DONE",
+              "note": "Kept Gemini 2.5 Flash Preview TTS Sadaltager (79.491 s) after comparison. Isolated speech recognition with the classical vocabulary confirmed the term تُجَّارِكُمْ in the selected take. MANUAL script is unchanged (SHA-256 22870017627bac2dfe5277007a86b7183ac8e5754e8890e188ed0f747dd52dd2)."
+            },
+            {
+              "at": "2026-12-03T22:52:40Z",
+              "type": "CHECKPOINT",
+              "step": "ALIGNED",
+              "note": "Aligned all 122 exact vocalized words. The CTA pause at 47.200 s is measured silence after the protective gesture, before the question and reply."
             }
           ]
         },
