@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-02T23:01:03Z",
+  "updated_at": "2026-12-03T22:46:16Z",
   "stories": [
     {
       "id": "01",
@@ -998,16 +998,29 @@
           "title": "كيف أنقذه العباس بكلمات قليلة؟",
           "score": 10.0,
           "origin": "MANUAL",
-          "status": "TODO",
-          "agent": null,
-          "started_at": null,
+          "status": "IN_PROGRESS",
+          "agent": "cloud",
+          "started_at": "2026-12-03T22:46:16Z",
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
             "SCRIPT_READY"
           ],
           "last_step": "SCRIPT_READY",
-          "log": []
+          "log": [
+            {
+              "at": "2026-12-03T22:46:16Z",
+              "type": "ENTRY",
+              "step": "TTS_DONE",
+              "note": "MANUAL text locked. Visual direction starts with al-Abbas shielding Abu Dharr and holding the crowd’s gaze. The points he names unfold as a caravan rope linking three labelled places; dawn and the protective gesture reprise the next-day intervention."
+            },
+            {
+              "at": "2026-12-03T22:46:16Z",
+              "type": "CHECKPOINT",
+              "step": "SCRIPT_READY",
+              "note": "Preserved MANUAL narration and cover hook. Sahih al-Bukhari 3861 corroborates the testimony, al-Abbas shielding Abu Dharr, the reference to Ghifar and the Syrian trade, and the next-day intervention. Kept the focus on al-Abbas’s wisdom, separately from 02-short-01."
+            }
+          ]
         },
         {
           "id": "02-short-07",
