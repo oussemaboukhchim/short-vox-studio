@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-03T23:01:09Z",
+  "updated_at": "2026-12-03T23:01:39Z",
   "stories": [
     {
       "id": "01",
@@ -998,11 +998,11 @@
           "title": "كيف أنقذه العباس بكلمات قليلة؟",
           "score": 10.0,
           "origin": "MANUAL",
-          "status": "IN_PROGRESS",
+          "status": "DONE",
           "agent": "cloud",
           "started_at": "2026-12-03T22:46:16Z",
-          "finished_at": null,
-          "delivery": null,
+          "finished_at": "2026-12-03T23:01:39Z",
+          "delivery": "https://youtube.com/shorts/Y4HENesPQjs",
           "completed_steps": [
             "SCRIPT_READY",
             "TTS_DONE",
@@ -1011,9 +1011,10 @@
             "COMPOSED",
             "RENDERED",
             "MASTERED",
-            "VERIFIED"
+            "VERIFIED",
+            "DELIVERED"
           ],
-          "last_step": "VERIFIED",
+          "last_step": "DELIVERED",
           "log": [
             {
               "at": "2026-12-03T22:46:16Z",
@@ -1068,11 +1069,32 @@
               "type": "CHECKPOINT",
               "step": "VERIFIED",
               "note": "Reviewed the finished 4×3 sheet and sampled opening, hand protection, both speaker cards, rope diagram, official CTA and reprise. The tactile captions and faces stay readable. Four waveform comparisons show zero timing offset around the CTA and in the trade quotation. Verified 1080 × 1920 at 30 fps, 89.50 s, −14.1 LUFS and −1.9 dBTP."
+            },
+            {
+              "at": "2026-12-03T23:01:39Z",
+              "type": "CHECKPOINT",
+              "step": "DELIVERED",
+              "note": "YouTube confirmed video Y4HENesPQjs as private with publication set to 2026-12-04T12:16:04Z, exactly 13 h 15 after verification, and containsSyntheticMedia=true."
+            },
+            {
+              "at": "2026-12-03T23:01:39Z",
+              "type": "EXIT",
+              "step": "DONE",
+              "note": "Produced and scheduled one MANUAL Short. Publication confirmed for 4 December 2026 at 13:16:04 Africa/Tunis."
             }
           ],
           "verification": {
             "sha256": "289b50691fa80aa7ee73d08b75b449cc49b6cdc062d9c5341ca13c768b27de0f",
             "verified_at": "2026-12-03T23:01:04Z"
+          },
+          "delivery_proof": {
+            "video_id": "Y4HENesPQjs",
+            "url": "https://youtube.com/shorts/Y4HENesPQjs",
+            "privacy": "private",
+            "publish_at": "2026-12-04T12:16:04Z",
+            "confirmed_at": "2026-12-03T23:01:33Z",
+            "video_sha256": "289b50691fa80aa7ee73d08b75b449cc49b6cdc062d9c5341ca13c768b27de0f",
+            "kind": "youtube"
           }
         },
         {

@@ -3,13 +3,13 @@
 - **Story**: `02` — أبو ذر الغفاري (`Rijel hawla al rassoul/02 - أبو ذر الغفاري.txt`)
 - **Short Title**: كيف أنقذه العباس بكلمات قليلة؟
 - **Score**: `10.0/10` (Origin: `MANUAL`)
-- **Status**: `IN_PROGRESS`
+- **Status**: `DONE`
 - **Current / Last Agent**: `cloud`
 - **Entered (UTC)**: `2026-12-03T22:46:16Z`
-- **Exited (UTC)**: `-`
-- **Delivery / YouTube**: _pending_
+- **Exited (UTC)**: `2026-12-03T23:01:39Z`
+- **Delivery / YouTube**: https://youtube.com/shorts/Y4HENesPQjs
 - **Verified (UTC)**: `2026-12-03T23:01:04Z`
-- **YouTube scheduled (UTC)**: `-`
+- **YouTube scheduled (UTC)**: `2026-12-04T12:16:04Z`
 
 ## Checkpoints (Resume from the first unchecked item)
 
@@ -21,7 +21,7 @@
 - [x] `RENDERED`
 - [x] `MASTERED`
 - [x] `VERIFIED`
-- [ ] `DELIVERED`
+- [x] `DELIVERED`
 
 ## Activity Log
 
@@ -34,3 +34,5 @@
 - `2026-12-03T22:59:09Z` — **CHECKPOINT** (`RENDERED`): Final 2,685-frame Remotion export at 1080 × 1920 and 30 fps with official layered CTA.
 - `2026-12-03T22:59:35Z` — **CHECKPOINT** (`MASTERED`): Two-pass EBU R128 master targeting −14 LUFS and −2 dBTP, H.264/AAC fast-start export.
 - `2026-12-03T23:01:09Z` — **CHECKPOINT** (`VERIFIED`): Reviewed the finished 4×3 sheet and sampled opening, hand protection, both speaker cards, rope diagram, official CTA and reprise. The tactile captions and faces stay readable. Four waveform comparisons show zero timing offset around the CTA and in the trade quotation. Verified 1080 × 1920 at 30 fps, 89.50 s, −14.1 LUFS and −1.9 dBTP.
+- `2026-12-03T23:01:39Z` — **CHECKPOINT** (`DELIVERED`): YouTube confirmed video Y4HENesPQjs as private with publication set to 2026-12-04T12:16:04Z, exactly 13 h 15 after verification, and containsSyntheticMedia=true.
+- `2026-12-03T23:01:39Z` — **EXIT** (`DONE`): Produced and scheduled one MANUAL Short. Publication confirmed for 4 December 2026 at 13:16:04 Africa/Tunis.
