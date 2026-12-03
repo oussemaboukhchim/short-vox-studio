@@ -8,7 +8,7 @@
 - **Entered (UTC)**: `2026-12-03T22:46:16Z`
 - **Exited (UTC)**: `-`
 - **Delivery / YouTube**: _pending_
-- **Verified (UTC)**: `-`
+- **Verified (UTC)**: `2026-12-03T23:01:04Z`
 - **YouTube scheduled (UTC)**: `-`
 
 ## Checkpoints (Resume from the first unchecked item)
@@ -18,9 +18,9 @@
 - [x] `ALIGNED`
 - [x] `ASSETS_READY`
 - [x] `COMPOSED`
-- [ ] `RENDERED`
-- [ ] `MASTERED`
-- [ ] `VERIFIED`
+- [x] `RENDERED`
+- [x] `MASTERED`
+- [x] `VERIFIED`
 - [ ] `DELIVERED`
 
 ## Activity Log
@@ -31,3 +31,6 @@
 - `2026-12-03T22:52:40Z` — **CHECKPOINT** (`ALIGNED`): Aligned all 122 exact vocalized words. The CTA pause at 47.200 s is measured silence after the protective gesture, before the question and reply.
 - `2026-12-03T22:52:40Z` — **CHECKPOINT** (`ASSETS_READY`): Eight new cinema shots and inspected transparent trade pannier. Frame-zero mobile test: the shielding arm and both faces read immediately. The crowd is suggested with footsteps and spectators. Benchmarks 12, 03 and 10 checked visually after direction.
 - `2026-12-03T22:52:40Z` — **CHECKPOINT** (`COMPOSED`): Original trade-rope board with three schematically connected place labels, cutout pannier and pencil details. InkBlackout and SlantedSheet, 16 timed SFX, tactile y=1460 captions and official layered mid-roll CTA with hideRanges. TypeScript and YPP passed. YPP retains the manual-script honorific warning; both Companion honorifics appear on-screen.
+- `2026-12-03T22:59:09Z` — **CHECKPOINT** (`RENDERED`): Final 2,685-frame Remotion export at 1080 × 1920 and 30 fps with official layered CTA.
+- `2026-12-03T22:59:35Z` — **CHECKPOINT** (`MASTERED`): Two-pass EBU R128 master targeting −14 LUFS and −2 dBTP, H.264/AAC fast-start export.
+- `2026-12-03T23:01:09Z` — **CHECKPOINT** (`VERIFIED`): Reviewed the finished 4×3 sheet and sampled opening, hand protection, both speaker cards, rope diagram, official CTA and reprise. The tactile captions and faces stay readable. Four waveform comparisons show zero timing offset around the CTA and in the trade quotation. Verified 1080 × 1920 at 30 fps, 89.50 s, −14.1 LUFS and −1.9 dBTP.
