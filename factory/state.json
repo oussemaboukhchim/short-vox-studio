@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-03T23:01:39Z",
+  "updated_at": "2026-12-04T23:50:55Z",
   "stories": [
     {
       "id": "01",
@@ -1102,16 +1102,23 @@
           "title": "لماذا اختار أبو ذر العيش في الربذة؟",
           "score": 10.0,
           "origin": "MANUAL",
-          "status": "TODO",
-          "agent": null,
-          "started_at": null,
+          "status": "IN_PROGRESS",
+          "agent": "cloud",
+          "started_at": "2026-12-04T23:50:55Z",
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
             "SCRIPT_READY"
           ],
           "last_step": "SCRIPT_READY",
-          "log": []
+          "log": [
+            {
+              "at": "2026-12-04T23:50:55Z",
+              "type": "ENTRY",
+              "step": "TTS_DONE",
+              "note": "Cloud terminal restored. MANUAL script locked. Bukhari 1406 source review from preflight confirmed. Opening is the encounter at al-Rabadha: Abu Dharr turns toward the arriving traveler, whose question brings the audience into the story. The Shām–Medina–al-Rabadha route and a letter motivate the flashback and return to the conversation."
+            }
+          ]
         }
       ]
     },
