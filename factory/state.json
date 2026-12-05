@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-04T23:56:56Z",
+  "updated_at": "2026-12-05T00:05:00Z",
   "stories": [
     {
       "id": "01",
@@ -1112,9 +1112,12 @@
             "TTS_DONE",
             "ALIGNED",
             "ASSETS_READY",
-            "COMPOSED"
+            "COMPOSED",
+            "RENDERED",
+            "MASTERED",
+            "VERIFIED"
           ],
-          "last_step": "COMPOSED",
+          "last_step": "VERIFIED",
           "log": [
             {
               "at": "2026-12-04T23:50:55Z",
@@ -1145,8 +1148,30 @@
               "type": "CHECKPOINT",
               "step": "COMPOSED",
               "note": "Mobile render preview confirms the opening gaze, the synchronized parchment excerpt and legible cartography. Original map and archival verse typography, wax-pencil emphasis, two physical VOX transitions, 16 SFX and tactile captions at y=1460. The official layered ending CTA follows the completed narration, with picture delayed fourteen frames and hideRanges. TypeScript and YPP passed without warnings."
+            },
+            {
+              "at": "2026-12-05T00:03:54Z",
+              "type": "CHECKPOINT",
+              "step": "RENDERED",
+              "note": "Native 1080 × 1920 Remotion export at 30 fps, 2,890 frames including ending CTA."
+            },
+            {
+              "at": "2026-12-05T00:04:24Z",
+              "type": "CHECKPOINT",
+              "step": "MASTERED",
+              "note": "Two-pass EBU R128 master targeting −14 LUFS and −2 dBTP, followed by H.264/AAC fast-start remux."
+            },
+            {
+              "at": "2026-12-05T00:05:00Z",
+              "type": "CHECKPOINT",
+              "step": "VERIFIED",
+              "note": "Inspected final 4×3 sheet against VOX benchmark 12 and additional targeted frames. Confirmed opening gaze and title, readable verse and map, lower-third captions, quote and layered ending CTA. Four waveform samples from narration, verse, ending and CTA aligned within 1 ms. Manual script SHA-256 8e623f1e8cd5eee23eeb3336694636b8c9bcf4f2f586c702bab1cdedc98d5e79."
             }
-          ]
+          ],
+          "verification": {
+            "sha256": "8592329c1acbba39a98de7a0907c7d3649717e185817cc4abee426c36d556cbc",
+            "verified_at": "2026-12-05T00:05:00Z"
+          }
         }
       ]
     },
