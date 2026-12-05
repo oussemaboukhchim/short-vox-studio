@@ -13,7 +13,7 @@ const at = (seconds: number) => Math.round(seconds * fps);
 const ctaStart = Math.ceil(captions.duration * fps) + 11;
 const ctaFrames = shortCtaDurationInFrames(true);
 const durationInFrames = ctaStart + ctaFrames;
-const quote = {from: 22.42, to: 31.28};
+const quote = {from: 25.19, to: 31.28};
 const meeting = 40.58;
 const ctaPictureDelay = 12;
 const paperTexture = 'textures/paper-vintage.jpg';
