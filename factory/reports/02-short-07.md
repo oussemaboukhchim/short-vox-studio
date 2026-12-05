@@ -3,13 +3,13 @@
 - **Story**: `02` — أبو ذر الغفاري (`Rijel hawla al rassoul/02 - أبو ذر الغفاري.txt`)
 - **Short Title**: لماذا اختار أبو ذر العيش في الربذة؟
 - **Score**: `10.0/10` (Origin: `MANUAL`)
-- **Status**: `IN_PROGRESS`
+- **Status**: `DONE`
 - **Current / Last Agent**: `cloud`
 - **Entered (UTC)**: `2026-12-04T23:50:55Z`
-- **Exited (UTC)**: `-`
-- **Delivery / YouTube**: _pending_
+- **Exited (UTC)**: `2026-12-05T00:05:36Z`
+- **Delivery / YouTube**: https://youtube.com/shorts/PRJb9qu3cnw
 - **Verified (UTC)**: `2026-12-05T00:05:00Z`
-- **YouTube scheduled (UTC)**: `-`
+- **YouTube scheduled (UTC)**: `2026-12-05T13:20:00Z`
 
 ## Checkpoints (Resume from the first unchecked item)
 
@@ -21,7 +21,7 @@
 - [x] `RENDERED`
 - [x] `MASTERED`
 - [x] `VERIFIED`
-- [ ] `DELIVERED`
+- [x] `DELIVERED`
 
 ## Activity Log
 
@@ -33,3 +33,5 @@
 - `2026-12-05T00:03:54Z` — **CHECKPOINT** (`RENDERED`): Native 1080 × 1920 Remotion export at 30 fps, 2,890 frames including ending CTA.
 - `2026-12-05T00:04:24Z` — **CHECKPOINT** (`MASTERED`): Two-pass EBU R128 master targeting −14 LUFS and −2 dBTP, followed by H.264/AAC fast-start remux.
 - `2026-12-05T00:05:00Z` — **CHECKPOINT** (`VERIFIED`): Inspected final 4×3 sheet against VOX benchmark 12 and additional targeted frames. Confirmed opening gaze and title, readable verse and map, lower-third captions, quote and layered ending CTA. Four waveform samples from narration, verse, ending and CTA aligned within 1 ms. Manual script SHA-256 8e623f1e8cd5eee23eeb3336694636b8c9bcf4f2f586c702bab1cdedc98d5e79.
+- `2026-12-05T00:05:36Z` — **CHECKPOINT** (`DELIVERED`): YouTube confirmed PRJb9qu3cnw as private, scheduled for 2026-12-05T13:20:00Z, and marked containsSyntheticMedia=true.
+- `2026-12-05T00:05:36Z` — **EXIT** (`DONE`): One MANUAL Short produced and scheduled 13 h 15 after verification. Confirmed Tunis publication time: 5 December at 14:20.

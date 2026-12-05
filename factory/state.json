@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-05T00:05:00Z",
+  "updated_at": "2026-12-05T00:05:36Z",
   "stories": [
     {
       "id": "01",
@@ -1102,11 +1102,11 @@
           "title": "لماذا اختار أبو ذر العيش في الربذة؟",
           "score": 10.0,
           "origin": "MANUAL",
-          "status": "IN_PROGRESS",
+          "status": "DONE",
           "agent": "cloud",
           "started_at": "2026-12-04T23:50:55Z",
-          "finished_at": null,
-          "delivery": null,
+          "finished_at": "2026-12-05T00:05:36Z",
+          "delivery": "https://youtube.com/shorts/PRJb9qu3cnw",
           "completed_steps": [
             "SCRIPT_READY",
             "TTS_DONE",
@@ -1115,9 +1115,10 @@
             "COMPOSED",
             "RENDERED",
             "MASTERED",
-            "VERIFIED"
+            "VERIFIED",
+            "DELIVERED"
           ],
-          "last_step": "VERIFIED",
+          "last_step": "DELIVERED",
           "log": [
             {
               "at": "2026-12-04T23:50:55Z",
@@ -1166,11 +1167,32 @@
               "type": "CHECKPOINT",
               "step": "VERIFIED",
               "note": "Inspected final 4×3 sheet against VOX benchmark 12 and additional targeted frames. Confirmed opening gaze and title, readable verse and map, lower-third captions, quote and layered ending CTA. Four waveform samples from narration, verse, ending and CTA aligned within 1 ms. Manual script SHA-256 8e623f1e8cd5eee23eeb3336694636b8c9bcf4f2f586c702bab1cdedc98d5e79."
+            },
+            {
+              "at": "2026-12-05T00:05:36Z",
+              "type": "CHECKPOINT",
+              "step": "DELIVERED",
+              "note": "YouTube confirmed PRJb9qu3cnw as private, scheduled for 2026-12-05T13:20:00Z, and marked containsSyntheticMedia=true."
+            },
+            {
+              "at": "2026-12-05T00:05:36Z",
+              "type": "EXIT",
+              "step": "DONE",
+              "note": "One MANUAL Short produced and scheduled 13 h 15 after verification. Confirmed Tunis publication time: 5 December at 14:20."
             }
           ],
           "verification": {
             "sha256": "8592329c1acbba39a98de7a0907c7d3649717e185817cc4abee426c36d556cbc",
             "verified_at": "2026-12-05T00:05:00Z"
+          },
+          "delivery_proof": {
+            "video_id": "PRJb9qu3cnw",
+            "url": "https://youtube.com/shorts/PRJb9qu3cnw",
+            "privacy": "private",
+            "publish_at": "2026-12-05T13:20:00Z",
+            "confirmed_at": "2026-12-05T00:05:25Z",
+            "video_sha256": "8592329c1acbba39a98de7a0907c7d3649717e185817cc4abee426c36d556cbc",
+            "kind": "youtube"
           }
         }
       ]
