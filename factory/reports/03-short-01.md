@@ -17,7 +17,7 @@
 - [x] `TTS_DONE`
 - [x] `ALIGNED`
 - [x] `ASSETS_READY`
-- [ ] `COMPOSED`
+- [x] `COMPOSED`
 - [ ] `RENDERED`
 - [ ] `MASTERED`
 - [ ] `VERIFIED`
@@ -29,3 +29,4 @@
 - `2026-12-05T22:46:03Z` — **CHECKPOINT** (`TTS_DONE`): Gemini 2.5 Flash Preview TTS Sadaltager, 43.011 s. Spoken Arabic kept as the registered source script, including full salutations and the two attested quotations.
 - `2026-12-05T22:46:38Z` — **CHECKPOINT** (`ALIGNED`): All 93 words mapped exactly to the vocalized text over 28 cues. Contextual rechecks resolved homophones and confirmed the complete prophetic quote, Khalid’s line and the reconciliation ending.
 - `2026-12-05T22:46:38Z` — **CHECKPOINT** (`ASSETS_READY`): Nine original historical shots. The silent phone-scale opener makes Ammar’s moistened eyes and hard turn toward Khalid legible immediately. Benchmarks 12, 07 and 10 consulted after choosing direction. During prophetic attribution, the scene uses the unoccupied threshold and then the sourced typographic page.
+- `2026-12-05T22:47:13Z` — **CHECKPOINT** (`COMPOSED`): Mobile preflight passed for opening, full-bleed archival quotation and chalk emphasis on Khalid’s words. Two physical transitions, fifteen timed SFX, y=1460 tactile subtitles, and official layered ending CTA with caption hiding and 12-frame delay before the picture. Typecheck and YPP passed.

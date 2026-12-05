@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-05T22:46:38Z",
+  "updated_at": "2026-12-05T22:47:13Z",
   "stories": [
     {
       "id": "01",
@@ -1219,9 +1219,10 @@
             "SCRIPT_READY",
             "TTS_DONE",
             "ALIGNED",
-            "ASSETS_READY"
+            "ASSETS_READY",
+            "COMPOSED"
           ],
-          "last_step": "ASSETS_READY",
+          "last_step": "COMPOSED",
           "log": [
             {
               "at": "2026-12-05T22:42:57Z",
@@ -1246,6 +1247,12 @@
               "type": "CHECKPOINT",
               "step": "ASSETS_READY",
               "note": "Nine original historical shots. The silent phone-scale opener makes Ammar’s moistened eyes and hard turn toward Khalid legible immediately. Benchmarks 12, 07 and 10 consulted after choosing direction. During prophetic attribution, the scene uses the unoccupied threshold and then the sourced typographic page."
+            },
+            {
+              "at": "2026-12-05T22:47:13Z",
+              "type": "CHECKPOINT",
+              "step": "COMPOSED",
+              "note": "Mobile preflight passed for opening, full-bleed archival quotation and chalk emphasis on Khalid’s words. Two physical transitions, fifteen timed SFX, y=1460 tactile subtitles, and official layered ending CTA with caption hiding and 12-frame delay before the picture. Typecheck and YPP passed."
             }
           ]
         }
