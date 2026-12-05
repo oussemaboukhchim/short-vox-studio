@@ -14,7 +14,7 @@
 ## Checkpoints (Resume from the first unchecked item)
 
 - [x] `SCRIPT_READY`
-- [ ] `TTS_DONE`
+- [x] `TTS_DONE`
 - [ ] `ALIGNED`
 - [ ] `ASSETS_READY`
 - [ ] `COMPOSED`
@@ -26,3 +26,4 @@
 ## Activity Log
 
 - `2026-12-05T22:42:57Z` — **ENTRY** (`TTS_DONE`): AI_GENERATED chapter lines 99–100. Editorial review: harsh words versus active repair, prophetic words as the turning point, seeking Ammar and a reconciled ending. Aḥmad 16814 and Ibn Ḥibbān 7081 corroborate the core on Shamela.
+- `2026-12-05T22:46:03Z` — **CHECKPOINT** (`TTS_DONE`): Gemini 2.5 Flash Preview TTS Sadaltager, 43.011 s. Spoken Arabic kept as the registered source script, including full salutations and the two attested quotations.
