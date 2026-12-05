@@ -1210,16 +1210,23 @@
           "title": "حين طلب خالد رضا عمّار",
           "score": 9.0,
           "origin": "AI_GENERATED",
-          "status": "TODO",
-          "agent": null,
-          "started_at": null,
+          "status": "IN_PROGRESS",
+          "agent": "cloud",
+          "started_at": "2026-12-05T22:42:57Z",
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
             "SCRIPT_READY"
           ],
           "last_step": "SCRIPT_READY",
-          "log": []
+          "log": [
+            {
+              "at": "2026-12-05T22:42:57Z",
+              "type": "ENTRY",
+              "step": "TTS_DONE",
+              "note": "AI_GENERATED chapter lines 99–100. Editorial review: harsh words versus active repair, prophetic words as the turning point, seeking Ammar and a reconciled ending. Aḥmad 16814 and Ibn Ḥibbān 7081 corroborate the core on Shamela."
+            }
+          ]
         }
       ]
     },
