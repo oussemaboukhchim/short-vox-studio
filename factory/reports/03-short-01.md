@@ -8,7 +8,7 @@
 - **Entered (UTC)**: `2026-12-05T22:42:57Z`
 - **Exited (UTC)**: `-`
 - **Delivery / YouTube**: _pending_
-- **Verified (UTC)**: `-`
+- **Verified (UTC)**: `2026-12-05T22:55:49Z`
 - **YouTube scheduled (UTC)**: `-`
 
 ## Checkpoints (Resume from the first unchecked item)
@@ -18,9 +18,9 @@
 - [x] `ALIGNED`
 - [x] `ASSETS_READY`
 - [x] `COMPOSED`
-- [ ] `RENDERED`
-- [ ] `MASTERED`
-- [ ] `VERIFIED`
+- [x] `RENDERED`
+- [x] `MASTERED`
+- [x] `VERIFIED`
 - [ ] `DELIVERED`
 
 ## Activity Log
@@ -30,3 +30,8 @@
 - `2026-12-05T22:46:38Z` — **CHECKPOINT** (`ALIGNED`): All 93 words mapped exactly to the vocalized text over 28 cues. Contextual rechecks resolved homophones and confirmed the complete prophetic quote, Khalid’s line and the reconciliation ending.
 - `2026-12-05T22:46:38Z` — **CHECKPOINT** (`ASSETS_READY`): Nine original historical shots. The silent phone-scale opener makes Ammar’s moistened eyes and hard turn toward Khalid legible immediately. Benchmarks 12, 07 and 10 consulted after choosing direction. During prophetic attribution, the scene uses the unoccupied threshold and then the sourced typographic page.
 - `2026-12-05T22:47:13Z` — **CHECKPOINT** (`COMPOSED`): Mobile preflight passed for opening, full-bleed archival quotation and chalk emphasis on Khalid’s words. Two physical transitions, fifteen timed SFX, y=1460 tactile subtitles, and official layered ending CTA with caption hiding and 12-frame delay before the picture. Typecheck and YPP passed.
+- `2026-12-05T22:50:49Z` — **CHECKPOINT** (`RENDERED`): Remotion export 1080 × 1920 at 30 fps and 1,575 frames.
+- `2026-12-05T22:51:04Z` — **CHECKPOINT** (`MASTERED`): Two-pass EBU R128 mastering targeting −14 LUFS and −2 dBTP. H.264/AAC fast-start remux.
+- `2026-12-05T22:55:04Z` — **CHECKPOINT** (`RENDERED`): Re-rendered after shortening the transition into the quotation, preserving the spoken introduction and caption timing.
+- `2026-12-05T22:55:19Z` — **CHECKPOINT** (`MASTERED`): Mastered the revised render with two-pass EBU R128 and fast-start packaging.
+- `2026-12-05T22:55:49Z` — **CHECKPOINT** (`VERIFIED`): Inspected final 4×3 against VOX benchmark 12 and targeted opening, subtitle, quote, reconciliation and CTA frames. The spoken attribution remains captioned until the page enters just ahead of the quote. Four waveform checks showed zero offset including the end CTA. Typecheck and YPP pass; 1080 × 1920 at 30 fps; −14.1 LUFS.

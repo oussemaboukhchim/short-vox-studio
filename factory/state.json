@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-05T22:47:13Z",
+  "updated_at": "2026-12-05T22:55:49Z",
   "stories": [
     {
       "id": "01",
@@ -1220,9 +1220,12 @@
             "TTS_DONE",
             "ALIGNED",
             "ASSETS_READY",
-            "COMPOSED"
+            "COMPOSED",
+            "RENDERED",
+            "MASTERED",
+            "VERIFIED"
           ],
-          "last_step": "COMPOSED",
+          "last_step": "VERIFIED",
           "log": [
             {
               "at": "2026-12-05T22:42:57Z",
@@ -1253,8 +1256,42 @@
               "type": "CHECKPOINT",
               "step": "COMPOSED",
               "note": "Mobile preflight passed for opening, full-bleed archival quotation and chalk emphasis on Khalid’s words. Two physical transitions, fifteen timed SFX, y=1460 tactile subtitles, and official layered ending CTA with caption hiding and 12-frame delay before the picture. Typecheck and YPP passed."
+            },
+            {
+              "at": "2026-12-05T22:50:49Z",
+              "type": "CHECKPOINT",
+              "step": "RENDERED",
+              "note": "Remotion export 1080 × 1920 at 30 fps and 1,575 frames."
+            },
+            {
+              "at": "2026-12-05T22:51:04Z",
+              "type": "CHECKPOINT",
+              "step": "MASTERED",
+              "note": "Two-pass EBU R128 mastering targeting −14 LUFS and −2 dBTP. H.264/AAC fast-start remux."
+            },
+            {
+              "at": "2026-12-05T22:55:04Z",
+              "type": "CHECKPOINT",
+              "step": "RENDERED",
+              "note": "Re-rendered after shortening the transition into the quotation, preserving the spoken introduction and caption timing."
+            },
+            {
+              "at": "2026-12-05T22:55:19Z",
+              "type": "CHECKPOINT",
+              "step": "MASTERED",
+              "note": "Mastered the revised render with two-pass EBU R128 and fast-start packaging."
+            },
+            {
+              "at": "2026-12-05T22:55:49Z",
+              "type": "CHECKPOINT",
+              "step": "VERIFIED",
+              "note": "Inspected final 4×3 against VOX benchmark 12 and targeted opening, subtitle, quote, reconciliation and CTA frames. The spoken attribution remains captioned until the page enters just ahead of the quote. Four waveform checks showed zero offset including the end CTA. Typecheck and YPP pass; 1080 × 1920 at 30 fps; −14.1 LUFS."
             }
-          ]
+          ],
+          "verification": {
+            "sha256": "eac8ca9676a82ee1edfab24566e7c8c89abaa6a1e988873014bad8c084c2cf1b",
+            "verified_at": "2026-12-05T22:55:49Z"
+          }
         }
       ]
     },
