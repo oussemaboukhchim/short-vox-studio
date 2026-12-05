@@ -3,13 +3,13 @@
 - **Story**: `03` — عمار بن ياسر (`Rijel hawla al rassoul/03 - عمار بن ياسر.txt`)
 - **Short Title**: حين طلب خالد رضا عمّار
 - **Score**: `9.0/10` (Origin: `AI_GENERATED`)
-- **Status**: `IN_PROGRESS`
+- **Status**: `DONE`
 - **Current / Last Agent**: `cloud`
 - **Entered (UTC)**: `2026-12-05T22:42:57Z`
-- **Exited (UTC)**: `-`
-- **Delivery / YouTube**: _pending_
+- **Exited (UTC)**: `2026-12-05T22:56:29Z`
+- **Delivery / YouTube**: https://youtube.com/shorts/8eHZIP4NP80
 - **Verified (UTC)**: `2026-12-05T22:55:49Z`
-- **YouTube scheduled (UTC)**: `-`
+- **YouTube scheduled (UTC)**: `2026-12-06T12:10:49Z`
 
 ## Checkpoints (Resume from the first unchecked item)
 
@@ -21,7 +21,7 @@
 - [x] `RENDERED`
 - [x] `MASTERED`
 - [x] `VERIFIED`
-- [ ] `DELIVERED`
+- [x] `DELIVERED`
 
 ## Activity Log
 
@@ -35,3 +35,5 @@
 - `2026-12-05T22:55:04Z` — **CHECKPOINT** (`RENDERED`): Re-rendered after shortening the transition into the quotation, preserving the spoken introduction and caption timing.
 - `2026-12-05T22:55:19Z` — **CHECKPOINT** (`MASTERED`): Mastered the revised render with two-pass EBU R128 and fast-start packaging.
 - `2026-12-05T22:55:49Z` — **CHECKPOINT** (`VERIFIED`): Inspected final 4×3 against VOX benchmark 12 and targeted opening, subtitle, quote, reconciliation and CTA frames. The spoken attribution remains captioned until the page enters just ahead of the quote. Four waveform checks showed zero offset including the end CTA. Typecheck and YPP pass; 1080 × 1920 at 30 fps; −14.1 LUFS.
+- `2026-12-05T22:56:29Z` — **CHECKPOINT** (`DELIVERED`): YouTube confirmed private status, publishAt 2026-12-06T12:10:49Z, and containsSyntheticMedia=true for 8eHZIP4NP80.
+- `2026-12-05T22:56:29Z` — **EXIT** (`DONE`): One Short produced. Confirmed publishAt exactly 13 h 15 min after verification. Tunis local time is 6 December 2026, 13:10:49.

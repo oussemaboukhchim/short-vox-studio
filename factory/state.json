@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-05T22:55:49Z",
+  "updated_at": "2026-12-05T22:56:29Z",
   "stories": [
     {
       "id": "01",
@@ -1210,11 +1210,11 @@
           "title": "حين طلب خالد رضا عمّار",
           "score": 9.0,
           "origin": "AI_GENERATED",
-          "status": "IN_PROGRESS",
+          "status": "DONE",
           "agent": "cloud",
           "started_at": "2026-12-05T22:42:57Z",
-          "finished_at": null,
-          "delivery": null,
+          "finished_at": "2026-12-05T22:56:29Z",
+          "delivery": "https://youtube.com/shorts/8eHZIP4NP80",
           "completed_steps": [
             "SCRIPT_READY",
             "TTS_DONE",
@@ -1223,9 +1223,10 @@
             "COMPOSED",
             "RENDERED",
             "MASTERED",
-            "VERIFIED"
+            "VERIFIED",
+            "DELIVERED"
           ],
-          "last_step": "VERIFIED",
+          "last_step": "DELIVERED",
           "log": [
             {
               "at": "2026-12-05T22:42:57Z",
@@ -1286,11 +1287,32 @@
               "type": "CHECKPOINT",
               "step": "VERIFIED",
               "note": "Inspected final 4×3 against VOX benchmark 12 and targeted opening, subtitle, quote, reconciliation and CTA frames. The spoken attribution remains captioned until the page enters just ahead of the quote. Four waveform checks showed zero offset including the end CTA. Typecheck and YPP pass; 1080 × 1920 at 30 fps; −14.1 LUFS."
+            },
+            {
+              "at": "2026-12-05T22:56:29Z",
+              "type": "CHECKPOINT",
+              "step": "DELIVERED",
+              "note": "YouTube confirmed private status, publishAt 2026-12-06T12:10:49Z, and containsSyntheticMedia=true for 8eHZIP4NP80."
+            },
+            {
+              "at": "2026-12-05T22:56:29Z",
+              "type": "EXIT",
+              "step": "DONE",
+              "note": "One Short produced. Confirmed publishAt exactly 13 h 15 min after verification. Tunis local time is 6 December 2026, 13:10:49."
             }
           ],
           "verification": {
             "sha256": "eac8ca9676a82ee1edfab24566e7c8c89abaa6a1e988873014bad8c084c2cf1b",
             "verified_at": "2026-12-05T22:55:49Z"
+          },
+          "delivery_proof": {
+            "video_id": "8eHZIP4NP80",
+            "url": "https://youtube.com/shorts/8eHZIP4NP80",
+            "privacy": "private",
+            "publish_at": "2026-12-06T12:10:49Z",
+            "confirmed_at": "2026-12-05T22:56:15Z",
+            "video_sha256": "eac8ca9676a82ee1edfab24566e7c8c89abaa6a1e988873014bad8c084c2cf1b",
+            "kind": "youtube"
           }
         }
       ]
