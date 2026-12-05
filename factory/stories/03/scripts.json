@@ -1,0 +1,35 @@
+{
+  "story_id": "03",
+  "story_title": "عمار بن ياسر",
+  "shorts": [
+    {
+      "id": "03-short-01",
+      "title": "حين طلب خالد رضا عمّار",
+      "script_file": "factory/stories/03/03-short-01.txt",
+      "manual": false,
+      "score": 9,
+      "editorial_pass": true,
+      "score_breakdown": {
+        "hook": 2,
+        "drama": 2,
+        "visual": 1,
+        "loop": 2,
+        "fidelity": 2
+      },
+      "moral": "المبادرة إلى إصلاح ما أفسده الكلام",
+      "reason": "Two opposed actions carry the story. The direct quote changes Khalid’s course and the ending shows his visit and reconciliation. The visual staging beyond the two men is limited by the attested account. Aḥmad 16814 and Ibn Ḥibbān 7081 corroborate the core.",
+      "youtube_meta": {
+        "title": "حين طلب خالد رضا عمّار | عمار بن ياسر رضي الله عنه #Shorts",
+        "description": "ماذا سمع خالد بن الوليد حتى خرج يطلب رضا عمار بن ياسر رضي الله عنهما؟\nالمصادر: مسند أحمد، ١٦٨١٤، لكلام رسول الله ﷺ ولقاء خالد بعمار: https://shamela.ws/book/25794/13313\nصحيح ابن حبان، ٧٠٨١، للرواية عن خالد ومصالحة عمار: https://shamela.ws/book/1729/10385\n\n#عمار_بن_ياسر #خالد_بن_الوليد #قصص_الصحابة #Shorts",
+        "tags": [
+          "عمار بن ياسر",
+          "خالد بن الوليد",
+          "قصص الصحابة",
+          "الصلح",
+          "Shorts"
+        ],
+        "containsSyntheticMedia": true
+      }
+    }
+  ]
+}

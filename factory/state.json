@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-05T00:05:36Z",
+  "updated_at": "2026-12-05T22:42:57Z",
   "stories": [
     {
       "id": "01",
@@ -1201,10 +1201,27 @@
       "id": "03",
       "title": "عمار بن ياسر",
       "source_file": "Rijel hawla al rassoul/03 - عمار بن ياسر.txt",
-      "scripts_status": "PENDING",
-      "scripts_source": null,
+      "scripts_status": "READY",
+      "scripts_source": "AI_GENERATED",
       "scripts_file": "factory/stories/03/scripts.json",
-      "shorts": []
+      "shorts": [
+        {
+          "id": "03-short-01",
+          "title": "حين طلب خالد رضا عمّار",
+          "score": 9.0,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": []
+        }
+      ]
     },
     {
       "id": "04",
