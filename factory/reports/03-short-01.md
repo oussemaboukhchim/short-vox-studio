@@ -15,8 +15,8 @@
 
 - [x] `SCRIPT_READY`
 - [x] `TTS_DONE`
-- [ ] `ALIGNED`
-- [ ] `ASSETS_READY`
+- [x] `ALIGNED`
+- [x] `ASSETS_READY`
 - [ ] `COMPOSED`
 - [ ] `RENDERED`
 - [ ] `MASTERED`
@@ -27,3 +27,5 @@
 
 - `2026-12-05T22:42:57Z` — **ENTRY** (`TTS_DONE`): AI_GENERATED chapter lines 99–100. Editorial review: harsh words versus active repair, prophetic words as the turning point, seeking Ammar and a reconciled ending. Aḥmad 16814 and Ibn Ḥibbān 7081 corroborate the core on Shamela.
 - `2026-12-05T22:46:03Z` — **CHECKPOINT** (`TTS_DONE`): Gemini 2.5 Flash Preview TTS Sadaltager, 43.011 s. Spoken Arabic kept as the registered source script, including full salutations and the two attested quotations.
+- `2026-12-05T22:46:38Z` — **CHECKPOINT** (`ALIGNED`): All 93 words mapped exactly to the vocalized text over 28 cues. Contextual rechecks resolved homophones and confirmed the complete prophetic quote, Khalid’s line and the reconciliation ending.
+- `2026-12-05T22:46:38Z` — **CHECKPOINT** (`ASSETS_READY`): Nine original historical shots. The silent phone-scale opener makes Ammar’s moistened eyes and hard turn toward Khalid legible immediately. Benchmarks 12, 07 and 10 consulted after choosing direction. During prophetic attribution, the scene uses the unoccupied threshold and then the sourced typographic page.
