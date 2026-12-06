@@ -1,0 +1,24 @@
+{
+  "story_id": "05",
+  "story_title": "سلمان الفارسي",
+  "manual": false,
+  "shorts": [
+    {
+      "id": "05-short-01",
+      "title": "لماذا أصرّ سلمان الفارسي أن يأكل أبو الدرداء معه؟",
+      "thumbnail_text": "حَتَّى تَأْكُلَ",
+      "score": 9.5,
+      "editorial_pass": true,
+      "score_breakdown": {"hook": 2.0, "drama": 1.5, "visual": 2.0, "loop": 2.0, "fidelity": 2.0},
+      "reason": "Le repas pose la question dès l’ouverture et les deux réveils la prolongent sans amplifier les enjeux. La prière commune et les paroles de Salman répondent à la question. L’épisode suit le hadith 1968 d’al-Bukhari. Le CTA intervient après la réponse.",
+      "dramatic_words": ["نَمْ", "صَدَقَ"],
+      "script_file": "factory/stories/05/05-short-01.txt",
+      "youtube_meta": {
+        "title": "لماذا أصرّ سلمان الفارسي أن يأكل أبو الدرداء معه؟ #Shorts",
+        "description": "قدّم أبو الدرداء الطعام لضيفه وهو صائم. لماذا أصرّ سلمان الفارسي على أن يأكلا معًا، وماذا قال له في آخر الليل؟\nرواية أبي جحيفة في صحيح البخاري، كتاب الصوم، حديث ١٩٦٨، ج٣ ص٣٨. وفيها زيارة سلمان لأبي الدرداء وإفطارهما وقيامهما وقول النبي ﷺ «صدق سلمان». https://shamela.ws/book/1681/3142\n#سلمان_الفارسي #أبو_الدرداء #قصص_الصحابة",
+        "tags": ["سلمان الفارسي", "أبو الدرداء", "صحيح البخاري", "قصص الصحابة", "Shorts"],
+        "containsSyntheticMedia": true
+      }
+    }
+  ]
+}
