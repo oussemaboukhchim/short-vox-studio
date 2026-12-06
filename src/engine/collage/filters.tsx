@@ -1,5 +1,5 @@
-// Shared SVG filter definitions. Render <CollageFilters/> once per composition, then reference the
-// filters from CSS: style={{filter: 'url(#torn)'}}. See style/collage-motion/04-textures.md.
+// Shared SVG filter definitions. Render <CollageFilters/> (or <VoxProStage/>) once per composition, then reference
+// the filters from CSS: style={{filter: 'url(#torn)'}}. See src/engine/docs/API_CHEATSHEET.md.
 import React from 'react';
 
 const hexToRgb = (hex: string) => {

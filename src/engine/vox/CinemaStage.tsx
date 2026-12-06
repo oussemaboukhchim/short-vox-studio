@@ -67,7 +67,11 @@ export const CinemaStage: React.FC<{
   const {fps} = useVideoConfig();
   const time = frame / fps;
 
-  const cut = cuts.find((c) => time >= c.from && time < c.to) ?? cuts[cuts.length - 1];
+  // Active cut, falling back to the most recently started cut on tiny rounding gaps (never flashing the final shot).
+  const cut =
+    cuts.find((c) => time >= c.from && time < c.to) ??
+    [...cuts].reverse().find((c) => time >= c.from) ??
+    cuts[0];
   if (!cut) return null;
 
   const p = interpolate(time, [cut.from, cut.to], [0, 1], {

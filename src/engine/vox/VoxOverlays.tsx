@@ -3,6 +3,7 @@ import {Img, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ArabicText} from './ArabicText';
 import {VOX_TORN_CLIP} from './VoxCaptions';
 import {voxReveal} from './CinemaStage';
+import {resolveWipeProgress} from './timing';
 
 const DEFAULT_PAPER = 'textures/paper-vintage.jpg';
 
@@ -80,26 +81,71 @@ export const VoxTornBanner: React.FC<{
   </div>
 );
 
+export type VoxManuscriptLine = {
+  text: string;
+  /**
+   * Seconds when highlight wipe starts.
+   * - When `wipeTiming="relative"` (default): seconds AFTER `from` (e.g. `0.25`).
+   * - When `wipeTiming="absolute"`: global composition seconds (e.g. `43.8`).
+   */
+  wipeFrom: number;
+  /**
+   * Seconds when highlight wipe finishes.
+   * - When `wipeTiming="relative"` (default): seconds AFTER `from` (e.g. `2.4`).
+   * - When `wipeTiming="absolute"`: global composition seconds (e.g. `46.0`).
+   */
+  wipeTo: number;
+};
+
+/** Compute highlight progress [0..1] for a manuscript line under explicit relative or absolute timing. */
+export function resolveManuscriptWipe(
+  timeSec: number,
+  fromSec: number,
+  line: Pick<VoxManuscriptLine, 'wipeFrom' | 'wipeTo'>,
+  wipeTiming: 'relative' | 'absolute' = 'relative',
+): number {
+  return resolveWipeProgress(timeSec, fromSec, line.wipeFrom, line.wipeTo, wipeTiming);
+}
+
 /**
  * Full-page VOX archival manuscript quote with sequential yellow multiply highlighter wipes.
- * Remember to pass this window to <VoxCaptions hideRanges={[...]} /> so subtitles do not duplicate the quote.
+ * - `from` and `to` are ALWAYS global composition seconds.
+ * - `lines[].wipeFrom` / `wipeTo` are relative seconds after `from` by default, OR global composition
+ *   seconds when `wipeTiming="absolute"` is passed.
+ * - Remember to pass this window to `<VoxCaptions hideRanges={[...]} />` so subtitles do not duplicate the quote.
  */
 export const VoxManuscriptOverlay: React.FC<{
+  /** Global composition start time in seconds. */
   from: number;
+  /** Global composition end time in seconds. */
   to: number;
   env: number;
   speaker: string;
-  lines: Array<{text: string; wipeFrom: number; wipeTo: number}>;
+  lines: readonly VoxManuscriptLine[];
+  /** Unit origin for `lines[].wipeFrom` / `wipeTo`: `'relative'` (default, seconds after `from`) or `'absolute'` (global seconds). */
+  wipeTiming?: 'relative' | 'absolute';
   rtl?: boolean;
-}> = ({from, to, env, speaker, lines, rtl = true}) => {
+}> = ({from, to, env, speaker, lines, wipeTiming = 'relative', rtl = true}) => {
   const frame = useCurrentFrame();
   const {fps, height} = useVideoConfig();
   if (env <= 0.01) return null;
 
-  const t = frame / fps - from;
+  const globalTime = frame / fps;
+  const t = globalTime - from;
   const dur = Math.max(0.5, to - from);
   const scale = 0.96 + 0.04 * env + 0.045 * voxReveal(t, 0, dur);
   const isPortrait = height > 1200;
+
+  if (
+    wipeTiming === 'relative' &&
+    from > 5 &&
+    lines.some((line) => line.wipeFrom >= dur && line.wipeFrom >= from)
+  ) {
+    console.warn(
+      `[VoxManuscriptOverlay] Line wipeFrom (>= ${from}s) exceeds overlay duration (${dur.toFixed(2)}s) while wipeTiming="relative". ` +
+        `Pass wipeTiming="absolute" for global seconds, or subtract from=${from}s for relative offsets.`,
+    );
+  }
 
   return (
     <div
@@ -149,7 +195,7 @@ export const VoxManuscriptOverlay: React.FC<{
           </VoxTornBanner>
 
           {lines.map((line, i) => {
-            const wipe = voxReveal(t, line.wipeFrom, line.wipeTo);
+            const wipe = resolveManuscriptWipe(globalTime, from, line, wipeTiming);
             return (
               <div key={i} style={{position: 'relative', display: 'inline-block', padding: '2px 20px 10px', margin: '12px 0'}}>
                 <div

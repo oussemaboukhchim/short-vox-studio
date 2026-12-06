@@ -76,7 +76,8 @@ export const VoxCaptions: React.FC<{
   if (!cue) return null;
 
   const isPortrait = height > 1200;
-  const resolvedTop = top ?? (isPortrait ? 1265 : 865);
+  // VOX PRO v2 tactile Shorts default to lower-third safe zone (1460); legacy non-tactile comps keep 1265.
+  const resolvedTop = top ?? (isPortrait ? (tactile ? 1460 : 1265) : 865);
   const resolvedDramaticTop = dramaticTop ?? (isPortrait ? 840 : 440);
   const resolvedSize = fontSize ?? (isPortrait ? 68 : 56);
   const resolvedDramaticSize = dramaticFontSize ?? (isPortrait ? 136 : 112);

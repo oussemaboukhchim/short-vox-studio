@@ -1,5 +1,4 @@
-// Time models. The single most important rule of the style: decide which clock each layer runs on.
-// See style/collage-motion/05-motion.md §1.
+// Time models. Decide which clock each layer runs on (see src/engine/docs/API_CHEATSHEET.md).
 import {random, useCurrentFrame, useVideoConfig} from 'remotion';
 
 /**

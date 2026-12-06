@@ -10,3 +10,5 @@ export * from './VoxAccordionTimeline';
 export * from './VoxWaxSealDossier';
 export * from './VoxProTactile';
 export * from './SemanticMotion';
+export * from './NarrationTrack';
+export * from './timing';

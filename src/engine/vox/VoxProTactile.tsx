@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {CollageFilters} from '../collage/filters';
 import {POP, STAMP, table} from '../collage/motion';
 import {FilmLook} from '../collage/voxbold';
@@ -148,11 +148,14 @@ export const VoxHandDrawnCircle: React.FC<{
   strokeWidth?: number;
   width?: number;
   height?: number;
-}> = ({cx, cy, rx, ry, progress, color = '#d6281c', strokeWidth = 11, width = 1920, height = 1080}) => {
+}> = ({cx, cy, rx, ry, progress, color = '#d6281c', strokeWidth = 11, width, height}) => {
+  const cfg = useVideoConfig();
+  const w = width ?? cfg.width;
+  const h = height ?? cfg.height;
   if (progress <= 0.01) return null;
   const d = `M ${cx - rx} ${cy - ry * 0.25} C ${cx - rx * 0.9} ${cy - ry * 1.15}, ${cx + rx * 0.95} ${cy - ry * 1.1}, ${cx + rx} ${cy} C ${cx + rx * 0.95} ${cy + ry * 1.12}, ${cx - rx * 0.95} ${cy + ry * 1.08}, ${cx - rx * 0.88} ${cy - ry * 0.05}`;
   return (
-    <svg width={width} height={height} style={{position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 25}}>
+    <svg width={w} height={h} style={{position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 25}}>
       <path
         d={d}
         fill="none"
@@ -178,10 +181,13 @@ export const VoxHandDrawnArrow: React.FC<{
   strokeWidth?: number;
   width?: number;
   height?: number;
-}> = ({d, progress, color = '#efd34b', strokeWidth = 9, width = 1920, height = 1080}) => {
+}> = ({d, progress, color = '#efd34b', strokeWidth = 9, width, height}) => {
+  const cfg = useVideoConfig();
+  const w = width ?? cfg.width;
+  const h = height ?? cfg.height;
   if (progress <= 0.01) return null;
   return (
-    <svg width={width} height={height} style={{position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 25}}>
+    <svg width={w} height={h} style={{position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 25}}>
       <path
         d={d}
         fill="none"

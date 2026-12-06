@@ -1,4 +1,4 @@
-// Audio layer. Two separate kinds, never interchangeable (style/collage-motion/12-audio.md):
+// Audio layer. Two separate kinds, never interchangeable (see public/audio/catalog.json & API_CHEATSHEET.md):
 //   BGM  — the one music bed under the whole video: <Bgm/> once per composition, ducked under voice-over.
 //   SFX  — short cues glued to specific motion events (a pop, a slam, a whip): <Sfx/> at that event's frame.
 import React from 'react';
@@ -75,6 +75,15 @@ export const SFX_FOR = {
 } as const;
 export type SfxEvent = keyof typeof SFX_FOR;
 
+export type SfxCue = {
+  /** Frame index (integer) when this sound effect triggers. */
+  at: number;
+  event: SfxEvent;
+  variant?: number;
+  db?: number;
+  src?: string;
+};
+
 /**
  * One cue at frame `at` (put it on a clock frame — the same frame the motion changes).
  * `variant` defaults to a deterministic pick from `at`, so repeated pops do not sound identical.
@@ -98,7 +107,7 @@ export const Sfx: React.FC<{at: number; event: SfxEvent; variant?: number; db?: 
 };
 
 /** A list of cues, e.g. built from the same pose/step tables that drive the visuals. */
-export const SfxTrack: React.FC<{cues: Array<{at: number; event: SfxEvent; variant?: number; db?: number; src?: string}>}> = ({cues}) => (
+export const SfxTrack: React.FC<{cues: readonly SfxCue[]}> = ({cues}) => (
   <>
     {cues.map((c, i) => (
       <Sfx key={`${c.event}-${c.at}-${i}`} {...c} />
