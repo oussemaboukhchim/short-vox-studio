@@ -4,7 +4,7 @@
 - **Short Title**: لماذا أصرّ سلمان الفارسي أن يأكل أبو الدرداء معه؟
 - **Score**: `9.5/10` (Origin: `AI_GENERATED`)
 - **Status**: `IN_PROGRESS`
-- **Current / Last Agent**: `codex`
+- **Current / Last Agent**: `cloud`
 - **Entered (UTC)**: `2026-12-06T20:57:44Z`
 - **Exited (UTC)**: `-`
 - **Delivery / YouTube**: _pending_
@@ -14,8 +14,8 @@
 ## Checkpoints (Resume from the first unchecked item)
 
 - [x] `SCRIPT_READY`
-- [ ] `TTS_DONE`
-- [ ] `ALIGNED`
+- [x] `TTS_DONE`
+- [x] `ALIGNED`
 - [ ] `ASSETS_READY`
 - [ ] `COMPOSED`
 - [ ] `RENDERED`
@@ -26,3 +26,5 @@
 ## Activity Log
 
 - `2026-12-06T20:57:44Z` — **ENTRY** (`TTS_DONE`): Start Salman al-Farisi production. Editorial review 9.5/10, PASS. Primary source Sahih al-Bukhari 1968 (https://shamela.ws/book/1681/3142). Preserve the voluntary fast, shared meal, two night prompts, joint prayer and exact closing quote. Replace the chapter compilation wording with the sahih recension. The meal question is answered by the rights counsel. End CTA after the conclusion. Script/metadata YPP audit passed.
+- `2026-12-06T22:51:18Z` — **CHECKPOINT** (`TTS_DONE`): Resumed at TTS_DONE after re-reading the chapter and goal-driven editorial review. Kept the already approved AI_GENERATED script and end CTA. Sahih al-Bukhari 1968 verifies the meal, two sleep prompts, prayer, spoken counsel and closing approval. Gemini Sadaltager narration 67.931 s.
+- `2026-12-06T22:51:18Z` — **CHECKPOINT** (`ALIGNED`): Whisper timing projected onto all 122 exact vocalized words, with 43 caption cues. Isolated Arabic recognition confirmed the opening quote, shared meal, joint prayer, complete counsel and closing words.
