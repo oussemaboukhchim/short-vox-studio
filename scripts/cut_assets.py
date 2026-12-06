@@ -75,8 +75,19 @@ def remove_solid_background(img: Image.Image, mode: str, tolerance: float) -> Im
     alpha = rgba[:, :, 3].astype(np.float32)
     alpha[bg_mask] = 0.0
 
-    # Soft feather fringe where pixels are close to bg color
-    soft_zone = (~bg_mask) & (dist <= tolerance * 1.65)
+    # Restrict soft feathering strictly to a 2 px exterior fringe adjacent to bg_mask
+    # so matching interior highlights (e.g. white cloth inside a prop) are NEVER perforated.
+    from PIL import ImageFilter
+
+    bg_dilated = (
+        np.array(
+            Image.fromarray((bg_mask.astype(np.uint8) * 255)).filter(ImageFilter.MaxFilter(5)),
+            dtype=np.uint8,
+        )
+        > 0
+    )
+    exterior_fringe = bg_dilated & (~bg_mask)
+    soft_zone = exterior_fringe & (dist <= tolerance * 1.65)
     alpha[soft_zone] *= np.clip((dist[soft_zone] - tolerance) / max(1.0, tolerance * 0.65), 0.0, 1.0)
 
     # Also strip green/magenta JPEG compression halo on border pixels (despill + 2px choke)
@@ -84,7 +95,6 @@ def remove_solid_background(img: Image.Image, mode: str, tolerance: float) -> Im
     if is_green_bg:
         green_excess = rgb[:, :, 1] - np.maximum(rgb[:, :, 0], rgb[:, :, 2])
         # Flood-erode 2px of greenish halo along exterior boundary
-        from PIL import ImageFilter
         alpha_img = Image.fromarray(np.clip(alpha, 0, 255).astype(np.uint8)).filter(ImageFilter.MinFilter(5))
         alpha = np.minimum(alpha, np.array(alpha_img, dtype=np.float32))
         # Despill any residual green tint on outer rim
@@ -139,11 +149,18 @@ def build_grid_spec(width: int, height: int, grid: str, names: list[str] | None)
     return {"assets": assets}
 
 
-def cut(sheet: Path, spec: dict, output: Path, bg_remove: str | None, tolerance: float) -> None:
+def cut(
+    sheet: Path,
+    spec: dict,
+    output: Path,
+    bg_remove: str | None,
+    tolerance: float,
+    per_tile: bool = False,
+) -> None:
     image = Image.open(sheet).convert("RGBA")
-    if bg_remove:
+    if bg_remove and not per_tile:
         image = remove_solid_background(image, bg_remove, tolerance)
-    elif image.getextrema()[3][0] == 255:
+    elif not bg_remove and image.getextrema()[3][0] == 255:
         raise ValueError("Sheet is opaque. Supply a transparent PNG or pass --bg-remove auto|green|white|#RRGGBB.")
 
     output.mkdir(parents=True, exist_ok=True)
@@ -156,6 +173,8 @@ def cut(sheet: Path, spec: dict, output: Path, bg_remove: str | None, tolerance:
         if not (0 <= x0 < x1 <= image.width and 0 <= y0 < y1 <= image.height):
             raise ValueError(f"Invalid crop box for {name}: {asset['box']}")
         cropped = image.crop((x0, y0, x1, y1))
+        if bg_remove and per_tile:
+            cropped = remove_solid_background(cropped, bg_remove, tolerance)
         if asset.get("largest_component", True):
             cropped.putalpha(largest_component(cropped.getchannel("A"), asset.get("alpha_threshold", 24)))
         bbox = cropped.getbbox()
@@ -198,6 +217,7 @@ def main() -> None:
     ap.add_argument("--names", default=None, help="Comma-separated filenames for --auto-grid")
     ap.add_argument("--bg-remove", default=None, help="Remove solid background: auto, green, magenta, white, or #RRGGBB")
     ap.add_argument("--tolerance", type=float, default=38.0, help="Color tolerance for --bg-remove (default 38)")
+    ap.add_argument("--per-tile", action="store_true", help="Run --bg-remove independently on each cropped tile (prevents grid dividers from trapping background)")
     args = ap.parse_args()
 
     if args.auto_grid:
@@ -211,7 +231,7 @@ def main() -> None:
         spec = json.loads(args.spec_or_out.read_text(encoding="utf-8"))
         out_dir = args.output
 
-    cut(args.sheet, spec, out_dir, args.bg_remove, args.tolerance)
+    cut(args.sheet, spec, out_dir, args.bg_remove, args.tolerance, per_tile=args.per_tile or bool(args.auto_grid))
 
 
 if __name__ == "__main__":

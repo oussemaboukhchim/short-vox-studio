@@ -16,6 +16,7 @@ credentials.json
 token.json
 *-youtube-receipt-v1.json
 *-youtube-receipt-v1.json.lock
+factory/.state.lock
 
 # Generated renders & episode outputs
 out/

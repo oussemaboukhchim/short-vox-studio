@@ -47,6 +47,7 @@ def verify_video(path: Path, profile: str | None = None) -> dict:
     dimensions = (int(v["width"]), int(v["height"]))
     profile = profile or next((name for name, (size, _) in PROFILES.items() if size == dimensions), None)
     errors = []
+    warnings = []
     if profile is None or dimensions != PROFILES[profile][0]:
         errors.append(f"Unexpected dimensions {dimensions}; expected {PROFILES[profile][0] if profile else 'a supported profile'}.")
     if profile and v["r_frame_rate"] not in ("0/0", "N/A"):
@@ -91,6 +92,8 @@ def verify_video(path: Path, profile: str | None = None) -> dict:
             errors.append("No audible audio detected.")
         elif profile in ("short", "long") and not -15 <= lufs <= -13:
             errors.append(f"Expected integrated loudness of -14 ± 1 LUFS (got {lufs}).")
+        if peak is not None and peak > -1.0:
+            warnings.append(f"Audio true peak ({peak} dBFS) exceeds -1.0 dBFS YouTube ceiling; consider re-mastering with --tp -2.0.")
 
     report = {
         "file": str(path),
@@ -119,6 +122,7 @@ def verify_video(path: Path, profile: str | None = None) -> dict:
         "av_sync_delta_s": sync_delta,
         "ok": not errors,
         "errors": errors,
+        "warnings": warnings,
     }
     if report["ok"]:
         report["verified_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")

@@ -34,15 +34,20 @@ def extract_script_words(script_path: Path) -> list[str]:
     return words
 
 
-def map_words(script_words: list[str], asr_words: list[dict]) -> list[dict]:
+def map_words_with_stats(script_words: list[str], asr_words: list[dict]) -> tuple[list[dict], dict]:
     s_norm = [norm_ar(w) for w in script_words]
     a_norm = [norm_ar(w["text"]) for w in asr_words]
 
     sm = SequenceMatcher(None, s_norm, a_norm, autojunk=False)
     mapped: list[dict] = []
+    equal_count = 0
+    replaced_count = 0
+    interpolated_count = 0
+    dropped_asr_count = 0
 
     for tag, i1, i2, j1, j2 in sm.get_opcodes():
         if tag == "delete":
+            interpolated_count += i2 - i1
             # Script words not matched in ASR: interpolate between neighbors
             prev_t = mapped[-1]["end"] if mapped else (asr_words[j1]["start"] if j1 < len(asr_words) else 0.0)
             next_t = asr_words[j2]["start"] if j2 < len(asr_words) else (prev_t + 0.35 * (i2 - i1))
@@ -55,9 +60,11 @@ def map_words(script_words: list[str], asr_words: list[dict]) -> list[dict]:
                     "end": round(prev_t + (k + 1) * step, 3),
                 })
         elif tag == "insert":
+            dropped_asr_count += j2 - j1
             # Stray ASR words not in script: ignore
             continue
         elif tag == "equal":
+            equal_count += i2 - i1
             for s_i, a_j in zip(range(i1, i2), range(j1, j2)):
                 mapped.append({
                     "text": script_words[s_i],
@@ -65,6 +72,7 @@ def map_words(script_words: list[str], asr_words: list[dict]) -> list[dict]:
                     "end": round(float(asr_words[a_j]["end"]), 3),
                 })
         elif tag == "replace":
+            replaced_count += i2 - i1
             t0 = float(asr_words[j1]["start"])
             t1 = float(asr_words[j2 - 1]["end"])
             span = max(0.15, t1 - t0)
@@ -81,6 +89,22 @@ def map_words(script_words: list[str], asr_words: list[dict]) -> list[dict]:
                 })
                 cur += dur
 
+    total = max(1, len(script_words))
+    stats = {
+        "script_words": len(script_words),
+        "asr_words": len(asr_words),
+        "equal": equal_count,
+        "replaced": replaced_count,
+        "interpolated": interpolated_count,
+        "dropped_asr": dropped_asr_count,
+        "match_ratio": round(equal_count / total, 3),
+        "interpolated_ratio": round(interpolated_count / total, 3),
+    }
+    return mapped, stats
+
+
+def map_words(script_words: list[str], asr_words: list[dict]) -> list[dict]:
+    mapped, _ = map_words_with_stats(script_words, asr_words)
     return mapped
 
 
@@ -146,18 +170,30 @@ def main() -> None:
     asr_words = [w for cue in raw.get("cues", []) for w in cue.get("words", [])]
     script_words = extract_script_words(args.script)
 
-    mapped = map_words(script_words, asr_words)
+    mapped, stats = map_words_with_stats(script_words, asr_words)
     cues = chunk_words(mapped, max_words=args.max_words, max_gap=args.max_gap, dramatic_phrases=args.dramatic)
 
     out_data = {
         "language": raw.get("language", "ar"),
         "duration": raw.get("duration", mapped[-1]["end"] if mapped else 0.0),
         "wordCount": len(mapped),
+        "alignmentStats": stats,
         "cues": cues,
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(out_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Synced {len(mapped)} exact vocalized words into {len(cues)} cues -> {args.out}")
+    print(
+        f"Synced {len(mapped)} exact vocalized words into {len(cues)} cues "
+        f"(match={stats['match_ratio']*100:.1f}%, interpolated={stats['interpolated']}) -> {args.out}"
+    )
+    if stats["interpolated_ratio"] > 0.10 or stats["match_ratio"] < 0.70:
+        import sys
+        print(
+            f"WARNING: High ASR-to-script drift (match={stats['match_ratio']*100:.1f}%, "
+            f"interpolated={stats['interpolated']}/{stats['script_words']}, dropped_asr={stats['dropped_asr']}). "
+            "Listen to the audio take to verify no phrases were skipped or misread.",
+            file=sys.stderr,
+        )
 
 
 if __name__ == "__main__":

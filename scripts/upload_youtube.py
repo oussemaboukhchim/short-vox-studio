@@ -23,11 +23,28 @@ import os
 from pathlib import Path
 import re
 
+from env_utils import load_dotenv_if_present
 from verify_video import file_sha256, verify_video
 from youtube_transfer import (
     API, confirm_status, confirmed_delivery, read_timestamp, response_status,
     resumable_upload, save_receipt, utc_timestamp,
 )
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+TRACKED_DIRS = ("factory", "src", "scripts", "references", "tests", ".agents")
+
+
+def ensure_private_receipt_path(path: Path) -> None:
+    """Prevent storing private resumable upload receipts inside Git-tracked source folders."""
+    try:
+        rel = path.resolve().relative_to(REPO_ROOT.resolve())
+    except ValueError:
+        return
+    if rel.parts and rel.parts[0] in TRACKED_DIRS:
+        raise ValueError(
+            f"Refusing to write private YouTube receipt inside tracked folder '{rel.parts[0]}/': {path}. "
+            "Store receipts under out/ or private storage outside Git."
+        )
 
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
 
@@ -116,6 +133,7 @@ def get_credentials(client_secrets: Path, token_path: Path):
 
 
 def main() -> None:
+    load_dotenv_if_present(REPO_ROOT)
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--video", type=Path, required=True)
     ap.add_argument("--meta", type=Path, default=None, help="JSON file with {title, description, tags, categoryId}")
@@ -168,8 +186,12 @@ def main() -> None:
     except ImportError:
         raise SystemExit("ERROR: Install the YouTube dependencies in requirements.txt.") from None
 
-    default_receipt = Path(__file__).resolve().parent.parent / "out" / f"{args.video.stem}-youtube-receipt-v1.json"
+    default_receipt = REPO_ROOT / "out" / f"{args.video.stem}-youtube-receipt-v1.json"
     path = args.receipt or default_receipt
+    try:
+        ensure_private_receipt_path(path)
+    except ValueError as error:
+        raise SystemExit(f"ERROR: {error}") from None
     path.parent.mkdir(parents=True, exist_ok=True)
     try:
         with FileLock(f"{path}.lock", timeout=0, mode=0o600):

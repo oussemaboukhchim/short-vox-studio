@@ -1,8 +1,13 @@
-"""Automated YPP compliance gate: checks modern-book prose overlap, attribution hygiene, VOX PRO v2 visual richness, and Arabic script adab.
+"""Internal static pre-check gate (heuristic only — NOT YouTube YPP certification or artistic QA).
+
+Checks:
+  1. Historical/attribution hygiene & modern-book prose overlap (copyright safety).
+  2. Pre-TTS Arabic script pacing estimate (~1.9 vocalized words/s for Gemini Mako).
+  3. Static TSX safety traps (stuck transitions, relative/absolute manuscript wipes, caption safe-zones, missing static assets).
+  4. VOX PRO v2 identity baseline heuristics & metadata hygiene.
 
 Usage:
-  python scripts/ypp_audit.py --script out/salman-microdoc/script-clean.txt --source "Rijel hawla al rassoul/05 - سلمان الفارسي.txt" --tsx out/salman-microdoc/SalmanMicroDoc.tsx --meta out/salman-microdoc/salman-meta.json --format long
-  python scripts/ypp_audit.py --script factory/stories/09/09-short-06.txt --source "Rijel hawla al rassoul/09 - مصعب بن عمير.txt" --tsx src/episodes/09-short-06/UhudStandard.tsx --meta factory/stories/09/09-short-06-meta.json --format short
+  python scripts/ypp_audit.py --script factory/stories/05/05-short-01.txt --source "Rijel hawla al rassoul/05 - سلمان الفارسي.txt" --tsx src/episodes/05-short-01/SalmanThreeSigns.tsx --meta factory/stories/05/05-short-01-meta.json --format short
 """
 from __future__ import annotations
 
@@ -76,7 +81,34 @@ PHYSICAL_TRANSITIONS = [
     "TileMosaic",
     "WhipBoard",
     "CutCamera",
+    "DiscIris",
 ]
+
+# Empirically calibrated on vocalized Arabic Gemini Mako narrations (~1.89-1.95 words/s)
+ESTIMATED_WORDS_PER_SEC = 1.9
+SHORT_CTA_ENDING_SEC = 9.1
+
+
+def strip_tsx_comments_and_imports(tsx: str) -> str:
+    """Remove JS/TS comments and import declarations so unused imports/comments never fool static checks."""
+    no_block = re.sub(r"/\*.*?\*/", "", tsx, flags=re.DOTALL)
+    lines = []
+    in_import = False
+    for line in no_block.splitlines():
+        stripped = line.strip()
+        if not in_import and re.match(r"^import\b", stripped):
+            in_import = not stripped.endswith(";") and "from " not in stripped
+            if "from " in stripped and (stripped.endswith(";") or stripped.endswith("'") or stripped.endswith('"')):
+                in_import = False
+            continue
+        if in_import:
+            if "from " in stripped or stripped.endswith(";"):
+                in_import = False
+            continue
+        # Strip inline // comments while preserving URLs like https://
+        cleaned = re.sub(r"(?<!:)//.*$", "", line)
+        lines.append(cleaned)
+    return "\n".join(lines)
 
 
 def normalize_arabic(text: str) -> str:
@@ -153,13 +185,26 @@ def audit_script(
     script_path: Path,
     source_path: Path | None,
     max_ngram: int,
+    fmt: str,
     errors: list[str],
     warnings: list[str],
     metrics: dict,
 ) -> None:
     raw_script = script_path.read_text(encoding="utf-8")
     script_words = tokenize_arabic(raw_script)
-    metrics["script_word_count"] = len(script_words)
+    wc = len(script_words)
+    est_s = round(wc / ESTIMATED_WORDS_PER_SEC, 1)
+    metrics["script_word_count"] = wc
+    metrics["estimated_duration_s"] = est_s
+    if fmt == "short":
+        metrics["estimated_duration_with_cta_s"] = round(est_s + SHORT_CTA_ENDING_SEC, 1)
+        if est_s > 95.0:
+            warnings.append(
+                f"Estimated narration duration is ~{est_s}s (~{est_s + SHORT_CTA_ENDING_SEC:.1f}s with ending CTA) "
+                f"for {wc} vocalized words (~1.9 w/s). Verify pacing is tight before calling Gemini TTS."
+            )
+        elif wc > 0 and est_s < 25.0:
+            warnings.append(f"Estimated narration duration is short (~{est_s}s for {wc} words); verify story completeness.")
 
     # 1. Gemini TTS bracket cue safety
     for m in re.findall(r"\[([^\]]+)\]", raw_script):
@@ -236,6 +281,88 @@ def detect_format(tsx_text: str, explicit_format: str | None) -> str:
     return "short"
 
 
+def detect_tsx_runtime_pitfalls(tsx_active: str, tsx_path: Path, errors: list[str], warnings: list[str], metrics: dict) -> None:
+    """Catch concrete Remotion composition bugs seen in real productions before full render."""
+    lines = tsx_active.splitlines()
+    has_sequence_acts = "<Sequence" in tsx_active
+    unguarded_transitions: list[str] = []
+
+    for idx, line in enumerate(lines):
+        for comp in ("InkBlackout", "SlantedSheet", "DiscIris"):
+            m = re.search(rf"<{comp}\b([^>]*)/>", line)
+            if not m:
+                continue
+            attrs = m.group(1)
+            if re.search(r"\b(?:autoUnmount|until)\b", attrs):
+                continue
+            # Check same line before the tag, OR previous line ending with an open guard (`&& (` or `? (` or `&&`)
+            prefix_same_line = line[: m.start()]
+            prev_line = lines[idx - 1].rstrip() if idx > 0 else ""
+            guarded_same = bool(re.search(r"(?:frame|time|seconds|t)\s*(?:<|<=)\s*[^&?]+&&|\?\s*$", prefix_same_line))
+            guarded_prev = bool(
+                re.search(r"(?:frame|time|seconds|t)\s*(?:<|<=)\s*.*(?:&&|\?)\s*\(?$", prev_line)
+            )
+            if guarded_same or guarded_prev:
+                continue
+            unguarded_transitions.append(f"{comp}@L{idx + 1}")
+
+    metrics["unguarded_transitions"] = unguarded_transitions
+    if unguarded_transitions:
+        msg = (
+            f"{tsx_path.name}: Self-closing transition(s) {', '.join(unguarded_transitions)} have no `autoUnmount`, "
+            "`until={...}`, or `frame < ...` unmount guard — they will stay covering 100% of the screen after finishing."
+        )
+        if has_sequence_acts:
+            warnings.append(msg + " (Only safe if bounded tightly by an enclosing <Sequence> end.)")
+        else:
+            errors.append(msg)
+
+    # Detect VoxManuscriptOverlay absolute-in-relative wipeFrom mismatch (Sol's 05-short-01 incident)
+    for m in re.finditer(r"<VoxManuscriptOverlay\b(.*?)\/>", tsx_active, flags=re.DOTALL):
+        block = m.group(1)
+        if re.search(r"wipeTiming\s*=\s*(?:['\"]absolute['\"]|\{\s*['\"]absolute['\"]\s*\})", block):
+            continue
+        from_m = re.search(r"\bfrom\s*=\s*\{\s*([\d.]+)\s*\}", block)
+        to_m = re.search(r"\bto\s*=\s*\{\s*([\d.]+)\s*\}", block)
+        wipes = [float(w) for w in re.findall(r"\bwipeFrom\s*:\s*([\d.]+)", block)]
+        if from_m and to_m and wipes:
+            f_val, t_val = float(from_m.group(1)), float(to_m.group(1))
+            dur = max(0.5, t_val - f_val)
+            bad = [w for w in wipes if f_val > 5.0 and w >= dur and w >= f_val]
+            if bad:
+                errors.append(
+                    f"{tsx_path.name}: <VoxManuscriptOverlay from={{{f_val}}} to={{{t_val}}} /> uses relative wipeTiming "
+                    f"(default) but wipeFrom={bad} looks like global seconds (>= {f_val}s). Pass wipeTiming=\"absolute\" or relative offsets."
+                )
+        elif wipes and any(w > 25.0 for w in wipes):
+            warnings.append(
+                f"{tsx_path.name}: <VoxManuscriptOverlay> has large wipeFrom={wipes} without wipeTiming=\"absolute\". "
+                "Verify whether offsets are relative to `from` (default) or global seconds."
+            )
+
+    # Static check of literal staticFile('...') paths against repository public/
+    repo_root = Path(__file__).resolve().parent.parent
+    public_dir = repo_root / "public"
+    if public_dir.exists():
+        missing_static: list[str] = []
+        missing_generated: list[str] = []
+        for rel in sorted(set(re.findall(r"staticFile\(\s*['\"]([^'\"]+)['\"]\s*\)", tsx_active))):
+            if not (public_dir / rel).exists():
+                if rel.startswith("generated/"):
+                    missing_generated.append(f"public/{rel}")
+                else:
+                    missing_static.append(f"public/{rel}")
+        metrics["missing_static_assets"] = missing_static
+        metrics["missing_generated_assets"] = missing_generated
+        if missing_static:
+            errors.append(f"{tsx_path.name}: Missing staticFile asset(s) on disk: {', '.join(missing_static)}")
+        if missing_generated:
+            warnings.append(
+                f"{tsx_path.name}: Ephemeral generated asset(s) not present locally: {', '.join(missing_generated)} "
+                "(restore or regenerate before rendering)."
+            )
+
+
 def audit_tsx(
     tsx_path: Path,
     fmt: str,
@@ -243,7 +370,8 @@ def audit_tsx(
     warnings: list[str],
     metrics: dict,
 ) -> None:
-    tsx = tsx_path.read_text(encoding="utf-8")
+    tsx_raw = tsx_path.read_text(encoding="utf-8")
+    tsx = strip_tsx_comments_and_imports(tsx_raw)
     light = normalize_light(tsx)
 
     # 1. Forbidden stock assets & modern book credits in visual cards
@@ -268,16 +396,16 @@ def audit_tsx(
             "Keep VOX PRO v2 FilmLook enabled to preserve the unified channel visual identity."
         )
 
-    # 3. Editorial & tactile mechanics + capability pillar diversity (prevents slideshow loopholes without forcing any template)
+    # 3. Editorial & tactile mechanics + capability pillar diversity (evaluated ONLY on active code, excluding imports/comments)
     found_mechanics = [m for m in VOX_EDITORIAL_MECHANICS if m in tsx]
-    found_transitions = [t for t in PHYSICAL_TRANSITIONS if t in tsx]
+    found_transitions = [t for t in PHYSICAL_TRANSITIONS if re.search(rf"<{t}\b", tsx)]
 
     pillars: list[str] = []
-    if any(tok in tsx for tok in ("props/", "VoxStickerProp", "#stickerTorn", "BezierTraveler", "CauseRibbon", "SplitMergeGroup")):
+    if any(tok in tsx for tok in ("props/", "<VoxStickerProp", "#stickerTorn", "<BezierTraveler", "<CauseRibbon", "<SplitMergeGroup")):
         pillars.append("cutout_props")
-    if any(tok in tsx for tok in ("VoxHandDrawnCircle", "VoxHandDrawnArrow", "#markerEdge")):
+    if any(tok in tsx for tok in ("<VoxHandDrawnCircle", "<VoxHandDrawnArrow", "#markerEdge")):
         pillars.append("hand_drawn_annotations")
-    if any(tok in tsx for tok in ("VoxThreeStage", "ThreeCanvas", "hijaz-map.json", "geoConicEqualArea", "PathReveal", "VoxCamera")):
+    if any(tok in tsx for tok in ("<VoxThreeStage", "<ThreeCanvas", "hijaz-map.json", "geoConicEqualArea", "regionProjection", "<LandMap", "<PathReveal", "<VoxCamera")):
         pillars.append("spatial_3d_or_map")
     has_full_bleed_paper = bool(
         "textures/paper-vintage.jpg" in tsx
@@ -286,12 +414,12 @@ def audit_tsx(
     if has_full_bleed_paper or any(
         tok in tsx
         for tok in (
-            "VoxManuscriptOverlay",
-            "VoxTornSplitScreen",
-            "VoxAccordionTimeline",
-            "VoxWaxSealDossier",
-            "VoxBalanceScale",
-            "VoxBarChartOverlay",
+            "<VoxManuscriptOverlay",
+            "<VoxTornSplitScreen",
+            "<VoxAccordionTimeline",
+            "<VoxWaxSealDossier",
+            "<VoxBalanceScale",
+            "<VoxBarChartOverlay",
         )
     ):
         pillars.append("archival_mode_b")
@@ -344,23 +472,28 @@ def audit_tsx(
             f"{tsx_path.name} references {len(shot_ids)} distinct cinema shots (recommended >= {rec_shots})."
         )
 
-    # 5. Captions tactile + mobile lower-third safe zone + hideRanges hygiene
-    if "<VoxCaptions" in tsx:
-        cap_match = re.search(r"<VoxCaptions\b([^>]*)>", tsx, flags=re.DOTALL)
-        cap_attrs = cap_match.group(1) if cap_match else ""
-        if not re.search(r"\btactile\b", cap_attrs):
-            errors.append(f"{tsx_path.name}: <VoxCaptions /> is missing the `tactile` prop (VOX PRO v2 standard).")
-        top_match = re.search(r"\btop\s*=\s*\{\s*(\d+)\s*\}", cap_attrs)
-        if fmt == "short" and top_match:
-            cap_top = int(top_match.group(1))
-            metrics["captions_top"] = cap_top
-            if cap_top < 1380:
-                errors.append(
-                    f"{tsx_path.name}: <VoxCaptions top={{{cap_top}}} /> sits too high (cuts across hero/subject center). "
-                    "Place Shorts captions cleanly in the lower-third safe band (top={1420..1480})."
-                )
+    # 5. Captions tactile + mobile lower-third safe zone + hideRanges hygiene (check ALL VoxCaptions tags)
+    cap_matches = list(re.finditer(r"<VoxCaptions\b([^>]*)>", tsx, flags=re.DOTALL))
+    if cap_matches:
+        for cap_match in cap_matches:
+            cap_attrs = cap_match.group(1)
+            has_tactile = bool(re.search(r"\btactile\b", cap_attrs))
+            if not has_tactile:
+                errors.append(f"{tsx_path.name}: <VoxCaptions /> is missing the `tactile` prop (VOX PRO v2 standard).")
+            top_match = re.search(r"\btop\s*=\s*\{\s*(\d+)\s*\}", cap_attrs)
+            if fmt == "short" and top_match:
+                cap_top = int(top_match.group(1))
+                metrics["captions_top"] = cap_top
+                if cap_top < 1380:
+                    errors.append(
+                        f"{tsx_path.name}: <VoxCaptions top={{{cap_top}}} /> sits too high (cuts across hero/subject center). "
+                        "Place Shorts captions cleanly in the lower-third safe band (top={1420..1480})."
+                    )
         if ("<ShortCta" in tsx or "<VoxCtaCard" in tsx or "<VoxManuscriptOverlay" in tsx) and "hideRanges" not in tsx:
             errors.append(f"{tsx_path.name}: Pass `hideRanges` to <VoxCaptions /> during ShortCta or full-page overlays so subtitles never double.")
+
+    # 5b. Concrete runtime pitfall detectors (stuck transitions, manuscript timing, missing assets)
+    detect_tsx_runtime_pitfalls(tsx, tsx_path, errors, warnings, metrics)
 
     if fmt == "short" and "<ShortCta" not in tsx and "<VoxCtaCard" not in tsx:
         warnings.append(
@@ -456,7 +589,7 @@ def main() -> None:
             raise SystemExit(f"ERROR: Script not found: {args.script}")
         if args.source and not args.source.exists():
             raise SystemExit(f"ERROR: Source not found: {args.source}")
-        audit_script(args.script, args.source, args.max_ngram, errors, warnings, metrics)
+        audit_script(args.script, args.source, args.max_ngram, fmt, errors, warnings, metrics)
 
     if args.tsx:
         if not args.tsx.exists():
@@ -470,6 +603,7 @@ def main() -> None:
 
     verdict = "PASS" if not errors else "FAIL"
     report = {
+        "scope": "internal_static_heuristic_only_not_youtube_approval_or_artistic_qa",
         "ypp_ok": len(errors) == 0,
         "verdict": verdict,
         "errors": errors,
