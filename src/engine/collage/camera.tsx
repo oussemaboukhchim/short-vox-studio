@@ -1,4 +1,4 @@
-// Vox camera (13-vox-editorial.md §camera): the camera is alive during holds (slow linear drift) and moves
+// Vox camera: the camera is alive during holds (slow linear drift) and moves
 // between focus points with eased pushes. Everything is a pure function of the frame (no timers).
 import React from 'react';
 import {AbsoluteFill, Easing, interpolate} from 'remotion';

@@ -1,5 +1,5 @@
 // Transitions. The style never cross-dissolves whole scenes; every change is a cut, a physical
-// paper move, or a mask made of hard-edged pieces. See style/collage-motion/06-transitions.md.
+// paper move, or a mask made of hard-edged pieces. See src/engine/docs/API_CHEATSHEET.md.
 import React, {useMemo} from 'react';
 import {AbsoluteFill, interpolate, random, useVideoConfig} from 'remotion';
 import {EASE, PRECUT_PUSH, WHIP_OUT, settle, whipIn} from './motion';
@@ -70,13 +70,29 @@ export const TileMosaic: React.FC<{frame: number; start: number; dur?: number; c
 };
 
 /**
- * Ink scribble blackout (v04a T3): black brush strokes accumulate, coverage 12 → 99 % over 14 frames,
- * accelerating, stepped on 2s. Cut to the next scene on the last frame.
+ * Ink scribble blackout (v04a T3): black brush strokes accumulate, coverage 12 → 99 % over `dur` frames,
+ * accelerating, stepped on 2s.
+ *
+ * Lifecycle:
+ * - Returns `null` before `start`.
+ * - Pass `autoUnmount` (recommended for root-level overlays) to unmount automatically at `frame >= start + dur`,
+ *   or pass `until={endFrame}` to hold full coverage until a specific cut frame.
+ * - Defaults to holding full coverage after `start + dur` when neither `autoUnmount` nor `until` is set
+ *   (preserves backwards compatibility for legacy <Sequence>-bounded scenes).
  */
-export const InkBlackout: React.FC<{frame: number; start: number; dur?: number; color?: string}> = ({frame, start, dur = 14, color = '#050505'}) => {
+export const InkBlackout: React.FC<{
+  frame: number;
+  start: number;
+  dur?: number;
+  color?: string;
+  autoUnmount?: boolean;
+  until?: number;
+}> = ({frame, start, dur = 14, color = '#050505', autoUnmount = false, until}) => {
   const {width, height} = useVideoConfig();
+  if (frame < start) return null;
+  if (until !== undefined && frame >= until) return null;
+  if (autoUnmount && frame >= start + dur) return null;
   const t = Math.floor((frame - start) / 2) * 2;
-  if (t < 0) return null;
   const cover = interpolate(t, [0, dur], [0.12, 1], {...clamp, easing: EASE.recede});
   const n = Math.round(cover * 26);
   const sw = height * 0.16;
@@ -108,9 +124,22 @@ export const InkBlackout: React.FC<{frame: number; start: number; dur?: number; 
 
 /**
  * Slanted paper sheet slide-over (v04a T4): a sheet with an edge ≈15° off vertical jumps in from the right
- * in irregular hand-pushed holds. Edge x positions (%W) measured: 74.4 (hold 4) → 68.9 → 57.4 (hold 5) → 10.
+ * in irregular hand-pushed holds (14 frames total: offsets 0..13).
+ *
+ * Lifecycle:
+ * - As a pure wipe overlay (no `children`): pass `autoUnmount` (or `until={endFrame}`) so the sheet unmounts
+ *   cleanly after `start + dur` instead of covering subsequent scenes.
+ * - As a scene reveal wrapper (with `children`): omit `autoUnmount` (or pass `until`) so `children` stay visible.
  */
-export const SlantedSheet: React.FC<{frame: number; start: number; color?: string; children?: React.ReactNode}> = ({frame, start, color = '#fbfbfb', children}) => {
+export const SlantedSheet: React.FC<{
+  frame: number;
+  start: number;
+  dur?: number;
+  color?: string;
+  autoUnmount?: boolean;
+  until?: number;
+  children?: React.ReactNode;
+}> = ({frame, start, dur = 14, color = '#fbfbfb', autoUnmount = false, until, children}) => {
   const POSES: [number, number][] = [
     [0, 74.4],
     [4, 68.9],
@@ -120,6 +149,8 @@ export const SlantedSheet: React.FC<{frame: number; start: number; color?: strin
   ];
   const t = frame - start;
   if (t < 0) return null;
+  if (until !== undefined && frame >= until) return null;
+  if (autoUnmount && t >= dur) return null;
   let edge = POSES[0][1];
   for (const [at, x] of POSES) if (t >= at) edge = x;
   const lean = 15; // degrees
@@ -132,16 +163,29 @@ export const SlantedSheet: React.FC<{frame: number; start: number; color?: strin
 };
 
 /**
- * Vinyl disc iris (v05): flat concentric bands grow from the centre, ease-in t^1.5 over 11 frames,
- * each band 2 frames behind the previous. `mode="close"` covers the frame; "open" reveals from the centre.
+ * Vinyl disc iris (v05): flat concentric bands grow from the centre, ease-in t^1.5 over `dur` frames,
+ * each band 2 frames behind the previous. Pass `autoUnmount` (or `until`) to clear once all bands finish.
  */
-export const DiscIris: React.FC<{frame: number; start: number; bands?: string[]; dur?: number}> = ({
+export const DiscIris: React.FC<{
+  frame: number;
+  start: number;
+  bands?: string[];
+  dur?: number;
+  autoUnmount?: boolean;
+  until?: number;
+}> = ({
   frame,
   start,
   bands = ['#bfb2ad', '#9d8082', '#b09c9b', '#d8cec0'],
   dur = 11,
+  autoUnmount = false,
+  until,
 }) => {
   const {width, height} = useVideoConfig();
+  const totalDur = Math.max(0, bands.length - 1) * 2 + dur;
+  if (frame < start) return null;
+  if (until !== undefined && frame >= until) return null;
+  if (autoUnmount && frame >= start + totalDur) return null;
   const R = Math.hypot(width, height) / 2;
   return (
     <AbsoluteFill>

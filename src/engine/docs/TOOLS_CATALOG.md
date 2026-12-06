@@ -1,12 +1,8 @@
 # Short VOX Studio — Central Tools & Creative Components Catalog
 
-> **Technical API reference (read AFTER making your artistic direction decision and reviewing `src/engine/docs/ENGINE_CAPABILITIES.md`).**
+> **Technical API reference (read AFTER making your artistic direction decision and reviewing `src/engine/docs/ENGINE_CAPABILITIES.md`; see `src/engine/docs/API_CHEATSHEET.md` for copy-paste TypeScript signatures & timing origins).**
 > **Anti-Template Rule:** Specialized episode components listed below (`VoxBalanceScale`, `VoxWaxSealDossier`, `VoxTornSplitScreen`, `VoxAccordionTimeline`, etc.) are **examples of past realizations, NOT mandatory templates to copy-paste**. Always keep the channel's **VOX PRO v2** identity, but build bespoke scenes from the engine's primitives whenever the story calls for something fresh.
-> **Creative Mandate:** You are explicitly encouraged to **invent new reusable Remotion components or CLI scripts** whenever a story calls for a fresh visual idea.
-> Whenever you create a new tool or creative component:
-> 1. Make it generic and export it from `src/engine/index.ts` (or put CLI scripts in `scripts/` with a clear 1-line module docstring).
-> 2. Append an entry below following the **exact template** (`### <Name>` + `- **Path**:` + `- **Use for**:` + `- **Reference**:` + mini snippet).
-> 3. Save a lightweight JPEG capture (`<= 300 KB`) in `references/` and add a row to `references/INDEX.md`.
+> **Proportional Capitalization:** Prototype freely inside `src/episodes/<slug>/`. Promote a new component to `src/engine/` (and export from `src/engine/index.ts`), document it below, and add a lightweight JPEG capture (`<= 300 KB`) in `references/` ONLY when it is genuinely reusable across multiple stories.
 
 ---
 
@@ -32,9 +28,9 @@
 
 ### VoxManuscriptOverlay
 - **Path**: `src/engine/vox/VoxOverlays.tsx`
-- **Use for**: Full-page archival parchment quote floating over blurred golden cinema, with sequential yellow `multiply` highlighter wipes. Always hide `VoxCaptions` during its window.
+- **Use for**: Full-page archival parchment quote floating over blurred golden cinema, with sequential yellow `multiply` highlighter wipes (`wipeTiming="relative"` default or `wipeTiming="absolute"` for global seconds). Always hide `VoxCaptions` during its window.
 - **Reference**: `references/01-vox-cinema-usayd.jpg`
-- **Example**: `<VoxManuscriptOverlay from={64.3} to={72.0} env={quoteEnv} speaker="..." lines={[...]} />`
+- **Example**: `<VoxManuscriptOverlay from={64.3} to={72.0} env={quoteEnv} wipeTiming="absolute" speaker="..." lines={[...]} />`
 
 ### VoxBarChartOverlay
 - **Path**: `src/engine/vox/VoxOverlays.tsx`
@@ -50,7 +46,7 @@
 
 ### VoxCtaCard
 - **Path**: `src/engine/vox/VoxCtaCard.tsx`
-- **Use for**: Mandatory YPP-safe animated VOX mid-roll CTA card (3–6 s, unique headline & transparent prop per Short + animated crimson Subscribe button & ringing bell). Always pass its window to `<VoxCaptions hideRanges={[...]} />`.
+- **Use for**: Animated VOX CTA card for 16:9 Long Videos (or legacy Shorts — new Shorts default to layered `<ShortCta />` per `factory/CHARTER.md` §4). Always pass its window to `<VoxCaptions hideRanges={[...]} />`.
 - **Reference**: `references/06-vox-cta-card.jpg`
 - **Example**: `<VoxCtaCard from={71.6} env={ctaEnv} headline="اشْتَرِكْ لِتُشَاهِدَ قِصَصَ الصَّحَابَةِ كَامِلَةً!" accentProp={<Img ... />} />`
 
@@ -110,9 +106,15 @@
 - **Use for**: Offline RTL Arabic typography (`face="amiri"` or `face="plex"`) using bundled local TTF fonts (`public/fonts/`), zero external network calls.
 - **Reference**: `references/04-vox-captions-style.jpg`
 
-### CollageKit (`VoxCamera`, `SLAP`, `FilmLook`, `ColorField`, `Mark`, `transitions`, `map`, `voxbold`)
+### Timing Helpers (`findCueTime`, `secToFrame`, `shiftCuesAfterRange`)
+- **Path**: `src/engine/vox/timing.ts`
+- **Use for**: Anchor scene cuts, overlays, and SFX to spoken Arabic words inside `captions.json` (ignoring diacritics) so compositions survive TTS retakes cleanly.
+- **Reference**: `src/engine/docs/API_CHEATSHEET.md`
+- **Example**: `const hit = findCueTime(captions.cues, 'صدق سلمان'); const f = secToFrame(hit?.start ?? 42, fps);`
+
+### CollageKit (`VoxCamera`, `SLAP`, `FilmLook`, `ColorField`, `Mark`, `transitions`, `map` / `regionProjection`, `voxbold`)
 - **Path**: `src/engine/collage/`
-- **Use for**: Keyframed camera zoom/pan (`VoxCamera`), snappy collage spring landings (`SLAP`), analog film grain (`FilmLook`), D3/TopoJSON world maps (`map.tsx`), whip-pan/ink transitions (`transitions.tsx`), and ransom-note bold strips (`voxbold.tsx`).
+- **Use for**: Keyframed camera zoom/pan (`VoxCamera`), snappy collage spring landings (`SLAP`), analog film grain (`FilmLook`), D3/TopoJSON historical maps (`LandMap` + `regionProjection(width, height, HEJAZ_LEVANT_BOX)`), physical transitions with `autoUnmount`/`until` (`transitions.tsx`), and ransom-note bold strips (`voxbold.tsx`).
 - **Reference**: `references/02-collage-journey.jpg`, `references/03-collage-cause-ribbons.jpg`
 
 ### Bgm & SfxTrack
@@ -126,18 +128,20 @@
 
 | Script | Purpose | Quick Usage |
 | :--- | :--- | :--- |
-| `scripts/factory_cli.py` | 60-story queue, ENTRY/EXIT ledger, checkpoints, live inventory, auto-push | `python scripts/factory_cli.py next` |
-| `scripts/tts_gemini.py` | Gemini TTS (`gemini-3.8-flash-tts` Mako/Puck, inline `[bracket]` cues) | `python scripts/tts_gemini.py --script s.txt --out out.wav` |
+| `scripts/factory_cli.py` | 60-story queue (Short & Long), lock-protected state, artifact checkpoints, invalidation, progressive `next`, `doctor`, scoped commits | `python scripts/factory_cli.py next` |
+| `scripts/preflight.py` | Read-only environment, FFmpeg/FFprobe, Chromium, Whisper cache, CTA, credential & episode asset preflight | `python scripts/preflight.py --episode 05-short-01` |
+| `scripts/preview_stills.py` | Fast pre-render key-frame still contact sheet via `remotion still` (~15-30 s before full render) | `python scripts/preview_stills.py StarterShort out/stills.jpg --frames 0,60,120` |
+| `scripts/tts_gemini.py` | Gemini TTS (`gemini-3.8-flash-tts` Mako/Puck, inline `[bracket]` cues, retry/backoff, SHA-256) | `python scripts/tts_gemini.py --script s.txt --out out.wav` |
 | `scripts/align_whisper.py` | Word-level Arabic/FR/EN alignment (`faster-whisper` + FFmpeg PCM) | `python scripts/align_whisper.py --audio a.wav --out captions-raw.json --lang ar` |
-| `scripts/sync_captions_text.py` | Maps exact vocalized Arabic source text + tashkil onto Whisper timings & flags dramatic climax phrases | `python scripts/sync_captions_text.py --raw captions-raw.json --script s.txt --out captions.json` |
-| `scripts/cut_assets.py` | Transparent sprite-sheet cutter (+ `--bg-remove auto/green/white` + proof cards) | `python scripts/cut_assets.py sheet.png --auto-grid 2x2 out/ --bg-remove auto` |
+| `scripts/sync_captions_text.py` | Maps exact vocalized Arabic source text + tashkil onto Whisper timings with `alignmentStats` drift diagnostics | `python scripts/sync_captions_text.py --raw captions-raw.json --script s.txt --out captions.json` |
+| `scripts/cut_assets.py` | Transparent sprite-sheet cutter (+ exterior-only flood-fill `--bg-remove`, per-tile grid mode & proof cards) | `python scripts/cut_assets.py sheet.png --auto-grid 2x2 out/ --bg-remove auto` |
 | `scripts/slice_grid.py` | Slices `2x2` / `MxN` cinema storyboard grids into `shot-01.jpg..NN.jpg` | `python scripts/slice_grid.py grid.jpg public/ep/shots --grid 2x2` |
 | `scripts/generate_bgm.py` | Procedural 100% copyright-free ambient documentary BGM generator | `python scripts/generate_bgm.py --preset desert_history_calm --out bgm.mp3` |
 | `scripts/master_audio.py` | Two-pass EBU R128 loudnorm (`-14 LUFS`, `-2.0 dBTP`) for YouTube | `python scripts/master_audio.py out/raw.mp4 out/final.mp4` |
 | `scripts/review_sheet.py` | Generates clean tiled review contact sheet JPEG from any MP4 | `python scripts/review_sheet.py out/final.mp4 out/review.jpg` |
-| `scripts/verify_video.py` | Checks resolution, fps, A/V sync delta, and integrated LUFS | `python scripts/verify_video.py out/final.mp4 --out out/verification.json` |
-| `scripts/ypp_audit.py` | Automated YPP compliance gate (anti-plagiarism vs modern book prose, attribution hygiene, VOX PRO v2 richness & shot diversity) | `python scripts/ypp_audit.py --script s.txt --source src.txt --tsx Ep.tsx --meta meta.json` |
-| `scripts/upload_youtube.py` | YouTube Data API v3 upload (`private` / scheduled, `Made for Kids = false`, `containsSyntheticMedia = true`, optional `--thumbnail`) | `python scripts/upload_youtube.py --video out/final.mp4 --meta meta.json` |
+| `scripts/verify_video.py` | Checks resolution, fps, A/V sync delta, integrated LUFS, and true peak warnings | `python scripts/verify_video.py out/final.mp4 --out out/verification.json` |
+| `scripts/ypp_audit.py` | Internal static pre-check (modern prose overlap, pre-TTS duration estimate, stuck transition & manuscript timing traps, VOX identity) | `python scripts/ypp_audit.py --script s.txt --source src.txt --tsx Ep.tsx --meta meta.json` |
+| `scripts/upload_youtube.py` | YouTube Data API v3 resumable upload (`.env`-aware, private receipt guard, server-confirmed status/schedule) | `python scripts/upload_youtube.py --video out/final.mp4 --meta meta.json` |
 
 ---
 

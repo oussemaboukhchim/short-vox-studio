@@ -1,19 +1,23 @@
-"""Autonomous Shorts Factory coordinator CLI (crash-safe / quota-resilient).
+"""Autonomous Shorts & Long-Form Factory coordinator CLI (crash-safe, lock-protected, progressive-context).
 
 Manages:
-  - factory/state.json    (machine-readable state across all 60 stories & their Shorts)
+  - factory/state.json    (machine-readable state across all 60 stories & their episodes)
   - factory/LEDGER.md     (chronological ENTRY / EXIT trace log with report links)
-  - factory/reports/*.md  (per-Short checkpoint reports for seamless agent handoff)
+  - factory/reports/*.md  (per-episode checkpoint reports with preserved Producer Notes)
 
 Commands:
   python scripts/factory_cli.py init-stories
   python scripts/factory_cli.py status
-  python scripts/factory_cli.py next
+  python scripts/factory_cli.py next [--full-inventory]
+  python scripts/factory_cli.py inventory [--section all|editorial|capabilities|components|audio|cli|references]
+  python scripts/factory_cli.py doctor
   python scripts/factory_cli.py register-scripts --story 01 --file factory/stories/01/scripts.json
-  python scripts/factory_cli.py enter 01-short-01 --agent cloud-agent
-  python scripts/factory_cli.py checkpoint 01-short-01 --step TTS --note "Generated Mako WAV (72.4s)"
-  python scripts/factory_cli.py exit 01-short-01 --status DONE --delivery "https://youtu.be/..." --note "Mastered -14 LUFS"
-  python scripts/factory_cli.py push-checkpoint -m "checkpoint(01-short-01): TTS + Whisper aligned"
+  python scripts/factory_cli.py register-long --story 15 --id 15-long-01 --title "..."
+  python scripts/factory_cli.py enter 01-short-01 --agent studio-agent --mode local
+  python scripts/factory_cli.py checkpoint 01-short-01 --step TTS_DONE --artifact public/generated/01-short-01/narration.wav --note "..."
+  python scripts/factory_cli.py invalidate 01-short-01 --from TTS_DONE --reason "Script revised"
+  python scripts/factory_cli.py exit 01-short-01 --status DONE|BLOCKED|SKIPPED|CANCELLED --note "..."
+  python scripts/factory_cli.py push-checkpoint --short 01-short-01 -m "checkpoint(01-short-01): ALIGNED" [--push]
 """
 from __future__ import annotations
 
@@ -26,6 +30,7 @@ import re
 import subprocess
 import sys
 
+from env_utils import advisory_file_lock
 from verify_video import file_sha256
 from youtube_transfer import confirmed_delivery, read_timestamp, save_receipt
 
@@ -52,12 +57,43 @@ STEPS = [
     "DELIVERED",
 ]
 
+STEP_PREREQUISITES: dict[str, list[str]] = {
+    "SCRIPT_READY": [],
+    "TTS_DONE": ["SCRIPT_READY"],
+    "ALIGNED": ["TTS_DONE"],
+    "ASSETS_READY": ["SCRIPT_READY"],
+    "COMPOSED": ["ALIGNED", "ASSETS_READY"],
+    "RENDERED": ["COMPOSED"],
+    "MASTERED": ["RENDERED"],
+    "VERIFIED": ["MASTERED"],
+    "DELIVERED": ["VERIFIED"],
+}
+
+DOWNSTREAM_DEPENDENTS: dict[str, list[str]] = {
+    "SCRIPT_READY": ["TTS_DONE", "ALIGNED", "ASSETS_READY", "COMPOSED", "RENDERED", "MASTERED", "VERIFIED", "DELIVERED"],
+    "TTS_DONE": ["ALIGNED", "COMPOSED", "RENDERED", "MASTERED", "VERIFIED", "DELIVERED"],
+    "ALIGNED": ["COMPOSED", "RENDERED", "MASTERED", "VERIFIED", "DELIVERED"],
+    "ASSETS_READY": ["COMPOSED", "RENDERED", "MASTERED", "VERIFIED", "DELIVERED"],
+    "COMPOSED": ["RENDERED", "MASTERED", "VERIFIED", "DELIVERED"],
+    "RENDERED": ["MASTERED", "VERIFIED", "DELIVERED"],
+    "MASTERED": ["VERIFIED", "DELIVERED"],
+    "VERIFIED": ["DELIVERED"],
+    "DELIVERED": [],
+}
+
 MIN_SCORE = 8.0
 SHORT_WRITING_SKILL = ".agents/skills/goal-driven-historical-shorts/SKILL.md"
+PRODUCER_NOTES_START = "<!-- PRODUCER_NOTES_START -->"
+PRODUCER_NOTES_END = "<!-- PRODUCER_NOTES_END -->"
+EPHEMERAL_PREFIXES = ("public/generated/", "out/", "tmp/", "dist/", "build/")
 
 
 def utc_now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def state_lock_path() -> Path:
+    return FACTORY_DIR / ".state.lock"
 
 
 def load_state() -> dict:
@@ -77,9 +113,8 @@ def ensure_ledger() -> None:
     if not LEDGER_PATH.exists():
         LEDGER_PATH.write_text(
             "# Short VOX Factory — Trace Ledger (ENTRY / EXIT)\n\n"
-            "> Every agent MUST log an **ENTRY** row before starting work (and `git push`), "
-            "push checkpoints after each major step, and log an **EXIT** row when finished.\n"
-            "> If a row has an **ENTRY** without a matching **EXIT**, the next agent MUST resume that Short from its report.\n\n"
+            "> Audit log of ENTRY and EXIT events. Machine selection uses `factory/state.json`; "
+            "run `python scripts/factory_cli.py doctor` to verify ledger/state consistency.\n\n"
             "| Timestamp (UTC) | Trace | Short ID | Agent | Status / Step | Report | Note |\n"
             "| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n",
             encoding="utf-8",
@@ -130,34 +165,67 @@ def find_short(state: dict, short_id: str) -> tuple[dict, dict]:
         for sh in st.get("shorts", []):
             if sh["id"] == short_id:
                 return st, sh
-    raise SystemExit(f"ERROR: Short '{short_id}' not found in factory/state.json")
+    raise SystemExit(f"ERROR: Production '{short_id}' not found in factory/state.json")
 
 
-def render_report(story: dict, short: dict) -> str:
+def extract_preserved_notes(report_path: Path) -> str:
+    """Extract manual notes inside PRODUCER_NOTES markers so report regeneration never erases them."""
+    if not report_path.exists():
+        return ""
+    text = report_path.read_text(encoding="utf-8")
+    m = re.search(
+        re.escape(PRODUCER_NOTES_START) + r"(.*?)" + re.escape(PRODUCER_NOTES_END),
+        text,
+        flags=re.DOTALL,
+    )
+    if m:
+        return m.group(1).strip()
+    m2 = re.search(r"(?:^|\n)## Producer Notes\s*\n(.*)\Z", text, flags=re.DOTALL)
+    if m2:
+        return m2.group(1).strip()
+    return ""
+
+
+def render_report(story: dict, short: dict, preserved_notes: str = "") -> str:
     done_steps = set(short.get("completed_steps", []))
+    proof = short.get("delivery_proof") or {}
     lines = [
         f"# Production Report — `{short['id']}`",
         "",
         f"- **Story**: `{story['id']}` — {story['title']} (`{story['source_file']}`)",
-        f"- **Short Title**: {short.get('title', '')}",
+        f"- **Title**: {short.get('title', '')}",
+        f"- **Format**: `{short.get('format', 'short')}`",
         f"- **Score**: `{short.get('score', 'manual')}/10` (Origin: `{short.get('origin', 'AI_GENERATED')}`)",
+        f"- **Execution Mode**: `{short.get('mode', 'local')}`",
         f"- **Status**: `{short['status']}`",
         f"- **Current / Last Agent**: `{short.get('agent') or 'unassigned'}`",
         f"- **Entered (UTC)**: `{short.get('started_at') or '-'}`",
         f"- **Exited (UTC)**: `{short.get('finished_at') or '-'}`",
         f"- **Delivery / YouTube**: {short.get('delivery') or '_pending_'}",
+        f"- **Delivery State**: `{proof.get('delivery_state') or proof.get('kind') or '-'}`",
         f"- **Verified (UTC)**: `{short.get('verification', {}).get('verified_at', '-')}`",
-        f"- **YouTube scheduled (UTC)**: `{short.get('delivery_proof', {}).get('publish_at') or '-'}`",
+        f"- **YouTube scheduled (UTC)**: `{proof.get('publish_at') or '-'}`",
         "",
         "## Checkpoints (Resume from the first unchecked item)",
         "",
     ]
     for step in STEPS:
         mark = "x" if step in done_steps else " "
-        lines.append(f"- [{mark}] `{step}`")
+        art_list = (short.get("artifacts") or {}).get(step) or []
+        art_paths = ", ".join(f"`{a['path']}`" for a in art_list)
+        suffix = f" — artifacts: {art_paths}" if art_paths else ""
+        lines.append(f"- [{mark}] `{step}`{suffix}")
     lines.extend(["", "## Activity Log", ""])
     for ev in short.get("log", []):
         lines.append(f"- `{ev['at']}` — **{ev['type']}** (`{ev.get('step', '-')}`): {ev.get('note', '')}")
+    if preserved_notes:
+        lines.extend([
+            "",
+            "## Producer Notes",
+            PRODUCER_NOTES_START,
+            preserved_notes,
+            PRODUCER_NOTES_END,
+        ])
     lines.append("")
     return "\n".join(lines)
 
@@ -165,7 +233,8 @@ def render_report(story: dict, short: dict) -> str:
 def write_report(story: dict, short: dict) -> str:
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     path = REPORTS_DIR / f"{short['id']}.md"
-    path.write_text(render_report(story, short), encoding="utf-8")
+    preserved = extract_preserved_notes(path)
+    path.write_text(render_report(story, short, preserved_notes=preserved), encoding="utf-8")
     return f"reports/{short['id']}.md"
 
 
@@ -177,30 +246,126 @@ def next_step_for(short: dict) -> str:
     return "EXIT_READY"
 
 
+def rel_repo_path(path: Path) -> str:
+    try:
+        return str(path.resolve().relative_to(ROOT.resolve())).replace("\\", "/")
+    except ValueError:
+        return str(path).replace("\\", "/")
+
+
+def record_artifact_entry(path: Path) -> dict:
+    if not path.exists():
+        raise ValueError(f"Artifact file not found: {path}")
+    rel = rel_repo_path(path)
+    ephemeral = any(rel.startswith(prefix) for prefix in EPHEMERAL_PREFIXES)
+    return {
+        "path": rel,
+        "sha256": file_sha256(path),
+        "bytes": path.stat().st_size,
+        "recoverable_in_git": not ephemeral,
+    }
+
+
+def check_physical_artifacts(short: dict) -> dict:
+    """Verify physical presence and hash integrity of artifacts recorded for an IN_PROGRESS episode."""
+    present: list[dict] = []
+    missing: list[dict] = []
+    drifted: list[dict] = []
+
+    for step, entries in (short.get("artifacts") or {}).items():
+        for entry in entries:
+            p = Path(entry["path"])
+            if not p.is_absolute():
+                p = ROOT / p
+            if not p.exists():
+                missing.append({
+                    "step": step,
+                    "path": entry["path"],
+                    "recoverable_in_git": entry.get("recoverable_in_git", False),
+                })
+            else:
+                cur_sha = file_sha256(p)
+                if entry.get("sha256") and cur_sha != entry["sha256"]:
+                    drifted.append({
+                        "step": step,
+                        "path": entry["path"],
+                        "expected_sha256": entry["sha256"],
+                        "actual_sha256": cur_sha,
+                    })
+                else:
+                    present.append({"step": step, "path": entry["path"]})
+
+    cta_ready = (ROOT / "public" / "generated" / "short-cta" / "source-video.mp4").exists()
+    return {
+        "present": present,
+        "missing": missing,
+        "drifted": drifted,
+        "cta_ready": cta_ready,
+    }
+
+
+def invalidate_steps(short: dict, steps_to_remove: list[str], reason: str, event_type: str = "INVALIDATE") -> list[str]:
+    done = short.setdefault("completed_steps", [])
+    removed = [s for s in steps_to_remove if s in done]
+    if not removed:
+        return []
+    short["completed_steps"] = [s for s in done if s not in removed]
+    if "VERIFIED" in removed:
+        short.pop("verification", None)
+    if "DELIVERED" in removed:
+        short.pop("delivery_proof", None)
+        short["delivery"] = None
+    artifacts = short.get("artifacts")
+    if isinstance(artifacts, dict):
+        for s in removed:
+            artifacts.pop(s, None)
+    short["last_step"] = short["completed_steps"][-1] if short["completed_steps"] else None
+    short.setdefault("log", []).append({
+        "at": utc_now(),
+        "type": event_type,
+        "step": ",".join(removed),
+        "note": reason,
+    })
+    return removed
+
+
+def classify_youtube_delivery_state(proof: dict) -> str:
+    privacy = proof.get("privacy")
+    publish_at = proof.get("publish_at")
+    if privacy == "public":
+        return "youtube_public_confirmed"
+    if privacy == "unlisted":
+        return "youtube_unlisted_confirmed"
+    if privacy == "private" and publish_at:
+        return "youtube_scheduled_confirmed"
+    return "youtube_private_confirmed"
+
+
 def cmd_init_stories(_args: argparse.Namespace) -> None:
-    state = load_state()
-    existing = {s["id"]: s for s in state.get("stories", [])}
-    scanned = scan_source_stories()
-    merged = []
-    added = 0
-    for item in scanned:
-        if item["id"] in existing:
-            cur = existing[item["id"]]
-            cur["title"] = item["title"]
-            cur["source_file"] = item["source_file"]
-            merged.append(cur)
-        else:
-            merged.append(item)
-            added += 1
-    state["stories"] = merged
-    save_state(state)
-    ensure_ledger()
+    with advisory_file_lock(state_lock_path()):
+        state = load_state()
+        existing = {s["id"]: s for s in state.get("stories", [])}
+        scanned = scan_source_stories()
+        merged = []
+        added = 0
+        for item in scanned:
+            if item["id"] in existing:
+                cur = existing[item["id"]]
+                cur["title"] = item["title"]
+                cur["source_file"] = item["source_file"]
+                merged.append(cur)
+            else:
+                merged.append(item)
+                added += 1
+        state["stories"] = merged
+        save_state(state)
+        ensure_ledger()
     print(f"Synced {len(merged)} stories ({added} added) -> {STATE_PATH}")
 
 
 def cmd_status(_args: argparse.Namespace) -> None:
     state = load_state()
-    counts = {"DONE": 0, "IN_PROGRESS": 0, "TODO": 0, "SKIPPED": 0, "BLOCKED": 0}
+    counts = {"DONE": 0, "IN_PROGRESS": 0, "TODO": 0, "SKIPPED": 0, "BLOCKED": 0, "CANCELLED": 0}
     stories_ready = 0
     in_prog = []
     for st in state.get("stories", []):
@@ -209,7 +374,14 @@ def cmd_status(_args: argparse.Namespace) -> None:
         for sh in st.get("shorts", []):
             counts[sh["status"]] = counts.get(sh["status"], 0) + 1
             if sh["status"] == "IN_PROGRESS":
-                in_prog.append({"short_id": sh["id"], "last_step": sh.get("last_step"), "next_step": next_step_for(sh)})
+                in_prog.append({
+                    "short_id": sh["id"],
+                    "format": sh.get("format", "short"),
+                    "agent": sh.get("agent"),
+                    "mode": sh.get("mode", "local"),
+                    "last_step": sh.get("last_step"),
+                    "next_step": next_step_for(sh),
+                })
     print(json.dumps({
         "stories_total": len(state.get("stories", [])),
         "stories_with_scripts": stories_ready,
@@ -218,23 +390,38 @@ def cmd_status(_args: argparse.Namespace) -> None:
     }, ensure_ascii=False, indent=2))
 
 
-def detect_unregistered_manual_scripts(story: dict) -> Path | None:
+def detect_unregistered_scripts(story: dict) -> tuple[Path, bool] | None:
+    """Detect unregistered scripts.json or scripts.md and inspect whether manual=true."""
     sid = story["id"]
-    candidates = [
-        STORY_SCRIPTS_DIR / sid / "scripts.json",
-        STORY_SCRIPTS_DIR / sid / "scripts.md",
-    ]
-    for c in candidates:
-        if c.exists():
-            return c
+    json_path = STORY_SCRIPTS_DIR / sid / "scripts.json"
+    if json_path.exists():
+        is_manual = False
+        try:
+            data = json.loads(json_path.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                is_manual = bool(data.get("manual", False))
+            elif isinstance(data, list):
+                is_manual = any(isinstance(item, dict) and bool(item.get("manual", False)) for item in data)
+        except Exception:
+            is_manual = False
+        return json_path, is_manual
+    md_path = STORY_SCRIPTS_DIR / sid / "scripts.md"
+    if md_path.exists():
+        return md_path, True
     return None
 
 
-def collect_studio_inventory() -> dict:
-    """Auto-scan all CLI scripts, cataloged engine components, SFX/BGM, and visual references."""
+def detect_unregistered_manual_scripts(story: dict) -> Path | None:
+    """Legacy compatibility wrapper returning Path if any unregistered scripts file exists."""
+    found = detect_unregistered_scripts(story)
+    return found[0] if found else None
+
+
+def collect_studio_inventory(section: str = "all") -> dict:
+    """Auto-scan CLI scripts, cataloged engine components, SFX/BGM, and references (filterable by section)."""
     cli_tools = {}
     scripts_dir = ROOT / "scripts"
-    if scripts_dir.exists():
+    if scripts_dir.exists() and section in ("all", "cli"):
         for p in sorted(scripts_dir.glob("*.py")):
             doc = ""
             try:
@@ -246,7 +433,7 @@ def collect_studio_inventory() -> dict:
             cli_tools[f"scripts/{p.name}"] = doc
 
     components = {}
-    if TOOLS_CATALOG_PATH.exists():
+    if TOOLS_CATALOG_PATH.exists() and section in ("all", "components"):
         cur_name = None
         for line in TOOLS_CATALOG_PATH.read_text(encoding="utf-8").splitlines():
             if line.startswith("### "):
@@ -260,45 +447,88 @@ def collect_studio_inventory() -> dict:
                 components[cur_name] = line.split(":", 1)[1].strip()
 
     audio = {"sfx_events": [], "bgm_tracks": []}
-    if AUDIO_CATALOG_PATH.exists():
+    if AUDIO_CATALOG_PATH.exists() and section in ("all", "audio"):
         cat = json.loads(AUDIO_CATALOG_PATH.read_text(encoding="utf-8"))
         audio["sfx_events"] = sorted(cat.get("sfx", {}).get("events", {}).keys())
         audio["bgm_tracks"] = [b["id"] for b in cat.get("bgm", [])]
 
     refs = []
-    if REFERENCES_DIR.exists():
+    if REFERENCES_DIR.exists() and section in ("all", "references"):
         for ext in ("*.jpg", "*.jpeg", "*.png"):
             for p in sorted(REFERENCES_DIR.glob(ext)):
                 refs.append(f"references/{p.name}")
 
     shared_assets = {}
-    for bucket, rel in (("textures", "public/textures"), ("geo", "public/geo"), ("fonts", "public/fonts")):
-        d = ROOT / rel
-        if d.exists():
-            shared_assets[bucket] = [f"{rel}/{p.name}" for p in sorted(d.iterdir()) if p.is_file() and not p.name.startswith("LICENSE")]
+    if section in ("all", "capabilities", "components"):
+        for bucket, rel in (("textures", "public/textures"), ("geo", "public/geo"), ("fonts", "public/fonts")):
+            d = ROOT / rel
+            if d.exists():
+                shared_assets[bucket] = [f"{rel}/{p.name}" for p in sorted(d.iterdir()) if p.is_file() and not p.name.startswith("LICENSE")]
 
     narrative_refs = []
     nref_dir = FACTORY_DIR / "references"
-    if nref_dir.exists():
+    if nref_dir.exists() and section in ("all", "editorial", "references"):
         narrative_refs = [f"factory/references/{p.name}" for p in sorted(nref_dir.glob("*.txt"))]
 
+    capabilities_summary = [
+        "1. 35mm Cinema Shots (slice_grid.py, CinemaStage, Ken Burns, rackFocus, shake, overlayStrength, GoldenDustMotes)",
+        "2. Transparent Cutout Props (cut_assets.py --bg-remove auto|green|white, VoxStickerProp #stickerTorn)",
+        "3. Three.js 3D Spatial Graphics (VoxThreeStage, three, @remotion/three, @react-three/fiber, --gl=swangle)",
+        "4. Real D3/TopoJSON Maps & Vector Data (d3-geo, world-atlas, regionProjection/HEJAZ_LEVANT_BOX, hijaz-map.json, PathReveal, collage/data)",
+        "5. Graphic Arabic Typography (ArabicText offline Amiri/Plex, VoxProStrip, #markerEdge multiply highlight, voxbold, VoxCaptions tactile)",
+        "6. VOX PRO v2 Organic Tactile Style (VoxProStage SVG boil: #tornFibre, #stickerTorn, #markerEdge, #pencil, #crayon, #warp, #duoRed + FilmLook)",
+        "7. Stop-Motion, Camera & Physical Transitions (POP/STAMP/SLAP, spring, VoxCamera, BezierTraveler/CauseRibbon/SplitMergeGroup, CutCamera/SlantedSheet/InkBlackout/TileMosaic/WhipBoard/DiscIris + timing.ts)",
+        "8. Broadcast Sound Design (Gemini TTS, Whisper + sync_captions_text, 4 ducked BGM beds, 60 SFX across 22 events, -14 LUFS mastering)",
+        "9. Layered Modular CTA & Fast Verification (ShortCta.tsx + cta-sources.zip, preflight.py, preview_stills.py, ypp_audit.py, review_sheet.py, verify_video.py)",
+    ]
+
+    if section == "editorial":
+        return {
+            "charter_doc": "factory/CHARTER.md",
+            "script_writing_skill": SHORT_WRITING_SKILL,
+            "script_method_doc": "factory/SCRIPT_EXTRACTION_METHOD.md",
+            "quality_framework_doc": "factory/QUALITY_FRAMEWORK.md",
+            "narrative_references": narrative_refs,
+        }
+    if section == "capabilities":
+        return {
+            "capabilities_doc": "src/engine/docs/ENGINE_CAPABILITIES.md",
+            "api_cheatsheet_doc": "src/engine/docs/API_CHEATSHEET.md",
+            "visual_hook_doc": "factory/VISUAL_HOOK_METHOD.md",
+            "cta_doc": "factory/cta/README.md",
+            "capabilities_summary": capabilities_summary,
+            "shared_assets": shared_assets,
+        }
+    if section == "components":
+        return {
+            "api_cheatsheet_doc": "src/engine/docs/API_CHEATSHEET.md",
+            "catalog_doc": "src/engine/docs/TOOLS_CATALOG.md",
+            "engine_components": components,
+            "shared_assets": shared_assets,
+        }
+    if section == "audio":
+        return {"audio_catalog": "public/audio/catalog.json", "audio": audio}
+    if section == "cli":
+        return {"cli_tools": cli_tools}
+    if section == "references":
+        return {
+            "references_index": "references/INDEX.md",
+            "visual_benchmark": "references/12-vox-pro-benchmark-muta.jpg",
+            "visual_references": sorted(refs),
+            "narrative_references": narrative_refs,
+        }
+
     return {
+        "charter_doc": "factory/CHARTER.md",
         "capabilities_doc": "src/engine/docs/ENGINE_CAPABILITIES.md",
+        "api_cheatsheet_doc": "src/engine/docs/API_CHEATSHEET.md",
         "catalog_doc": "src/engine/docs/TOOLS_CATALOG.md",
         "visual_hook_doc": "factory/VISUAL_HOOK_METHOD.md",
         "cta_doc": "factory/cta/README.md",
+        "quality_framework_doc": "factory/QUALITY_FRAMEWORK.md",
+        "agent_architecture_doc": "factory/AGENT_ARCHITECTURE.md",
         "references_index": "references/INDEX.md",
-        "capabilities_summary": [
-            "1. 35mm Cinema Shots (slice_grid.py, CinemaStage, Ken Burns, rackFocus, shake, overlayStrength, GoldenDustMotes)",
-            "2. Transparent Cutout Props (cut_assets.py --bg-remove auto|green|white, VoxStickerProp #stickerTorn)",
-            "3. Three.js 3D Spatial Graphics (VoxThreeStage, three, @remotion/three, @react-three/fiber, --gl=swangle)",
-            "4. Real D3/TopoJSON Maps & Vector Data (d3-geo, world-atlas, public/geo/hijaz-map.json, collage/map, PathReveal, collage/data)",
-            "5. Graphic Arabic Typography (ArabicText offline Amiri/Plex, VoxProStrip, #markerEdge multiply highlight, voxbold, VoxCaptions tactile)",
-            "6. VOX PRO v2 Organic Tactile Style (VoxProStage 6fps SVG boil: #tornFibre, #stickerTorn, #markerEdge, #pencil, #crayon, #warp, #duoRed + FilmLook)",
-            "7. 12fps Motion, Camera & Physical Transitions (POP/STAMP/SLAP, spring, VoxCamera, BezierTraveler/CauseRibbon/SplitMergeGroup, CutCamera/SlantedSheet/InkBlackout/TileMosaic/WhipBoard)",
-            "8. Broadcast Sound Design (Gemini Mako TTS, Whisper+sync_captions_text, 4 ducked BGM beds, 60 SFX across 22 events, -14 LUFS mastering)",
-            "9. Layered Modular CTA & Quality Gates (ShortCta.tsx + cta-sources.zip, ypp_audit.py, review_sheet.py, verify_video.py)",
-        ],
+        "capabilities_summary": capabilities_summary,
         "shared_assets": shared_assets,
         "narrative_references": narrative_refs,
         "visual_references": sorted(refs),
@@ -306,69 +536,119 @@ def collect_studio_inventory() -> dict:
         "cli_tools": cli_tools,
         "audio": audio,
         "visual_benchmark": "references/12-vox-pro-benchmark-muta.jpg",
-        "artistic_workflow": (
-            "STORY-FIRST, ANTI-TEMPLATE, ANTI-SLIDESHOW: After locking the narration, decide your artistic direction "
-            "from the story FIRST (opening shot must be a 0.3s scroll-stopper per factory/VISUAL_HOOK_METHOD.md — "
-            "NEVER a calm back-view or empty landscape). Then read src/engine/docs/ENGINE_CAPABILITIES.md AND visually "
-            "inspect references/12-vox-pro-benchmark-muta.jpg (plus relevant captures among all 12 references/*.jpg) "
-            "ONLY as a finish-quality and visual-density benchmark — NEVER copy-paste any episode's layout or components. "
-            "Every Short must freely combine >= 2 capability pillars (transparent props, pencil annotations, 3D/D3 map, "
-            "or full-bleed Mode-B archival board), >= 2 physical VOX transitions, >= 12 SFX, lower-third captions "
-            "(top 1420..1480), and default layered <ShortCta />."
-        ),
-        "creative_rule": (
-            "You may invent new reusable components in src/engine/ or scripts in scripts/. "
-            "Always export them, document them in src/engine/docs/TOOLS_CATALOG.md, "
-            "add a lightweight JPEG capture (<=300KB) in references/ + references/INDEX.md, and push."
-        ),
     }
 
 
-def cmd_inventory(_args: argparse.Namespace) -> None:
-    print(json.dumps(collect_studio_inventory(), ensure_ascii=False, indent=2))
+def stage_context_for_step(step: str, fmt: str = "short") -> dict:
+    """Progressive disclosure: return ONLY the docs and commands relevant to the current production step."""
+    if step in ("SCRIPT_READY", "TTS_DONE", "ALIGNED"):
+        return {
+            "phase": "editorial_and_audio",
+            "docs": [
+                "factory/CHARTER.md",
+                SHORT_WRITING_SKILL,
+                "factory/SCRIPT_EXTRACTION_METHOD.md" if fmt == "short" else "factory/LONG_VIDEO_METHOD.md",
+            ],
+            "tools": ["scripts/preflight.py", "scripts/ypp_audit.py", "scripts/tts_gemini.py", "scripts/align_whisper.py", "scripts/sync_captions_text.py"],
+            "inventory_hint": "Run `python scripts/factory_cli.py inventory --section editorial` if you need narrative references.",
+        }
+    if step == "ASSETS_READY":
+        return {
+            "phase": "artistic_direction_and_assets",
+            "docs": [
+                "factory/CHARTER.md",
+                "factory/VISUAL_HOOK_METHOD.md",
+                "src/engine/docs/ENGINE_CAPABILITIES.md",
+                "references/INDEX.md",
+            ],
+            "visual_benchmark": "references/12-vox-pro-benchmark-muta.jpg",
+            "tools": ["scripts/slice_grid.py", "scripts/cut_assets.py"],
+            "inventory_hint": "Decide artistic direction from the story FIRST, then run `inventory --section capabilities` or inspect references.",
+        }
+    if step == "COMPOSED":
+        return {
+            "phase": "remotion_composition",
+            "docs": [
+                "src/engine/docs/API_CHEATSHEET.md",
+                "src/engine/docs/TOOLS_CATALOG.md",
+                "factory/cta/README.md" if fmt == "short" else "factory/LONG_VIDEO_METHOD.md",
+                "public/audio/catalog.json",
+            ],
+            "tools": ["scripts/preview_stills.py", "scripts/ypp_audit.py", "scripts/preflight.py"],
+            "inventory_hint": "Run `python scripts/factory_cli.py inventory --section components` or `--section audio` as needed.",
+        }
+    return {
+        "phase": "render_qa_and_delivery",
+        "docs": [
+            "factory/QUALITY_FRAMEWORK.md",
+            "factory/CHARTER.md",
+        ],
+        "tools": [
+            "scripts/preview_stills.py",
+            "scripts/master_audio.py",
+            "scripts/review_sheet.py",
+            "scripts/verify_video.py",
+            "scripts/upload_youtube.py",
+        ],
+        "inventory_hint": "Verify all 4 QA dimensions before recording DELIVERED and exiting DONE.",
+    }
 
 
-def cmd_next(_args: argparse.Namespace) -> None:
+def cmd_inventory(args: argparse.Namespace) -> None:
+    section = getattr(args, "section", "all") or "all"
+    print(json.dumps(collect_studio_inventory(section=section), ensure_ascii=False, indent=2))
+
+
+def cmd_next(args: argparse.Namespace) -> None:
     state = load_state()
-    inv = collect_studio_inventory()
+    full_inv = bool(getattr(args, "full_inventory", False))
 
-    # Priority 1: Any Short currently IN_PROGRESS (previous agent stopped before EXIT trace!)
+    # Priority 1: Any production currently IN_PROGRESS
     for st in state.get("stories", []):
         for sh in st.get("shorts", []):
             if sh["status"] == "IN_PROGRESS":
-                print(json.dumps({
+                nxt = next_step_for(sh)
+                fmt = sh.get("format", "short")
+                payload: dict = {
                     "action": "RESUME_SHORT",
                     "story_id": st["id"],
                     "story_title": st["title"],
+                    "source_file": st["source_file"],
                     "short_id": sh["id"],
                     "short_title": sh.get("title"),
+                    "format": fmt,
+                    "mode": sh.get("mode", "local"),
+                    "agent": sh.get("agent"),
                     "report": f"factory/reports/{sh['id']}.md",
                     "completed_steps": sh.get("completed_steps", []),
-                    "next_step": next_step_for(sh),
-                    "script_writing_skill": SHORT_WRITING_SKILL,
+                    "next_step": nxt,
+                    "artifact_status": check_physical_artifacts(sh),
+                    "stage_context": stage_context_for_step(nxt, fmt=fmt),
                     "instruction": (
-                        f"Previous agent did NOT finish '{sh['id']}'. Read factory/reports/{sh['id']}.md "
-                        f"and resume from '{next_step_for(sh)}'. Review the undelivered script against "
-                        f"{SHORT_WRITING_SKILL} and factory/SCRIPT_EXTRACTION_METHOD.md before continuing. "
-                        "Preserve manual and previously approved scripts."
+                        f"Resume '{sh['id']}' from '{nxt}' (read factory/reports/{sh['id']}.md). "
+                        "Check artifact_status for missing or drifted local files before continuing. "
+                        "If an AI-generated script is revised, run `factory_cli.py invalidate` on dependent steps."
                     ),
-                    "studio_inventory": inv,
-                }, ensure_ascii=False, indent=2))
+                }
+                if full_inv:
+                    payload["studio_inventory"] = collect_studio_inventory("all")
+                print(json.dumps(payload, ensure_ascii=False, indent=2))
                 return
 
-    # Priority 2: First TODO Short in stories that already have scripts
+    # Priority 2: First TODO production in stories that already have scripts
     for st in state.get("stories", []):
         for sh in st.get("shorts", []):
             if sh["status"] == "TODO":
                 scripts_file_rel = st.get("scripts_file")
-                script_file_rel = None
-                if scripts_file_rel:
+                script_file_rel = sh.get("script_file")
+                if not script_file_rel and scripts_file_rel:
                     sp = ROOT / scripts_file_rel
                     if sp.exists():
                         try:
                             sdata = json.loads(sp.read_text(encoding="utf-8"))
-                            for item in sdata.get("shorts", []):
-                                if item.get("id") == sh["id"]:
+                            raw_list = sdata.get("shorts", []) if isinstance(sdata, dict) else sdata
+                            for item in raw_list:
+                                if isinstance(item, dict) and item.get("id") == sh["id"]:
                                     script_file_rel = item.get("script_file")
                                     break
                         except Exception:
@@ -378,7 +658,8 @@ def cmd_next(_args: argparse.Namespace) -> None:
                     if candidate.exists():
                         script_file_rel = str(candidate.relative_to(ROOT)).replace("\\", "/")
                 origin = sh.get("origin", "AI_GENERATED")
-                print(json.dumps({
+                fmt = sh.get("format", "short")
+                payload = {
                     "action": "START_SHORT",
                     "story_id": st["id"],
                     "story_title": st["title"],
@@ -386,262 +667,669 @@ def cmd_next(_args: argparse.Namespace) -> None:
                     "scripts_file": scripts_file_rel,
                     "script_file": script_file_rel,
                     "script_origin": origin,
-                    "script_writing_skill": SHORT_WRITING_SKILL,
-                    "script_method_doc": "factory/SCRIPT_EXTRACTION_METHOD.md",
-                    "narrative_benchmarks": [
-                        "factory/references/khalid-muta-banner.txt",
-                        "factory/references/hudhayfa-ibn-mihsan-v2.txt",
-                    ],
+                    "format": fmt,
                     "short_id": sh["id"],
                     "short_title": sh.get("title"),
                     "score": sh.get("score"),
+                    "stage_context": stage_context_for_step("TTS_DONE", fmt=fmt),
                     "instruction": (
-                        f"Read script '{script_file_rel or scripts_file_rel}' (origin={origin}; keep untouched if MANUAL, "
-                        "or review it for story completeness, YouTube reach and fidelity under "
-                        f"{SHORT_WRITING_SKILL} and factory/SCRIPT_EXTRACTION_METHOD.md before TTS if AI_GENERATED). "
-                        "Preserve previously approved text. "
-                        f"Run: python scripts/factory_cli.py enter {sh['id']} --agent <your-agent-id> and push immediately before producing the Short."
+                        f"Review '{script_file_rel or scripts_file_rel}' (origin={origin}; keep untouched if MANUAL). "
+                        f"Confirm delivery mode (local | shared-git | youtube), then run: "
+                        f"python scripts/factory_cli.py enter {sh['id']} --agent <your-agent-id> --mode <local|shared-git|youtube>. "
+                        "Use `python scripts/factory_cli.py inventory --section <capabilities|components|audio>` when entering artistic/composition phases."
                     ),
-                    "studio_inventory": inv,
-                }, ensure_ascii=False, indent=2))
+                }
+                if full_inv:
+                    payload["studio_inventory"] = collect_studio_inventory("all")
+                print(json.dumps(payload, ensure_ascii=False, indent=2))
                 return
 
-    # Priority 3: Next story with PENDING scripts (check if user dropped manual scripts first!)
+    # Priority 3: Next story with PENDING scripts
     for st in state.get("stories", []):
         if st.get("scripts_status") != "READY":
-            manual_file = detect_unregistered_manual_scripts(st)
-            if manual_file:
-                print(json.dumps({
-                    "action": "REGISTER_MANUAL_SCRIPTS",
+            found = detect_unregistered_scripts(st)
+            if found:
+                script_path, is_manual = found
+                action_name = "REGISTER_MANUAL_SCRIPTS" if is_manual else "REGISTER_SCRIPTS"
+                payload = {
+                    "action": action_name,
                     "story_id": st["id"],
                     "story_title": st["title"],
-                    "manual_file": str(manual_file.relative_to(ROOT)).replace("\\", "/"),
+                    "scripts_file": rel_repo_path(script_path),
+                    "manual_file": rel_repo_path(script_path) if is_manual else None,
+                    "manual": is_manual,
                     "instruction": (
-                        f"Manual scripts detected at {manual_file.name}. Convert to scripts.json if .md "
-                        f"(marking manual: true) and run: python scripts/factory_cli.py register-scripts --story {st['id']} --file factory/stories/{st['id']}/scripts.json"
+                        f"Unregistered {'manual' if is_manual else 'AI-generated'} scripts detected at {script_path.name}. "
+                        f"Validate against factory/SCRIPT_EXTRACTION_METHOD.md and run: "
+                        f"python scripts/factory_cli.py register-scripts --story {st['id']} --file factory/stories/{st['id']}/scripts.json"
                     ),
-                    "studio_inventory": inv,
-                }, ensure_ascii=False, indent=2))
+                }
+                if full_inv:
+                    payload["studio_inventory"] = collect_studio_inventory("all")
+                print(json.dumps(payload, ensure_ascii=False, indent=2))
                 return
 
-            print(json.dumps({
+            payload = {
                 "action": "GENERATE_SCRIPTS",
                 "story_id": st["id"],
                 "story_title": st["title"],
                 "source_file": st["source_file"],
                 "output_scripts_file": f"factory/stories/{st['id']}/scripts.json",
-                "script_writing_skill": SHORT_WRITING_SKILL,
                 "min_score": state.get("min_score", MIN_SCORE),
+                "editorial_context": collect_studio_inventory("editorial"),
                 "instruction": (
-                    f"Apply {SHORT_WRITING_SKILL} and its references to the full chapter '{st['source_file']}'. "
-                    "Use factory/SCRIPT_EXTRACTION_METHOD.md for the studio format. Write the verified stories "
-                    "in vocalized Arabic (up to 10), rate each /10 and record editorial_pass, "
-                    f"then save to factory/stories/{st['id']}/scripts.json "
-                    f"then run: python scripts/factory_cli.py register-scripts --story {st['id']} --file factory/stories/{st['id']}/scripts.json "
-                    f"and git push."
+                    f"Read the complete chapter '{st['source_file']}' and apply {SHORT_WRITING_SKILL} + factory/CHARTER.md. "
+                    "Explore its full narrative potential (no fixed quota; up to 10 standalone verified stories). "
+                    "Verify events and quotes against reliable Sunni primary sources, record explicit editorial_pass and justification, "
+                    f"save factory/stories/{st['id']}/scripts.json, then run: "
+                    f"python scripts/factory_cli.py register-scripts --story {st['id']} --file factory/stories/{st['id']}/scripts.json"
                 ),
-                "studio_inventory": inv,
-            }, ensure_ascii=False, indent=2))
+            }
+            if full_inv:
+                payload["studio_inventory"] = collect_studio_inventory("all")
+            print(json.dumps(payload, ensure_ascii=False, indent=2))
             return
 
-    print(json.dumps({"action": "ALL_DONE", "message": "All 60 stories and eligible Shorts are completed!", "studio_inventory": inv}, ensure_ascii=False, indent=2))
+    payload = {"action": "ALL_DONE", "message": "All 60 stories and eligible productions are completed!"}
+    if full_inv:
+        payload["studio_inventory"] = collect_studio_inventory("all")
+    print(json.dumps(payload, ensure_ascii=False, indent=2))
+
+
+def validate_manifest_item(
+    raw: dict,
+    short_id: str,
+    manual_item: bool,
+    allow_legacy: bool,
+    check_files: bool,
+    manifest_root: Path,
+) -> tuple[float, bool, str | None, str]:
+    if not isinstance(raw, dict):
+        raise ValueError(f"Manifest entry for '{short_id}' must be a JSON object.")
+
+    raw_score = raw.get("score", 10.0 if manual_item else None)
+    if raw_score is None:
+        raise ValueError(f"{short_id}: missing numeric 'score' (0..10).")
+    score = float(raw_score)
+    if not (0.0 <= score <= 10.0):
+        raise ValueError(f"{short_id}: score {score} out of valid range [0, 10].")
+
+    breakdown = raw.get("score_breakdown")
+    if breakdown is not None:
+        if not isinstance(breakdown, dict):
+            raise ValueError(f"{short_id}: score_breakdown must be an object.")
+        for k, v in breakdown.items():
+            val = float(v)
+            if not (0.0 <= val <= 2.0):
+                raise ValueError(f"{short_id}: score_breakdown['{k}']={val} must be in [0, 2].")
+
+    if manual_item:
+        editorial_pass = bool(raw.get("editorial_pass", True))
+    elif "editorial_pass" in raw:
+        if not isinstance(raw["editorial_pass"], bool):
+            raise ValueError(f"{short_id}: editorial_pass must be a JSON boolean.")
+        editorial_pass = raw["editorial_pass"]
+    elif allow_legacy:
+        editorial_pass = True
+    else:
+        raise ValueError(
+            f"{short_id}: missing explicit boolean 'editorial_pass'. "
+            "Set editorial_pass true/false after editorial review (or pass --allow-legacy for pre-v2 manifests)."
+        )
+
+    fmt = raw.get("format", "short")
+    if fmt not in ("short", "long"):
+        raise ValueError(f"{short_id}: format must be 'short' or 'long' (got '{fmt}').")
+
+    script_file = raw.get("script_file")
+    if script_file is not None:
+        if not isinstance(script_file, str) or not script_file.strip():
+            raise ValueError(f"{short_id}: script_file must be a non-empty path string.")
+        if check_files:
+            candidate = Path(script_file)
+            if not candidate.is_absolute():
+                if not (ROOT / candidate).exists() and not (manifest_root / candidate).exists():
+                    raise ValueError(f"{short_id}: referenced script_file not found: {script_file}")
+            elif not candidate.exists():
+                raise ValueError(f"{short_id}: referenced script_file not found: {script_file}")
+
+    return score, editorial_pass, script_file, fmt
 
 
 def cmd_register_scripts(args: argparse.Namespace) -> None:
-    state = load_state()
-    story = find_story(state, args.story)
+    allow_legacy = bool(getattr(args, "allow_legacy", False))
+    check_files = not bool(getattr(args, "skip_file_check", False))
+    prune_todo = bool(getattr(args, "prune_unlisted_todo", False))
+
     src_path = Path(args.file)
+    if not src_path.exists():
+        raise SystemExit(f"ERROR: Manifest file not found: {src_path}")
     data = json.loads(src_path.read_text(encoding="utf-8"))
-    items = data.get("shorts", data if isinstance(data, list) else [])
-    if not items:
-        raise SystemExit("ERROR: scripts JSON contains no shorts")
 
-    min_score = float(state.get("min_score", MIN_SCORE))
-    existing_by_id = {sh["id"]: sh for sh in story.get("shorts", [])}
-    is_manual = bool(data.get("manual", False)) if isinstance(data, dict) else False
+    if isinstance(data, list):
+        items = data
+        is_manual = False
+        exploration = None
+    elif isinstance(data, dict):
+        items = data.get("shorts", [])
+        is_manual = bool(data.get("manual", False))
+        exploration = data.get("chapter_exploration")
+    else:
+        raise SystemExit("ERROR: scripts JSON must be an object with 'shorts' or a JSON array.")
 
-    registered = []
-    selected = 0
-    skipped = 0
-    for idx, raw in enumerate(items, start=1):
-        short_id = raw.get("id") or f"{story['id']}-short-{idx:02d}"
-        if short_id in existing_by_id:
-            registered.append(existing_by_id[short_id])
-            continue
-        manual_item = is_manual or bool(raw.get("manual", False))
-        score = float(raw.get("score", 10.0 if manual_item else 0.0))
-        # Older script files predate the editorial review field.
-        editorial_pass = raw.get("editorial_pass", True)
-        if not isinstance(editorial_pass, bool):
-            raise SystemExit(f"ERROR: {short_id} editorial_pass must be a JSON boolean")
-        keep = manual_item or (editorial_pass and score >= min_score)
-        status = "TODO" if keep else "SKIPPED"
-        if keep:
-            selected += 1
-        else:
-            skipped += 1
-        registered.append({
-            "id": short_id,
-            "title": raw.get("title", f"Short {idx:02d}"),
-            "score": score,
-            "origin": "MANUAL" if manual_item else "AI_GENERATED",
-            "status": status,
-            "agent": None,
-            "started_at": None,
-            "finished_at": None,
-            "delivery": None,
-            "completed_steps": ["SCRIPT_READY"] if keep else [],
-            "last_step": "SCRIPT_READY" if keep else None,
-            "log": [],
-        })
+    if not isinstance(items, list) or not items:
+        raise SystemExit("ERROR: scripts JSON contains no shorts.")
 
-    registered_ids = {r["id"] for r in registered}
-    for sid_old, old_sh in existing_by_id.items():
-        if sid_old not in registered_ids and old_sh.get("status") == "DONE":
+    with advisory_file_lock(state_lock_path()):
+        state = load_state()
+        story = find_story(state, args.story)
+        min_score = float(state.get("min_score", MIN_SCORE))
+        existing_by_id = {sh["id"]: sh for sh in story.get("shorts", [])}
+
+        registered = []
+        seen_ids: set[str] = set()
+        selected = 0
+        skipped = 0
+        preserved_existing = 0
+
+        for idx, raw in enumerate(items, start=1):
+            if not isinstance(raw, dict):
+                raise ValueError(f"Manifest entry #{idx} must be a JSON object.")
+            short_id = raw.get("id") or f"{story['id']}-short-{idx:02d}"
+            if short_id in seen_ids:
+                raise ValueError(f"Duplicate production ID in manifest: '{short_id}'")
+            seen_ids.add(short_id)
+
+            if short_id in existing_by_id:
+                registered.append(existing_by_id[short_id])
+                preserved_existing += 1
+                continue
+
+            manual_item = is_manual or bool(raw.get("manual", False))
+            score, editorial_pass, script_file, fmt = validate_manifest_item(
+                raw,
+                short_id=short_id,
+                manual_item=manual_item,
+                allow_legacy=allow_legacy,
+                check_files=check_files,
+                manifest_root=src_path.parent,
+            )
+            keep = manual_item or (editorial_pass and score >= min_score)
+            status = "TODO" if keep else "SKIPPED"
+            if keep:
+                selected += 1
+            else:
+                skipped += 1
+            entry: dict = {
+                "id": short_id,
+                "title": raw.get("title", f"Short {idx:02d}"),
+                "format": fmt,
+                "score": score,
+                "editorial_pass": editorial_pass,
+                "origin": "MANUAL" if manual_item else "AI_GENERATED",
+                "status": status,
+                "agent": None,
+                "started_at": None,
+                "finished_at": None,
+                "delivery": None,
+                "completed_steps": ["SCRIPT_READY"] if keep else [],
+                "last_step": "SCRIPT_READY" if keep else None,
+                "log": [],
+            }
+            if script_file:
+                entry["script_file"] = script_file
+            registered.append(entry)
+
+        # Preserve existing unlisted productions (NEVER silently lose DONE, IN_PROGRESS, BLOCKED, or TODO)
+        registered_ids = {r["id"] for r in registered}
+        preserved_unlisted = 0
+        for sid_old, old_sh in existing_by_id.items():
+            if sid_old in registered_ids:
+                continue
+            if prune_todo and old_sh.get("status") in ("TODO", "SKIPPED"):
+                continue
             registered.append(old_sh)
+            preserved_unlisted += 1
 
-    story["shorts"] = registered
-    story["scripts_status"] = "READY"
-    story["scripts_source"] = "MANUAL" if is_manual else "AI_GENERATED"
-    try:
-        story["scripts_file"] = str(src_path.resolve().relative_to(ROOT)).replace("\\", "/")
-    except ValueError:
-        story["scripts_file"] = str(src_path).replace("\\", "/")
+        story["shorts"] = registered
+        story["scripts_status"] = "READY"
+        story["scripts_source"] = "MANUAL" if is_manual else "AI_GENERATED"
+        story["scripts_file"] = rel_repo_path(src_path)
+        if isinstance(exploration, dict):
+            story["chapter_exploration_summary"] = {
+                "verified": len(exploration.get("verified_angles", [])),
+                "pending": len(exploration.get("pending_angles", [])),
+                "excluded": len(exploration.get("excluded_angles", [])),
+            }
 
-    save_state(state)
+        save_state(state)
+
     print(json.dumps({
         "story_id": story["id"],
         "total_scripts": len(registered),
         "selected_todo": selected,
         "skipped_below_threshold": skipped,
+        "preserved_existing": preserved_existing,
+        "preserved_unlisted": preserved_unlisted,
         "min_score": min_score,
     }, indent=2))
 
 
+def cmd_register_long(args: argparse.Namespace) -> None:
+    """Register a 16:9 long-form production entry under a story."""
+    with advisory_file_lock(state_lock_path()):
+        state = load_state()
+        story = find_story(state, args.story)
+        existing_ids = {sh["id"] for sh in story.get("shorts", [])}
+        if args.id in existing_ids:
+            raise SystemExit(f"ERROR: Production '{args.id}' is already registered under story '{story['id']}'.")
+        entry: dict = {
+            "id": args.id,
+            "title": args.title,
+            "format": "long",
+            "score": float(args.score),
+            "editorial_pass": True,
+            "origin": "MANUAL" if args.manual else "AI_GENERATED",
+            "status": "TODO",
+            "agent": None,
+            "started_at": None,
+            "finished_at": None,
+            "delivery": None,
+            "completed_steps": ["SCRIPT_READY"],
+            "last_step": "SCRIPT_READY",
+            "log": [],
+        }
+        if args.script_file:
+            entry["script_file"] = args.script_file
+        story.setdefault("shorts", []).append(entry)
+        save_state(state)
+    print(json.dumps({"registered_long": args.id, "story_id": story["id"], "format": "long"}, indent=2))
+
+
 def cmd_enter(args: argparse.Namespace) -> None:
-    state = load_state()
-    if not args.force:
-        for st in state.get("stories", []):
-            for sh in st.get("shorts", []):
-                if sh["status"] == "IN_PROGRESS" and sh["id"] != args.short_id:
-                    raise SystemExit(
-                        f"ERROR: '{sh['id']}' is already IN_PROGRESS! Resume it first (see `factory_cli.py next`) or pass --force."
-                    )
+    force = bool(getattr(args, "force", False))
+    mode = getattr(args, "mode", None) or "local"
 
-    story, short = find_short(state, args.short_id)
-    if short["status"] == "DONE":
-        raise SystemExit(f"ERROR: '{short['id']}' is already DONE.")
+    with advisory_file_lock(state_lock_path()):
+        state = load_state()
+        if not force:
+            for st in state.get("stories", []):
+                for sh in st.get("shorts", []):
+                    if sh["status"] == "IN_PROGRESS" and sh["id"] != args.short_id:
+                        raise SystemExit(
+                            f"ERROR: '{sh['id']}' is already IN_PROGRESS! Resume it first (see `factory_cli.py next`) or pass --force."
+                        )
 
-    short["status"] = "IN_PROGRESS"
-    short["agent"] = args.agent
-    if not short.get("started_at"):
-        short["started_at"] = utc_now()
-    note = args.note or "Entered work on Short"
-    short.setdefault("log", []).append({"at": utc_now(), "type": "ENTRY", "step": next_step_for(short), "note": note})
+        story, short = find_short(state, args.short_id)
+        if short["status"] == "DONE":
+            raise SystemExit(f"ERROR: '{short['id']}' is already DONE.")
+        if short["status"] == "IN_PROGRESS" and not force:
+            cur_agent = short.get("agent")
+            if cur_agent and cur_agent != args.agent:
+                raise SystemExit(
+                    f"ERROR: '{short['id']}' is already claimed IN_PROGRESS by '{cur_agent}'. "
+                    "Coordinate handoff or pass --force to take over."
+                )
 
-    report_rel = write_report(story, short)
-    save_state(state)
-    append_ledger("ENTRY", short["id"], args.agent, f"IN_PROGRESS ({next_step_for(short)})", report_rel, note)
-    print(f"ENTRY recorded for {short['id']} -> factory/{report_rel}")
-    print("NEXT: Commit and push immediately so other agents see this Short is claimed.")
+        short["status"] = "IN_PROGRESS"
+        short["agent"] = args.agent
+        short["mode"] = mode
+        if not short.get("started_at"):
+            short["started_at"] = utc_now()
+        note = args.note or f"Entered work on production (mode={mode})"
+        short.setdefault("log", []).append({"at": utc_now(), "type": "ENTRY", "step": next_step_for(short), "note": note})
+
+        report_rel = write_report(story, short)
+        save_state(state)
+        append_ledger("ENTRY", short["id"], args.agent, f"IN_PROGRESS ({next_step_for(short)})", report_rel, note)
+
+    print(f"ENTRY recorded for {short['id']} (mode={mode}) -> factory/{report_rel}")
+    if mode != "local":
+        print(f"NEXT: Commit/push scoped claim: python scripts/factory_cli.py push-checkpoint --short {short['id']} -m \"enter({short['id']}): claim\" --push")
 
 
 def cmd_checkpoint(args: argparse.Namespace) -> None:
     if args.step not in STEPS:
         raise SystemExit(f"ERROR: Unknown step '{args.step}'. Choose from: {', '.join(STEPS)}")
-    state = load_state()
-    story, short = find_short(state, args.short_id)
-    if short["status"] == "DONE":
-        raise SystemExit(f"ERROR: '{short['id']}' is already DONE.")
-    if args.step == "VERIFIED":
-        if not args.verification:
-            raise SystemExit("ERROR: VERIFIED requires --verification from verify_video.py.")
-        report = json.loads(args.verification.read_text(encoding="utf-8"))
-        digest = report.get("sha256", "")
-        if report.get("ok") is not True or report.get("profile") != "short" or not re.fullmatch(r"[0-9a-f]{64}", digest):
-            raise SystemExit("ERROR: Expected a successful final Short verification report.")
-        read_timestamp(report.get("verified_at"))
-        proof = {"sha256": digest, "verified_at": report["verified_at"]}
-        if short.get("delivery_proof") and proof != short.get("verification"):
-            raise SystemExit("ERROR: Cannot change the verified file after delivery.")
-        short["verification"] = proof
-    if args.step == "DELIVERED":
-        verification = short.get("verification")
-        if not verification or "VERIFIED" not in short.get("completed_steps", []):
-            raise SystemExit("ERROR: Finish VERIFIED before DELIVERED.")
-        if args.receipt:
-            receipt = json.loads(args.receipt.read_text(encoding="utf-8"))
-            proof = confirmed_delivery(receipt)
-            if (proof["video_sha256"] != verification["sha256"] or receipt.get("profile") != "short"
-                    or read_timestamp(receipt.get("verified_at")) != read_timestamp(verification["verified_at"])):
-                raise SystemExit("ERROR: Receipt does not match the verified Short.")
-            proof["kind"] = "youtube"
-            delivery = proof["url"]
-        elif args.local_delivery:
-            if file_sha256(args.local_delivery) != verification["sha256"]:
-                raise SystemExit("ERROR: Local delivery does not match the verified Short.")
-            delivery = str(args.local_delivery)
-            proof = {"kind": "local", "video_sha256": verification["sha256"]}
-        else:
-            raise SystemExit("ERROR: DELIVERED requires --receipt, or --local-delivery for a local-only delivery.")
-        if short.get("delivery_proof") and short["delivery_proof"] != proof:
-            raise SystemExit("ERROR: A different delivery is already recorded.")
-        short["delivery_proof"] = proof
-        short["delivery"] = delivery
-    done = short.setdefault("completed_steps", [])
-    if args.step not in done:
-        done.append(args.step)
-    short["last_step"] = args.step
-    if args.agent:
-        short["agent"] = args.agent
-    short.setdefault("log", []).append({"at": utc_now(), "type": "CHECKPOINT", "step": args.step, "note": args.note or ""})
+    skip_prereq = bool(getattr(args, "skip_prereq_check", False))
+    artifact_paths: list[Path] = list(getattr(args, "artifact", None) or [])
 
-    report_rel = write_report(story, short)
-    save_state(state)
-    print(f"CHECKPOINT {args.step} saved for {short['id']} (next: {next_step_for(short)}) -> factory/{report_rel}")
+    with advisory_file_lock(state_lock_path()):
+        state = load_state()
+        story, short = find_short(state, args.short_id)
+        if short["status"] == "DONE":
+            raise SystemExit(f"ERROR: '{short['id']}' is already DONE.")
+
+        done = short.setdefault("completed_steps", [])
+        if not skip_prereq:
+            missing_prereqs = [req for req in STEP_PREREQUISITES.get(args.step, []) if req not in done]
+            if missing_prereqs:
+                raise SystemExit(
+                    f"ERROR: Cannot record checkpoint '{args.step}' before prerequisite step(s): {', '.join(missing_prereqs)}. "
+                    "(Pass --skip-prereq-check only for legacy state recovery.)"
+                )
+
+        expected_profile = short.get("format", "short")
+        if args.step == "VERIFIED":
+            if not args.verification:
+                raise SystemExit("ERROR: VERIFIED requires --verification from verify_video.py.")
+            report = json.loads(args.verification.read_text(encoding="utf-8"))
+            digest = report.get("sha256", "")
+            if report.get("ok") is not True or report.get("profile") != expected_profile or not re.fullmatch(r"[0-9a-f]{64}", digest):
+                raise SystemExit(f"ERROR: Expected a successful final '{expected_profile}' verification report.")
+            read_timestamp(report.get("verified_at"))
+            proof = {"sha256": digest, "verified_at": report["verified_at"], "profile": expected_profile}
+            prev_ver = short.get("verification")
+            if short.get("delivery_proof") and prev_ver and (
+                proof["sha256"] != prev_ver.get("sha256") or proof["verified_at"] != prev_ver.get("verified_at")
+            ):
+                raise SystemExit("ERROR: Cannot change the verified file after delivery.")
+            short["verification"] = proof
+
+        if args.step == "DELIVERED":
+            verification = short.get("verification")
+            if not verification or "VERIFIED" not in done:
+                raise SystemExit("ERROR: Finish VERIFIED before DELIVERED.")
+            if args.receipt:
+                receipt = json.loads(args.receipt.read_text(encoding="utf-8"))
+                proof = confirmed_delivery(receipt)
+                if (
+                    proof["video_sha256"] != verification["sha256"]
+                    or receipt.get("profile") != expected_profile
+                    or read_timestamp(receipt.get("verified_at")) != read_timestamp(verification["verified_at"])
+                ):
+                    raise SystemExit(f"ERROR: Receipt does not match the verified {expected_profile}.")
+                proof["kind"] = "youtube"
+                proof["delivery_state"] = classify_youtube_delivery_state(proof)
+                delivery = proof["url"]
+            elif args.local_delivery:
+                if file_sha256(args.local_delivery) != verification["sha256"]:
+                    raise SystemExit(f"ERROR: Local delivery does not match the verified {expected_profile}.")
+                delivery = str(args.local_delivery)
+                proof = {
+                    "kind": "local",
+                    "delivery_state": "local_verified",
+                    "video_sha256": verification["sha256"],
+                }
+            else:
+                raise SystemExit("ERROR: DELIVERED requires --receipt, or --local-delivery for a local-only delivery.")
+            if short.get("delivery_proof") and short["delivery_proof"] != proof:
+                raise SystemExit("ERROR: A different delivery is already recorded.")
+            short["delivery_proof"] = proof
+            short["delivery"] = delivery
+
+        # Artifact tracking & automatic downstream invalidation on changed upstream artifact hash
+        auto_invalidated: list[str] = []
+        if artifact_paths:
+            new_entries = [record_artifact_entry(p) for p in artifact_paths]
+            artifacts_map = short.setdefault("artifacts", {})
+            prev_entries = artifacts_map.get(args.step) or []
+            prev_hashes = {e["path"]: e.get("sha256") for e in prev_entries}
+            new_hashes = {e["path"]: e.get("sha256") for e in new_entries}
+            if args.step in done and prev_entries and prev_hashes != new_hashes:
+                auto_invalidated = invalidate_steps(
+                    short,
+                    DOWNSTREAM_DEPENDENTS.get(args.step, []),
+                    reason=f"Artifact changed at {args.step}; downstream steps invalidated automatically.",
+                    event_type="AUTO_INVALIDATE",
+                )
+            artifacts_map[args.step] = new_entries
+
+        done = short.setdefault("completed_steps", [])
+        if args.step not in done:
+            done.append(args.step)
+        short["last_step"] = args.step
+        if args.agent:
+            short["agent"] = args.agent
+        short.setdefault("log", []).append({"at": utc_now(), "type": "CHECKPOINT", "step": args.step, "note": args.note or ""})
+
+        report_rel = write_report(story, short)
+        save_state(state)
+
+    msg = f"CHECKPOINT {args.step} saved for {short['id']} (next: {next_step_for(short)}) -> factory/{report_rel}"
+    if auto_invalidated:
+        msg += f" [auto-invalidated downstream: {', '.join(auto_invalidated)}]"
+    print(msg)
+
+
+def cmd_invalidate(args: argparse.Namespace) -> None:
+    if args.from_step not in STEPS:
+        raise SystemExit(f"ERROR: Unknown step '{args.from_step}'. Choose from: {', '.join(STEPS)}")
+    downstream_only = bool(getattr(args, "downstream_only", False))
+    reopen = bool(getattr(args, "reopen", False))
+
+    with advisory_file_lock(state_lock_path()):
+        state = load_state()
+        story, short = find_short(state, args.short_id)
+        if short["status"] == "DONE" and not reopen:
+            raise SystemExit(
+                f"ERROR: '{short['id']}' is already DONE. Pass --reopen to explicitly reopen and invalidate checkpoints."
+            )
+        targets = list(DOWNSTREAM_DEPENDENTS.get(args.from_step, []))
+        if not downstream_only:
+            targets = [args.from_step, *targets]
+        removed = invalidate_steps(short, targets, reason=args.reason or f"Invalidated from {args.from_step}")
+        if short["status"] == "DONE" and reopen:
+            short["status"] = "IN_PROGRESS"
+            short["finished_at"] = None
+        report_rel = write_report(story, short)
+        save_state(state)
+
+    print(json.dumps({
+        "short_id": short["id"],
+        "invalidated_steps": removed,
+        "next_step": next_step_for(short),
+        "report": f"factory/{report_rel}",
+    }, indent=2))
 
 
 def cmd_exit(args: argparse.Namespace) -> None:
-    state = load_state()
-    story, short = find_short(state, args.short_id)
-    if short["status"] == "DONE":
-        if args.status == "DONE" and args.delivery in (None, short.get("delivery")):
-            print(f"{short['id']} is already DONE.")
-            return
-        raise SystemExit("ERROR: Cannot alter a finished Short.")
-    if args.status == "DONE":
-        missing = [step for step in STEPS if step not in short.get("completed_steps", [])]
-        if missing or not short.get("delivery_proof"):
-            raise SystemExit(f"ERROR: DONE requires all checkpoints and delivery evidence. Missing: {', '.join(missing) or 'delivery evidence'}.")
-        if args.delivery and args.delivery != short.get("delivery"):
-            raise SystemExit("ERROR: Delivery must match the recorded receipt or local file.")
-    short["status"] = args.status
-    if args.agent:
-        short["agent"] = args.agent
-    if args.delivery:
-        short["delivery"] = args.delivery
-    short["finished_at"] = utc_now()
-    note = args.note or f"Exited with status {args.status}"
-    short.setdefault("log", []).append({"at": utc_now(), "type": "EXIT", "step": args.status, "note": note})
-    report_rel = write_report(story, short)
-    save_state(state)
-    append_ledger("EXIT", short["id"], short.get("agent") or "agent", args.status, report_rel, note)
+    with advisory_file_lock(state_lock_path()):
+        state = load_state()
+        story, short = find_short(state, args.short_id)
+        if short["status"] == "DONE":
+            if args.status == "DONE" and args.delivery in (None, short.get("delivery")):
+                print(f"{short['id']} is already DONE.")
+                return
+            raise SystemExit("ERROR: Cannot alter a finished Short.")
+        if args.status == "DONE":
+            missing = [step for step in STEPS if step not in short.get("completed_steps", [])]
+            if missing or not short.get("delivery_proof"):
+                raise SystemExit(
+                    f"ERROR: DONE requires all checkpoints and delivery evidence. Missing: {', '.join(missing) or 'delivery evidence'}."
+                )
+            if args.delivery and args.delivery != short.get("delivery"):
+                raise SystemExit("ERROR: Delivery must match the recorded receipt or local file.")
+        short["status"] = args.status
+        if args.agent:
+            short["agent"] = args.agent
+        if args.delivery:
+            short["delivery"] = args.delivery
+        short["finished_at"] = utc_now()
+        note = args.note or f"Exited with status {args.status}"
+        short.setdefault("log", []).append({"at": utc_now(), "type": "EXIT", "step": args.status, "note": note})
+        report_rel = write_report(story, short)
+        save_state(state)
+        append_ledger("EXIT", short["id"], short.get("agent") or "agent", args.status, report_rel, note)
+
     print(f"EXIT ({args.status}) recorded for {short['id']} -> factory/{report_rel}")
 
 
+def scoped_paths_for_short(short_id: str) -> list[str]:
+    """Build exact Git-safe paths belonging to one episode (never sweeping unrelated work)."""
+    story_id = short_id.split("-", 1)[0].zfill(2)
+    candidates = [
+        "factory/state.json",
+        "factory/LEDGER.md",
+        f"factory/reports/{short_id}.md",
+        f"factory/stories/{story_id}",
+        f"src/episodes/{short_id}",
+        "src/Root.tsx",
+        f"public/{short_id}",
+    ]
+    return [p for p in candidates if (ROOT / p).exists()]
+
+
+def count_unpushed_commits() -> int:
+    try:
+        out = subprocess.check_output(
+            ["git", "rev-list", "--count", "@{u}..HEAD"],
+            cwd=ROOT,
+            stderr=subprocess.DEVNULL,
+            text=True,
+        ).strip()
+        return int(out)
+    except Exception:
+        return 0
+
+
 def cmd_push_checkpoint(args: argparse.Namespace) -> None:
-    subprocess.run(["git", "add", "factory", "src", "public", "references", "scripts"], cwd=ROOT, check=False)
-    diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT)
-    if diff.returncode == 0:
-        print("Nothing new staged to commit.")
-        return
-    subprocess.run(["git", "commit", "-m", args.message], cwd=ROOT, check=True)
-    remotes = subprocess.check_output(["git", "remote"], cwd=ROOT, text=True).strip()
-    if remotes:
-        subprocess.run(["git", "push"], cwd=ROOT, check=True)
-        print("Committed and pushed checkpoint to remote.")
+    short_id = getattr(args, "short", None)
+    explicit_paths: list[str] = list(getattr(args, "paths", None) or [])
+    stage_all = bool(getattr(args, "all", False))
+    do_push = bool(getattr(args, "push", False))
+    force_push = bool(getattr(args, "force_push", False))
+
+    if short_id and do_push and not force_push:
+        try:
+            state = load_state()
+            _, sh = find_short(state, short_id)
+            if sh.get("mode") == "local":
+                raise SystemExit(
+                    f"ERROR: '{short_id}' is in mode='local'. Refusing remote git push. "
+                    "Commit locally without --push, switch mode to 'shared-git', or pass --force-push."
+                )
+        except SystemExit:
+            raise
+        except Exception:
+            pass
+
+    if explicit_paths:
+        target_paths = explicit_paths
+    elif short_id:
+        target_paths = scoped_paths_for_short(short_id)
+    elif stage_all:
+        target_paths = ["factory", "src", "public", "references", "scripts"]
     else:
+        # Safe default: only factory state/ledger/reports (never sweeps unrelated src/public/scripts work)
+        target_paths = [p for p in ("factory/state.json", "factory/LEDGER.md", "factory/reports") if (ROOT / p).exists()]
+
+    if target_paths:
+        subprocess.run(["git", "add", "--", *target_paths], cwd=ROOT, check=False)
+
+    # Check diff strictly for target_paths so pre-staged unrelated user files are untouched
+    diff_cmd = ["git", "diff", "--cached", "--quiet"]
+    if target_paths and not stage_all:
+        diff_cmd.extend(["--", *target_paths])
+    diff = subprocess.run(diff_cmd, cwd=ROOT)
+
+    committed = False
+    if diff.returncode != 0:
+        commit_cmd = ["git", "commit", "-m", args.message]
+        if target_paths and not stage_all:
+            commit_cmd.extend(["--", *target_paths])
+        subprocess.run(commit_cmd, cwd=ROOT, check=True)
+        committed = True
+    else:
+        print("Nothing new staged in target scope to commit.")
+
+    if not do_push:
+        if committed:
+            print("Committed locally (pass --push when remote sync is authorized).")
+        return
+
+    remotes = subprocess.check_output(["git", "remote"], cwd=ROOT, text=True).strip()
+    if not remotes:
         print("Committed locally (no git remote configured yet).")
+        return
+
+    ahead = count_unpushed_commits()
+    if committed or ahead > 0:
+        subprocess.run(["git", "push"], cwd=ROOT, check=True)
+        print("Pushed checkpoint commit(s) to remote.")
+    else:
+        print("Remote is already up to date.")
+
+
+def parse_ledger_entries() -> list[dict]:
+    if not LEDGER_PATH.exists():
+        return []
+    rows = []
+    for line in LEDGER_PATH.read_text(encoding="utf-8").splitlines():
+        if not line.startswith("| 20"):
+            continue
+        parts = [c.strip() for c in line.strip("|").split("|")]
+        if len(parts) < 7:
+            continue
+        rows.append({
+            "at": parts[0],
+            "trace": parts[1].strip("* "),
+            "short_id": parts[2].strip("` "),
+            "agent": parts[3].strip("` "),
+            "status": parts[4].strip("` "),
+            "note": parts[6],
+        })
+    return rows
+
+
+def cmd_doctor(_args: argparse.Namespace) -> None:
+    """Non-mutating consistency check across state.json, LEDGER.md, reports, and active artifacts."""
+    state = load_state()
+    ledger = parse_ledger_entries()
+
+    # Track last ledger trace per short_id
+    last_trace: dict[str, dict] = {}
+    for row in ledger:
+        last_trace[row["short_id"]] = row
+
+    issues: list[dict] = []
+    warnings: list[dict] = []
+
+    all_shorts: dict[str, dict] = {}
+    for st in state.get("stories", []):
+        if st.get("scripts_status") == "READY" and st.get("scripts_file"):
+            if not (ROOT / st["scripts_file"]).exists():
+                warnings.append({"code": "missing_scripts_manifest", "story_id": st["id"], "path": st["scripts_file"]})
+        for sh in st.get("shorts", []):
+            sid = sh["id"]
+            all_shorts[sid] = sh
+            status = sh.get("status")
+            if status == "IN_PROGRESS":
+                report_path = REPORTS_DIR / f"{sid}.md"
+                if not report_path.exists():
+                    issues.append({"code": "missing_report_for_in_progress", "short_id": sid})
+                art = check_physical_artifacts(sh)
+                if art["missing"]:
+                    issues.append({"code": "missing_physical_artifacts", "short_id": sid, "missing": art["missing"]})
+                if art["drifted"]:
+                    warnings.append({"code": "drifted_physical_artifacts", "short_id": sid, "drifted": art["drifted"]})
+                lt = last_trace.get(sid)
+                if not lt or lt["trace"] != "ENTRY":
+                    warnings.append({"code": "in_progress_without_open_ledger_entry", "short_id": sid})
+            elif status == "DONE":
+                proof = sh.get("delivery_proof")
+                if not proof:
+                    warnings.append({"code": "legacy_done_without_delivery_proof", "short_id": sid})
+
+    for sid, lt in last_trace.items():
+        if lt["trace"] == "ENTRY":
+            sh = all_shorts.get(sid)
+            if not sh or sh.get("status") != "IN_PROGRESS":
+                issues.append({
+                    "code": "unclosed_ledger_entry_mismatch",
+                    "short_id": sid,
+                    "state_status": sh.get("status") if sh else "NOT_IN_STATE",
+                })
+
+    report = {
+        "healthy": len(issues) == 0,
+        "stories": len(state.get("stories", [])),
+        "productions": len(all_shorts),
+        "ledger_rows": len(ledger),
+        "issues": issues,
+        "warnings": warnings,
+    }
+    print(json.dumps(report, ensure_ascii=False, indent=2))
 
 
 def main() -> None:
@@ -650,54 +1338,93 @@ def main() -> None:
 
     sub.add_parser("init-stories", help="Sync all 60 source stories into factory/state.json")
     sub.add_parser("status", help="Show overall factory progress")
-    sub.add_parser("inventory", help="Print live inventory of all CLI tools, engine components, SFX/BGM, and references")
-    sub.add_parser("next", help="Determine the exact next action AND print the live studio inventory")
+    sub.add_parser("doctor", help="Audit consistency across state.json, LEDGER.md, reports, and active artifacts")
 
-    p_reg = sub.add_parser("register-scripts", help="Register manual or rated scripts (score and editorial review determine selection)")
+    p_inv = sub.add_parser("inventory", help="Print live inventory of studio tools, components, SFX/BGM, and references")
+    p_inv.add_argument(
+        "--section",
+        choices=["all", "editorial", "capabilities", "components", "audio", "cli", "references"],
+        default="all",
+        help="Return only one focused section for progressive disclosure",
+    )
+
+    p_next = sub.add_parser("next", help="Determine the next action with progressive stage-appropriate context")
+    p_next.add_argument("--full-inventory", action="store_true", help="Include full studio_inventory dump in output")
+
+    p_reg = sub.add_parser("register-scripts", help="Validate and register manual or rated scripts")
     p_reg.add_argument("--story", required=True, help="Story number, e.g. 01")
     p_reg.add_argument("--file", required=True, help="Path to scripts.json")
+    p_reg.add_argument("--allow-legacy", action="store_true", help="Allow older manifests missing explicit editorial_pass")
+    p_reg.add_argument("--skip-file-check", action="store_true", help="Skip verifying script_file existence on disk")
+    p_reg.add_argument("--prune-unlisted-todo", action="store_true", help="Drop unlisted TODO/SKIPPED entries (DONE/IN_PROGRESS always kept)")
 
-    p_ent = sub.add_parser("enter", help="Write mandatory ENTRY trace and claim a Short")
+    p_long = sub.add_parser("register-long", help="Register a 16:9 long-form production under a story")
+    p_long.add_argument("--story", required=True, help="Story number, e.g. 15")
+    p_long.add_argument("--id", required=True, help="Production ID, e.g. 15-long-01")
+    p_long.add_argument("--title", required=True, help="Arabic/working episode title")
+    p_long.add_argument("--script-file", default=None, help="Optional script path")
+    p_long.add_argument("--score", type=float, default=9.0)
+    p_long.add_argument("--manual", action="store_true")
+
+    p_ent = sub.add_parser("enter", help="Write mandatory ENTRY trace and claim a production")
     p_ent.add_argument("short_id")
-    p_ent.add_argument("--agent", default="cloud-agent")
+    p_ent.add_argument("--agent", default="studio-agent")
+    p_ent.add_argument("--mode", choices=["local", "shared-git", "youtube"], default="local", help="Explicit delivery/sync mode (default: local)")
     p_ent.add_argument("--note", default="")
     p_ent.add_argument("--force", action="store_true")
 
-    p_cp = sub.add_parser("checkpoint", help="Record a completed pipeline checkpoint for crash/quota recovery")
+    p_cp = sub.add_parser("checkpoint", help="Record a completed pipeline checkpoint with optional artifact hashes")
     p_cp.add_argument("short_id")
     p_cp.add_argument("--step", required=True, choices=STEPS)
     p_cp.add_argument("--agent", default=None)
     p_cp.add_argument("--note", default="")
+    p_cp.add_argument("-a", "--artifact", type=Path, action="append", default=[], help="Repeatable artifact file path to hash & track")
+    p_cp.add_argument("--skip-prereq-check", action="store_true", help="Bypass step prerequisite order check (legacy recovery only)")
     p_cp.add_argument("--verification", type=Path, help="Successful verify_video.py report, required for VERIFIED")
     delivery = p_cp.add_mutually_exclusive_group()
     delivery.add_argument("--receipt", type=Path, help="Confirmed YouTube receipt, required for YouTube DELIVERED")
     delivery.add_argument("--local-delivery", type=Path, help="Explicit local-only delivery of the verified MP4")
 
-    p_ex = sub.add_parser("exit", help="Write mandatory EXIT trace when a Short is finished or blocked")
+    p_inv_step = sub.add_parser("invalidate", help="Invalidate a checkpoint and its downstream dependents after revision")
+    p_inv_step.add_argument("short_id")
+    p_inv_step.add_argument("--from", dest="from_step", required=True, choices=STEPS, help="Step that changed")
+    p_inv_step.add_argument("--downstream-only", action="store_true", help="Keep --from step checked and clear only downstream dependents")
+    p_inv_step.add_argument("--reopen", action="store_true", help="Explicitly reopen a DONE production")
+    p_inv_step.add_argument("--reason", default="", help="Reason recorded in activity log")
+
+    p_ex = sub.add_parser("exit", help="Write mandatory EXIT trace when a production finishes, blocks, or is cancelled")
     p_ex.add_argument("short_id")
-    p_ex.add_argument("--status", choices=["DONE", "BLOCKED"], default="DONE")
+    p_ex.add_argument("--status", choices=["DONE", "BLOCKED", "SKIPPED", "CANCELLED"], default="DONE")
     p_ex.add_argument("--agent", default=None)
-    p_ex.add_argument("--delivery", default=None, help="YouTube URL, GitHub Release URL, or delivery path")
+    p_ex.add_argument("--delivery", default=None, help="YouTube URL or verified local delivery path")
     p_ex.add_argument("--note", default="")
 
-    p_push = sub.add_parser("push-checkpoint", help="Stage safe factory/src/public files, commit, and git push")
+    p_push = sub.add_parser("push-checkpoint", help="Commit scoped checkpoint files locally (and push only when --push is explicitly passed)")
     p_push.add_argument("-m", "--message", required=True)
+    p_push.add_argument("--short", default=None, help="Scope staging/commit strictly to this episode ID + state/ledger/report")
+    p_push.add_argument("--paths", nargs="*", default=None, help="Explicit paths to stage and commit")
+    p_push.add_argument("--all", action="store_true", help="Legacy wide staging across factory/src/public/references/scripts")
+    p_push.add_argument("--push", action="store_true", help="Explicitly push commits to remote (retries unpushed commits too)")
+    p_push.add_argument("--force-push", action="store_true", help="Override mode=local push guard")
 
     args = ap.parse_args()
     handlers = {
         "init-stories": cmd_init_stories,
         "status": cmd_status,
+        "doctor": cmd_doctor,
         "inventory": cmd_inventory,
         "next": cmd_next,
         "register-scripts": cmd_register_scripts,
+        "register-long": cmd_register_long,
         "enter": cmd_enter,
         "checkpoint": cmd_checkpoint,
+        "invalidate": cmd_invalidate,
         "exit": cmd_exit,
         "push-checkpoint": cmd_push_checkpoint,
     }
     try:
         handlers[args.cmd](args)
-    except (KeyError, OSError, ValueError) as error:
+    except (KeyError, OSError, RuntimeError, ValueError) as error:
         raise SystemExit(f"ERROR: {error}") from None
 
 

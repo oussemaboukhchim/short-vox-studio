@@ -15,28 +15,97 @@ from __future__ import annotations
 
 import argparse
 import base64
+import hashlib
 import json
 import os
+import re
 import sys
+import time
 import urllib.error
 import urllib.request
 import wave
 from pathlib import Path
 
+from env_utils import load_dotenv_if_present
+
+RETRYABLE_HTTP_CODES = {429, 500, 502, 503, 504}
+
+
+def classify_http_error(code: int, body: str) -> str:
+    low = body.lower()
+    if code == 429 or "quota" in low or "resource_exhausted" in low or "rate" in low:
+        return "quota_or_rate_limit"
+    if code in (401, 403):
+        return "auth_or_permission_error"
+    if code >= 500:
+        return "transient_server_error"
+    return "client_request_error"
+
+
+def sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
 
 def load_api_key() -> str:
+    load_dotenv_if_present(Path(__file__).resolve().parent.parent)
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if key:
         return key
-    env_file = Path(".env")
-    if env_file.exists():
-        for line in env_file.read_text(encoding="utf-8").splitlines():
-            line = line.strip()
-            if line.startswith("GEMINI_API_KEY=") and not line.startswith("#"):
-                val = line.split("=", 1)[1].strip().strip('"').strip("'")
-                if val:
-                    return val
     raise SystemExit("ERROR: GEMINI_API_KEY is not set in environment or .env")
+
+
+def call_gemini_tts(
+    req: urllib.request.Request,
+    retries: int = 2,
+    backoff_base: float = 2.0,
+    timeout: int = 180,
+) -> dict:
+    """Execute Gemini TTS HTTP request with bounded exponential backoff on transient/429 errors."""
+    last_err: Exception | None = None
+    for attempt in range(retries + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            err_body = e.read().decode("utf-8", errors="replace")
+            category = classify_http_error(e.code, err_body)
+            if e.code in RETRYABLE_HTTP_CODES and attempt < retries:
+                delay = backoff_base * (2**attempt)
+                print(
+                    f"WARNING: Gemini TTS HTTP {e.code} ({category}), retrying in {delay:.1f}s "
+                    f"(attempt {attempt + 1}/{retries})...",
+                    file=sys.stderr,
+                )
+                time.sleep(delay)
+                last_err = e
+                continue
+            diagnostic = {
+                "error": "gemini_tts_http_error",
+                "http_status": e.code,
+                "category": category,
+                "retryable": e.code in RETRYABLE_HTTP_CODES,
+                "detail": err_body[:800],
+            }
+            raise SystemExit(json.dumps(diagnostic, ensure_ascii=False, indent=2)) from e
+        except urllib.error.URLError as e:
+            if attempt < retries:
+                delay = backoff_base * (2**attempt)
+                print(
+                    f"WARNING: Gemini TTS network error ({e.reason}), retrying in {delay:.1f}s "
+                    f"(attempt {attempt + 1}/{retries})...",
+                    file=sys.stderr,
+                )
+                time.sleep(delay)
+                last_err = e
+                continue
+            diagnostic = {
+                "error": "gemini_tts_network_error",
+                "category": "network_error",
+                "retryable": True,
+                "detail": str(e.reason),
+            }
+            raise SystemExit(json.dumps(diagnostic, ensure_ascii=False, indent=2)) from e
+    raise SystemExit(f"ERROR: Gemini TTS failed after {retries + 1} attempts: {last_err}")
 
 
 def write_pcm_wav(raw_pcm: bytes, out_path: Path, sample_rate: int = 24000) -> None:
@@ -59,17 +128,19 @@ def main() -> None:
     ap.add_argument("--model", default="gemini-3.8-flash-tts", help="Gemini TTS model ID")
     ap.add_argument("--voice", default="Mako", help="Prebuilt voice name (e.g. Mako, Puck, Sadaltager)")
     ap.add_argument("--temperature", type=float, default=2.0, help="Sampling temperature")
+    ap.add_argument("--retries", type=int, default=2, help="Max retries on transient 429/5xx errors (default: 2)")
+    ap.add_argument("--backoff", type=float, default=2.0, help="Base exponential backoff seconds (default: 2.0)")
     args = ap.parse_args()
 
     api_key = load_api_key()
-    text = args.script.read_text(encoding="utf-8").strip()
+    raw_script_bytes = args.script.read_bytes()
+    text = raw_script_bytes.decode("utf-8").strip()
     if not text:
         raise SystemExit(f"ERROR: Empty script file: {args.script}")
 
     if args.model == "gemini-3.8-flash-tts":
         if "[" not in text:
             print("WARNING: gemini-3.8-flash-tts responds best to inline English [bracket] style cues.", file=sys.stderr)
-        import re
         for m in re.findall(r"\[([^\]]+)\]", text):
             if re.search(r"[\u0600-\u06FF]", m):
                 raise SystemExit(
@@ -100,12 +171,7 @@ def main() -> None:
         method="POST",
     )
 
-    try:
-        with urllib.request.urlopen(req, timeout=180) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as e:
-        err_body = e.read().decode("utf-8", errors="replace")
-        raise SystemExit(f"HTTP {e.code} from Gemini TTS:\n{err_body}") from e
+    body = call_gemini_tts(req, retries=args.retries, backoff_base=args.backoff)
 
     parts = body["candidates"][0]["content"]["parts"]
     inline = next((p["inlineData"] for p in parts if "inlineData" in p), None)
@@ -135,6 +201,8 @@ def main() -> None:
         "mimeType": mime,
         "duration_s": round(dur, 3),
         "bytes": args.out.stat().st_size,
+        "script_sha256": sha256_bytes(raw_script_bytes),
+        "out_sha256": sha256_bytes(args.out.read_bytes()),
     }, indent=2))
 
 

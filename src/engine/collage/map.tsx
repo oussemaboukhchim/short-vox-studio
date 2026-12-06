@@ -1,7 +1,6 @@
-// Vox map board (13-vox-editorial.md §map): Natural Earth land (public domain, via world-atlas),
-// d3-geo projection, stripped basemap, labels set by us. By default NO political borders are drawn:
-// border lines carry claims (and, for China, legal review requirements); a land-only locator map shows
-// "where" without asserting boundaries. Add historical borders only from a cited source.
+// Vox map board (Natural Earth land, public domain via world-atlas, d3-geo projection).
+// Stripped basemap, labels set by the episode. By default NO modern political borders are drawn.
+// Use `regionProjection(width, height, HEJAZ_LEVANT_BOX)` for Arabian/Levant/Persia/Abyssinia historical maps.
 import React, {useMemo} from 'react';
 import {geoConicEqualArea, geoPath, geoInterpolate, type GeoProjection} from 'd3-geo';
 import {feature} from 'topojson-client';
@@ -31,6 +30,38 @@ export const MapRoute: React.FC<{
     <path d={d} stroke={color} strokeWidth={9} fill="none" pathLength={1} strokeDasharray={1} strokeDashoffset={1-p} strokeLinecap="round"/>
     {markerSrc&&p>0?<image href={markerSrc} x={-markerWidth/2} y={-markerWidth*.3} width={markerWidth} height={markerWidth*.6} transform={`translate(${pos[0]},${pos[1]}) rotate(${angle})`}/>:null}
   </g>;
+};
+
+/** Default historical lon/lat bounding box covering Arabia, Hejaz, Sham, Iraq, Persia & Abyssinia. */
+export const HEJAZ_LEVANT_BOX: [[number, number], [number, number]] = [
+  [30, 12],
+  [56, 39],
+];
+
+/** Generic equal-area conic projection centered automatically on any lon/lat bounding box `[[minLon, minLat], [maxLon, maxLat]]`. */
+export const regionProjection = (
+  width: number,
+  height: number,
+  box: [[number, number], [number, number]] = HEJAZ_LEVANT_BOX,
+): GeoProjection => {
+  const centerLon = (box[0][0] + box[1][0]) / 2;
+  const latSpan = Math.max(1, box[1][1] - box[0][1]);
+  const p1 = box[0][1] + latSpan * 0.25;
+  const p2 = box[0][1] + latSpan * 0.75;
+  return geoConicEqualArea()
+    .parallels([p1, p2])
+    .rotate([-centerLon, 0])
+    .fitExtent(
+      [
+        [0, 0],
+        [width, height],
+      ],
+      {
+        type: 'Feature',
+        properties: {},
+        geometry: {type: 'MultiPoint', coordinates: [box[0], box[1], [box[0][0], box[1][1]], [box[1][0], box[0][1]]]},
+      },
+    );
 };
 
 /** China-centred equal-area conic (parallels 25°/47°), fitted to a lon/lat box. */

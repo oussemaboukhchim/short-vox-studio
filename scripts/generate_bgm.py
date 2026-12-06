@@ -169,6 +169,11 @@ def save_normalized(stereo: np.ndarray, out_path: Path, target_lufs: float = -18
                 check=True,
             )
         else:
+            if out_path.suffix.lower() != ".wav":
+                raise RuntimeError(
+                    f"FFmpeg is required to encode {out_path.suffix} output ('{out_path}'). "
+                    "Install FFmpeg in PATH or use a .wav output filename."
+                )
             shutil.copy(tmp_wav, out_path)
     finally:
         tmp_wav.unlink(missing_ok=True)

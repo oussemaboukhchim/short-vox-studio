@@ -20,21 +20,15 @@ Avant de générer quoi que ce soit pour une histoire `NN` :
 ## 2. Choix des récits dans le chapitre
 Si aucun script n'existe encore pour l'histoire `NN` :
 1. Lire **l'intégralité** du fichier `Rijel hawla al rassoul/NN - <Nom>.txt`. Ce chapitre détermine le choix de l'épisode, son contexte et la matière du récit. Réécrire cette matière dans une prose originale.
-2. Sélectionner **jusqu'à 10 récits autonomes**, chacun avec une question ou une évolution qui lui est propre. Pour chaque sujet, remonter de l'événement marquant jusqu'au contexte qui lui donne son poids, puis suivre les faits jusqu'à leur conséquence. Si les sources ne permettent pas de raconter cet arc, chercher un autre sujet dans le chapitre.
+2. **Explorer tout le potentiel du chapitre (sans quota artificiel)** : sélectionner autant de récits autonomes vérifiés que le chapitre le justifie (jusqu'à 10 par manifeste). Le chevauchement entre plusieurs Shorts issus du même chapitre n'est **pas** un défaut : chaque Short doit être évalué indépendamment sur sa valeur narrative complète et autonome. Ne jamais sacrifier un bon récit pour créer une différence artificielle. Pour chaque sujet, remonter de l'événement marquant jusqu'au contexte qui lui donne son poids, puis suivre les faits jusqu'à leur conséquence. Consigner brièvement les angles vérifiés, en attente et écartés dans `chapter_exploration`.
 3. Rédiger chaque Short en **arabe classique fluide, vocalisé (tashkil complet)** :
-   - **Durée cible** : **50 à 90 secondes** à titre indicatif (~110 à 190 mots vocalisés). Accepter un récit complet plus court.
-   - **Fidélité factuelle + Réécriture 100 % originale (YPP / Droit d'auteur)** : utiliser `Rijel hawla al rassoul/NN - <Nom>.txt` uniquement comme **fiche factuelle** (zéro fait, chiffre ou dialogue inventé). Le texte moderne de Khaled Mohammed Khaled (décédé en 1996) n'est **pas dans le domaine public** : ne copier **aucune tournure littéraire >= 8 mots** de sa prose moderne (seules les citations/hadiths classiques sont conservés fidèlement), et **ne jamais créditer** *« من كتاب رجال حول الرسول لخالد محمد خالد »* à l'écran ou en description (citer les sources historiques classiques : *ابن سعد، ابن هشام، أحمد، الذهبي*). Valider via `python scripts/ypp_audit.py --script ... --source ...` avant TTS.
-   - **Charte Islamique & *Adab* obligatoires** :
-     - Identifier clairement le héros comme **Sahabi (`الصَّحَابِيُّ ... رَضِيَ اللَّهُ عَنْهُ`)** dès l'ouverture (jamais tardivement).
-     - Nommer **explicitement** le Prophète ﷺ (`رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ` / `النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ`) à chaque parole ou action qui lui est attribuée — **jamais** de pronom implicite ambigu sans le nommer.
-     - Garder une **vision islamique authentique** (foi, *tawhid*, *sunna*, *'ibra* spirituelle — jamais un angle « self-help » séculier).
-     - **Contrainte visuelle** : ne **jamais** représenter le Prophète ﷺ (ni visage, ni silhouette, ni geste ambigu de mains/corps lors de sa mention). Les visages des Sahaba en plans 35 mm sobres sont autorisés.
+   - **Durée cible** : **50 à 90 secondes** à titre indicatif (~110 à 190 mots vocalisés ; estimable avant TTS via `python scripts/ypp_audit.py --script ... --source ...` à ~1,9 mot/s). Accepter un récit complet plus court ou légèrement plus long si le rythme reste sans temps mort.
+   - **Charte Islamique, *Adab*, Fidélité & Hygiène YPP** : appliquer intégralement **[`factory/CHARTER.md`](CHARTER.md)** (réécriture 100 % originale de la prose moderne `< 8` mots consécutifs, sources primaires classiques uniquement, identité du Sahabi `رَضِيَ اللَّهُ عَنْهُ`, mention explicite du Prophète `صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ`, zéro représentation visuelle du Prophète ﷺ, vision islamique authentique).
    - **Balises audio Gemini TTS** : une fois le récit relu et validé, ajouter les indications de ton ou de rythme aux endroits où elles aident l'interprétation. Utiliser des indications courtes en anglais entre crochets `[...]` (ex. `[warm dramatic tone]`). `gemini-3.8-flash-tts` peut lire à haute voix les balises en arabe.
-   - **Boucle facultative** : si le récit boucle, lire la fin et le début à la suite pour vérifier l'enchaînement. Pour reproduire les conditions du Short de Hudhayfa, viser la fenêtre observée de 43 à 53 secondes si le récit y offre une pause naturelle. Le montage utilise le CTA officiel du studio.
-   - **CTA officiel `<ShortCta />` (jamais de CTA parlé bricolé dans la narration)** : ne pas écrire de phrase d'abonnement générique lue par le narrateur à l'intérieur du `.txt` de narration — prévoir à la place une pause dramatique naturelle (mid-roll) ou la fin du récit (sans boucle) pour insérer le composant officiel en couches [`<ShortCta />`](cta/README.md) (vidéo + voix + sous-titres synchronisés).
+   - **Boucle & CTA officiel `<ShortCta />`** : appliquer la règle unifiée de [`factory/CHARTER.md`](CHARTER.md) §4 et [`factory/cta/README.md`](cta/README.md) (jamais de phrase d'abonnement bricolée dans le `.txt` ; prévoir une pause naturelle mid-roll ou la fin du récit pour `<ShortCta />`).
    - **Interdiction absolue du style « fiche Wikipédia / rapport académique »** : ne **JAMAIS** rédiger à distance avec des formules plates comme *« تَرْوِي السِّيرَةُ... »*, *« تَنْقُلُ كُتُبُ التَّرَاجِمِ... »*, *« ذَكَرَتِ الرِّوَايَةُ... »*, *« تَخْتَلِفُ الْأَخْبَارُ فِي... »*. Raconte une **scène vécue, cinématographique et incarnée** (gestes, tensions, dialogues authentiques vérifiés, bascule dramatique) qui donne de la vraie matière visuelle au moteur VOX PRO v2.
-   - **Respect de `manual: true` vs révision des brouillons `AI_GENERATED`** : un script manuel (`manual: true`) ne doit jamais être réécrit. En revanche, un brouillon `AI_GENERATED` déjà en file qui sonne plat/scolaire ou contient un ancien CTA parlé inline DOIT être retravaillé au niveau des références ci-dessous avant Gemini TTS.
-   - **Liberté artistique (zéro `visual_modes` imposé)** : ne pas figer de composants Remotion dans `scripts.json` — après verrouillage de la narration, l'agent choisit sa direction artistique librement à partir de l'histoire puis mobilise `src/engine/docs/ENGINE_CAPABILITIES.md`.
+   - **Respect de `manual: true` vs révision des brouillons `AI_GENERATED`** : un script manuel (`manual: true`) ne doit jamais être réécrit. En revanche, un brouillon `AI_GENERATED` déjà en file qui sonne plat/scolaire ou contient un ancien CTA parlé inline DOIT être retravaillé au niveau des références ci-dessous avant Gemini TTS (et les étapes dépendantes invalidées via `factory_cli.py invalidate`).
+   - **Liberté artistique (zéro `visual_modes` imposé)** : ne pas figer de composants Remotion dans `scripts.json` — après verrouillage de la narration, la direction artistique est choisie librement à partir de l'histoire puis mobilise `src/engine/docs/ENGINE_CAPABILITIES.md`.
 
 ### 2B. Consigne du scripteur YouTube Shorts
 Confier la rédaction à un **scripteur YouTube Shorts spécialisé dans le récit historique en arabe**. Si un agent dédié est disponible, lui transmettre le brief, le passage du chapitre et les références de style ci-dessous. Sinon, appliquer ce rôle dans le cycle de production. Le coordinateur contrôle le résultat phrase par phrase avant la synthèse.
@@ -59,7 +53,7 @@ Lis ces exemples pour calibrer le niveau d'exigence du studio — ils doivent in
 
 - **[Khalid ibn al-Walid — La bannière de Mu'ta et l'Épée d'Allah](references/khalid-muta-banner.txt)** — **étalon narratif principal du studio** (accroche choc en 2 secondes, identification immédiate du Sahabi `رضي الله عنه`, dialogue noble vérifié, bascule tactique visuelle, climax prophétique `ﷺ` + boucle fluide ; en montage vidéo final, la pause mid-roll laisse place au composant officiel `<ShortCta />`).
 - **[Hudhayfa ibn Mihsan devant Rostam — version finale](references/hudhayfa-ibn-mihsan-v2.txt)** — **co-étalon principal** (le Short correspondant a dépassé 300 000 vues sur la chaîne).
-- **[Abu Dharr — ماذا حمل أبو ذر من مكة إلى غفار؟](stories/02/drafts-v2/02-short-01.txt)** — version approuvée par l'utilisateur à la révision `bf8e21b`. L'ouverture donne à voir la proclamation. Le retour au début de la prédication éclaire ce que risque Abu Dharr. Une pause donne du poids à la parole qui l'envoie vers les siens. La rencontre à La Mecque prend tout son sens dans la dernière scène, quand des gens de Ghifar accueillent à leur tour la prédication.
+- **[Abu Dharr — ماذا حمل أبو ذر من مكة إلى غفار؟](references/abu-dharr-approved-bf8e21b.txt)** — version approuvée par l'utilisateur (restaurée de la révision Git `bf8e21b`). L'ouverture donne à voir la proclamation. Le retour au début de la prédication éclaire ce que risque Abu Dharr. Une pause donne du poids à la parole qui l'envoie vers les siens. La rencontre à La Mecque prend tout son sens dans la dernière scène, quand des gens de Ghifar accueillent à leur tour la prédication.
 - [Hudhayfa ibn Mihsan devant Rostam — première version](references/hudhayfa-ibn-mihsan.txt).
 - [Abu Talha et le jardin de Bayruha](references/abu-talha.txt).
 - [Al-Qaʿqāʿ ibn ʿAmr à al-Qādisiyya](references/al-qaqaa.txt).
@@ -94,12 +88,18 @@ Comparer le résultat aux références et reprendre les passages qui échouent �
 | `loop` | /2 | Le dénouement répond à la promesse d'ouverture et montre une conséquence. L'auditeur retient quelque chose qui mérite d'être transmis. La clé historique `loop` mesure la qualité de la fin, avec ou sans boucle. |
 | `fidelity` | /2 | Les faits, les citations et les enchaînements sont vérifiés. La portée islamique de l'histoire ressort des actes racontés. La narration, le titre et la mise en scène prévue respectent la charte du projet. |
 
-**Conditions de production.** Pour un script généré, renseigner `editorial_pass` après avoir vérifié trois conditions. Un auditeur musulman non spécialiste suit seul le récit dès la première écoute, du contexte au dénouement, et les repères soutiennent la progression et le suspense. Le titre et l'ouverture promettent ce que le récit tient. Les faits essentiels sont vérifiés et la charte du projet est respectée. Un seul échec donne `editorial_pass: false`, quel que soit le total. Corriger le brouillon avant de le retenir ou justifier son classement dans `reason`.
+**Conditions de production & fiabilité du jugement.** Une auto-évaluation chiffrée (`9.5/10`) ne constitue **jamais** à elle seule une preuve de qualité. Pour tout nouveau script généré, `editorial_pass` est **obligatoire** (boolean explicite validé par `factory_cli.py register-scripts`) et s'appuie sur une **relecture à froid** (`editorial_review` : résumé spontané d'un auditeur non spécialiste, objection principale identifiée, résolution, idéalement par un relecteur indépendant sans lui transmettre la note de l'auteur — voir [`factory/QUALITY_FRAMEWORK.md`](QUALITY_FRAMEWORK.md)) :
+
+1. Un auditeur musulman non spécialiste suit seul le récit dès la première écoute, du contexte au dénouement.
+2. Le titre et l'ouverture promettent ce que le récit tient.
+3. Les faits et citations essentiels sont vérifiés sur sources primaires et respectent [`factory/CHARTER.md`](CHARTER.md).
+
+Un seul échec donne `editorial_pass: false`, quel que soit le total.
 
 - **`score >= 8.0` et `editorial_pass: true`** → retenu en production (`TODO`).
 - **`score < 8.0` ou `editorial_pass: false`** → archivé (`SKIPPED`).
 
-Les anciens manifestes restent lisibles sans `editorial_pass`. Pour leurs brouillons automatiques déjà en file, la relecture avant production ou reprise fournit la validation éditoriale. Les scripts manuels gardent leur procédure d'enregistrement.
+Les anciens manifestes antérieurs à cette règle restent importables uniquement via `--allow-legacy`. Les scripts manuels (`manual: true`) gardent leur procédure d'enregistrement intacte.
 
 Le score est une estimation éditoriale. Si les données YouTube sont disponibles après publication publique, comparer les hypothèses au taux de spectateurs qui ont choisi de regarder plutôt que de passer, à la rétention aux étapes du récit et aux partages. Utiliser les résultats pour calibrer les scripts suivants.
 
@@ -112,6 +112,11 @@ Le score est une estimation éditoriale. Si les données YouTube sont disponible
   "story_id": "01",
   "story_title": "خالد بن الوليد",
   "manual": false,
+  "chapter_exploration": {
+    "verified_angles": ["Bannière de Mu'ta — récit principal"],
+    "pending_angles": ["Angle nécessitant vérification de chaîne supplémentaire"],
+    "excluded_angles": ["Micro-anecdote sans tension dramatique autonome ou non établie"]
+  },
   "shorts": [
     {
       "id": "01-short-01",
@@ -127,6 +132,19 @@ Le score est une estimation éditoriale. Si les données YouTube sont disponible
         "fidelity": 2.0
       },
       "reason": "Promesse tenue, contexte utile, décision, conséquence et portée vérifiées",
+      "editorial_review": {
+        "cold_read_summary": "Ce qu'un lecteur à froid comprend et retient en une phrase",
+        "main_objection": "Faiblesse ou risque d'incompréhension principal identifié",
+        "objection_resolution": "Comment le texte y répond (ou pourquoi c'est assumé)"
+      },
+      "sources": [
+        {
+          "book": "صحيح البخاري",
+          "reference": "رقم ...",
+          "grading": "صحيح",
+          "corroborates": "Fait ou citation exacte"
+        }
+      ],
       "dramatic_words": ["كلمة_الذروة!"],
       "script_file": "factory/stories/01/01-short-01.txt",
       "youtube_meta": {
@@ -139,8 +157,9 @@ Le score est une estimation éditoriale. Si les données YouTube sont disponible
 }
 ```
 
-Une fois le fichier écrit, enregistrer immédiatement et pusher :
+Une fois le fichier écrit, enregistrer (et ne pousser qu'en mode `shared-git` autorisé) :
 ```bash
 python scripts/factory_cli.py register-scripts --story 01 --file factory/stories/01/scripts.json
-python scripts/factory_cli.py push-checkpoint -m "scripts(01): register reviewed Shorts"
+# Optionnel en mode shared-git autorisé :
+python scripts/factory_cli.py push-checkpoint --paths factory/state.json factory/stories/01 -m "scripts(01): register reviewed Shorts" --push
 ```
