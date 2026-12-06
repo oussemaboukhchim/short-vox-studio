@@ -1,7 +1,7 @@
 # Visual References & Creative Showcase (`references/`)
 
 Lightweight JPEG contact sheets (never commit `.mp4` files here).
-**Story-First, Anti-Template**: Decide your artistic direction from the narration FIRST, then use `src/engine/docs/ENGINE_CAPABILITIES.md` to build bespoke scenes. Inspect captures below **only as a visual finish-quality & density benchmark — NEVER copy-paste an episode's layout or components** — and **MUST add a new capture here whenever you invent a new reusable creative effect or component**.
+**Story-First, Anti-Template**: Decide your artistic direction from the narration FIRST, then use `src/engine/docs/ENGINE_CAPABILITIES.md` to build bespoke scenes. Inspect captures below **only as a visual finish-quality & density benchmark — NEVER copy-paste an episode's layout or components** — and add a new capture here when promoting a **genuinely reusable** component to `src/engine/`.
 
 | Capture | Style / Effect | Key Components | When to Use |
 | :--- | :--- | :--- | :--- |
@@ -10,7 +10,7 @@ Lightweight JPEG contact sheets (never commit `.mp4` files here).
 | [03-collage-cause-ribbons.jpg](03-collage-cause-ribbons.jpg) | **Engraved Cutouts + Growing Cause→Effect Ribbons** | `CauseRibbon`, `VoxCamera`, `SLAP`, `FilmLook`, `cut_assets.py` | Explaining 1 cause → multiple outcomes (e.g. 1 ambassador → 3 tribes, 1 decision → 3 consequences) with camera pullback, animated ribbons, and spring-slap transparent props. |
 | [04-vox-captions-style.jpg](04-vox-captions-style.jpg) | **Signature VOX Torn-Paper Arabic Captions** | `VoxCaptions`, `ArabicText`, `VoxTornBanner` | Default subtitle style across ALL Shorts: offline `Amiri` bold on `#f5e9cc` torn paper chips, active spoken word enlarged & punched in VOX yellow `#efd34b`. |
 | [05-vox-balance-scale.jpg](05-vox-balance-scale.jpg) | **Animated VOX Archival Balance Scale** | `VoxBalanceScale`, `CinemaStage`, `cut_assets.py` | Moral/historical trade-off scenes (Luxury vs Faith, Power vs Truth): transparent cutouts drop onto right pan (tilts right), then decisive cutout drops onto left pan and tips beam with spring physics & golden glow over blurred golden cinema. |
-| [06-vox-cta-card.jpg](06-vox-cta-card.jpg) | **YPP-Safe Animated VOX Mid-Roll CTA Card** | `VoxCtaCard`, `CinemaStage`, `SfxTrack` | Mandatory unique mid-roll CTA (placed at the cliffhanger pause right before the climax, ~4–6 s, unique spoken line + story-specific headline/prop, bottom captions hidden). |
+| [06-vox-cta-card.jpg](06-vox-cta-card.jpg) | **Animated VOX CTA Card (16:9 Long / Legacy Short)** | `VoxCtaCard`, `CinemaStage`, `SfxTrack` | Used for 16:9 Long Videos (`factory/LONG_VIDEO_METHOD.md`) and legacy Shorts; new Shorts default to the layered `<ShortCta />` (`factory/CHARTER.md` §4 & `factory/cta/README.md`). |
 | [07-vox-torn-split-screen.jpg](07-vox-torn-split-screen.jpg) | **Diagonal Torn-Paper Dual-Cinema Split Screen** | `VoxTornSplitScreen`, `CinemaStage`, `VoxCaptions` | Instant visual paradox / duality hook (Wealth vs Slavery, Luxury vs Hardship) ripping two live 35 mm cinema plates across a jagged paper seam. |
 | [08-vox-accordion-timeline.jpg](08-vox-accordion-timeline.jpg) | **Mode-B Camera-Panning Polaroid Accordion Timeline** | `VoxAccordionTimeline`, `VoxCamera`, `VoxTornBanner` | Multi-city / multi-year journey or chronological turning points staged on warm halftone archival paper with taped Polaroids and `<VoxCamera>` pullback. |
 | [09-vox-wax-seal-dossier.jpg](09-vox-wax-seal-dossier.jpg) | **Archival Case-File Dossier with Slamming Wax Seals** | `VoxWaxSealDossier`, `VoxWaxSealStamp`, `CinemaStage` | Investigative proofs, secret signs, conditions, or treaty clauses verified live with slamming crimson & gold scalloped wax seal stamps. |
@@ -20,9 +20,9 @@ Lightweight JPEG contact sheets (never commit `.mp4` files here).
 
 ---
 
-## How to Register a New Creative Invention
-Whenever you invent a reusable Remotion visual component or motion effect in `src/engine/`:
+## How to Register a Reusable Creative Invention
+Whenever you promote a genuinely reusable Remotion component or effect to `src/engine/` (prototypes stay inside `src/episodes/<slug>/`):
 1. Render a clean JPEG capture (`<= 300 KB`, max width `1400 px`) showing the effect in action and save it as `references/<NN>-<slug>.jpg`.
 2. Add one row to the table above linking the capture to your component name.
-3. Document the component using the exact standard template in `src/engine/docs/TOOLS_CATALOG.md`.
-4. Commit and push via `python scripts/factory_cli.py push-checkpoint -m "feat(engine): add <ComponentName> + visual reference"`.
+3. Document the component using the standard template in `src/engine/docs/TOOLS_CATALOG.md`.
+4. Commit scoped changes (adding `--push` only when remote sync is authorized): `python scripts/factory_cli.py push-checkpoint --paths src/engine references -m "feat(engine): add <ComponentName> + visual reference"`.

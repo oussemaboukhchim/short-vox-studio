@@ -5,16 +5,10 @@ Ce document standardise la création des **micro-documentaires 16:9 (`1920×1080
 ---
 
 ## 1. Charte Islamique, Fidélité Source & Principes YPP (Obligatoires)
-1. **Identité du Sahabi claire dès l'ouverture (`0–12 s`)** : nommer explicitement le compagnon (**الصَّحَابِيُّ الجَلِيلُ / أَحَدُ أَعْظَمِ الصَّحَابَةِ + رَضِيَ اللَّهُ عَنْهُ**) dans les 10–15 premières secondes. Ne jamais attendre le milieu de la vidéo pour faire comprendre qu'il s'agit d'un Sahabi.
-2. **Nommer explicitement le Prophète ﷺ avec *adab* complet** : à chaque parole, geste ou scène concernant le Prophète ﷺ, **prononcer explicitement `رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ` ou `النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ`** — **JAMAIS** de pronom implicite ou sujet grammatical ambigu parlant du Prophète ﷺ sans le nommer.
-3. **Fidélité absolue au texte source (`Rijel hawla al rassoul/NN - <Nom>.txt`)** :
-   - Vérifier **chaque phrase du script ligne par ligne** contre le chapitre source avant de générer l'audio.
-   - **Zéro fait ou chiffre inventé** (ex. distances en km, nombre inexact de personnes, compression trompeuse de deux lieux/moments distincts, dialogues fabriqués).
-   - **Réécriture documentaire 100 % originale (YPP / Droit d'auteur)** : Khaled Mohammed Khaled (décédé en 1996) n'est pas dans le domaine public — ne jamais copier de tournures littéraires modernes (`>= 8 mots`) de son livre, et **ne jamais afficher ou mentionner** *« من كتاب رجال حول الرسول لخالد محمد خالد »* à l'écran ou en description. Reformuler en prose documentaire analytique originale, fidèle à 100 % aux faits et paroles authentiques, et valider avec `python scripts/ypp_audit.py --script ... --source ... --tsx ... --meta ... --format long` avant rendu et upload.
-4. **Vision islamique authentique (*الرؤية الإسلامية*)** : la problématique, le vocabulaire et la leçon finale (*العبرة*) doivent exprimer le cœur spirituel authentique de l'histoire (*التوحيد، الإيمان، عهد رسول الله ﷺ، الزهد لله*), jamais un slogan de développement personnel séculier.
-5. **Sources historiques classiques citées** : intégrer les sources primaires dans la description YouTube **et** dans le bandeau d'archives de l'écran de fin (*سيرة ابن هشام، الطبقات الكبرى لابن سعد، مسند الإمام أحمد، سير أعلام النبلاء للذهبي*).
-6. **Contrainte visuelle islamique stricte** : **JAMAIS** de représentation visuelle du Prophète ﷺ (ni visage, ni silhouette, ni plan ambigu de mains/corps pendant une phrase décrivant une action du Prophète ﷺ — utiliser calligraphie, architecture, nature ou dossier d'archives VOX). Les plans 35 mm sobres montrant le visage des Sahaba sont autorisés.
-7. **Anti-répétition (jamais le même template)** : garder 100 % la signature visuelle **VOX PRO v2** (`references/10-vox-pro-tactile.jpg`, `<VoxProStage />`), mais **ne jamais recopier la même séquence d'overlays que l'épisode précédent**.
+Appliquer intégralement **[`factory/CHARTER.md`](CHARTER.md)** (identité claire du Sahabi `رَضِيَ اللَّهُ عَنْهُ`, mention explicite du Prophète `صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ`, zéro représentation visuelle du Prophète ﷺ, fidélité absolue sans fait/chiffre inventé, réécriture originale `< 8` mots de prose moderne, sources historiques classiques citées dans la description YouTube **et** le carton d'archives final, zéro copie de template).
+
+- Enregistrer une production longue dans la file via `python scripts/factory_cli.py register-long --story NN --id NN-long-01 --title "..."` (support natif `--profile long` sur `VERIFIED` et `DELIVERED`).
+- Valider l'hygiène statique via `python scripts/ypp_audit.py --script ... --source ... --tsx ... --meta ... --format long` puis prévisualiser les frames clés via `scripts/preview_stills.py` avant rendu complet.
 
 ---
 
@@ -39,7 +33,7 @@ Durée cible par défaut : **`2 min 45 s – 2 min 55 s` (`< 3 min`)** (~300 à 
 
 ## 3. Direction Visuelle VOX × Cinéma 35 mm (Anti-Répétition)
 
-Avant de composer, inspecter `references/01..09.jpg` et `src/engine/docs/TOOLS_CATALOG.md`.
+Avant de composer, consulter [`src/engine/docs/ENGINE_CAPABILITIES.md`](../src/engine/docs/ENGINE_CAPABILITIES.md), [`src/engine/docs/API_CHEATSHEET.md`](../src/engine/docs/API_CHEATSHEET.md) et [`references/INDEX.md`](../references/INDEX.md) (calibrage de finition uniquement, jamais template).
 
 - **12 plans cinéma 35 mm photoréalistes** (3 grilles `2×2` découpées via `scripts/slice_grid.py`) : photographie de film historique réaliste (jamais de dessin plat ni d'interface SaaS bleu nuit), coupes toutes les **4 à 7 s** dans `<CinemaStage />` avec `rackFocus`, `shake` sur les pics de tension et flou doré automatique (`overlayStrength`).
 - **4 objets gravés vintage détourés** sur fond vert pur `#00FF00` puis découpés via `scripts/cut_assets.py --bg-remove green`.
@@ -50,7 +44,7 @@ Avant de composer, inspecter `references/01..09.jpg` et `src/engine/docs/TOOLS_C
   - Choix moral / comparaison → `<VoxBalanceScale />`, `<VoxBarChartOverlay />` ou Mode-B `<SplitMergeGroup />`
   - Effet domino / 1 cause → N effets → `<CauseRibbon />`
 - **Sous-titres unifiés** : toujours `<VoxCaptions />` (`Amiri`, `#f5e9cc`, mot actif `#efd34b`, punch `#9e2f21`), masqués via `hideRanges` pendant les citations pleine page et l'écran de fin.
-- **Audio & Rendu** : `<Bgm />` auto-ducking en 2 actes + `<SfxTrack />` du catalogue officiel ; sur Windows, rendre les vidéos > 3 000 frames en **2 chunks (`--concurrency=2`)** assemblés via FFmpeg + mastering `-14 LUFS` + planche de contrôle `4×4` (`scripts/review_sheet.py`) + `scripts/verify_video.py`.
+- **Audio, Prévisualisation & Rendu** : `<Bgm />` auto-ducking en 2 actes + `<SfxTrack />` du catalogue officiel ; valider d'abord les frames clés via `scripts/preview_stills.py <CompId> out/<slug>-stills.jpg --fps 24` ; sur Windows, rendre les vidéos > 3 000 frames en **2 chunks (`--concurrency=2`)** assemblés via FFmpeg + mastering `-14 LUFS` + planche de contrôle `4×4` (`scripts/review_sheet.py`) + `scripts/verify_video.py --profile long`.
 
 ---
 

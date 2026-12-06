@@ -21,10 +21,25 @@
 
 | Ce qui reste **CONSTANT** *(ADN reconnaissable de la chaîne)* | Ce qui est **100 % LIBRE** *(décision artistique propre à chaque Short)* |
 | :--- | :--- |
-| **Texture & grain VOX PRO v2** : `<VoxProStage />` (boil SVG vivant à 6 fps + `<FilmLook />` grain cinéma 35 mm). | **Architecture visuelle du récit** : aucun modèle fixe de séquence ou d'overlays. |
+| **Texture & grain VOX PRO v2** : `<VoxProStage />` (boil SVG vivant à ~7,5 Hz à 30 i/s / 6 Hz à 24 i/s + `<FilmLook />` grain cinéma 35 mm). | **Architecture visuelle du récit** : aucun modèle fixe de séquence ou d'overlays. |
 | **Palette éditoriale chaude** : parchemin `#f5e9cc`, jaune surligneur `#efd34b`, cramoisi `#9e2f21` / `#b82518`, encre `#17110d`. | **Dosage des médias** : cinéma 35 mm pur, collage transparent, 3D Three.js, carte géographique, typographie cinétique, papier/annotations — selon ce que l'histoire demande. |
 | **Typographie & sous-titres unifiés** : polices arabes offline (`Amiri`, `IBM Plex Sans Arabic`) + `<VoxCaptions tactile />` (`#tornFibre`). | **Dispositifs graphiques sur mesure** : liberté totale d'inventer des compositions, schémas, caméras, animations 12 fps ou scènes 3D uniques pour cette histoire. |
-| **Éthique & qualité broadcast** : Charte Islamique stricte (`AGENTS.md`), fidélité source, `factory/VISUAL_HOOK_METHOD.md`, audio `-14 LUFS`, `ypp_audit.py` = `PASS`. | **Rythme, coupes, transitions & son** : choix libre des coupes physiques, temps de respiration, silences et placement des SFX. |
+| **Éthique & qualité broadcast** : [`factory/CHARTER.md`](../../../factory/CHARTER.md), [`factory/VISUAL_HOOK_METHOD.md`](../../../factory/VISUAL_HOOK_METHOD.md), audio `-14 LUFS`, 4 dimensions QA ([`factory/QUALITY_FRAMEWORK.md`](../../../factory/QUALITY_FRAMEWORK.md)). | **Rythme, coupes, transitions & son** : choix libre des coupes physiques, temps de respiration, silences et placement des SFX. |
+
+---
+
+## 2B. Matrice Intention Narrative → Instruments Créatifs *(Boussole, jamais checklist)*
+
+| Ce que le récit a besoin de faire ressentir ou comprendre | Instruments à considérer (uniquement si utiles à cette histoire) |
+| :--- | :--- |
+| **Tension humaine intime, dialogue, émotion faciale** | Plans 35 mm (`CinemaStage` en grilles `2×2` cohérentes), `rackFocus`, silences, recadrages subtils, annotations légères (`VoxHandDrawnCircle`). |
+| **Vérification, citation prophétique ou hadith central** | `<VoxManuscriptOverlay wipeTiming="absolute" />` sur fond cinéma flouté doré (`overlayStrength`), ou planche d'archives parchemin (`VoxPaperSheet`). |
+| **Voyage, exil, route de caravane ou distance géographique** | Carte réelle D3 (`<LandMap projection={regionProjection(width, height, HEJAZ_LEVANT_BOX)} />`, `MapRoute`, `hijaz-map.json`, `<PathReveal />`) + `<BezierTraveler />`. |
+| **Tactique, volume, architecture ou changement d'échelle** | `<VoxThreeStage />` (Three.js WebGL transparent) ou parallaxe 2.5D + `<VoxCamera />`. |
+| **Choix moral, cause → conséquences, contraste brutal** | Objets détourés (`cut_assets.py` + `<VoxStickerProp />`), `<CauseRibbon />`, `<SplitMergeGroup />`, contraste visuel sur mesure. |
+| **Rupture d'acte, passage du temps ou bascule dramatique** | Transitions physiques (`InkBlackout`, `SlantedSheet`, `TileMosaic`, `WhipBoard`, `CutCamera`, `DiscIris` — toujours avec `autoUnmount` ou `until` en overlay !). |
+
+> **Ne force jamais** la 3D, une carte ou un nombre arbitraire d'effets quand une mise en scène cinéma sobre sert mieux le récit. Pour les signatures TypeScript exactes, lis **[`API_CHEATSHEET.md`](API_CHEATSHEET.md)** avant de coder.
 
 ---
 
@@ -45,7 +60,7 @@
 - **Rendu headless** : utiliser `--gl=swangle` si l'environnement n'a pas de GPU matériel.
 
 ### 4. Cartographie géographique réelle & données vectorielles
-- **Cartes réelles** : `d3-geo`, `topojson-client`, `world-atlas/land-50m.json`, `public/geo/hijaz-map.json`, et helpers `src/engine/collage/map.tsx` (projections authentiques, tracés d'itinéraires animés via `<PathReveal />` / `@remotion/paths`, marqueurs, zooms caméra).
+- **Cartes réelles** : `d3-geo`, `topojson-client`, `world-atlas/land-50m.json`, `public/geo/hijaz-map.json`, et helpers `src/engine/collage/map.tsx` (**`regionProjection(width, height, HEJAZ_LEVANT_BOX)`**, `LandMap`, `MapRoute`, `<PathReveal />` / `@remotion/paths`, marqueurs, zooms caméra).
 - **Données & comparaisons** : `src/engine/collage/data.tsx`, compteurs animés, barres en `multiply`, schémas vectoriels SVG animés frame par frame.
 
 ### 5. Texte comme élément graphique & typographie cinétique
@@ -67,10 +82,11 @@
 - **Textures & formes** : `public/textures/paper-vintage.jpg`, `src/engine/collage/materials.tsx`, `shapes.tsx`, `tokens.ts`, `<VoxPaperSheet />`.
 
 ### 7. Animations, caméra & transitions physiques
-- **Rythme stop-motion 12 fps & physique** : tables `POP`, `STAMP`, `SLAP`, `table()` (`src/engine/collage/motion.tsx`), `spring()` / `interpolate()` Remotion, bruit organique `@remotion/noise`, parallaxe 2.5D CSS (`perspective`, `rotateX/Y`).
+- **Rythme stop-motion 12 fps & physique** : tables `POP`, `STAMP`, `SLAP`, `table()` (`src/engine/collage/motion.ts`), `spring()` / `interpolate()` Remotion, bruit organique `@remotion/noise`, parallaxe 2.5D CSS (`perspective`, `rotateX/Y`).
+- **Ancrage temporel sur les mots parlés** : `findCueTime`, `secToFrame`, `shiftCuesAfterRange` (`src/engine/vox/timing.ts`) pour résister aux nouvelles prises TTS.
 - **Caméra virtuelle** : `<VoxCamera />` (`src/engine/collage/camera.tsx`) — zooms, travellings, recadrages keyframés sur une scène/table de travail complète.
 - **Mouvements sémantiques** (`src/engine/vox/SemanticMotion.tsx`) : `<BezierTraveler />` (déplacement sur courbe), `<CauseRibbon />` (lien cause → effet), `<SplitMergeGroup />` (éclatement / rassemblement d'éléments).
-- **Transitions physiques** (`src/engine/collage/transitions.tsx`) : `<CutCamera />` (poussée/impact de coupe), `<SlantedSheet />` (balayage feuille de papier), `<InkBlackout />` (voile d'encre), `<TileMosaic />` (mosaïque), `<WhipBoard />` (whip-pan).
+- **Transitions physiques** (`src/engine/collage/transitions.tsx`) : `<CutCamera />` (poussée/impact de coupe), `<SlantedSheet />` (balayage feuille de papier), `<InkBlackout />` (voile d'encre), `<TileMosaic />` (mosaïque), `<WhipBoard />` (whip-pan), `<DiscIris />` (iris à disques) — utiliser `autoUnmount` ou `until` en overlay !
 
 ### 8. Éléments sonores & pipeline audio broadcast
 - **Voix off** : `scripts/tts_gemini.py` (Gemini `Mako` avec indications de jeu en anglais `[...]`), alignement mot à mot `scripts/align_whisper.py` + projection vocalisée exacte `scripts/sync_captions_text.py`.
@@ -78,13 +94,14 @@
 - **Sound design (`<SfxTrack />`)** : **22 événements × 3 variantes = 60 SFX WAV** (`public/audio/catalog.json` : `titleHit`, `slam`, `stamp`, `whip`, `pageTurn`, `highlight`, `scribble`, `popIn`, `burst`, `inkBlackout`, `mosaic`, `mapFly`, `payoff`, `seal`, etc.) calés à la frame exacte des mouvements.
 - **Mastering** : `scripts/master_audio.py` (EBU R128 deux passes à `-14 LUFS`).
 
-### 9. CTA en couches & garde-fous qualité
-- **CTA modulaire** : `<ShortCta />` (`src/cta/ShortCta.tsx` + `factory/cta/README.md`) assemblant vidéo, voix et sous-titres comme couches séparées (ou omis sur un Short en boucle si la narration s'y prête).
-- **Vérification systématique** : `scripts/ypp_audit.py` (conformité éditoriale & YPP), `scripts/review_sheet.py` (planche visuelle de contrôle), `scripts/verify_video.py` (sync A/V, LUFS, fps).
+### 9. CTA en couches & contrôles rapides
+- **CTA modulaire** : `<ShortCta />` (`src/cta/ShortCta.tsx` + `factory/cta/README.md`) assemblant vidéo, voix et sous-titres comme couches séparées (politique unifiée dans `factory/CHARTER.md` §4).
+- **Vérification rapide & 4 dimensions** : `scripts/preflight.py`, `scripts/preview_stills.py` (aperçu clé en ~20 s avant rendu complet), `scripts/ypp_audit.py` (pré-contrôle heuristique interne), `scripts/review_sheet.py`, `scripts/verify_video.py`, et [`factory/QUALITY_FRAMEWORK.md`](../../../factory/QUALITY_FRAMEWORK.md).
 
 ---
 
-## 4. Rappel sur `TOOLS_CATALOG.md` et `references/`
-- `src/engine/docs/TOOLS_CATALOG.md` documente la **syntaxe technique** des briques existantes.
-- `references/*.jpg` montre le **niveau de finition visuelle attendu** (texture papier, contraste, lisibilité mobile, qualité 35 mm).
-- **Ni l'un ni l'autre ne doit contraindre ta mise en scène.** Invente d'abord la meilleure réalisation pour ton histoire, puis utilise les capacités ci-dessus pour la bâtir dans l'identité VOX PRO v2.
+## 4. Capitalisation proportionnée & liens techniques
+- **[`API_CHEATSHEET.md`](API_CHEATSHEET.md)** : signatures TypeScript exactes, origines de temps et cycle de vie des transitions.
+- **[`TOOLS_CATALOG.md`](TOOLS_CATALOG.md)** : catalogue descriptif des briques et scripts CLI.
+- **[`references/INDEX.md`](../../../references/INDEX.md)** : niveau de finition visuelle attendu (jamais un modèle à recopier).
+- **Capitalisation proportionnée** : prototype librement dans `src/episodes/<slug>/`. Ne promeus un nouveau composant dans `src/engine/` + `TOOLS_CATALOG.md` + `references/` que lorsqu'il est réellement réutilisable sur plusieurs histoires.

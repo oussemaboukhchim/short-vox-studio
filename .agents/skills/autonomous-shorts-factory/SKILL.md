@@ -1,64 +1,74 @@
 ---
 name: autonomous-shorts-factory
-description: Run one full quota-resilient cycle of the 60-story Short VOX Factory (check git, resume any unfinished IN_PROGRESS Short or extract 10 rated scripts keeping >= 8/10, log ENTRY trace, push checkpoints at every stage, publish/deliver, and log EXIT trace).
+description: Run one quota-resilient cycle of the 60-story Short VOX Factory (preflight check, state consistency check, resume any unfinished IN_PROGRESS production or explore a chapter with the Goal-Driven writing skill, claim with explicit mode, record artifact-backed checkpoints, verify across all 4 quality dimensions, and log EXIT trace).
 ---
 
 # Autonomous Shorts Factory Skill
 
-Use this skill when asked to run the cloud Shorts factory on the 60 biographies in `Rijel hawla al rassoul/`.
+Use this skill when running a structured factory production cycle on the 60 biographies in `Rijel hawla al rassoul/`.
 
-## Step 1 — Pull, Inspect Next Action & Review Live Tool Inventory
+> **Mode & Authorization First**: Confirm the authorized execution mode before any remote sync or upload:
+> - `local` *(default safe mode)* — no remote `git push`, no YouTube upload.
+> - `shared-git` — authorized scoped commits and remote push (`--push`).
+> - `youtube` — authorized YouTube Data API upload with private receipt outside Git (`out/`).
+
+---
+
+## Step 1 — Preflight, Sync (If Authorized) & Query Next Action
 ```bash
-git pull
+python scripts/preflight.py
+python scripts/factory_cli.py doctor
 python scripts/factory_cli.py next
 ```
-- Notice `studio_inventory` in the output: it lists **all 9 technical capabilities, shared assets (textures/geo/fonts), layered CTA, CLI scripts, engine components, SFX/BGM, and visual references** automatically.
-- **Story-First, Anti-Template, Anti-Slideshow**: Decide your artistic direction from the narration FIRST (`factory/VISUAL_HOOK_METHOD.md` for Shot 1 — NEVER a calm back-view walking shot or empty vista), then consult **`src/engine/docs/ENGINE_CAPABILITIES.md`** and **visually inspect `references/12-vox-pro-benchmark-muta.jpg` (plus relevant captures among the 12 files in `references/`)** ONLY to calibrate VOX PRO v2 visual density and finish quality — NEVER copy-paste an episode's layout or components, and NEVER ship a bare photo slideshow. Every Short MUST pass `ypp_audit.py --format short` (`>= 2` capability pillars, `>= 2` physical VOX transitions, `>= 10` SFX, lower-third `top >= 1380` captions, and `<ShortCta />` default). Never read old completed `factory/reports/*.md` just to discover tools.
+- Run `git pull` first ONLY when working in `shared-git` or `youtube` mode with remote sync authorized.
+- `factory_cli.py next` uses **progressive disclosure**: it returns ONLY the context documents and tools needed for the returned `action` and `next_step`. Query `python scripts/factory_cli.py inventory --section <editorial|capabilities|components|audio|cli|references>` on demand when transitioning phases.
 
-## Step 1B — Inventing New Creative Components or Tools (Encouraged!)
-If a scene deserves a new reusable effect or helper script:
-1. Build it generically in `src/engine/vox/` (and export from `src/engine/index.ts`) or `scripts/` (with a clear 1-line docstring).
-2. Document it following the exact template in `src/engine/docs/TOOLS_CATALOG.md`.
-3. Save a lightweight JPEG capture (`<= 300 KB`) in `references/` and add a row to `references/INDEX.md`.
-4. Push it immediately (`factory_cli.py push-checkpoint`) so `factory_cli.py next` exposes it to all future agents.
+---
 
 ## Step 2 — Branch Strictly on the Returned Action
+
 1. **`RESUME_SHORT`**:
-   - Read `factory/reports/<short-id>.md`.
-   - Never restart completed steps! Resume from `next_step` (e.g. if `ALIGNED` is checked, start directly at `ASSETS_READY`).
-2. **`REGISTER_MANUAL_SCRIPTS`**:
-   - The user pushed manual scripts into `factory/stories/NN/`. Preserve them untouched (`manual: true`), ensure valid `scripts.json`, run `factory_cli.py register-scripts --story NN --file factory/stories/NN/scripts.json`, push, and call `factory_cli.py next` again.
+   - Read `factory/reports/<short-id>.md` and inspect `artifact_status` (`present`, `missing`, `drifted`, `cta_ready`) returned by `next`.
+   - Restore or regenerate any missing/drifted local media before continuing.
+   - Resume from `next_step` (never restart valid completed steps). If an AI-generated script needs revision, run `python scripts/factory_cli.py invalidate <short-id> --from SCRIPT_READY --reason "..."` so downstream steps are cleanly re-evaluated.
+2. **`REGISTER_MANUAL_SCRIPTS` / `REGISTER_SCRIPTS`**:
+   - Preserve `manual: true` scripts untouched. Validate manifest format against `factory/SCRIPT_EXTRACTION_METHOD.md` and run `python scripts/factory_cli.py register-scripts --story NN --file factory/stories/NN/scripts.json`.
 3. **`GENERATE_SCRIPTS`**:
-   - Apply the [Short writing skill](../goal-driven-historical-shorts/SKILL.md) and its references to the complete biography in `source_file`. Verify each selected story before scripting it. Use `factory/SCRIPT_EXTRACTION_METHOD.md` for the studio review and manifest.
-   - Generate distinct, source-faithful, cinematic vocalized Arabic Shorts with `[...]` Gemini TTS cues (NO flat Wikipedia/report framing like *«تروي السيرة / تنقل الكتب»*, NO spoken subscription CTAs inline — reserve pauses for `<ShortCta />`, and NO forced `visual_modes` in `scripts.json`).
-   - Rate each `/10` honestly across the 5 rubric criteria.
-   - Write `factory/stories/NN/scripts.json` (referencing each `script_file`), run `factory_cli.py register-scripts --story NN --file factory/stories/NN/scripts.json` (auto-keeps `>= 8/10`), and immediately push:
-     ```bash
-     python scripts/factory_cli.py push-checkpoint -m "scripts(NN): rated Shorts (filtered >= 8/10)"
-     ```
-   - Then run `python scripts/factory_cli.py next` to pick the first `TODO` Short.
+   - Load ONLY editorial context: [Goal-Driven Writing Skill](../goal-driven-historical-shorts/SKILL.md) (+ its 3 references), `factory/CHARTER.md`, `factory/SCRIPT_EXTRACTION_METHOD.md`, and the complete chapter `source_file`.
+   - Explore the full narrative potential of the chapter (no forced quota; up to 10 standalone verified stories; overlap between Shorts is fine). Verify events & quotes in reliable Sunni primary sources. Record `chapter_exploration`, `sources`, `editorial_review` (cold-read summary + main objection), and explicit boolean `editorial_pass`.
+   - Save `factory/stories/NN/scripts.json` and run `python scripts/factory_cli.py register-scripts --story NN --file factory/stories/NN/scripts.json`.
+   - If the user asked for editorial exploration only, stop and deliver here. Otherwise call `factory_cli.py next`.
 4. **`START_SHORT`**:
-   - Read `script_file` and `script_origin` returned by `factory_cli.py next`. Preserve manual and previously approved scripts. Review generated drafts with the indicated `script_writing_skill` before TTS.
-   - Claim it immediately with an **ENTRY** trace and push **before** generating audio or assets:
+   - Read `script_file` and `script_origin`. Keep `MANUAL` scripts verbatim. For `AI_GENERATED` drafts, apply a cold-read review against `factory/CHARTER.md` and `factory/SCRIPT_EXTRACTION_METHOD.md` (and check pre-TTS pacing via `ypp_audit.py --script ... --source ...`).
+   - Claim the production with explicit `--mode`:
      ```bash
-     python scripts/factory_cli.py enter <short-id> --agent cloud-agent --note "Starting production"
-     python scripts/factory_cli.py push-checkpoint -m "enter(<short-id>): claim Short"
+     python scripts/factory_cli.py enter <short-id> --agent <agent-id> --mode <local|shared-git|youtube> --note "concise direction"
      ```
+   - In `shared-git` mode, push the scoped claim immediately:
+     `python scripts/factory_cli.py push-checkpoint --short <short-id> -m "enter(<short-id>): claim" --push`
 
-## Step 3 — Produce & Push Checkpoints After Every Stage
-Follow `.agents/skills/produce-vox-video/SKILL.md` and record + push checkpoints after each milestone so quota limits never lose progress:
-- After TTS WAV generated → `checkpoint <id> --step TTS_DONE`
-- After Whisper alignment + Arabic text check → `checkpoint <id> --step ALIGNED` + `push-checkpoint`
-- After cinema shots / transparent cutouts verified, record the opening image's intended effect and the result of the standalone phone-size check from [`factory/VISUAL_HOOK_METHOD.md`](../../../factory/VISUAL_HOOK_METHOD.md) → `checkpoint <id> --step ASSETS_READY` + `push-checkpoint`
-- After Remotion TSX created + `npm run typecheck` + `python scripts/ypp_audit.py ...` (`ypp_ok: true`) passes → `checkpoint <id> --step COMPOSED` + `push-checkpoint`
-- After Remotion render → `checkpoint <id> --step RENDERED`
-- After `master_audio.py` (`-14 LUFS`) → `checkpoint <id> --step MASTERED`
-- After visual inspection and `verify_video.py --profile short --out <verification.json>` succeeds → `checkpoint <id> --step VERIFIED --verification <verification.json>`
-- For scheduled production, use `upload_youtube.py --verification <verification.json> --schedule-after-verification --receipt <private-receipt.json>`. Once YouTube confirms the requested timestamp and privacy → `checkpoint <id> --step DELIVERED --receipt <private-receipt.json>`. Retry interrupted uploads with the same receipt and original inputs.
+---
 
-## Step 4 — Mandatory EXIT Trace & Final Push
+## Step 3 — Produce with Artifact-Backed Checkpoints
+Follow `.agents/skills/produce-vox-video/SKILL.md` (and `factory/AGENT_ARCHITECTURE.md` if delegating research, visual assets, or independent QA). Record artifact hashes at key checkpoints so resuming agents know exactly what exists and when upstream edits invalidate downstream steps:
+
+- `TTS_DONE`: `checkpoint <id> --step TTS_DONE -a <narration.wav|flac> --note "..."`
+- `ALIGNED`: `checkpoint <id> --step ALIGNED -a src/episodes/<id>/captions.json --note "..."`
+- `ASSETS_READY`: `checkpoint <id> --step ASSETS_READY -a public/<id>/shots/shot-01.jpg --note "Frame 0 silent phone check: ..."`
+- `COMPOSED`: after `npm run typecheck`, `ypp_audit.py` (`ypp_ok: true`), and **`preview_stills.py`** visual inspection → `checkpoint <id> --step COMPOSED -a src/episodes/<id>/<Name>.tsx --note "..."`
+- `RENDERED`: `checkpoint <id> --step RENDERED -a out/<id>-raw.mp4 --note "..."`
+- `MASTERED`: `checkpoint <id> --step MASTERED -a out/<id>-final.mp4 --note "..."`
+- `VERIFIED`: after 4-dimension QA (`factory/QUALITY_FRAMEWORK.md`) + `verify_video.py --profile <short|long> --out <verification.json>` → `checkpoint <id> --step VERIFIED --verification <verification.json> --note "..."`
+- `DELIVERED`:
+  - Local mode: `checkpoint <id> --step DELIVERED --local-delivery out/<id>-final.mp4`
+  - Authorized YouTube mode: `upload_youtube.py --verification <verification.json> --schedule-after-verification --receipt out/<id>-youtube-receipt-v1.json`, then `checkpoint <id> --step DELIVERED --receipt out/<id>-youtube-receipt-v1.json`
+
+Use scoped commits only (`push-checkpoint --short <id> -m "..."`, adding `--push` ONLY when remote push is authorized).
+
+---
+
+## Step 4 — Mandatory EXIT Trace
 ```bash
-python scripts/factory_cli.py exit <short-id> --status DONE --note "All checkpoints and delivery confirmed"
-python scripts/factory_cli.py push-checkpoint -m "exit(<short-id>): DONE"
+python scripts/factory_cli.py exit <short-id> --status <DONE|BLOCKED|SKIPPED|CANCELLED> --note "Summary of verification & delivery state"
 ```
-If blocked (missing API key / missing OAuth token), keep status `IN_PROGRESS` (or `BLOCKED` if unrecoverable) with a clear checkpoint note and push everything done so far so the next agent finishes effortlessly.
+If cancelled or intentionally skipped, use `--status CANCELLED` or `--status SKIPPED` (do not overload `BLOCKED`).

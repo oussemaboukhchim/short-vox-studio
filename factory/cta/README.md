@@ -7,7 +7,7 @@ Le [ZIP compact](cta-sources.zip) contient le plan brut à 432 × 768 et 24 i/s,
 | Pendant le récit | « قبل أن نكمل أصدقائي » | 10 s, 300 images |
 | Après la conclusion | « أصدقائي، نبذل جهداً كبيراً » | 9,1 s, 273 images |
 
-Le CTA est facultatif si le Short boucle. Utiliser la version complète à une pause naturelle, en gardant ensemble la question et la réponse. Si le Short ne boucle pas, placer la version de fin après la conclusion.
+**Politique CTA (voir [`factory/CHARTER.md`](../CHARTER.md) §4)** : `<ShortCta />` est la condition expérimentale par défaut sur les Shorts. Utiliser la version complète (mid-roll, 10 s) à une pause naturelle (en gardant ensemble la question et la réponse, vers 43–53 s si le récit s'y prête) pour les récits qui bouclent ou ménagent un palier dramatique ; utiliser la version de fin (`ending`, 9,1 s) après la conclusion sinon. N'omettre `<ShortCta />` que sur demande explicite de l'utilisateur.
 
 ## Montage dans Remotion
 

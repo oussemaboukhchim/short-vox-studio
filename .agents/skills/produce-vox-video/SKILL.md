@@ -1,41 +1,72 @@
 ---
 name: produce-vox-video
-description: End-to-end production workflow for creating Arabic or multilingual VOX-style Shorts (9:16) and Long Videos (16:9) inside short-vox-studio using Remotion, transparent cutout motion, Gemini TTS, Whisper alignment, and EBU R128 mastering.
+description: End-to-end production workflow for creating Arabic or multilingual VOX-style Shorts (9:16) and Long Videos (16:9) inside short-vox-studio using Remotion, transparent cutout motion, Gemini TTS, Whisper alignment, fast pre-render stills, 4-dimension QA, and EBU R128 mastering.
 ---
 
 # Produce VOX Video Skill
 
-Follow this workflow whenever the user asks to create a new Short (`1080x1920`, `30 fps`) or Long Video (`1920x1080`, `24–30 fps`) in `short-vox-studio`.
+Follow this workflow when producing a Short (`1080×1920`, `30 fps`, `--format short`) or Long Video (`1920×1080`, `24–30 fps`, `--format long`) in `short-vox-studio`.
 
-## Step 1 — Understand Studio Identity & Engine Capabilities (Artistic-First)
-1. Read `AGENTS.md` and **`src/engine/docs/ENGINE_CAPABILITIES.md`** to understand the channel's fixed **VOX PRO v2** identity AND the full technical capabilities available (35 mm cinema, transparent cutout sheets, Three.js 3D, D3 maps, graphic typography, SVG tactile filters, 12 fps motion/transitions, 60 SFX + BGM, layered CTA).
-2. **Decide your artistic direction from the story/narration FIRST**, then **inspect `references/12-vox-pro-benchmark-muta.jpg` (and relevant captures among the 12 files in `references/`) via image vision** ONLY to calibrate visual finish quality, opening-shot punch, and VOX PRO v2 density — **NEVER copy-paste an episode's layout or components**, and **NEVER ship a bare AI photo slideshow with 1 floating card**.
-3. If you invent a new reusable visual component or CLI tool during production, export it, add its entry to `src/engine/docs/TOOLS_CATALOG.md`, save a lightweight JPEG capture (`<= 300 KB`) in `references/`, and add a row to `references/INDEX.md`.
+> **Core Invariants**: Always obey [`factory/CHARTER.md`](../../../factory/CHARTER.md) and confirm explicit delivery mode (`local` | `shared-git` | `youtube`). For multi-role collaboration or parallel specialists, follow [`factory/AGENT_ARCHITECTURE.md`](../../../factory/AGENT_ARCHITECTURE.md).
 
-## Step 2 — Script & Audio
-1. For a Short, use [goal-driven-historical-shorts](../goal-driven-historical-shorts/SKILL.md) to select, verify and write the story. Follow `factory/SCRIPT_EXTRACTION_METHOD.md` for the studio format. Keep references in the description and reserve a natural pause for the layered `<ShortCta />`. Prepare Arabic narration with full tashkil and English delivery cues in `[square brackets]` where useful.
-2. Generate narration audio with `scripts/tts_gemini.py` (default: `--model gemini-3.8-flash-tts --voice Mako --temperature 2.0`, or `--model gemini-2.5-flash-preview-tts --voice Sadaltager --temperature 1.2`).
-3. Align word timestamps with `scripts/align_whisper.py --lang ar --max-words 4` and verify the Arabic text in `captions.json` matches the source script word-for-word.
+---
 
-## Step 3 — Prepare Visuals
-For a Short, design and test the opening image using [`factory/VISUAL_HOOK_METHOD.md`](../../../factory/VISUAL_HOOK_METHOD.md) before assembling the storyboard. Check the image alone first and then with the opening narration.
+## Step 1 — Preflight & Lock Narration
+1. Run `python scripts/preflight.py` (read-only) to verify FFmpeg, FFprobe, Chromium, Whisper cache, CTA sources, and credentials.
+2. Lock the script:
+   - For Shorts: use [goal-driven-historical-shorts](../goal-driven-historical-shorts/SKILL.md) + `factory/SCRIPT_EXTRACTION_METHOD.md`.
+   - For Long Videos: follow `factory/LONG_VIDEO_METHOD.md`.
+   - Preserve `manual: true` scripts verbatim.
+   - Run `python scripts/ypp_audit.py --script <script.txt> --source "<chapter.txt>" --format <short|long>` BEFORE TTS to verify prose originality and check `estimated_duration_s` (~1.9 words/s).
+3. Synthesize and align audio:
+   - `python scripts/tts_gemini.py --script <script.txt> --out public/generated/<slug>/narration.wav` *(retries transient 429/5xx automatically; outputs SHA-256)*.
+   - Listen/check diction on names, honorifics, and quotes; optionally archive lossless `public/<slug>/narration.flac` for Git portability.
+   - `python scripts/align_whisper.py --audio <audio> --out src/episodes/<slug>/captions-raw.json --lang ar --max-words 4`
+   - `python scripts/sync_captions_text.py --raw src/episodes/<slug>/captions-raw.json --script <script.txt> --out src/episodes/<slug>/captions.json` — inspect `alignmentStats` (`match_ratio`, `interpolated`) and verify no lines were skipped.
 
-Choose the best mix for the story:
-- **Cinema shots**: Slice storyboard grids via `scripts/slice_grid.py` into `public/<slug>/shots/shot-01.jpg...` and drive them with `<CinemaStage />`.
-- **Transparent cutouts**: Cut transparent (or solid-background via `--bg-remove auto|green|white`) sprite sheets via `scripts/cut_assets.py` into `public/<slug>/props/` and inspect every `*-proof.png`. Animate with `<BezierTraveler />`, `<CauseRibbon />`, `<SplitMergeGroup />`, `<VoxCamera />`, and `<SLAP />`.
-- **Archival VOX overlays**: Use `<VoxManuscriptOverlay />`, `<VoxBarChartOverlay />`, and `<PathReveal />` while passing `overlayStrength` to `<CinemaStage />` so the live shot blurs & golden-darkens underneath.
-- **Three.js spatial graphics** — Use `<VoxThreeStage />` when perspective, volume, or spatial relationships help tell the story. Plan what the 3D scene reveals and time it to the narration. Use `--gl=swangle` for headless software WebGL if the browser lacks GPU access. See `src/engine/docs/MOTION_RECIPES.md`.
+---
 
-## Step 4 — Compose, Typecheck, Render & Master
-1. Create `src/episodes/<slug>/<Name>.tsx` and register it in `src/Root.tsx`.
-2. **Enforce VOX PRO v2 richness (zero copy-paste, zero slideshow)**: wrap in `<VoxProStage />` (keep `FilmLook` on), place `<VoxCaptions tactile top={1460} />` in the lower third (`1420..1480`, NEVER `< 1380`), combine **at least 2 distinct capability pillars** from `ENGINE_CAPABILITIES.md` beyond bare cinema + strips (transparent `props/*.png` cutouts, waxy pencil annotations, 3D/D3 map, or full-bleed Mode-B archival board), and use **at least 2 physical VOX transitions** (`SlantedSheet`, `InkBlackout`, `TileMosaic`, `WhipBoard`, `CutCamera`).
-3. For a Short, include the official layered **`<ShortCta />`** (`factory/cta/README.md`) as the standard default — mid-roll at a natural pause (for looping Shorts) or at the end (for non-looping Shorts) — and pass `hideRanges` to `<VoxCaptions />` during `<ShortCta />` and full-page overlays so subtitles never double. For a long video, follow `factory/LONG_VIDEO_METHOD.md`.
-4. Add `<Bgm />` (ducked under voice-over) and **`>= 12`** frame-accurate `<SfxTrack />` cues.
-5. Run:
-   - `npm run typecheck`
-   - `python scripts/ypp_audit.py --script <script.txt> --source "<Rijel hawla al rassoul/NN - Name.txt>" --tsx src/episodes/<slug>/<Name>.tsx --meta <meta.json> --format short` *(mandatory gate: must return `ypp_ok: true` — `<VoxProStage />` with `FilmLook`, `>= 5` shots, `>= 2` capability pillars, `>= 2` physical VOX transitions, `>= 10` SFX, `top >= 1380` captions, `0` modern-book prose copy)*
-   - `npx remotion render src/index.ts <CompositionId> out/<slug>-raw.mp4`
-   - `python scripts/master_audio.py out/<slug>-raw.mp4 out/<slug>-final.mp4`
-   - `python scripts/review_sheet.py out/<slug>-final.mp4 out/<slug>-review.jpg`
-   - `python scripts/verify_video.py out/<slug>-final.mp4 --profile short --out out/<slug>-verification.json`
-6. Visually inspect `out/<slug>-review.jpg` side-by-side against the finish bar of `references/12-vox-pro-benchmark-muta.jpg` (checking Frame 0 scroll-stopper punch, VOX PRO v2 richness, and lower-third subtitle clarity) and verify `out/<slug>-verification.json` (`ok: true`, `av_sync_delta_s <= 0.25`, `lufs ≈ -14`) before presenting or uploading (`upload_youtube.py` defaults to `made_for_kids=false` and `containsSyntheticMedia=true`).
+## Step 2 — Story-First Artistic Direction & Visual Assets
+1. **Decide artistic direction from the story FIRST** (emotion, pacing, what the image adds beyond the voice — propose 2 contrasting concepts briefly when the choice is consequential).
+2. Design Frame 0 using [`factory/VISUAL_HOOK_METHOD.md`](../../../factory/VISUAL_HOOK_METHOD.md) and write a **Visual Continuity Sheet** (`factory/AGENT_ARCHITECTURE.md` §3) before generating shots.
+3. Consult [`src/engine/docs/ENGINE_CAPABILITIES.md`](../../../src/engine/docs/ENGINE_CAPABILITIES.md) (intent-to-instrument matrix) and inspect `references/12-vox-pro-benchmark-muta.jpg` / `references/INDEX.md` ONLY to calibrate finish quality — **never copy-paste templates**, and **never force 3D or maps unless they serve the story**.
+4. Prepare assets cleanly:
+   - **35 mm Cinema shots**: Prefer cohesive `2×2` storyboard grids sliced via `scripts/slice_grid.py` into `public/<slug>/shots/shot-01.jpg...` for strong character/lighting continuity. Validate Frame 0 silently at phone size BEFORE proceeding.
+   - **Transparent cutouts**: Cut sprite sheets via `scripts/cut_assets.py --bg-remove auto|green|white` into `public/<slug>/props/` and visually inspect every `*-proof.png`.
+
+---
+
+## Step 3 — Compose in Remotion & Fast Pre-Render Stills Check
+1. Read [`src/engine/docs/API_CHEATSHEET.md`](../../../src/engine/docs/API_CHEATSHEET.md) for exact TypeScript props, timing origins (`relative` vs `wipeTiming="absolute"`), transition lifecycle (`autoUnmount` / `until`), and phrase-anchoring helpers (`findCueTime`, `secToFrame`).
+2. Create `src/episodes/<slug>/<Name>.tsx` and register it in `src/Root.tsx`:
+   - Wrap in `<VoxProStage />` (keep `FilmLook` enabled).
+   - Anchor key beats to spoken words (`findCueTime`) where helpful so future audio retakes don't break sync.
+   - Use `<VoxCaptions tactile />` (`top={1460}` on Shorts, `top={860}` on Long; pass `hideRanges` during full-page quotes and CTA).
+   - Include `<ShortCta />` on Shorts per `factory/CHARTER.md` §4 & `factory/cta/README.md` (or `<VoxCtaCard />` on Long Videos).
+   - Pass `autoUnmount` (or `until`) on self-closing overlay transitions (`<InkBlackout />`, `<SlantedSheet />`, `<DiscIris />`).
+   - Add ducked `<Bgm />` and purposeful `<SfxTrack />` cues from `public/audio/catalog.json`.
+3. **Fast Pre-Render Gate (BEFORE full multi-minute render!)**:
+   ```bash
+   npm run typecheck
+   python scripts/preflight.py --episode <slug> --tsx src/episodes/<slug>/<Name>.tsx
+   python scripts/ypp_audit.py --script <script.txt> --source "<chapter.txt>" --tsx src/episodes/<slug>/<Name>.tsx --meta <meta.json> --format <short|long>
+   python scripts/preview_stills.py <CompositionId> out/<slug>-stills.jpg --times 0,2.5,14,30,45,60 --fps <30|24>
+   ```
+   - Inspect `out/<slug>-stills.jpg` via vision (Frame 0, transitions `+2 frames`, quote highlight mid-wipe, CTA join, caption safe zones). Fix any visual/timing defects NOW in 20 seconds instead of burning a 5–8 minute full render!
+
+---
+
+## Step 4 — Render, Master, 4-Dimension QA & Authorized Delivery
+```bash
+npx remotion render src/index.ts <CompositionId> out/<slug>-raw.mp4    # add --gl=swangle for headless 3D
+python scripts/master_audio.py out/<slug>-raw.mp4 out/<slug>-final.mp4
+python scripts/review_sheet.py out/<slug>-final.mp4 out/<slug>-review.jpg --cols 4 --rows 3
+python scripts/verify_video.py out/<slug>-final.mp4 --profile <short|long> --out out/<slug>-verification.json
+```
+1. Execute the **4-Dimension Quality Review** (`factory/QUALITY_FRAMEWORK.md`):
+   - **Historical & Religious** (verified sources, zero Prophet ﷺ depiction, full *adab*).
+   - **Editorial** (first-listen clarity, promise→payoff).
+   - **Artistic** (Frame 0, continuity, purposeful visuals, inspect `out/<slug>-review.jpg`).
+   - **Technical** (`verification.json` `ok: true`, `-14 ± 1 LUFS`, A/V delta `<= 0.25 s`, listening check on names/quotes).
+2. Deliver strictly according to authorized mode (`local`, `shared-git`, or `youtube` via `scripts/upload_youtube.py`).
+3. **Proportional Capitalization**: Keep episode-specific scenes inside `src/episodes/<slug>/`. Promote a new component to `src/engine/` + `TOOLS_CATALOG.md` + `references/` ONLY when it is genuinely reusable across multiple stories.
