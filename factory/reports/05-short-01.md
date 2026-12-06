@@ -17,7 +17,7 @@
 - [x] `TTS_DONE`
 - [x] `ALIGNED`
 - [x] `ASSETS_READY`
-- [ ] `COMPOSED`
+- [x] `COMPOSED`
 - [ ] `RENDERED`
 - [ ] `MASTERED`
 - [ ] `VERIFIED`
@@ -29,3 +29,4 @@
 - `2026-12-06T22:51:18Z` — **CHECKPOINT** (`TTS_DONE`): Resumed at TTS_DONE after re-reading the chapter and goal-driven editorial review. Kept the already approved AI_GENERATED script and end CTA. Sahih al-Bukhari 1968 verifies the meal, two sleep prompts, prayer, spoken counsel and closing approval. Gemini Sadaltager narration 67.931 s.
 - `2026-12-06T22:51:18Z` — **CHECKPOINT** (`ALIGNED`): Whisper timing projected onto all 122 exact vocalized words, with 43 caption cues. Isolated Arabic recognition confirmed the opening quote, shared meal, joint prayer, complete counsel and closing words.
 - `2026-12-06T22:51:47Z` — **CHECKPOINT** (`ASSETS_READY`): Ten original period shots plus two verified transparent props. Silent phone-scale opener makes the tray, both gazes and the guest’s inviting hand readable immediately. Checked benchmark 12, 08 and 10 after choosing direction. Use the empty doorway during prophetic actions and attribution, and the two companions alone for the joint prayer.
+- `2026-12-06T22:52:30Z` — **CHECKPOINT** (`COMPOSED`): Phone previews show visible faces, the shared tray, the lamp’s chalk arc, the full-bleed rights board and closing text. Two physical transitions, seventeen SFX, tactile captions y=1460, and official layered ending CTA with hideRanges and a 14-frame picture delay. Typecheck and YPP audit passed without warnings.

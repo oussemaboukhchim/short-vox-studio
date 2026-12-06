@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-06T22:51:47Z",
+  "updated_at": "2026-12-06T22:52:30Z",
   "stories": [
     {
       "id": "01",
@@ -1401,9 +1401,10 @@
             "SCRIPT_READY",
             "TTS_DONE",
             "ALIGNED",
-            "ASSETS_READY"
+            "ASSETS_READY",
+            "COMPOSED"
           ],
-          "last_step": "ASSETS_READY",
+          "last_step": "COMPOSED",
           "log": [
             {
               "at": "2026-12-06T20:57:44Z",
@@ -1428,6 +1429,12 @@
               "type": "CHECKPOINT",
               "step": "ASSETS_READY",
               "note": "Ten original period shots plus two verified transparent props. Silent phone-scale opener makes the tray, both gazes and the guest’s inviting hand readable immediately. Checked benchmark 12, 08 and 10 after choosing direction. Use the empty doorway during prophetic actions and attribution, and the two companions alone for the joint prayer."
+            },
+            {
+              "at": "2026-12-06T22:52:30Z",
+              "type": "CHECKPOINT",
+              "step": "COMPOSED",
+              "note": "Phone previews show visible faces, the shared tray, the lamp’s chalk arc, the full-bleed rights board and closing text. Two physical transitions, seventeen SFX, tactile captions y=1460, and official layered ending CTA with hideRanges and a 14-frame picture delay. Typecheck and YPP audit passed without warnings."
             }
           ]
         }
