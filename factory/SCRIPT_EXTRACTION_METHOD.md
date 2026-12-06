@@ -1,6 +1,8 @@
 # Méthode d'Extraction et de Notation des Shorts (60 Histoires — رجال حول الرسول)
 
-Chaque histoire dans `Rijel hawla al rassoul/NN - <Nom>.txt` suit exactement ce protocole avant toute production vidéo.
+Pour choisir un angle, écrire ou relire un Short historique, applique la [skill goal-driven-historical-shorts](../.agents/skills/goal-driven-historical-shorts/SKILL.md). Lis les trois références qu’elle indique et le chapitre complet dans `Rijel hawla al rassoul/`. Compare l’effet recherché sur le spectateur au cas de Hudhayfa. Le choix de l’accroche, du moment où apparaît le nom et de la chute dépend du récit et des faits attestés.
+
+Si la demande porte sur des idées, présente les angles vérifiés, en attente et écartés, avec les sources et la raison du choix. Pour un script complet, livre un titre, un texte de miniature, la narration en arabe vocalisé et les références précises. Le fichier `script_file` contient le texte à dire et ses indications de jeu. Conserve le texte de miniature dans le manifeste et les références dans la description. Applique la grille du studio après vérification pour décider quels scripts entrent en production.
 
 **Les Compagnons comme exemples pour le public musulman.** Choisis dans le chapitre une situation où l'auditeur peut reconnaître une qualité du Compagnon dans ce qu'il dit, dans le choix qu'il fait et dans la suite des événements. Laisse les paroles attestées et les actes porter ce sens. Dans le récit approuvé d'Abu Dharr, son retour à Ghifar et la transmission de ce qu'il a entendu rendent visible sa fidélité à la mission confiée. Le récit s'achève sur cette conséquence. La qualité guide le choix et la révision du récit et reste implicite dans la narration.
 
@@ -15,7 +17,7 @@ Avant de générer quoi que ce soit pour une histoire `NN` :
 
 ---
 
-## 2. Génération de 10 Shorts à partir du texte source
+## 2. Choix des récits dans le chapitre
 Si aucun script n'existe encore pour l'histoire `NN` :
 1. Lire **l'intégralité** du fichier `Rijel hawla al rassoul/NN - <Nom>.txt`. Ce chapitre détermine le choix de l'épisode, son contexte et la matière du récit. Réécrire cette matière dans une prose originale.
 2. Sélectionner **jusqu'à 10 récits autonomes**, chacun avec une question ou une évolution qui lui est propre. Pour chaque sujet, remonter de l'événement marquant jusqu'au contexte qui lui donne son poids, puis suivre les faits jusqu'à leur conséquence. Si les sources ne permettent pas de raconter cet arc, chercher un autre sujet dans le chapitre.
@@ -28,7 +30,7 @@ Si aucun script n'existe encore pour l'histoire `NN` :
      - Garder une **vision islamique authentique** (foi, *tawhid*, *sunna*, *'ibra* spirituelle — jamais un angle « self-help » séculier).
      - **Contrainte visuelle** : ne **jamais** représenter le Prophète ﷺ (ni visage, ni silhouette, ni geste ambigu de mains/corps lors de sa mention). Les visages des Sahaba en plans 35 mm sobres sont autorisés.
    - **Balises audio Gemini TTS** : une fois le récit relu et validé, ajouter les indications de ton ou de rythme aux endroits où elles aident l'interprétation. Utiliser des indications courtes en anglais entre crochets `[...]` (ex. `[warm dramatic tone]`). `gemini-3.8-flash-tts` peut lire à haute voix les balises en arabe.
-   - **Boucle facultative** : si le récit boucle, lire la fin et le début à la suite pour vérifier l'enchaînement. Le CTA au milieu du récit s'insère uniquement à une pause naturelle. Un Short en boucle peut sortir sans CTA.
+   - **Boucle facultative** : si le récit boucle, lire la fin et le début à la suite pour vérifier l'enchaînement. Pour reproduire les conditions du Short de Hudhayfa, viser la fenêtre observée de 43 à 53 secondes si le récit y offre une pause naturelle. Le montage utilise le CTA officiel du studio.
    - **CTA officiel `<ShortCta />` (jamais de CTA parlé bricolé dans la narration)** : ne pas écrire de phrase d'abonnement générique lue par le narrateur à l'intérieur du `.txt` de narration — prévoir à la place une pause dramatique naturelle (mid-roll) ou la fin du récit (sans boucle) pour insérer le composant officiel en couches [`<ShortCta />`](cta/README.md) (vidéo + voix + sous-titres synchronisés).
    - **Interdiction absolue du style « fiche Wikipédia / rapport académique »** : ne **JAMAIS** rédiger à distance avec des formules plates comme *« تَرْوِي السِّيرَةُ... »*, *« تَنْقُلُ كُتُبُ التَّرَاجِمِ... »*, *« ذَكَرَتِ الرِّوَايَةُ... »*, *« تَخْتَلِفُ الْأَخْبَارُ فِي... »*. Raconte une **scène vécue, cinématographique et incarnée** (gestes, tensions, dialogues authentiques vérifiés, bascule dramatique) qui donne de la vraie matière visuelle au moteur VOX PRO v2.
    - **Respect de `manual: true` vs révision des brouillons `AI_GENERATED`** : un script manuel (`manual: true`) ne doit jamais être réécrit. En revanche, un brouillon `AI_GENERATED` déjà en file qui sonne plat/scolaire ou contient un ancien CTA parlé inline DOIT être retravaillé au niveau des références ci-dessous avant Gemini TTS.
@@ -51,7 +53,7 @@ Confier la rédaction à un **scripteur YouTube Shorts spécialisé dans le réc
 
 **Objectif de diffusion sur YouTube.** Choisir le sujet et écrire le titre, le premier plan et la première phrase autour de la même promesse, fidèle aux faits. Viser l'arrêt du défilement avec une situation immédiatement lisible, puis le maintien de l'attention par des avancées concrètes, une réponse au moment attendu et une fin qui donne envie de raconter ou de partager l'histoire. Vérifier que chaque détail de contexte éclaire un enjeu, une décision ou une conséquence. Proscrire les titres trompeurs, les enjeux grossis, le choc gratuit et les ajouts invérifiables. Les principes d'adab, de fidélité et de représentation s'appliquent aussi au titre et aux images.
 
-**Références de style officielles (à lire obligatoirement avant d'écrire ou de valider un script)** pour l'accroche, la tension dramatique, le dialogue authentique et l'oralité :
+**Références complémentaires du studio** pour l'accroche, la tension dramatique, le dialogue authentique et l'oralité :
 
 Lis ces exemples pour calibrer le niveau d'exigence du studio — ils doivent inspirer l'intensité, la clarté visuelle et la cadence orale de tout nouveau Short (sans jamais recopier une structure mécanique).
 
@@ -74,9 +76,9 @@ Comparer le résultat aux références et reprendre les passages qui échouent �
 
 **Avant Gemini et à la reprise d'un Short non livré** : rattacher chaque phrase factuelle au passage précis du chapitre et identifier les transitions écrites pour le récit. Appliquer la grille ci-dessous aux brouillons automatiques déjà en file et consigner dans le rapport la promesse du titre, le contexte utile, la bascule, le dénouement et la note. Relire à voix haute et vérifier l'audit YPP. Si la relecture d'une production en cours exige une modification de la narration, refaire la synthèse et les étapes qui dépendent de l'ancien texte. Préserver le texte des scripts manuels et consigner les points à signaler à l'auteur.
 
-**Vérification des sources classiques.** Rechercher les scènes et les paroles retenues dans le chapitre sur Al-Maktaba al-Shamela. Utiliser les passages retrouvés pour corroborer le récit et fournir les références de la description. En cas de divergence, garder les éléments du chapitre que la vérification permet de soutenir. Écarter du script les faits contredits ou restés sans appui, ainsi que les paroles attribuées au Prophète ou aux Compagnons dont l'attribution ou le libellé ne sont pas établis. Si le sens d'une parole est attesté, on peut le rapporter au discours indirect. Si l'élément écarté portait l'histoire, reprendre le choix d'un épisode dans le chapitre.
+**Vérification des sources classiques.** Rechercher les scènes et les paroles retenues dans le chapitre sur Al-Maktaba al-Shamela ou, si la bibliothèque est indisponible, dans une édition fiable de la source primaire. Utiliser les passages retrouvés pour corroborer le récit et fournir les références de la description. En cas de divergence, garder les éléments du chapitre que la vérification permet de soutenir. Écarter du script les faits contredits ou restés sans appui, ainsi que les paroles attribuées au Prophète ou aux Compagnons dont l'attribution ou le libellé ne sont pas établis. Si le sens d'une parole est attesté, on peut le rapporter au discours indirect. Si l'élément écarté portait l'histoire, reprendre le choix d'un épisode dans le chapitre.
 
-**Rapport et description YouTube.** Consigner les éléments corroborés, ceux qui ont été écartés et le degré de fiabilité lorsqu'il est connu. Dans `youtube_meta.description`, citer les passages classiques effectivement vérifiés, avec le titre de l'ouvrage, le numéro du hadith ou le tome et la page, et le lien Shamela exact. Préciser ce que chaque passage corrobore. Privilégier les hadiths authentifiés lorsqu'ils portent sur l'événement. [Al-Maktaba al-Shamela](https://shamela.ws/)
+**Rapport et description YouTube.** Consigner les éléments corroborés, ceux qui ont été écartés et le degré de fiabilité lorsqu'il est connu. Dans `youtube_meta.description`, citer les passages classiques effectivement vérifiés, avec le titre de l'ouvrage, le numéro du hadith ou le tome et la page, et le lien du passage si l'édition consultée est en ligne. Préciser ce que chaque passage corrobore. Privilégier les hadiths authentifiés lorsqu'ils portent sur l'événement. [Al-Maktaba al-Shamela](https://shamela.ws/)
 
 ---
 
@@ -114,6 +116,7 @@ Le score est une estimation éditoriale. Si les données YouTube sont disponible
     {
       "id": "01-short-01",
       "title": "Titre court arabe du Short",
+      "thumbnail_text": "Texte court en arabe pour la miniature",
       "score": 9.5,
       "editorial_pass": true,
       "score_breakdown": {
@@ -128,7 +131,7 @@ Le score est une estimation éditoriale. Si les données YouTube sont disponible
       "script_file": "factory/stories/01/01-short-01.txt",
       "youtube_meta": {
         "title": "Titre YouTube Shorts accrocheur #Shorts",
-        "description": "Accroche, puis références classiques vérifiées pour cet événement, numéros ou pages et liens Shamela, puis hashtags",
+        "description": "Accroche, références classiques vérifiées pour cet événement avec numéros ou pages et liens consultés, puis hashtags",
         "tags": ["قصص_الصحابة", "رجال_حول_الرسول", "Shorts"]
       }
     }
@@ -139,5 +142,5 @@ Le score est une estimation éditoriale. Si les données YouTube sont disponible
 Une fois le fichier écrit, enregistrer immédiatement et pusher :
 ```bash
 python scripts/factory_cli.py register-scripts --story 01 --file factory/stories/01/scripts.json
-python scripts/factory_cli.py push-checkpoint -m "scripts(01): generated 10 Shorts and filtered >= 8/10"
+python scripts/factory_cli.py push-checkpoint -m "scripts(01): register reviewed Shorts"
 ```

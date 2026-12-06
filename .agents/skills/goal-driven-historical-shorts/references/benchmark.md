@@ -1,0 +1,16 @@
+# Hudhayfa ibn Mihsan: benchmark evidence
+Reference: حذيفة بن محصن أمام رستم: لماذا رفض النزول عن فرسه؟, channel قصص الصحابة, published 27 October 2026. The exact supplied narration is in hudhayfa-original.txt. The final MP4 and exact spoken subscription CTA were not supplied; do not reconstruct them as originals.
+
+## User-reported YouTube Studio metrics
+Total views 320,770 (previous ten range 190–1,800); engaged views 169,808 (90–690); stayed to watch 60.07% (56.96–61.30%); average view duration 60 seconds (48–69); average percentage viewed 73.25% (100.71–104.05%); watch time 2,878.20 hours; likes 6,765; comments 92; shares 286; subscribers gained 1,630. Shorts feed 97.73% (313,488), search 1.58% (5,059). Retention above 75% until 34s; occasional viewers averaged 76s versus new viewers 60s. Reported retention fell from 73.25% to 52.41% during 43–53s, coinciding with subscription CTA. User noted a change in view counting on Nov 16; not independently verified. Comparison windows and counting definitions may differ.
+
+Derived: 178.2 times previous upper view count; per 1,000 engaged views: likes 39.84, subscribers 9.60, shares 1.68, comments 0.54. These ratios are not unique-person conversion probabilities. Estimated duration 60/.7325 = 81.9 seconds, not verified runtime. Retention drop 20.84 percentage points. No comparative engagement baseline or daily distribution series supplied.
+
+## Audience comments (user-reported sample of about 80)
+Dominant themes: admiration, pride, dignity, nostalgia, prayers, encouragement. Minority questioned historical accuracy or humility. Examples: «قصص جميله تتحدث عن عظمة الاسلام يا رب رجع الاسلام الى عظمته وعزه امين يا رب»; «استمروا في مثل هذه القصص المفيده وفقكم الله..»; «ولكنها لاتدل ؏ــلىٰ أخلاق المسلمين وأهمها التواضع». No precise sentiment percentages available.
+
+## Interpretations, not established causes
+The hook and retention metrics were not exceptional relative to the reported previous ranges, yet distribution was unusually large. The subject, narrative progression, emotional resonance and engagement are plausible contributors. Subscription may signal satisfaction and may help distribution of the same Short, but neither its independent ranking weight nor causal effect is established. High reach may itself generate subscriptions. Do not label the mid-story CTA a flaw solely on retention evidence; the user's goal is replication before optimization. Preserve the approximate 43–53s CTA window when replicating production conditions, if compatible with the story; exact CTA is missing from the supplied script. Do not invent a fixed optimal duration or claim algorithmic certainty.
+
+## Narrative analysis
+Immediate unexpected refusal; question; delayed identity; context of a replacement envoy; two obstacles; concise refusal; explanation of fairness; final surprise that the three-day deadline already began yesterday; memorable conclusion; natural loop. The emotional arc plausibly moves from curiosity through tension to admiration and pride. These are functions, not compulsory beats. Historical authenticity of the benchmark itself is not established by its performance; verify any reused historical claims independently.

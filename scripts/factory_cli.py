@@ -53,6 +53,7 @@ STEPS = [
 ]
 
 MIN_SCORE = 8.0
+SHORT_WRITING_SKILL = ".agents/skills/goal-driven-historical-shorts/SKILL.md"
 
 
 def utc_now() -> str:
@@ -344,10 +345,12 @@ def cmd_next(_args: argparse.Namespace) -> None:
                     "report": f"factory/reports/{sh['id']}.md",
                     "completed_steps": sh.get("completed_steps", []),
                     "next_step": next_step_for(sh),
+                    "script_writing_skill": SHORT_WRITING_SKILL,
                     "instruction": (
                         f"Previous agent did NOT finish '{sh['id']}'. Read factory/reports/{sh['id']}.md "
                         f"and resume from '{next_step_for(sh)}'. Review the undelivered script against "
-                        "factory/SCRIPT_EXTRACTION_METHOD.md before continuing. Keep manual scripts untouched."
+                        f"{SHORT_WRITING_SKILL} and factory/SCRIPT_EXTRACTION_METHOD.md before continuing. "
+                        "Preserve manual and previously approved scripts."
                     ),
                     "studio_inventory": inv,
                 }, ensure_ascii=False, indent=2))
@@ -383,6 +386,7 @@ def cmd_next(_args: argparse.Namespace) -> None:
                     "scripts_file": scripts_file_rel,
                     "script_file": script_file_rel,
                     "script_origin": origin,
+                    "script_writing_skill": SHORT_WRITING_SKILL,
                     "script_method_doc": "factory/SCRIPT_EXTRACTION_METHOD.md",
                     "narrative_benchmarks": [
                         "factory/references/khalid-muta-banner.txt",
@@ -394,7 +398,8 @@ def cmd_next(_args: argparse.Namespace) -> None:
                     "instruction": (
                         f"Read script '{script_file_rel or scripts_file_rel}' (origin={origin}; keep untouched if MANUAL, "
                         "or review it for story completeness, YouTube reach and fidelity under "
-                        "factory/SCRIPT_EXTRACTION_METHOD.md before TTS if AI_GENERATED). "
+                        f"{SHORT_WRITING_SKILL} and factory/SCRIPT_EXTRACTION_METHOD.md before TTS if AI_GENERATED). "
+                        "Preserve previously approved text. "
                         f"Run: python scripts/factory_cli.py enter {sh['id']} --agent <your-agent-id> and push immediately before producing the Short."
                     ),
                     "studio_inventory": inv,
@@ -425,10 +430,12 @@ def cmd_next(_args: argparse.Namespace) -> None:
                 "story_title": st["title"],
                 "source_file": st["source_file"],
                 "output_scripts_file": f"factory/stories/{st['id']}/scripts.json",
+                "script_writing_skill": SHORT_WRITING_SKILL,
                 "min_score": state.get("min_score", MIN_SCORE),
                 "instruction": (
-                    f"Read '{st['source_file']}' and 'factory/SCRIPT_EXTRACTION_METHOD.md'. "
-                    f"Generate up to 10 complete Arabic stories, rate each /10 for YouTube reach and record editorial_pass, "
+                    f"Apply {SHORT_WRITING_SKILL} and its references to the full chapter '{st['source_file']}'. "
+                    "Use factory/SCRIPT_EXTRACTION_METHOD.md for the studio format. Write the verified stories "
+                    "in vocalized Arabic (up to 10), rate each /10 and record editorial_pass, "
                     f"then save to factory/stories/{st['id']}/scripts.json "
                     f"then run: python scripts/factory_cli.py register-scripts --story {st['id']} --file factory/stories/{st['id']}/scripts.json "
                     f"and git push."

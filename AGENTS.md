@@ -2,6 +2,8 @@
 
 `short-vox-studio` is a cross-platform (Linux cloud + Windows) Remotion + Python autonomous studio for producing **Arabic VOX-style historical Shorts (9:16) and Long Videos (16:9)** from the 60 biographies in `Rijel hawla al rassoul/`.
 
+For Short ideas, writing and editorial review, use the [goal-driven-historical-shorts skill](.agents/skills/goal-driven-historical-shorts/SKILL.md) and its three references. Use the full chapter and the scope of the user's request to select the deliverable. When the request is for editorial work alone, deliver the ideas or scripts here. The factory protocol below applies when running production.
+
 ---
 
 ## 1. Mandatory Autonomous Factory Protocol (Quota-Resilient Handoff)
@@ -21,7 +23,7 @@
    - **`REGISTER_MANUAL_SCRIPTS`** *(User manually pushed scripts for a story)*:
      - Respect the user's manual scripts (`manual: true`), never overwrite them, register via `factory_cli.py register-scripts`, and push.
    - **`GENERATE_SCRIPTS`** *(No scripts exist yet for the next story `01..60`)*:
-     - Read `factory/SCRIPT_EXTRACTION_METHOD.md`, the narrative gold-standard references in `factory/references/` (especially **`khalid-muta-banner.txt`** and **`hudhayfa-ibn-mihsan-v2.txt`**), and the full source file `Rijel hawla al rassoul/NN - <Name>.txt`. Choose the story and its context from that chapter and write it in vivid, original Arabic, with pauses for `<ShortCta />` where applicable. Before TTS, use classical Sunni sources in Al-Maktaba al-Shamela to verify the chapter's material. Omit unsupported or conflicting details and unverified quotations. Record the corroboration and cite each verified passage in the YouTube description.
+     - Apply the writing skill to the full chapter in `source_file`. Verify the selected events and quotations before drafting a publishable script. Follow `factory/SCRIPT_EXTRACTION_METHOD.md` for studio delivery, including source citations and placement of the layered `<ShortCta />`.
      - Generate **up to 10 complete, faithful stories in vocalized Arabic**. Score each for YouTube reach using the method's `/10` rubric and record `editorial_pass`. Save `factory/stories/NN/scripts.json` using `script_file` without forcing `visual_modes`. Register via `factory_cli.py register-scripts`, which requires both **`>= 8/10`** and a passed editorial review for new evaluated drafts, and **push immediately**.
    - **`START_SHORT`** *(Next `TODO` Short is ready)*:
      - Check `script_file` and `script_origin` returned by `factory_cli.py next`. If `script_origin == "MANUAL"`, keep the script untouched. If `script_origin == "AI_GENERATED"` and the queued `.txt` reads flat/academic or contains an old spoken CTA inline, elevate it to the **`factory/references/khalid-muta-banner.txt`** & **`hudhayfa-ibn-mihsan-v2.txt`** narrative standard before TTS.
