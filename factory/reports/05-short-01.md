@@ -8,7 +8,7 @@
 - **Entered (UTC)**: `2026-12-06T20:57:44Z`
 - **Exited (UTC)**: `-`
 - **Delivery / YouTube**: _pending_
-- **Verified (UTC)**: `-`
+- **Verified (UTC)**: `2026-12-06T22:59:27Z`
 - **YouTube scheduled (UTC)**: `-`
 
 ## Checkpoints (Resume from the first unchecked item)
@@ -18,9 +18,9 @@
 - [x] `ALIGNED`
 - [x] `ASSETS_READY`
 - [x] `COMPOSED`
-- [ ] `RENDERED`
-- [ ] `MASTERED`
-- [ ] `VERIFIED`
+- [x] `RENDERED`
+- [x] `MASTERED`
+- [x] `VERIFIED`
 - [ ] `DELIVERED`
 
 ## Activity Log
@@ -30,3 +30,6 @@
 - `2026-12-06T22:51:18Z` — **CHECKPOINT** (`ALIGNED`): Whisper timing projected onto all 122 exact vocalized words, with 43 caption cues. Isolated Arabic recognition confirmed the opening quote, shared meal, joint prayer, complete counsel and closing words.
 - `2026-12-06T22:51:47Z` — **CHECKPOINT** (`ASSETS_READY`): Ten original period shots plus two verified transparent props. Silent phone-scale opener makes the tray, both gazes and the guest’s inviting hand readable immediately. Checked benchmark 12, 08 and 10 after choosing direction. Use the empty doorway during prophetic actions and attribution, and the two companions alone for the joint prayer.
 - `2026-12-06T22:52:30Z` — **CHECKPOINT** (`COMPOSED`): Phone previews show visible faces, the shared tray, the lamp’s chalk arc, the full-bleed rights board and closing text. Two physical transitions, seventeen SFX, tactile captions y=1460, and official layered ending CTA with hideRanges and a 14-frame picture delay. Typecheck and YPP audit passed without warnings.
+- `2026-12-06T22:58:39Z` — **CHECKPOINT** (`RENDERED`): Native vertical Remotion export 1080 × 1920 / 30 fps, 2,319 frames.
+- `2026-12-06T22:59:00Z` — **CHECKPOINT** (`MASTERED`): Two-pass EBU R128 master targeting −14 LUFS and −2 dBTP. H.264/AAC fast-start remux.
+- `2026-12-06T22:59:27Z` — **CHECKPOINT** (`VERIFIED`): Final 4×3 checked side by side with VOX benchmark 12. Targeted checks confirmed the shared meal at Frame 0, night chronology, joint prayer, complete readable counsel, final attribution and ending CTA. All five waveform comparisons were aligned. 1080 × 1920 at 30 fps; −14.3 LUFS.

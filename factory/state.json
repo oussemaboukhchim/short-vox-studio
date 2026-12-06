@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-06T22:52:30Z",
+  "updated_at": "2026-12-06T22:59:27Z",
   "stories": [
     {
       "id": "01",
@@ -1402,9 +1402,12 @@
             "TTS_DONE",
             "ALIGNED",
             "ASSETS_READY",
-            "COMPOSED"
+            "COMPOSED",
+            "RENDERED",
+            "MASTERED",
+            "VERIFIED"
           ],
-          "last_step": "COMPOSED",
+          "last_step": "VERIFIED",
           "log": [
             {
               "at": "2026-12-06T20:57:44Z",
@@ -1435,8 +1438,30 @@
               "type": "CHECKPOINT",
               "step": "COMPOSED",
               "note": "Phone previews show visible faces, the shared tray, the lamp’s chalk arc, the full-bleed rights board and closing text. Two physical transitions, seventeen SFX, tactile captions y=1460, and official layered ending CTA with hideRanges and a 14-frame picture delay. Typecheck and YPP audit passed without warnings."
+            },
+            {
+              "at": "2026-12-06T22:58:39Z",
+              "type": "CHECKPOINT",
+              "step": "RENDERED",
+              "note": "Native vertical Remotion export 1080 × 1920 / 30 fps, 2,319 frames."
+            },
+            {
+              "at": "2026-12-06T22:59:00Z",
+              "type": "CHECKPOINT",
+              "step": "MASTERED",
+              "note": "Two-pass EBU R128 master targeting −14 LUFS and −2 dBTP. H.264/AAC fast-start remux."
+            },
+            {
+              "at": "2026-12-06T22:59:27Z",
+              "type": "CHECKPOINT",
+              "step": "VERIFIED",
+              "note": "Final 4×3 checked side by side with VOX benchmark 12. Targeted checks confirmed the shared meal at Frame 0, night chronology, joint prayer, complete readable counsel, final attribution and ending CTA. All five waveform comparisons were aligned. 1080 × 1920 at 30 fps; −14.3 LUFS."
             }
-          ]
+          ],
+          "verification": {
+            "sha256": "86da0e5cedc9d3e31f8434bc400c398033fac190496391e15b0ef0a03816de4e",
+            "verified_at": "2026-12-06T22:59:27Z"
+          }
         }
       ]
     },
