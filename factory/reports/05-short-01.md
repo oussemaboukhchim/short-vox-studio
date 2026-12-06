@@ -3,13 +3,13 @@
 - **Story**: `05` — سلمان الفارسي (`Rijel hawla al rassoul/05 - سلمان الفارسي.txt`)
 - **Short Title**: لماذا أصرّ سلمان الفارسي أن يأكل أبو الدرداء معه؟
 - **Score**: `9.5/10` (Origin: `AI_GENERATED`)
-- **Status**: `IN_PROGRESS`
+- **Status**: `DONE`
 - **Current / Last Agent**: `cloud`
 - **Entered (UTC)**: `2026-12-06T20:57:44Z`
-- **Exited (UTC)**: `-`
-- **Delivery / YouTube**: _pending_
+- **Exited (UTC)**: `2026-12-06T23:00:02Z`
+- **Delivery / YouTube**: https://youtube.com/shorts/Lo27Iy8ATQo
 - **Verified (UTC)**: `2026-12-06T22:59:27Z`
-- **YouTube scheduled (UTC)**: `-`
+- **YouTube scheduled (UTC)**: `2026-12-07T12:14:27Z`
 
 ## Checkpoints (Resume from the first unchecked item)
 
@@ -21,7 +21,7 @@
 - [x] `RENDERED`
 - [x] `MASTERED`
 - [x] `VERIFIED`
-- [ ] `DELIVERED`
+- [x] `DELIVERED`
 
 ## Activity Log
 
@@ -33,3 +33,5 @@
 - `2026-12-06T22:58:39Z` — **CHECKPOINT** (`RENDERED`): Native vertical Remotion export 1080 × 1920 / 30 fps, 2,319 frames.
 - `2026-12-06T22:59:00Z` — **CHECKPOINT** (`MASTERED`): Two-pass EBU R128 master targeting −14 LUFS and −2 dBTP. H.264/AAC fast-start remux.
 - `2026-12-06T22:59:27Z` — **CHECKPOINT** (`VERIFIED`): Final 4×3 checked side by side with VOX benchmark 12. Targeted checks confirmed the shared meal at Frame 0, night chronology, joint prayer, complete readable counsel, final attribution and ending CTA. All five waveform comparisons were aligned. 1080 × 1920 at 30 fps; −14.3 LUFS.
+- `2026-12-06T23:00:02Z` — **CHECKPOINT** (`DELIVERED`): YouTube confirmed Lo27Iy8ATQo as private, publishAt 2026-12-07T12:14:27Z and containsSyntheticMedia=true.
+- `2026-12-06T23:00:02Z` — **EXIT** (`DONE`): One resumed Short scheduled exactly 13 h 15 after verification. Publication confirmed for 7 December 2026 at 13:14:27 Africa/Tunis.

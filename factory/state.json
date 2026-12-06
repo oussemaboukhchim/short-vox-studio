@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-06T22:59:27Z",
+  "updated_at": "2026-12-06T23:00:02Z",
   "stories": [
     {
       "id": "01",
@@ -1392,11 +1392,11 @@
           "title": "لماذا أصرّ سلمان الفارسي أن يأكل أبو الدرداء معه؟",
           "score": 9.5,
           "origin": "AI_GENERATED",
-          "status": "IN_PROGRESS",
+          "status": "DONE",
           "agent": "cloud",
           "started_at": "2026-12-06T20:57:44Z",
-          "finished_at": null,
-          "delivery": null,
+          "finished_at": "2026-12-06T23:00:02Z",
+          "delivery": "https://youtube.com/shorts/Lo27Iy8ATQo",
           "completed_steps": [
             "SCRIPT_READY",
             "TTS_DONE",
@@ -1405,9 +1405,10 @@
             "COMPOSED",
             "RENDERED",
             "MASTERED",
-            "VERIFIED"
+            "VERIFIED",
+            "DELIVERED"
           ],
-          "last_step": "VERIFIED",
+          "last_step": "DELIVERED",
           "log": [
             {
               "at": "2026-12-06T20:57:44Z",
@@ -1456,11 +1457,32 @@
               "type": "CHECKPOINT",
               "step": "VERIFIED",
               "note": "Final 4×3 checked side by side with VOX benchmark 12. Targeted checks confirmed the shared meal at Frame 0, night chronology, joint prayer, complete readable counsel, final attribution and ending CTA. All five waveform comparisons were aligned. 1080 × 1920 at 30 fps; −14.3 LUFS."
+            },
+            {
+              "at": "2026-12-06T23:00:02Z",
+              "type": "CHECKPOINT",
+              "step": "DELIVERED",
+              "note": "YouTube confirmed Lo27Iy8ATQo as private, publishAt 2026-12-07T12:14:27Z and containsSyntheticMedia=true."
+            },
+            {
+              "at": "2026-12-06T23:00:02Z",
+              "type": "EXIT",
+              "step": "DONE",
+              "note": "One resumed Short scheduled exactly 13 h 15 after verification. Publication confirmed for 7 December 2026 at 13:14:27 Africa/Tunis."
             }
           ],
           "verification": {
             "sha256": "86da0e5cedc9d3e31f8434bc400c398033fac190496391e15b0ef0a03816de4e",
             "verified_at": "2026-12-06T22:59:27Z"
+          },
+          "delivery_proof": {
+            "video_id": "Lo27Iy8ATQo",
+            "url": "https://youtube.com/shorts/Lo27Iy8ATQo",
+            "privacy": "private",
+            "publish_at": "2026-12-07T12:14:27Z",
+            "confirmed_at": "2026-12-06T22:59:49Z",
+            "video_sha256": "86da0e5cedc9d3e31f8434bc400c398033fac190496391e15b0ef0a03816de4e",
+            "kind": "youtube"
           }
         }
       ]
