@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-06T19:21:52Z",
+  "updated_at": "2026-12-06T20:53:01Z",
   "stories": [
     {
       "id": "01",
@@ -1330,10 +1330,10 @@
           "title": "مَن بكى حمزة يوم أُحد؟",
           "score": 9.0,
           "origin": "AI_GENERATED",
-          "status": "IN_PROGRESS",
+          "status": "SKIPPED",
           "agent": "cloud",
           "started_at": "2026-12-06T19:21:52Z",
-          "finished_at": null,
+          "finished_at": "2026-12-06T20:53:01Z",
           "delivery": null,
           "completed_steps": [
             "SCRIPT_READY"
@@ -1345,6 +1345,12 @@
               "type": "ENTRY",
               "step": "TTS_DONE",
               "note": "Script approved; Ahmad 5666, graded hasan. Next: Gemini Mako narration. Silent opening: the grief of a woman of the Ansar on hearing of the losses at Uhud. Preserve neutral narration and no depiction of the Prophet."
+            },
+            {
+              "at": "2026-12-06T20:53:01Z",
+              "type": "EXIT",
+              "step": "CANCELLED",
+              "note": "User cancelled the whole Hamza (04) chapter for this cycle."
             }
           ]
         },
@@ -1353,16 +1359,23 @@
           "title": "حين سُئل وحشيّ عن حمزة",
           "score": 9.0,
           "origin": "AI_GENERATED",
-          "status": "TODO",
+          "status": "SKIPPED",
           "agent": null,
           "started_at": null,
-          "finished_at": null,
+          "finished_at": "2026-12-06T20:53:01Z",
           "delivery": null,
           "completed_steps": [
             "SCRIPT_READY"
           ],
           "last_step": "SCRIPT_READY",
-          "log": []
+          "log": [
+            {
+              "at": "2026-12-06T20:53:01Z",
+              "type": "EXIT",
+              "step": "CANCELLED",
+              "note": "User cancelled the whole Hamza (04) chapter for this cycle."
+            }
+          ]
         }
       ]
     },
