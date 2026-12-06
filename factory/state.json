@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-05T22:56:29Z",
+  "updated_at": "2026-12-06T19:21:50Z",
   "stories": [
     {
       "id": "01",
@@ -1321,10 +1321,43 @@
       "id": "04",
       "title": "حمزة بن عبد المطلب",
       "source_file": "Rijel hawla al rassoul/04 - حمزة بن عبد المطلب.txt",
-      "scripts_status": "PENDING",
-      "scripts_source": null,
+      "scripts_status": "READY",
+      "scripts_source": "AI_GENERATED",
       "scripts_file": "factory/stories/04/scripts.json",
-      "shorts": []
+      "shorts": [
+        {
+          "id": "04-short-01",
+          "title": "مَن بكى حمزة يوم أُحد؟",
+          "score": 9.0,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": []
+        },
+        {
+          "id": "04-short-02",
+          "title": "حين سُئل وحشيّ عن حمزة",
+          "score": 9.0,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": []
+        }
+      ]
     },
     {
       "id": "05",
