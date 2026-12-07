@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-07T22:47:08Z",
+  "updated_at": "2026-12-07T22:52:15Z",
   "stories": [
     {
       "id": "01",
@@ -1508,19 +1508,78 @@
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
-            "SCRIPT_READY"
+            "SCRIPT_READY",
+            "TTS_DONE",
+            "ALIGNED",
+            "ASSETS_READY"
           ],
-          "last_step": "SCRIPT_READY",
+          "last_step": "ASSETS_READY",
           "log": [
             {
               "at": "2026-12-07T22:47:08Z",
               "type": "ENTRY",
               "step": "TTS_DONE",
               "note": "AI_GENERATED. Cold read: a mother’s oath puts faith and parental duty in the same scene; the close answers both through Luqman 15. Muslim 1748 confirms the oath, fainting and water brought by another son. The chapter’s hundred-souls wording is omitted. Ending CTA."
+            },
+            {
+              "at": "2026-12-07T22:52:15Z",
+              "type": "CHECKPOINT",
+              "step": "TTS_DONE",
+              "note": "Gemini 2.5 Flash TTS, Sadaltager, 51.331 s. Targeted Arabic ASR confirmed the opening, the brother giving water, and the excerpt of Luqman 31:15."
+            },
+            {
+              "at": "2026-12-07T22:52:15Z",
+              "type": "CHECKPOINT",
+              "step": "ALIGNED",
+              "note": "Whisper small, 87 script words; match ratio 0.897; zero interpolated words. Confirmed separate anchors for the brother, Saʿd, and the four scripture lines."
+            },
+            {
+              "at": "2026-12-07T22:52:15Z",
+              "type": "CHECKPOINT",
+              "step": "ASSETS_READY",
+              "note": "Live-action-style opening in eye contact. Nine original stills, clay cup isolated from its own shot, a woven indigo cutout, and distinct rust/navy styling for the two sons."
             }
           ],
           "script_file": "factory/stories/06/06-short-01.txt",
-          "mode": "youtube"
+          "mode": "youtube",
+          "artifacts": {
+            "TTS_DONE": [
+              {
+                "path": "public/06-short-01/narration.flac",
+                "sha256": "1a610a4344d1f144dc24266367d2938531327f303c2fc694a640dc730d465804",
+                "bytes": 1480785,
+                "recoverable_in_git": true
+              }
+            ],
+            "ALIGNED": [
+              {
+                "path": "src/episodes/06-short-01/captions.json",
+                "sha256": "c15e70f50b4b8ee03350e7ad615544e04aa9077d101287dcd794644ec3660e41",
+                "bytes": 11525,
+                "recoverable_in_git": true
+              }
+            ],
+            "ASSETS_READY": [
+              {
+                "path": "public/06-short-01/shots/shot-01.jpg",
+                "sha256": "3bfc637c3a689923339ffc7fa6496b2eadf56439af9b7c3fd821ed74aafe3bd2",
+                "bytes": 462346,
+                "recoverable_in_git": true
+              },
+              {
+                "path": "public/06-short-01/props/cup.png",
+                "sha256": "0867885591f68bbc87491c5b9d325e677555b93dfff9b5c9e144962722b6998f",
+                "bytes": 128469,
+                "recoverable_in_git": true
+              },
+              {
+                "path": "public/06-short-01/props/indigo-cloth.png",
+                "sha256": "9436a295895507db35405883e85b38d1c0fc241fdfea246ed9e92ea15af3d18b",
+                "bytes": 671066,
+                "recoverable_in_git": true
+              }
+            ]
+          }
         }
       ],
       "chapter_exploration_summary": {
