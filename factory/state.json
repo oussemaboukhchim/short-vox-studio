@@ -1502,17 +1502,25 @@
           "score": 9.0,
           "editorial_pass": true,
           "origin": "AI_GENERATED",
-          "status": "TODO",
-          "agent": null,
-          "started_at": null,
+          "status": "IN_PROGRESS",
+          "agent": "cloud",
+          "started_at": "2026-12-07T22:47:08Z",
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
             "SCRIPT_READY"
           ],
           "last_step": "SCRIPT_READY",
-          "log": [],
-          "script_file": "factory/stories/06/06-short-01.txt"
+          "log": [
+            {
+              "at": "2026-12-07T22:47:08Z",
+              "type": "ENTRY",
+              "step": "TTS_DONE",
+              "note": "AI_GENERATED. Cold read: a mother’s oath puts faith and parental duty in the same scene; the close answers both through Luqman 15. Muslim 1748 confirms the oath, fainting and water brought by another son. The chapter’s hundred-souls wording is omitted. Ending CTA."
+            }
+          ],
+          "script_file": "factory/stories/06/06-short-01.txt",
+          "mode": "youtube"
         }
       ],
       "chapter_exploration_summary": {
