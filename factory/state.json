@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-06T23:00:02Z",
+  "updated_at": "2026-12-07T22:47:08Z",
   "stories": [
     {
       "id": "01",
@@ -1491,10 +1491,35 @@
       "id": "06",
       "title": "سعد بن أبي وقاص",
       "source_file": "Rijel hawla al rassoul/06 - سعد بن أبي وقاص.txt",
-      "scripts_status": "PENDING",
-      "scripts_source": null,
+      "scripts_status": "READY",
+      "scripts_source": "AI_GENERATED",
       "scripts_file": "factory/stories/06/scripts.json",
-      "shorts": []
+      "shorts": [
+        {
+          "id": "06-short-01",
+          "title": "ماذا فعل سعد حين طلبت منه أمّه أن يترك الإسلام؟",
+          "format": "short",
+          "score": 9.0,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/06/06-short-01.txt"
+        }
+      ],
+      "chapter_exploration_summary": {
+        "verified": 1,
+        "pending": 3,
+        "excluded": 2
+      }
     },
     {
       "id": "07",

@@ -1,0 +1,69 @@
+{
+  "story_id": "06",
+  "story_title": "سعد بن أبي وقاص",
+  "manual": false,
+  "chapter_exploration": {
+    "verified_angles": [
+      "Saʿd et sa mère lors de son entrée en islam — retenu pour cette exécution (Muslim 1748)."
+    ],
+    "pending_angles": [
+      "La visite pendant la maladie et le tiers des biens — autre angle, à examiner avant une production.",
+      "Le vêtement de Badr gardé pour être enseveli — angle à vérifier précisément avant production.",
+      "Le rappel de la prière en réponse à la plainte de Koufa — angle à examiner."
+    ],
+    "excluded_angles": [
+      "La parole des cent âmes n’est pas retenue dans ce Short. La recension authentifiée de Muslim ne donne pas ce dialogue.",
+      "Les effectifs et détails tactiques des campagnes restent hors de cet épisode."
+    ]
+  },
+  "shorts": [
+    {
+      "id": "06-short-01",
+      "title": "ماذا فعل سعد حين طلبت منه أمّه أن يترك الإسلام؟",
+      "thumbnail_text": "قَسَمُ أُمِّ سَعْدٍ",
+      "score": 9.0,
+      "editorial_pass": true,
+      "score_breakdown": {
+        "hook": 2,
+        "drama": 2,
+        "visual": 1.5,
+        "loop": 1.5,
+        "fidelity": 2
+      },
+      "reason": "Le serment impose un choix immédiatement lisible. L’évanouissement rend la situation concrète. Le verset répond aux deux devoirs posés dans la scène.",
+      "editorial_review": {
+        "cold_read_summary": "Un jeune Compagnon refuse de renoncer à sa foi sous pression familiale. La réponse coranique maintient le bon traitement des parents.",
+        "main_objection": "Le récit pourrait laisser croire que Saʿd a donné l’eau ou que la bienveillance envers les parents disparaît quand on refuse leur demande.",
+        "objection_resolution": "Attribuer l’eau à un autre fils, présenter sobrement la mère et terminer sur les deux clauses coraniques dans leur ordre."
+      },
+      "sources": [
+        {
+          "book": "صحيح مسلم",
+          "reference": "١٧٤٨، ج٧ ص١٢٥–١٢٦",
+          "grading": "صحيح",
+          "url": "https://shamela.ws/book/711/7442",
+          "corroborates": "Serment de la mère, évanouissement, eau donnée par un autre fils et révélation mentionnée par Saʿd."
+        },
+        {
+          "book": "القرآن الكريم",
+          "reference": "لقمان ١٥",
+          "url": "https://quran.com/31/15",
+          "corroborates": "La réponse au refus d’associer à Dieu et la bonne compagnie des parents."
+        }
+      ],
+      "script_file": "factory/stories/06/06-short-01.txt",
+      "youtube_meta": {
+        "title": "ماذا فعل سعد حين طلبت منه أمّه أن يترك الإسلام؟ #Shorts",
+        "description": "حلفت أم سعد أن تمتنع عن الطعام والشراب حتى يترك دينه. كيف ثبت سعد بن أبي وقاص رضي الله عنه، وماذا نزل في بر الوالدين؟\nالمصادر: صحيح مسلم، حديث ١٧٤٨، ج٧ ص١٢٥–١٢٦، رواية سعد عن موقف أمه وعن الآيات: https://shamela.ws/book/711/7442\nسورة لقمان، الآية ١٥: النهي عن طاعة الوالدين في الشرك والأمر بمصاحبتهما بالمعروف. https://quran.com/31/15\n\n#سعد_بن_أبي_وقاص #بر_الوالدين #قصص_الصحابة #Shorts",
+        "tags": [
+          "سعد بن أبي وقاص",
+          "قصص الصحابة",
+          "بر الوالدين",
+          "صحيح مسلم",
+          "Shorts"
+        ],
+        "containsSyntheticMedia": true
+      }
+    }
+  ]
+}
