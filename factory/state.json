@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-07T22:59:30Z",
+  "updated_at": "2026-12-07T23:00:02Z",
   "stories": [
     {
       "id": "01",
@@ -1502,11 +1502,11 @@
           "score": 9.0,
           "editorial_pass": true,
           "origin": "AI_GENERATED",
-          "status": "IN_PROGRESS",
+          "status": "DONE",
           "agent": "cloud",
           "started_at": "2026-12-07T22:47:08Z",
-          "finished_at": null,
-          "delivery": null,
+          "finished_at": "2026-12-07T23:00:02Z",
+          "delivery": "https://youtube.com/shorts/MTxlgnmbF7w",
           "completed_steps": [
             "SCRIPT_READY",
             "TTS_DONE",
@@ -1515,9 +1515,10 @@
             "COMPOSED",
             "RENDERED",
             "MASTERED",
-            "VERIFIED"
+            "VERIFIED",
+            "DELIVERED"
           ],
-          "last_step": "VERIFIED",
+          "last_step": "DELIVERED",
           "log": [
             {
               "at": "2026-12-07T22:47:08Z",
@@ -1566,6 +1567,18 @@
               "type": "CHECKPOINT",
               "step": "VERIFIED",
               "note": "Final 4×3 plan and time-targeted board reviewed. Short profile verified, no technical warnings and no measured waveform offset."
+            },
+            {
+              "at": "2026-12-07T23:00:02Z",
+              "type": "CHECKPOINT",
+              "step": "DELIVERED",
+              "note": "API confirms private visibility, synthetic-media disclosure and 2026-12-08T12:14:30Z publishAt, exactly 13 h 15 min after verification."
+            },
+            {
+              "at": "2026-12-07T23:00:02Z",
+              "type": "EXIT",
+              "step": "DONE",
+              "note": "YouTube scheduling confirmed for 2026-12-08 at 13:14:30 Africa/Tunis."
             }
           ],
           "script_file": "factory/stories/06/06-short-01.txt",
@@ -1636,6 +1649,16 @@
             "sha256": "56fb10e442fb738fe390a73a673b5849401880402d183ff9590316dbe20fc4c5",
             "verified_at": "2026-12-07T22:59:30Z",
             "profile": "short"
+          },
+          "delivery_proof": {
+            "video_id": "MTxlgnmbF7w",
+            "url": "https://youtube.com/shorts/MTxlgnmbF7w",
+            "privacy": "private",
+            "publish_at": "2026-12-08T12:14:30Z",
+            "confirmed_at": "2026-12-07T22:59:50Z",
+            "video_sha256": "56fb10e442fb738fe390a73a673b5849401880402d183ff9590316dbe20fc4c5",
+            "kind": "youtube",
+            "delivery_state": "youtube_scheduled_confirmed"
           }
         }
       ],
