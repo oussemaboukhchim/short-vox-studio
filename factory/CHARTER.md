@@ -22,6 +22,10 @@
    - Dignified, sober 35 mm cinema portrayals of Companions are permitted (zero gore, zero sensationalism).
 5. **Authentic Islamic Vision (*الرؤية الإسلامية*)**:
    - Present Companions as inspiring examples for Muslim viewers through their verified words, choices, and consequences (*التوحيد، الإيمان، اتّباع السنة، الزهد لله*). Keep this purpose implicit in the storytelling — never turn it into a flat lecture or secular self-help slogan.
+6. **Quranic Recitation & API Standard (*آداب تلاوة القرآن الكريم*)**:
+   - **NEVER Synthesize Quran via AI TTS**: Whenever a script quotes a Quranic verse (*Ayah*), **NEVER** send the verse to Gemini TTS. Mark it with `[QURAN:surah:ayah]` (or `[QURAN:surah:start-end]`, optionally followed by paired reference text `﴿...﴾`) so `scripts/tts_gemini.py` fetches authentic human Qari recitation via `scripts/quran_api.py` (default reciter: Mishary Rashid Alafasy `alafasy`; configurable via `--qari` or `QURAN_QARI`) and verified Uthmani text from AlQuran.cloud.
+   - **Before the Ayah (*قبل التلاوة*)**: Always introduce Allah's speech with a reverent Sunni formula in the narration (e.g. `قَالَ اللَّهُ تَعَالَى`, `يَقُولُ اللَّهُ تَعَالَى`, `فَأَنْزَلَ اللَّهُ تَعَالَى`, `فِي الْقُرْآنِ`), followed by a clean silent pause (`0.45 s` default) and **complete BGM silence** (`<Bgm mute={quranMuteFrames(captions.quranRanges, fps)} />`) with zero overlapping SFX. Isti'adha (`أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ`) is available via `--istiadha` or `|istiadha`; Basmala is strictly forbidden on Surah At-Tawbah (9).
+   - **After the Ayah (*بعد التلاوة*)**: Leave a respectful silent pause (`0.60 s` default) before resuming narration or fading BGM back in. Follow the strict Sunnah standard: **do not** habitually append « صَدَقَ اللَّهُ الْعَظِيمُ » after reciting a verse.
 
 ---
 

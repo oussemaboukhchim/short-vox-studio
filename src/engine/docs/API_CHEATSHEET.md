@@ -154,6 +154,14 @@ const sfxCues: SfxCue[] = [
   {at: 420, event: 'highlight', db: -20},
 ];
 <SfxTrack cues={sfxCues} />
+
+// Quran API recitation Adab: completely silence BGM during Quran ranges
+import {quranMuteFrames} from '../../engine';
+<Bgm
+  src="audio/bgm/desert_history_calm.mp3"
+  levelDb={-10}
+  mute={quranMuteFrames(captions.quranRanges, fps)}
+/>
 ```
 All 22 valid `SfxEvent` names (`public/audio/catalog.json`): `popIn`, `shapePop`, `slam`, `stamp`, `whip`, `slide`, `poseJump`, `typeOn`, `scribble`, `mosaic`, `inkBlackout`, `glitch`, `payoff`, `pump`, `burst`, `highlight`, `pageTurn`, `printLand`, `typewriter`, `mapFly`, `titleHit`, `seal`.
 

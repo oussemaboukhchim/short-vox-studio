@@ -19,10 +19,11 @@ Follow this workflow when producing a Short (`1080×1920`, `30 fps`, `--format s
    - Preserve `manual: true` scripts verbatim.
    - Run `python scripts/ypp_audit.py --script <script.txt> --source "<chapter.txt>" --format <short|long>` BEFORE TTS to verify prose originality and check `estimated_duration_s` (~1.9 words/s).
 3. Synthesize and align audio:
-   - `python scripts/tts_gemini.py --script <script.txt> --out public/generated/<slug>/narration.wav` *(retries transient 429/5xx automatically; outputs SHA-256)*.
+   - **Quranic verses (mandatory API rule)**: If the script contains any Quranic Ayah, mark it with `[QURAN:surah:ayah]` (e.g. `قَالَ اللَّهُ تَعَالَى: [QURAN:31:15]`) — **never** let Gemini TTS speak a Quranic verse! `tts_gemini.py` automatically splits the script, fetches authentic Qari recitation (default `alafasy`, override with `--qari` / `QURAN_QARI`, opt-in `--istiadha`), validates Islamic Adab before/after the Ayah, splices clean silences (`0.45 s` before, `0.60 s` after), and writes `<out>.quran.json`.
+   - `python scripts/tts_gemini.py --script <script.txt> --out public/generated/<slug>/narration.wav` *(retries transient 429/5xx automatically; outputs SHA-256 + `narration.quran.json` when Quran tags are present)*.
    - Listen/check diction on names, honorifics, and quotes; optionally archive lossless `public/<slug>/narration.flac` for Git portability.
    - `python scripts/align_whisper.py --audio <audio> --out src/episodes/<slug>/captions-raw.json --lang ar --max-words 4`
-   - `python scripts/sync_captions_text.py --raw src/episodes/<slug>/captions-raw.json --script <script.txt> --out src/episodes/<slug>/captions.json` — inspect `alignmentStats` (`match_ratio`, `interpolated`) and verify no lines were skipped.
+   - `python scripts/sync_captions_text.py --raw src/episodes/<slug>/captions-raw.json --script <script.txt> --out src/episodes/<slug>/captions.json` *(pass `--quran-manifest public/generated/<slug>/narration.quran.json` when Quran tags are used)* — inspect `alignmentStats` (`match_ratio`, `interpolated`) and verify no lines were skipped.
 
 ---
 
@@ -44,7 +45,7 @@ Follow this workflow when producing a Short (`1080×1920`, `30 fps`, `--format s
    - Use `<VoxCaptions tactile />` (`top={1460}` on Shorts, `top={860}` on Long; pass `hideRanges` during full-page quotes and CTA).
    - Include `<ShortCta />` on Shorts per `factory/CHARTER.md` §4 & `factory/cta/README.md` (or `<VoxCtaCard />` on Long Videos).
    - Pass `autoUnmount` (or `until`) on self-closing overlay transitions (`<InkBlackout />`, `<SlantedSheet />`, `<DiscIris />`).
-   - Add ducked `<Bgm />` and purposeful `<SfxTrack />` cues from `public/audio/catalog.json`.
+   - Add ducked `<Bgm />` (and pass `mute={quranMuteFrames(captions.quranRanges, fps)}` whenever the episode includes Quran API recitation so BGM is 100% silent during the Ayah) and purposeful `<SfxTrack />` cues from `public/audio/catalog.json` (zero SFX during Quran windows).
 3. **Fast Pre-Render Gate (BEFORE full multi-minute render!)**:
    ```bash
    npm run typecheck

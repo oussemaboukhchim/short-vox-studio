@@ -14,6 +14,8 @@ import json
 from pathlib import Path
 import re
 
+import quran_api
+
 AR_DIACRITICS = re.compile(r"[\u064B-\u065F\u0670\u0640]")
 PUNCT_STRIP = re.compile(r"[^\w\u0600-\u06FF]+")
 
@@ -26,9 +28,11 @@ def norm_ar(word: str) -> str:
     return w.strip()
 
 
-def extract_script_words(script_path: Path) -> list[str]:
+def extract_script_words(script_path: Path, quran_manifest: dict | None = None) -> list[str]:
     text = script_path.read_text(encoding="utf-8")
-    # Remove [bracket] TTS cues
+    if quran_api.has_quran_tags(text):
+        text, _ = quran_api.expand_script_for_captions(text, quran_manifest)
+    # Remove remaining [bracket] TTS cues
     text = re.sub(r"\[[^\]]+\]", " ", text)
     words = [w.strip() for w in re.split(r"\s+", text) if w.strip()]
     return words
@@ -156,11 +160,28 @@ def chunk_words(words: list[dict], max_words: int, max_gap: float, dramatic_phra
     return cues
 
 
+def tag_quran_cues(cues: list[dict], quran_ranges: list[dict]) -> list[dict]:
+    """Annotate caption cues that fall inside a Quran API recitation window."""
+    if not quran_ranges:
+        return cues
+    for cue in cues:
+        mid = 0.5 * (float(cue["start"]) + float(cue["end"]))
+        for qr in quran_ranges:
+            if float(qr["start"]) - 0.08 <= mid <= float(qr["end"]) + 0.08:
+                cue["isQuran"] = True
+                cue["quranRef"] = qr["ref"]
+                if qr.get("surahNameAr"):
+                    cue["surahNameAr"] = qr["surahNameAr"]
+                break
+    return cues
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--raw", type=Path, required=True, help="Whisper captions JSON")
     ap.add_argument("--script", type=Path, required=True, help="Exact vocalized script .txt")
     ap.add_argument("--out", type=Path, required=True, help="Synced captions JSON")
+    ap.add_argument("--quran-manifest", type=Path, default=None, help="Optional narration.quran.json sidecar from tts_gemini.py")
     ap.add_argument("--max-words", type=int, default=4)
     ap.add_argument("--max-gap", type=float, default=0.55)
     ap.add_argument("--dramatic", action="append", default=[], help="Phrase to flag as dramatic crimson solo cue")
@@ -168,16 +189,24 @@ def main() -> None:
 
     raw = json.loads(args.raw.read_text(encoding="utf-8"))
     asr_words = [w for cue in raw.get("cues", []) for w in cue.get("words", [])]
-    script_words = extract_script_words(args.script)
+    quran_manifest = (
+        json.loads(args.quran_manifest.read_text(encoding="utf-8"))
+        if args.quran_manifest and args.quran_manifest.exists()
+        else None
+    )
+    quran_ranges = (quran_manifest or {}).get("quranRanges", [])
+    script_words = extract_script_words(args.script, quran_manifest=quran_manifest)
 
     mapped, stats = map_words_with_stats(script_words, asr_words)
     cues = chunk_words(mapped, max_words=args.max_words, max_gap=args.max_gap, dramatic_phrases=args.dramatic)
+    cues = tag_quran_cues(cues, quran_ranges)
 
     out_data = {
         "language": raw.get("language", "ar"),
         "duration": raw.get("duration", mapped[-1]["end"] if mapped else 0.0),
         "wordCount": len(mapped),
         "alignmentStats": stats,
+        **({"quranRanges": quran_ranges} if quran_ranges else {}),
         "cues": cues,
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)

@@ -14,6 +14,10 @@ export type VoxCaptionCue = {
   start: number;
   end: number;
   dramatic?: boolean;
+  /** True when this cue comes from a Quran API recitation segment (dignified styling, zero comic wobble). */
+  isQuran?: boolean;
+  quranRef?: string;
+  surahNameAr?: string;
   words: VoxCaptionWord[];
 };
 
@@ -82,11 +86,17 @@ export const VoxCaptions: React.FC<{
   const resolvedSize = fontSize ?? (isPortrait ? 68 : 56);
   const resolvedDramaticSize = dramaticFontSize ?? (isPortrait ? 136 : 112);
 
-  const dramatic = Boolean(cue.dramatic);
-  const enter = interpolate(time - cue.start, [0, 0.08, 0.18], [0.78, 1.06, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  const dramatic = Boolean(cue.dramatic) && !cue.isQuran;
+  const isQuran = Boolean(cue.isQuran);
+  const enter = isQuran
+    ? interpolate(time - cue.start, [0, 0.14], [0.96, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+      })
+    : interpolate(time - cue.start, [0, 0.08, 0.18], [0.78, 1.06, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+      });
 
   return (
     <div
@@ -110,26 +120,45 @@ export const VoxCaptions: React.FC<{
       {cue.words.map((w, i) => {
         const active = time >= w.start && time < w.end + 0.04;
         const punch = active
-          ? interpolate(time - w.start, [0, 0.07, 0.16], [0.95, 1.19, 1.13], {
-              extrapolateLeft: 'clamp',
-              extrapolateRight: 'clamp',
-            })
+          ? isQuran
+            ? interpolate(time - w.start, [0, 0.12], [1.0, 1.04], {
+                extrapolateLeft: 'clamp',
+                extrapolateRight: 'clamp',
+              })
+            : interpolate(time - w.start, [0, 0.07, 0.16], [0.95, 1.19, 1.13], {
+                extrapolateLeft: 'clamp',
+                extrapolateRight: 'clamp',
+              })
           : 1;
 
-        const baseRot = [1.2, -1.2, 0.6, -0.8][i % 4];
-        const wobble = tactile && active ? (step12 % 2 === 0 ? -1.3 : 1.0) : 0;
+        const baseRot = isQuran ? 0 : [1.2, -1.2, 0.6, -0.8][i % 4];
+        const wobble = !isQuran && tactile && active ? (step12 % 2 === 0 ? -1.3 : 1.0) : 0;
         const chipStyle: React.CSSProperties = {
           display: 'inline-block',
           whiteSpace: 'nowrap',
-          padding: dramatic ? '8px 54px 18px' : tactile ? '4px 22px 10px' : '0px 18px 8px',
-          background: dramatic ? '#9e2f21' : active ? '#efd34b' : '#f5e9cc',
-          color: dramatic ? '#fff3d9' : '#181716',
+          padding: dramatic ? '8px 54px 18px' : isQuran ? '6px 24px 12px' : tactile ? '4px 22px 10px' : '0px 18px 8px',
+          background: dramatic
+            ? '#9e2f21'
+            : isQuran
+              ? active
+                ? '#e6c567'
+                : '#1c1813'
+              : active
+                ? '#efd34b'
+                : '#f5e9cc',
+          color: dramatic ? '#fff3d9' : isQuran ? (active ? '#17110d' : '#f7ecd3') : '#181716',
+          border: isQuran ? '2px solid rgba(230, 197, 103, 0.55)' : undefined,
+          borderRadius: isQuran ? 8 : undefined,
           fontSize: dramatic ? resolvedDramaticSize : resolvedSize,
           fontWeight: 700,
-          lineHeight: tactile ? 1.28 : 1.48,
+          lineHeight: isQuran ? 1.42 : tactile ? 1.28 : 1.48,
           transform: `rotate(${baseRot + wobble}deg) scale(${punch})`,
           zIndex: active ? 5 : 1,
-          ...(tactile ? {filter: dramatic ? 'url(#tornFibre) url(#warp)' : 'url(#tornFibre)'} : {clipPath: VOX_TORN_CLIP}),
+          ...(isQuran
+            ? {}
+            : tactile
+              ? {filter: dramatic ? 'url(#tornFibre) url(#warp)' : 'url(#tornFibre)'}
+              : {clipPath: VOX_TORN_CLIP}),
         };
 
         return rtl ? (

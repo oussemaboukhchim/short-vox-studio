@@ -106,3 +106,37 @@ export function shiftCuesAfterRange(
         : cue,
     );
 }
+
+export type QuranRange = {
+  ref: string;
+  surah: number;
+  ayahStart: number;
+  ayahEnd: number;
+  surahNameAr?: string;
+  qari?: string;
+  textUthmani?: string;
+  start: number;
+  end: number;
+  muteFrom?: number;
+  muteTo?: number;
+};
+
+/**
+ * Convert `captions.quranRanges` (seconds) into `<Bgm mute={...} />` frame ranges
+ * so background music is completely silenced before, during, and immediately after Quran recitation.
+ */
+export function quranMuteFrames(
+  quranRanges: readonly QuranRange[] | undefined,
+  fps: number,
+  extraPadSec = 0.05,
+): Array<{from: number; to: number}> {
+  if (!quranRanges || quranRanges.length === 0) return [];
+  return quranRanges.map((r) => {
+    const startSec = Math.max(0, (r.muteFrom ?? r.start) - extraPadSec);
+    const endSec = (r.muteTo ?? r.end) + extraPadSec;
+    return {
+      from: secToFrame(startSec, fps),
+      to: secToFrame(endSec, fps),
+    };
+  });
+}

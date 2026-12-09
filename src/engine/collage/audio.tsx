@@ -19,11 +19,26 @@ export const Bgm: React.FC<{
   levelDb?: number;
   duck?: DuckRange[];
   duckDb?: number;
+  /** Frame ranges where BGM is completely silenced (e.g. during Quranic API recitation). */
+  mute?: DuckRange[];
+  /** Ramp frames for mute fade-out / fade-in (default: 10 frames). */
+  muteRamp?: number;
   fadeIn?: number; // frames
   fadeOut?: number; // frames
   startFrom?: number; // trim the head of the track (frames)
   loop?: boolean;
-}> = ({src, levelDb = -6, duck = [], duckDb = -8, fadeIn = 6, fadeOut = 45, startFrom = 0, loop = true}) => {
+}> = ({
+  src,
+  levelDb = -6,
+  duck = [],
+  duckDb = -8,
+  mute = [],
+  muteRamp = 10,
+  fadeIn = 6,
+  fadeOut = 45,
+  startFrom = 0,
+  loop = true,
+}) => {
   const {durationInFrames} = useVideoConfig();
   const ramp = 6;
   return (
@@ -36,11 +51,22 @@ export const Bgm: React.FC<{
           interpolate(f, [0, fadeIn], [0, 1], {extrapolateRight: 'clamp'}),
           interpolate(f, [durationInFrames - fadeOut, durationInFrames], [1, 0], {extrapolateLeft: 'clamp'}),
         );
+        let muteAmt = 0;
+        for (const m of mute) {
+          muteAmt = Math.max(
+            muteAmt,
+            interpolate(f, [m.from - muteRamp, m.from, m.to, m.to + muteRamp], [0, 1, 1, 0], {
+              extrapolateLeft: 'clamp',
+              extrapolateRight: 'clamp',
+            }),
+          );
+        }
+        if (muteAmt >= 0.999) return 0;
         let duckAmt = 0;
         for (const d of duck) {
           duckAmt = Math.max(duckAmt, interpolate(f, [d.from - ramp, d.from, d.to, d.to + ramp], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
         }
-        return dbToGain(levelDb + duckAmt * duckDb) * edge;
+        return dbToGain(levelDb + duckAmt * duckDb) * edge * (1 - muteAmt);
       }}
     />
   );

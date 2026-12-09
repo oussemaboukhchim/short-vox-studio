@@ -17,6 +17,8 @@ from pathlib import Path
 import re
 import sys
 
+import quran_api
+
 ARABIC_DIACRITICS_RE = re.compile(r"[\u064B-\u065F\u0670\u0640]")
 BRACKET_CUE_RE = re.compile(r"\[[^\]]*\]")
 QUOTED_SPAN_RE = re.compile(r'(?:"[^"\n]*"|«[^»\n]*»|\([^)\n]*\)|\[[^\]\n]*\])')
@@ -206,10 +208,20 @@ def audit_script(
         elif wc > 0 and est_s < 25.0:
             warnings.append(f"Estimated narration duration is short (~{est_s}s for {wc} words); verify story completeness.")
 
-    # 1. Gemini TTS bracket cue safety
+    # 1. Gemini TTS bracket cue safety (ignore [QURAN:...] API tags)
     for m in re.findall(r"\[([^\]]+)\]", raw_script):
+        if m.upper().startswith("QURAN:"):
+            continue
         if re.search(r"[\u0600-\u06FF]", m):
             errors.append(f"Arabic text inside TTS cue [{m}] — Gemini TTS may speak it aloud.")
+
+    # 1b. Quran API & Islamic Adab standards (never synthesize Quran via AI TTS)
+    adab = quran_api.validate_quran_adab(raw_script, strict_intro=True)
+    metrics["quran_tag_count"] = len(adab.tags)
+    if adab.tags:
+        metrics["quran_refs"] = [t.ref for t in adab.tags]
+    errors.extend(adab.errors)
+    warnings.extend(adab.warnings)
 
     if "ﷺ" in raw_script and "tts" in script_path.name.lower():
         warnings.append("Ligature 'ﷺ' found in TTS script; spell out 'صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ' for clean pronunciation.")
@@ -595,6 +607,13 @@ def main() -> None:
         if not args.tsx.exists():
             raise SystemExit(f"ERROR: TSX not found: {args.tsx}")
         audit_tsx(args.tsx, fmt, errors, warnings, metrics)
+        if metrics.get("quran_tag_count", 0) > 0:
+            clean_tsx = strip_tsx_comments_and_imports(args.tsx.read_text(encoding="utf-8"))
+            if "<Bgm" in clean_tsx and not re.search(r"<Bgm\b[^>]*\bmute\s*=", clean_tsx, flags=re.DOTALL):
+                errors.append(
+                    "Script contains Quran API recitation ([QURAN:...]) but <Bgm /> does not pass "
+                    "mute={quranMuteFrames(...)} to silence background music during recitation."
+                )
 
     if args.meta:
         if not args.meta.exists():

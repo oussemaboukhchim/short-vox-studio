@@ -4,6 +4,7 @@ import {
   findCueTime,
   frameToSec,
   normalizeArabicForMatch,
+  quranMuteFrames,
   resolveWipeProgress,
   secToFrame,
   shiftCuesAfterRange,
@@ -65,4 +66,25 @@ test('resolveWipeProgress handles both relative and absolute manuscript timing (
   // Passing global 44.1..46.1 under explicit absolute mode wipes cleanly!
   const abs = resolveWipeProgress(45.0, 43.56, 44.1, 46.1, 'absolute');
   assert.ok(abs > 0.3 && abs < 0.7, `expected mid-wipe in absolute mode, got ${abs}`);
+});
+
+test('quranMuteFrames converts quranRanges into padded frame mute windows for <Bgm mute={...} />', () => {
+  const frames = quranMuteFrames(
+    [
+      {
+        ref: '31:15',
+        surah: 31,
+        ayahStart: 15,
+        ayahEnd: 15,
+        start: 10.45,
+        end: 14.45,
+        muteFrom: 10.0,
+        muteTo: 15.05,
+      },
+    ],
+    30,
+    0.05,
+  );
+  assert.deepEqual(frames, [{from: 299, to: 453}]);
+  assert.deepEqual(quranMuteFrames(undefined, 30), []);
 });
