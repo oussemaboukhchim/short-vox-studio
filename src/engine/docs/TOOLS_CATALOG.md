@@ -32,6 +32,11 @@
 - **Reference**: `references/01-vox-cinema-usayd.jpg`
 - **Example**: `<VoxManuscriptOverlay from={64.3} to={72.0} env={quoteEnv} wipeTiming="absolute" speaker="..." lines={[...]} />`
 
+### VoxMushafExcerpt *(Mandatory Standard for Quranic Verses)*
+- **Path**: `src/engine/vox/VoxMushafExcerpt.tsx`
+- **Use for**: **Official Madani Mushaf page excerpt** rendered with authentic King Fahd Complex **QCF V2** page fonts (`public/fonts/qcf-v2/p{page}.woff2`) and exact millisecond word-by-word golden highlighting synced to the Qari's recitation (`captions.quranRanges[].mushaf`, auto-fetched by `scripts/tts_gemini.py` / `scripts/quran_api.py`). **ZERO AI-written Quran text.** Always pair with `<Bgm mute={quranMuteFrames(captions.quranRanges, fps)} />` and hide `<VoxCaptions>` during the recitation window.
+- **Example**: `<VoxMushafExcerpt data={quranRange.mushaf as MushafAyahData} audioStartSec={quranRange.start} />`
+
 ### VoxBarChartOverlay
 - **Path**: `src/engine/vox/VoxOverlays.tsx`
 - **Use for**: Tactile VOX two-bar comparison chart with `multiply` bars and animated Arabic/Latin counters over archival parchment.

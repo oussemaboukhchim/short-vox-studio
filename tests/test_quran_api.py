@@ -43,11 +43,16 @@ class QuranApiParsingAndAdabTests(unittest.TestCase):
         self.assertTrue(tag.istiadha)
         self.assertEqual(tag.paired_text, "وَإِنْ جَاهَدَاكَ")
 
-    def test_adab_rejects_untagged_raw_quran_brackets(self):
-        script = "وَجَاءَ الْجَوَابُ فِي الْقُرْآنِ: ﴿وَإِنْ جَاهَدَاكَ عَلَى أَنْ تُشْرِكَ بِي﴾."
-        report = quran_api.validate_quran_adab(script)
+    def test_adab_rejects_untagged_and_paired_ai_written_quran_brackets(self):
+        untagged = "وَجَاءَ الْجَوَابُ فِي الْقُرْآنِ: ﴿وَإِنْ جَاهَدَاكَ عَلَى أَنْ تُشْرِكَ بِي﴾."
+        report = quran_api.validate_quran_adab(untagged)
         self.assertFalse(report.ok)
         self.assertTrue(any("Untagged Quranic verse" in e for e in report.errors))
+
+        paired = "قَالَ اللَّهُ تَعَالَى: [QURAN:31:15] ﴿وَإِنْ جَاهَدَاكَ﴾"
+        paired_report = quran_api.validate_quran_adab(paired)
+        self.assertFalse(paired_report.ok)
+        self.assertTrue(any("Hardcoded/AI-written Quranic text" in e for e in paired_report.errors))
 
     def test_adab_requires_reverent_intro_before_ayah(self):
         bad_script = "ثَبَتَ سَعْدٌ رَضِيَ اللَّهُ عَنْهُ. [QURAN:31:15]"
@@ -129,7 +134,7 @@ class QuranAudioSpliceAndSyncTests(unittest.TestCase):
     def test_tts_never_sends_quran_ayah_to_gemini(self):
         script_path = self.dir / "script.txt"
         script_path.write_text(
-            "[Warm] قَالَ اللَّهُ تَعَالَى: [QURAN:31:15] ﴿وَإِنْ جَاهَدَاكَ﴾ [Quiet] وَثَبَتَ سَعْدٌ رَضِيَ اللَّهُ عَنْهُ.",
+            "[Warm] قَالَ اللَّهُ تَعَالَى: [QURAN:31:15] [Quiet] وَثَبَتَ سَعْدٌ رَضِيَ اللَّهُ عَنْهُ.",
             encoding="utf-8",
         )
         out_wav = self.dir / "narration.wav"
@@ -159,10 +164,19 @@ class QuranAudioSpliceAndSyncTests(unittest.TestCase):
             dst.write_bytes(src.read_bytes())
             return dst
 
+        fake_mushaf = {
+            "ref": "31:15",
+            "pageNumber": 412,
+            "fontFamily": "QCF_P412",
+            "fontFile": "fonts/qcf-v2/p412.woff2",
+            "lines": [{"lineNumber": 6, "words": [{"position": 1, "codeV2": "ﱸ", "start": 0.03, "end": 1.33}]}],
+        }
+
         with (
             patch.object(tts_gemini, "load_api_key", return_value="fake-key"),
             patch.object(tts_gemini, "synthesize_gemini_segment", side_effect=_fake_synth),
             patch.object(quran_api, "fetch_ayah_asset", side_effect=_fake_fetch),
+            patch.object(quran_api, "fetch_mushaf_for_tag", return_value=fake_mushaf),
             patch.object(quran_api, "decode_to_pcm_wav", side_effect=_fake_decode),
             patch.object(sys, "argv", ["tts_gemini.py", "--script", str(script_path), "--out", str(out_wav)]),
         ):
@@ -181,6 +195,7 @@ class QuranAudioSpliceAndSyncTests(unittest.TestCase):
         self.assertEqual(manifest["defaultQari"], "alafasy")
         self.assertEqual(len(manifest["quranRanges"]), 1)
         self.assertEqual(manifest["quranRanges"][0]["ref"], "31:15")
+        self.assertEqual(manifest["quranRanges"][0]["mushaf"]["pageNumber"], 412)
 
     def test_sync_captions_expands_quran_tag_and_marks_is_quran_cues(self):
         script_path = self.dir / "s.txt"

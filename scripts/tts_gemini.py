@@ -318,12 +318,18 @@ def main() -> None:
                         if tag.basmala and tag.surah != 9
                         else None
                     )
+                    mushaf_data = quran_api.fetch_mushaf_for_tag(
+                        tag,
+                        qari=qari,
+                        cache_dir=args.quran_cache_dir,
+                    )
                     parts.append({
                         "kind": "quran",
                         "tag": tag,
                         "assets": assets,
                         "istiadha_path": istiadha_path,
                         "basmala_asset": basmala_asset,
+                        "mushaf": mushaf_data,
                     })
 
             quran_ranges = quran_api.splice_narration_and_quran(

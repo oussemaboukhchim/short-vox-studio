@@ -44,13 +44,14 @@ DEFAULT_PAUSE_BEFORE_S = 0.45
 DEFAULT_PAUSE_AFTER_S = 0.60
 RETRYABLE_HTTP_CODES = {429, 500, 502, 503, 504}
 
-# Reciter registry: EveryAyah 128kbps folder + AlQuran.cloud audio edition fallback
-QARI_REGISTRY: dict[str, dict[str, str]] = {
+# Reciter registry: EveryAyah 128kbps folder + AlQuran.cloud edition + Quran.com API v4 recitation_id
+QARI_REGISTRY: dict[str, dict[str, str | int]] = {
     "alafasy": {
         "name": "Mishary Rashid Alafasy",
         "name_ar": "مشاري بن راشد العفاسي",
         "everyayah": "Alafasy_128kbps",
         "alquran_edition": "ar.alafasy",
+        "quran_com_id": 7,
         "istiadha_url": "https://everyayah.com/data/Alafasy_128kbps/audhubillah.mp3",
     },
     "husary": {
@@ -58,6 +59,7 @@ QARI_REGISTRY: dict[str, dict[str, str]] = {
         "name_ar": "محمود خليل الحصري",
         "everyayah": "Husary_128kbps",
         "alquran_edition": "ar.husary",
+        "quran_com_id": 6,
         "istiadha_url": "https://everyayah.com/data/Husary_128kbps/audhubillah.mp3",
     },
     "minshawi": {
@@ -65,6 +67,7 @@ QARI_REGISTRY: dict[str, dict[str, str]] = {
         "name_ar": "محمد صديق المنشاوي",
         "everyayah": "Minshawy_Murattal_128kbps",
         "alquran_edition": "ar.minshawi",
+        "quran_com_id": 9,
         "istiadha_url": "https://everyayah.com/data/Minshawy_Murattal_128kbps/audhubillah.mp3",
     },
     "abdulbasit": {
@@ -72,6 +75,7 @@ QARI_REGISTRY: dict[str, dict[str, str]] = {
         "name_ar": "عبد الباسط عبد الصمد",
         "everyayah": "Abdul_Basit_Murattal_128kbps",
         "alquran_edition": "ar.abdulbasitmurattal",
+        "quran_com_id": 2,
         "istiadha_url": "https://everyayah.com/data/Abdul_Basit_Murattal_128kbps/audhubillah.mp3",
     },
     "yasser": {
@@ -79,6 +83,7 @@ QARI_REGISTRY: dict[str, dict[str, str]] = {
         "name_ar": "ياسر الدوسري",
         "everyayah": "Yasser_Ad-Dussary_128kbps",
         "alquran_edition": "ar.yasseraldossari",
+        "quran_com_id": 11,
         "istiadha_url": "https://everyayah.com/data/Yasser_Ad-Dussary_128kbps/audhubillah.mp3",
     },
 }
@@ -306,6 +311,14 @@ def validate_quran_adab(script_text: str, *, strict_intro: bool = True) -> AdabR
                 f"Available: {', '.join(sorted(QARI_REGISTRY))}."
             )
 
+        # ZERO AI-WRITTEN QURAN TEXT: forbid inline ﴿...﴾ text even paired with [QURAN:...]
+        if tag.paired_text:
+            errors.append(
+                f"Hardcoded/AI-written Quranic text ﴿{tag.paired_text[:40]}...﴾ found next to [QURAN:{tag.ref}]. "
+                "NEVER type Quranic text in scripts: write ONLY the reference tag [QURAN:surah:ayah] "
+                "so the exact Uthmani text is fetched exclusively from the verified Quran API."
+            )
+
         # Islamic Adab: Surah At-Tawbah (9) has NO Basmala
         if tag.surah == 9 and tag.basmala:
             errors.append(
@@ -352,7 +365,10 @@ def validate_quran_adab(script_text: str, *, strict_intro: bool = True) -> AdabR
 def _http_get_bytes(url: str, retries: int = 2, backoff_base: float = 1.5, timeout: int = 45) -> bytes:
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": "short-vox-studio/1.0 (+https://github.com/oussemaboukhchim/short-vox-studio)"},
+        headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) short-vox-studio/1.0",
+            "Accept": "application/json, */*",
+        },
         method="GET",
     )
     last_err: Exception | None = None
@@ -602,6 +618,7 @@ def splice_narration_and_quran(
 
                 qari_key = assets[0].qari if assets else resolve_default_qari(tag.qari)
                 combined_text = " ".join(a.text_uthmani for a in assets).strip()
+                mushaf_data = part.get("mushaf")
                 quran_ranges.append({
                     "ref": tag.ref,
                     "surah": tag.surah,
@@ -621,6 +638,7 @@ def splice_narration_and_quran(
                     "muteTo": mute_to,
                     "pauseBefore": pause_before_s,
                     "pauseAfter": pause_after_s,
+                    **({"mushaf": mushaf_data} if mushaf_data else {}),
                 })
 
     out_wav.parent.mkdir(parents=True, exist_ok=True)
@@ -635,8 +653,9 @@ def splice_narration_and_quran(
 
 
 def expand_script_for_captions(script_text: str, quran_manifest: dict | None = None) -> tuple[str, list[dict]]:
-    """Replace [QURAN:...] tags with verified Uthmani text (wrapped in ﴿...﴾) for caption sync.
+    """Replace [QURAN:...] tags with verified API Uthmani text (wrapped in ﴿...﴾) for caption sync.
 
+    NEVER trusts AI-written/paired text in scripts; requires verified `textUthmani` from `quran_manifest`.
     Returns (expanded_text, quran_ranges).
     """
     ranges = (quran_manifest or {}).get("quranRanges", [])
@@ -647,17 +666,184 @@ def expand_script_for_captions(script_text: str, quran_manifest: dict | None = N
         a1 = int(match.group(2))
         a2 = int(match.group(3)) if match.group(3) else a1
         ref = f"{surah}:{a1}" if a1 == a2 else f"{surah}:{a1}-{a2}"
-        paired = (match.group(5) or "").strip()
         if ref in by_ref and by_ref[ref].get("textUthmani"):
             verse = by_ref[ref]["textUthmani"]
-        elif paired:
-            verse = paired
-        else:
-            verse = ""
-        return f" ﴿{verse}﴾ " if verse else " "
+            return f" ﴿{verse}﴾ "
+        raise ValueError(
+            f"Missing API-verified Uthmani text for [QURAN:{ref}] in quran manifest. "
+            "Pass --quran-manifest <narration.quran.json> generated by tts_gemini.py / quran_api.py."
+        )
 
     expanded = QURAN_TAG_RE.sub(_repl, script_text)
     return expanded, ranges
+
+
+def fetch_mushaf_ayah(
+    surah: int,
+    ayah: int,
+    *,
+    qari: str = DEFAULT_QARI,
+    font_dir: Path = REPO_ROOT / "public" / "fonts" / "qcf-v2",
+    out_audio: Path | None = None,
+    cache_dir: Path = DEFAULT_CACHE_DIR,
+) -> dict:
+    """Fetch official King Fahd Complex QCF V2 Madani Mushaf glyphs, page font, and word-by-word timestamps.
+
+    Uses Quran.com API v4 (zero AI-written text, exact millisecond word segments calibrated to the Qari).
+    """
+    qari = resolve_default_qari(qari)
+    info = QARI_REGISTRY[qari]
+    recitation_id = int(info["quran_com_id"])
+    verse_key = f"{surah}:{ayah}"
+
+    # 1. Official word-by-word QCF V2 glyphs + Madani Mushaf page/line layout
+    verse_url = (
+        f"https://api.quran.com/api/v4/verses/by_key/{verse_key}"
+        "?words=true&word_fields=code_v2,line_number,page_number,text_uthmani"
+    )
+    verse_data = json.loads(_http_get_bytes(verse_url).decode("utf-8"))["verse"]
+    page_number = int(verse_data["page_number"])
+
+    # 2. Surah Arabic metadata from AlQuran.cloud cache
+    meta = fetch_ayah_metadata(surah, ayah, cache_dir=cache_dir)
+
+    # 3. Official millisecond word-by-word segments + Qari MP3 URL from Quran.com API v4
+    seg_url = f"https://api.quran.com/api/v4/recitations/{recitation_id}/by_ayah/{verse_key}?fields=segments"
+    seg_data = json.loads(_http_get_bytes(seg_url).decode("utf-8"))
+    audio_entry = seg_data["audio_files"][0]
+    raw_segments = audio_entry.get("segments") or []
+
+    # Map 1-based word position -> (start_s, end_s) from Quran.com segments [idx, word_pos, start_ms, end_ms]
+    pos_timing: dict[int, tuple[float, float]] = {}
+    max_end_s = 0.0
+    for seg in raw_segments:
+        if len(seg) >= 4:
+            word_pos = int(seg[1])
+            s_sec = round(float(seg[2]) / 1000.0, 3)
+            e_sec = round(float(seg[3]) / 1000.0, 3)
+            if word_pos in pos_timing:
+                prev_s, prev_e = pos_timing[word_pos]
+                pos_timing[word_pos] = (min(prev_s, s_sec), max(prev_e, e_sec))
+            else:
+                pos_timing[word_pos] = (s_sec, e_sec)
+            max_end_s = max(max_end_s, e_sec)
+
+    words_out: list[dict] = []
+    for w in verse_data["words"]:
+        pos = int(w["position"])
+        char_type = str(w.get("char_type_name", "word"))
+        s_sec, e_sec = pos_timing.get(pos, (max_end_s, max_end_s))
+        words_out.append({
+            "position": pos,
+            "codeV2": str(w["code_v2"]),
+            "textUthmani": str(w.get("text_uthmani", "")),
+            "lineNumber": int(w["line_number"]),
+            "pageNumber": int(w["page_number"]),
+            "isEnd": char_type == "end",
+            "start": s_sec,
+            "end": e_sec,
+        })
+
+    # 4. Download & cache official King Fahd Complex QCF V2 page font (p{page}.woff2)
+    font_dir.mkdir(parents=True, exist_ok=True)
+    font_file = font_dir / f"p{page_number}.woff2"
+    if not font_file.exists() or font_file.stat().st_size < 1024:
+        font_url = f"https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p{page_number}.woff2"
+        font_file.write_bytes(_http_get_bytes(font_url))
+
+    # 5. Download exact matching Qari MP3 (matching the millisecond segments!)
+    rel_audio_url = str(audio_entry.get("url", "")).lstrip("/")
+    full_audio_url = (
+        rel_audio_url
+        if rel_audio_url.startswith("http")
+        else f"https://verses.quran.com/{rel_audio_url}"
+    )
+    saved_audio = None
+    if out_audio is not None:
+        out_audio.parent.mkdir(parents=True, exist_ok=True)
+        out_audio.write_bytes(_http_get_bytes(full_audio_url))
+        saved_audio = str(out_audio)
+
+    # Group words by exact Madani Mushaf line_number
+    lines_map: dict[int, list[dict]] = {}
+    for w in words_out:
+        lines_map.setdefault(w["lineNumber"], []).append(w)
+    lines = [
+        {"lineNumber": ln, "words": lines_map[ln]}
+        for ln in sorted(lines_map)
+    ]
+
+    return {
+        "ref": verse_key,
+        "surah": surah,
+        "ayah": ayah,
+        "surahNameAr": meta["surah_name_ar"],
+        "surahNameEn": meta["surah_name_en"],
+        "pageNumber": page_number,
+        "fontFamily": f"QCF_P{page_number}",
+        "fontFile": f"fonts/qcf-v2/p{page_number}.woff2",
+        "qari": qari,
+        "qariName": str(info["name"]),
+        "qariNameAr": str(info["name_ar"]),
+        "durationSec": round(max_end_s, 3),
+        "audioUrl": full_audio_url,
+        "audioFile": saved_audio,
+        "lines": lines,
+    }
+
+
+def fetch_mushaf_for_tag(
+    tag: QuranTag,
+    *,
+    qari: str = DEFAULT_QARI,
+    font_dir: Path = REPO_ROOT / "public" / "fonts" / "qcf-v2",
+    cache_dir: Path = DEFAULT_CACHE_DIR,
+) -> dict | None:
+    """Fetch official QCF V2 Mushaf layout + word timings for a single Ayah or contiguous range.
+
+    Returns a MushafAyahData-compatible dict (merged across ayahs if a range is requested),
+    or None if Quran.com API v4 is unreachable.
+    """
+    try:
+        items = [
+            fetch_mushaf_ayah(tag.surah, a, qari=qari, font_dir=font_dir, out_audio=None, cache_dir=cache_dir)
+            for a in tag.ayahs
+        ]
+    except Exception as exc:
+        print(f"WARNING: Could not fetch QCF V2 Mushaf metadata for {tag.ref}: {exc}", file=sys.stderr)
+        return None
+
+    if not items:
+        return None
+    if len(items) == 1:
+        return items[0]
+
+    # Merge contiguous ayahs (shift subsequent ayah word timestamps by cumulative duration + 0.18s gap)
+    merged_lines_map: dict[int, list[dict]] = {}
+    offset_s = 0.0
+    pos_counter = 0
+    for idx, item in enumerate(items):
+        for line in item["lines"]:
+            ln = int(line["lineNumber"])
+            for w in line["words"]:
+                pos_counter += 1
+                merged_lines_map.setdefault(ln, []).append({
+                    **w,
+                    "position": pos_counter,
+                    "start": round(float(w["start"]) + offset_s, 3),
+                    "end": round(float(w["end"]) + offset_s, 3),
+                })
+        offset_s += float(item["durationSec"]) + (0.18 if idx + 1 < len(items) else 0.0)
+
+    first = items[0]
+    return {
+        **first,
+        "ref": tag.ref,
+        "ayah": tag.ayah_start,
+        "ayahEnd": tag.ayah_end,
+        "durationSec": round(offset_s, 3),
+        "lines": [{"lineNumber": ln, "words": merged_lines_map[ln]} for ln in sorted(merged_lines_map)],
+    }
 
 
 def _cmd_list_qaris(_args: argparse.Namespace) -> None:
@@ -710,6 +896,32 @@ def _cmd_check_script(args: argparse.Namespace) -> None:
         raise SystemExit(1)
 
 
+def _cmd_fetch_mushaf(args: argparse.Namespace) -> None:
+    m = re.fullmatch(r"(\d{1,3}):(\d{1,3})", args.ref.strip())
+    if not m:
+        raise SystemExit(f"ERROR: Invalid ref '{args.ref}'. Expected format: surah:ayah (e.g. 31:15)")
+    data = fetch_mushaf_ayah(
+        int(m.group(1)),
+        int(m.group(2)),
+        qari=resolve_default_qari(args.qari),
+        font_dir=args.font_dir,
+        out_audio=args.out_audio,
+        cache_dir=args.cache_dir,
+    )
+    if args.out_json:
+        args.out_json.parent.mkdir(parents=True, exist_ok=True)
+        args.out_json.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({
+        "ref": data["ref"],
+        "pageNumber": data["pageNumber"],
+        "fontFile": data["fontFile"],
+        "linesCount": len(data["lines"]),
+        "durationSec": data["durationSec"],
+        "outJson": str(args.out_json) if args.out_json else None,
+        "outAudio": data["audioFile"],
+    }, ensure_ascii=False, indent=2))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -722,6 +934,15 @@ def main() -> None:
     p_fetch.add_argument("--qari", default=None, help=f"Reciter key (default: {DEFAULT_QARI})")
     p_fetch.add_argument("--cache-dir", type=Path, default=DEFAULT_CACHE_DIR)
     p_fetch.set_defaults(func=_cmd_fetch)
+
+    p_mushaf = sub.add_parser("fetch-mushaf", help="Fetch QCF V2 Mushaf page font, glyphs, and word-by-word timestamps")
+    p_mushaf.add_argument("ref", help="Surah:Ayah (e.g. 31:15)")
+    p_mushaf.add_argument("--qari", default=None, help=f"Reciter key (default: {DEFAULT_QARI})")
+    p_mushaf.add_argument("--font-dir", type=Path, default=REPO_ROOT / "public" / "fonts" / "qcf-v2")
+    p_mushaf.add_argument("--out-json", type=Path, default=None, help="Output Mushaf JSON manifest for Remotion")
+    p_mushaf.add_argument("--out-audio", type=Path, default=None, help="Output matching Qari MP3 path")
+    p_mushaf.add_argument("--cache-dir", type=Path, default=DEFAULT_CACHE_DIR)
+    p_mushaf.set_defaults(func=_cmd_fetch_mushaf)
 
     p_chk = sub.add_parser("check-script", help="Validate Quran tags & Islamic Adab in a script")
     p_chk.add_argument("script", type=Path)

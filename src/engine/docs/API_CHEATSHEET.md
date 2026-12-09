@@ -155,10 +155,14 @@ const sfxCues: SfxCue[] = [
 ];
 <SfxTrack cues={sfxCues} />
 
-// Quran API recitation Adab: completely silence BGM during Quran ranges
-import {quranMuteFrames} from '../../engine';
+// Quran API recitation Adab (Official Option 1 QCF V2 Madani Mushaf Standard):
+// 1. NEVER type or hardcode Quranic text in TSX — always render <VoxMushafExcerpt /> from captions.quranRanges[].mushaf!
+// 2. Completely silence BGM during Quran ranges via quranMuteFrames(...) and hide <VoxCaptions> during the Mushaf window.
+import {VoxMushafExcerpt, type MushafAyahData, quranMuteFrames} from '../../engine';
+const quranRange = captions.quranRanges[0];
+<VoxMushafExcerpt data={quranRange.mushaf as MushafAyahData} audioStartSec={quranRange.start} />
 <Bgm
-  src="audio/bgm/desert_history_calm.mp3"
+  src="audio/bgm/documentary_atelier.mp3"
   levelDb={-10}
   mute={quranMuteFrames(captions.quranRanges, fps)}
 />

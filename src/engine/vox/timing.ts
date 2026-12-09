@@ -113,13 +113,88 @@ export type QuranRange = {
   ayahStart: number;
   ayahEnd: number;
   surahNameAr?: string;
+  surahNameEn?: string;
   qari?: string;
+  qariName?: string;
+  qariNameAr?: string;
   textUthmani?: string;
   start: number;
   end: number;
   muteFrom?: number;
   muteTo?: number;
 };
+
+export type QuranVerseLine = {
+  /** Exact API-verified Uthmani Arabic text (NEVER AI-generated or hand-typed). */
+  text: string;
+  start: number;
+  end: number;
+  words: VoxCaptionWord[];
+};
+
+const QURAN_WAQF_MARKS = new Set(['ۖ', 'ۗ', 'ۚ', 'ۛ', 'ۙ', '۞', '۩']);
+
+/**
+ * Build timed display lines for a Quranic verse EXCLUSIVELY from API-sourced `captions.cues`
+ * (never from AI-typed or hardcoded Arabic strings in TSX).
+ * Splits naturally at Quranic waqf marks or `maxWordsPerLine` while preserving exact API Uthmani text.
+ */
+export function getQuranVerseLines(
+  cues: readonly VoxCaptionCue[],
+  quranRange: QuranRange,
+  maxWordsPerLine = 6,
+): QuranVerseLine[] {
+  const words: VoxCaptionWord[] = [];
+  for (const cue of cues) {
+    if (cue.isQuran && cue.quranRef === quranRange.ref) {
+      for (const w of cue.words) {
+        words.push(w);
+      }
+    }
+  }
+  if (words.length === 0) {
+    if (!quranRange.textUthmani) return [];
+    return [
+      {
+        text: `﴿${quranRange.textUthmani}﴾`,
+        start: quranRange.start,
+        end: quranRange.end,
+        words: [],
+      },
+    ];
+  }
+
+  const lines: QuranVerseLine[] = [];
+  let buf: VoxCaptionWord[] = [];
+
+  const flush = () => {
+    if (buf.length === 0) return;
+    lines.push({
+      text: buf.map((w) => w.text).join(' '),
+      start: buf[0].start,
+      end: buf[buf.length - 1].end,
+      words: buf,
+    });
+    buf = [];
+  };
+
+  for (const w of words) {
+    const trimmed = w.text.trim();
+    if (QURAN_WAQF_MARKS.has(trimmed)) {
+      if (buf.length > 0) {
+        buf.push(w);
+        flush();
+      }
+      continue;
+    }
+    if (buf.length >= maxWordsPerLine) {
+      flush();
+    }
+    buf.push(w);
+  }
+  flush();
+  return lines;
+}
 
 /**
  * Convert `captions.quranRanges` (seconds) into `<Bgm mute={...} />` frame ranges

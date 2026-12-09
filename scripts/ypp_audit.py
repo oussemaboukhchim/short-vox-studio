@@ -64,6 +64,7 @@ VOX_EDITORIAL_MECHANICS = [
     "VoxWaxSealDossier",
     "VoxBalanceScale",
     "VoxManuscriptOverlay",
+    "VoxMushafExcerpt",
     "VoxBarChartOverlay",
     "BezierTraveler",
     "CauseRibbon",
@@ -613,6 +614,21 @@ def main() -> None:
                 errors.append(
                     "Script contains Quran API recitation ([QURAN:...]) but <Bgm /> does not pass "
                     "mute={quranMuteFrames(...)} to silence background music during recitation."
+                )
+            if re.search(r"﴿[^﴾]+﴾", clean_tsx):
+                errors.append(
+                    "Hardcoded/AI-written Quranic verse literal ﴿...﴾ found in TSX. "
+                    "NEVER type Quranic text in TSX: render exclusively from API-verified "
+                    "`getQuranVerseLines(captions.cues, quranRange)` / `captions.quranRanges`."
+                )
+            if not re.search(r"\b(VoxMushafExcerpt|getQuranVerseLines|quranRanges|textUthmani)\b", clean_tsx):
+                errors.append(
+                    "TSX for a Quran episode does not render verse text via official API-driven "
+                    "`<VoxMushafExcerpt />` (Option 1 QCF V2 standard) or `captions.quranRanges`."
+                )
+            elif "VoxMushafExcerpt" not in clean_tsx:
+                warnings.append(
+                    "Quran episode does not use `<VoxMushafExcerpt />` (official QCF V2 Madani Mushaf standard)."
                 )
 
     if args.meta:

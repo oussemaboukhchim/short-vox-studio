@@ -11,4 +11,5 @@ export * from './VoxWaxSealDossier';
 export * from './VoxProTactile';
 export * from './SemanticMotion';
 export * from './NarrationTrack';
+export * from './VoxMushafExcerpt';
 export * from './timing';

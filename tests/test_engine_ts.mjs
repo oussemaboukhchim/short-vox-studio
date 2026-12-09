@@ -3,6 +3,7 @@ import test from 'node:test';
 import {
   findCueTime,
   frameToSec,
+  getQuranVerseLines,
   normalizeArabicForMatch,
   quranMuteFrames,
   resolveWipeProgress,
@@ -87,4 +88,42 @@ test('quranMuteFrames converts quranRanges into padded frame mute windows for <B
   );
   assert.deepEqual(frames, [{from: 299, to: 453}]);
   assert.deepEqual(quranMuteFrames(undefined, 30), []);
+});
+
+test('getQuranVerseLines builds timed lines exclusively from API-synced captions cues', () => {
+  const qRange = {
+    ref: '31:15',
+    surah: 31,
+    ayahStart: 15,
+    ayahEnd: 15,
+    start: 10.0,
+    end: 16.0,
+    textUthmani: 'وَإِن جَٰهَدَاكَ ۖ وَصَاحِبْهُمَا',
+  };
+  const cues = [
+    {
+      start: 10.0,
+      end: 12.5,
+      isQuran: true,
+      quranRef: '31:15',
+      words: [
+        {text: '﴿وَإِن', start: 10.0, end: 11.0},
+        {text: 'جَٰهَدَاكَ', start: 11.0, end: 12.2},
+        {text: 'ۖ', start: 12.2, end: 12.5},
+      ],
+    },
+    {
+      start: 12.5,
+      end: 15.8,
+      isQuran: true,
+      quranRef: '31:15',
+      words: [{text: 'وَصَاحِبْهُمَا﴾', start: 12.5, end: 15.8}],
+    },
+  ];
+  const lines = getQuranVerseLines(cues, qRange, 6);
+  assert.equal(lines.length, 2);
+  assert.equal(lines[0].text, '﴿وَإِن جَٰهَدَاكَ ۖ');
+  assert.equal(lines[1].text, 'وَصَاحِبْهُمَا﴾');
+  assert.equal(lines[0].start, 10.0);
+  assert.equal(lines[1].end, 15.8);
 });
