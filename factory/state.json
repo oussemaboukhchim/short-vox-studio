@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-10T00:57:51Z",
+  "updated_at": "2026-12-10T01:09:50Z",
   "stories": [
     {
       "id": "01",
@@ -1732,6 +1732,24 @@
           "last_step": "SCRIPT_READY",
           "log": [],
           "script_file": "factory/stories/07/07-short-03.txt"
+        },
+        {
+          "id": "07-long-01",
+          "title": "عبد الله بن عمر: لماذا رفض الخلافة ووزّع أمواله كلها؟",
+          "format": "long",
+          "score": 9.0,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": []
         }
       ],
       "chapter_exploration_summary": {

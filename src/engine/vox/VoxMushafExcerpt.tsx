@@ -78,7 +78,8 @@ export const VoxMushafExcerpt: React.FC<{
   glyphFontSize?: number;
 }> = ({data, audioStartSec = 0, glyphFontSize}) => {
   const frame = useCurrentFrame();
-  const {fps, durationInFrames} = useVideoConfig();
+  const {fps, durationInFrames, width, height} = useVideoConfig();
+  const isLandscape = width > height;
   const ready = useQcfPageFont(data.fontFamily, data.fontFile);
 
   const timeSec = frame / fps;
@@ -93,7 +94,19 @@ export const VoxMushafExcerpt: React.FC<{
   });
 
   const maxWordsInAnyLine = Math.max(1, ...data.lines.map((l) => l.words.length));
-  const resolvedGlyphSize = glyphFontSize ?? (maxWordsInAnyLine >= 9 ? 50 : maxWordsInAnyLine >= 7 ? 56 : 64);
+  const resolvedGlyphSize =
+    glyphFontSize ??
+    (isLandscape
+      ? maxWordsInAnyLine >= 9
+        ? 58
+        : maxWordsInAnyLine >= 7
+          ? 68
+          : 86
+      : maxWordsInAnyLine >= 9
+        ? 50
+        : maxWordsInAnyLine >= 7
+          ? 56
+          : 64);
 
   if (!ready) return null;
 
@@ -103,7 +116,7 @@ export const VoxMushafExcerpt: React.FC<{
         background: 'radial-gradient(circle at 50% 42%, #2b2119 0%, #15100c 72%, #0c0907 100%)',
         justifyContent: 'center',
         alignItems: 'center',
-        padding: '150px 56px 190px',
+        padding: isLandscape ? '64px 210px 72px' : '150px 56px 190px',
       }}
     >
       {/* Physical Mushaf page card with book-spine depth & archival paper */}
