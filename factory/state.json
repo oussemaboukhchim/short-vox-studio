@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-10T20:19:01Z",
+  "updated_at": "2026-12-10T20:27:05Z",
   "stories": [
     {
       "id": "01",
@@ -1689,19 +1689,93 @@
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
-            "SCRIPT_READY"
+            "SCRIPT_READY",
+            "TTS_DONE",
+            "ALIGNED",
+            "ASSETS_READY",
+            "COMPOSED"
           ],
-          "last_step": "SCRIPT_READY",
+          "last_step": "COMPOSED",
           "log": [
             {
               "at": "2026-12-10T20:19:01Z",
               "type": "ENTRY",
               "step": "TTS_DONE",
               "note": "AI_GENERATED. Retains the selected episode. Cold read and source gate pass: follow the single dream report of al-Bukhari 1121–1122, with Hafsa transmitting the vision and prayer night practice as payoff. Removed the conflation of separate visions and the unsubstantiated every-night lifetime claim. Use official ending CTA."
+            },
+            {
+              "at": "2026-12-10T20:27:04Z",
+              "type": "CHECKPOINT",
+              "step": "TTS_DONE",
+              "note": "Gemini Flash Sadaltager, 46.731 s; exact hadith and closing pronunciation confirmed by independent audio transcription."
+            },
+            {
+              "at": "2026-12-10T20:27:04Z",
+              "type": "CHECKPOINT",
+              "step": "ALIGNED",
+              "note": "Whisper small, 92 words, 85.9% exact match, 0 interpolated. Complete vocalized script projected onto recognized timings."
+            },
+            {
+              "at": "2026-12-10T20:27:05Z",
+              "type": "CHECKPOINT",
+              "step": "ASSETS_READY",
+              "note": "Nine original period stills. Silent Frame 0 checked at phone size; the exposed gaze and braced hand make the moment readable. Green-key proofs inspected."
+            },
+            {
+              "at": "2026-12-10T20:27:05Z",
+              "type": "CHECKPOINT",
+              "step": "COMPOSED",
+              "note": "npm typecheck, preflight and ypp_ok=true with zero warnings; 10 stills plus 3 targeted rerenders inspected. Well sectional drawing, two cutouts, a named transmission graphic, archival quote, two physical transitions, 14 SFX, tactile captions at 1460, official ending CTA with delayed picture."
             }
           ],
           "script_file": "factory/stories/07/07-short-01.txt",
-          "mode": "youtube"
+          "mode": "youtube",
+          "artifacts": {
+            "TTS_DONE": [
+              {
+                "path": "public/07-short-01/narration.flac",
+                "sha256": "49106148efa37c68a3c9ac598aec3334a6e2fc7d7333f8342eb061126d79cb0e",
+                "bytes": 1284825,
+                "recoverable_in_git": true
+              }
+            ],
+            "ALIGNED": [
+              {
+                "path": "src/episodes/07-short-01/captions.json",
+                "sha256": "260cf212485b790e06f8bcf82a0731c28cff2a39fffcffe900215e67f761875b",
+                "bytes": 12447,
+                "recoverable_in_git": true
+              }
+            ],
+            "ASSETS_READY": [
+              {
+                "path": "public/07-short-01/shots/shot-01.jpg",
+                "sha256": "d99d171c0b4778badb9f8389b63cb03a2f5032a918977a3fa80b6c2fac3e06e1",
+                "bytes": 384032,
+                "recoverable_in_git": true
+              },
+              {
+                "path": "public/07-short-01/props/rope.png",
+                "sha256": "4abcd92c0b8994459404f013efd67483ddd5a51c38a1ea67162081d8035b5315",
+                "bytes": 708821,
+                "recoverable_in_git": true
+              },
+              {
+                "path": "public/07-short-01/props/mat.png",
+                "sha256": "ccceab288e8254ffec42b0565e03dca7165064fe77beb7d88008bd44e3a362b9",
+                "bytes": 887382,
+                "recoverable_in_git": true
+              }
+            ],
+            "COMPOSED": [
+              {
+                "path": "src/episodes/07-short-01/IbnUmarNightPrayer.tsx",
+                "sha256": "04aa76317de133f8b7730063c112b21c115239a70c4802303da7ca5538cc7d5c",
+                "bytes": 12863,
+                "recoverable_in_git": true
+              }
+            ]
+          }
         },
         {
           "id": "07-short-02",
