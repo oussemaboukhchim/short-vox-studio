@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-10T20:33:49Z",
+  "updated_at": "2026-12-10T20:39:43Z",
   "stories": [
     {
       "id": "01",
@@ -1693,9 +1693,12 @@
             "TTS_DONE",
             "ALIGNED",
             "ASSETS_READY",
-            "COMPOSED"
+            "COMPOSED",
+            "RENDERED",
+            "MASTERED",
+            "VERIFIED"
           ],
-          "last_step": "COMPOSED",
+          "last_step": "VERIFIED",
           "log": [
             {
               "at": "2026-12-10T20:19:01Z",
@@ -1750,6 +1753,24 @@
               "type": "CHECKPOINT",
               "step": "COMPOSED",
               "note": "Corrected reassurance card verified at frame 860: the face and hands are clear. TypeScript and static Short audit pass."
+            },
+            {
+              "at": "2026-12-10T20:39:03Z",
+              "type": "CHECKPOINT",
+              "step": "RENDERED",
+              "note": "Corrected Remotion H.264 render, 1,684 frames, 1080×1920 at 30 fps."
+            },
+            {
+              "at": "2026-12-10T20:39:19Z",
+              "type": "CHECKPOINT",
+              "step": "MASTERED",
+              "note": "Two-pass −14 LUFS mastering target and fast-start remux, exact file retained for verification and upload."
+            },
+            {
+              "at": "2026-12-10T20:39:43Z",
+              "type": "CHECKPOINT",
+              "step": "VERIFIED",
+              "note": "Final corrected 4×3 and targeted contact sheet pass; verify_video short profile passes without warnings. Waveform alignment checked at opening, Hafsa, hadith and CTA."
             }
           ],
           "script_file": "factory/stories/07/07-short-01.txt",
@@ -1798,7 +1819,28 @@
                 "bytes": 12863,
                 "recoverable_in_git": true
               }
+            ],
+            "RENDERED": [
+              {
+                "path": "out/07-short-01/final-raw-v2.mp4",
+                "sha256": "dd51919bf077dcbcae7935527d1949cb1b0b1f91f9eefe17eb501c89b1bcf8e0",
+                "bytes": 25810728,
+                "recoverable_in_git": false
+              }
+            ],
+            "MASTERED": [
+              {
+                "path": "out/07-short-01/final-delivery-v2.mp4",
+                "sha256": "e387d774b3e1d52cc3fe09ef1cb1fee3259f2ed844ec5279f6144d8f84350c1f",
+                "bytes": 25289015,
+                "recoverable_in_git": false
+              }
             ]
+          },
+          "verification": {
+            "sha256": "e387d774b3e1d52cc3fe09ef1cb1fee3259f2ed844ec5279f6144d8f84350c1f",
+            "verified_at": "2026-12-10T20:39:42Z",
+            "profile": "short"
           }
         },
         {

@@ -11,7 +11,7 @@
 - **Exited (UTC)**: `-`
 - **Delivery / YouTube**: _pending_
 - **Delivery State**: `-`
-- **Verified (UTC)**: `-`
+- **Verified (UTC)**: `2026-12-10T20:39:42Z`
 - **YouTube scheduled (UTC)**: `-`
 
 ## Checkpoints (Resume from the first unchecked item)
@@ -21,9 +21,9 @@
 - [x] `ALIGNED` — artifacts: `src/episodes/07-short-01/captions.json`
 - [x] `ASSETS_READY` — artifacts: `public/07-short-01/shots/shot-01.jpg`, `public/07-short-01/props/rope.png`, `public/07-short-01/props/mat.png`
 - [x] `COMPOSED` — artifacts: `src/episodes/07-short-01/IbnUmarNightPrayer.tsx`
-- [ ] `RENDERED`
-- [ ] `MASTERED`
-- [ ] `VERIFIED`
+- [x] `RENDERED` — artifacts: `out/07-short-01/final-raw-v2.mp4`
+- [x] `MASTERED` — artifacts: `out/07-short-01/final-delivery-v2.mp4`
+- [x] `VERIFIED`
 - [ ] `DELIVERED`
 
 ## Activity Log
@@ -37,6 +37,9 @@
 - `2026-12-10T20:32:41Z` — **CHECKPOINT** (`MASTERED`): EBU R128 two-pass mastering at −14 LUFS. Final fast-start H.264/AAC MP4 is the upload artifact.
 - `2026-12-10T20:33:28Z` — **INVALIDATE** (`COMPOSED,RENDERED,MASTERED`): Final QA: move the reassurance card off the protagonist’s face before verification.
 - `2026-12-10T20:33:49Z` — **CHECKPOINT** (`COMPOSED`): Corrected reassurance card verified at frame 860: the face and hands are clear. TypeScript and static Short audit pass.
+- `2026-12-10T20:39:03Z` — **CHECKPOINT** (`RENDERED`): Corrected Remotion H.264 render, 1,684 frames, 1080×1920 at 30 fps.
+- `2026-12-10T20:39:19Z` — **CHECKPOINT** (`MASTERED`): Two-pass −14 LUFS mastering target and fast-start remux, exact file retained for verification and upload.
+- `2026-12-10T20:39:43Z` — **CHECKPOINT** (`VERIFIED`): Final corrected 4×3 and targeted contact sheet pass; verify_video short profile passes without warnings. Waveform alignment checked at opening, Hafsa, hadith and CTA.
 
 ## Producer Notes
 <!-- PRODUCER_NOTES_START -->
@@ -44,6 +47,6 @@
 
 - **Historical & Religious** — PASS. The selected Ibn ʿUmar episode follows the single account in [Ṣaḥīḥ al-Bukhārī 1121–1122](https://shamela.ws/book/1681/1822). The initial draft included the brocade reported with distinct visions in [1156–1157](https://shamela.ws/book/1681/1875) and an unsupported claim that he never skipped the practice until death. This production follows the report that Hafsa passed on his vision and he slept little at night thereafter. No visual depiction of the Prophet ﷺ, angels or the hereafter. The well is a diagram of the narrated comparison. The quotation is presented with no audible score behind it.
 - **Editorial** — PASS. The opening proposes a concrete question about the disturbing vision. The relay through his sister establishes how the prophetic advice reached him. The final action is night prayer. The chapter defines the episode; the named primary report fixes the quotations and details.
-- **Artistic** — Still preview PASS. A braced hand and front three-quarter gaze earn the opening at phone size. The well illustration alters visual grammar within the dream. The light warms as the scene returns to Hafsa, and the paper relay turns into the authenticated quote. The young man's prayer reprises the reed mat. The Muʾta benchmark was inspected after the direction choice. Thirteen stills checked.
-- **Technical & Delivery** — TypeScript, preflight and static Short audit pass without audit warnings. Word timing project retains all 92 script words and zero interpolated words. A second audio model independently transcribed the final quotation and consequence correctly. Final master and platform confirmation pending.
+- **Artistic** — PASS. A braced hand and front three-quarter gaze earn the opening at phone size. The well illustration alters visual grammar within the dream. The light warms as the scene returns to Hafsa, and the paper relay turns into the authenticated quote. The young man's prayer reprises the reed mat. The Muʾta benchmark was inspected after the direction choice. Thirteen pre-render stills, the corrected reassurance frame and two 4×3 sheets from the corrected final MP4 were inspected. The reassurance card clears the gaze and the CTA voice and captions lead its picture.
+- **Technical & Delivery** — TypeScript, preflight and static Short audit pass without audit warnings. Word timing project retains all 92 script words and zero interpolated words. A second audio model independently transcribed the final quotation and consequence correctly. Final master PASS. 1080×1920, 30 fps, 56.133 s, -14.4 LUFS and -2.0 dB true peak. Opening, Hafsa, hadith with close, and CTA show less than 0.4 ms absolute waveform drift. Verified at 2026-12-10T20:39:42Z with SHA-256 `e387d774b3e1d52cc3fe09ef1cb1fee3259f2ed844ec5279f6144d8f84350c1f`. YouTube confirmation pending.
 <!-- PRODUCER_NOTES_END -->
