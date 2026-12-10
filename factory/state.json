@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-10T22:54:02Z",
+  "updated_at": "2026-12-10T22:55:05Z",
   "stories": [
     {
       "id": "01",
@@ -1882,9 +1882,10 @@
             "SCRIPT_READY",
             "TTS_DONE",
             "ALIGNED",
-            "ASSETS_READY"
+            "ASSETS_READY",
+            "COMPOSED"
           ],
-          "last_step": "ASSETS_READY",
+          "last_step": "COMPOSED",
           "log": [
             {
               "at": "2026-12-10T22:48:00Z",
@@ -1909,6 +1910,12 @@
               "type": "CHECKPOINT",
               "step": "ASSETS_READY",
               "note": "Silent opening passed at phone size with feed scoop, seller’s eyes and protagonist’s empty palm clear. Rejected wide market variant showed a payment. Night gift insert crops faces to keep it illustrative. Three green-key props inspected."
+            },
+            {
+              "at": "2026-12-10T22:55:05Z",
+              "type": "CHECKPOINT",
+              "step": "COMPOSED",
+              "note": "Typecheck, preflight and ypp_ok=true without warnings. Twelve stills and two corrected graphics frames inspected. Physical paper slide and ink wipe; 15 purposeful SFX; tactile captions at 1460 and layered ending CTA with voice lead."
             }
           ],
           "script_file": "factory/stories/07/07-short-02.txt",
@@ -1953,6 +1960,14 @@
                 "path": "public/07-short-02/props/cloth.png",
                 "sha256": "55ae093ec46d62cdf91b311ab44e9ab20e156969cdf629aef485b8df0b458654",
                 "bytes": 809876,
+                "recoverable_in_git": true
+              }
+            ],
+            "COMPOSED": [
+              {
+                "path": "src/episodes/07-short-02/IbnUmarMarket.tsx",
+                "sha256": "4c1365380aa97b756e3d99a8e75e2f1b246d5dd803056a4c1abc7a3475a2b746",
+                "bytes": 11047,
                 "recoverable_in_git": true
               }
             ]
