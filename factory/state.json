@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-10T23:00:28Z",
+  "updated_at": "2026-12-10T23:01:11Z",
   "stories": [
     {
       "id": "01",
@@ -1873,11 +1873,11 @@
           "score": 9.0,
           "editorial_pass": true,
           "origin": "AI_GENERATED",
-          "status": "IN_PROGRESS",
+          "status": "DONE",
           "agent": "cloud",
           "started_at": "2026-12-10T22:48:00Z",
-          "finished_at": null,
-          "delivery": null,
+          "finished_at": "2026-12-10T23:01:11Z",
+          "delivery": "https://youtube.com/shorts/WoM9MN9_LMY",
           "completed_steps": [
             "SCRIPT_READY",
             "TTS_DONE",
@@ -1886,9 +1886,10 @@
             "COMPOSED",
             "RENDERED",
             "MASTERED",
-            "VERIFIED"
+            "VERIFIED",
+            "DELIVERED"
           ],
-          "last_step": "VERIFIED",
+          "last_step": "DELIVERED",
           "log": [
             {
               "at": "2026-12-10T22:48:00Z",
@@ -1937,6 +1938,18 @@
               "type": "CHECKPOINT",
               "step": "VERIFIED",
               "note": "Passed final 4×3 and scene-targeted review. Short technical verifier passed without warnings. Waveform alignment confirmed opening, names, closing and CTA."
+            },
+            {
+              "at": "2026-12-10T23:01:11Z",
+              "type": "CHECKPOINT",
+              "step": "DELIVERED",
+              "note": "YouTube verified private visibility, synthetic-media disclosure and publishAt 2026-12-11T12:15:28Z."
+            },
+            {
+              "at": "2026-12-10T23:01:11Z",
+              "type": "EXIT",
+              "step": "DONE",
+              "note": "Confirmed 11 December 2026 at 13:15:28 Africa/Tunis, exactly 13 h 15 after verification."
             }
           ],
           "script_file": "factory/stories/07/07-short-02.txt",
@@ -2013,6 +2026,16 @@
             "sha256": "eedd8f0be378c2ceca5f8a999eeb18c49f88df9e12d64ccf5fa33dd0384b030b",
             "verified_at": "2026-12-10T23:00:28Z",
             "profile": "short"
+          },
+          "delivery_proof": {
+            "video_id": "WoM9MN9_LMY",
+            "url": "https://youtube.com/shorts/WoM9MN9_LMY",
+            "privacy": "private",
+            "publish_at": "2026-12-11T12:15:28Z",
+            "confirmed_at": "2026-12-10T23:00:58Z",
+            "video_sha256": "eedd8f0be378c2ceca5f8a999eeb18c49f88df9e12d64ccf5fa33dd0384b030b",
+            "kind": "youtube",
+            "delivery_state": "youtube_scheduled_confirmed"
           }
         },
         {
