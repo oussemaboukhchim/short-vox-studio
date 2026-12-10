@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-10T22:48:00Z",
+  "updated_at": "2026-12-10T22:52:16Z",
   "stories": [
     {
       "id": "01",
@@ -1879,19 +1879,51 @@
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
-            "SCRIPT_READY"
+            "SCRIPT_READY",
+            "TTS_DONE",
+            "ALIGNED"
           ],
-          "last_step": "SCRIPT_READY",
+          "last_step": "ALIGNED",
           "log": [
             {
               "at": "2026-12-10T22:48:00Z",
               "type": "ENTRY",
               "step": "TTS_DONE",
               "note": "AI_GENERATED. Kept the chapter episode and attributed it to Ayyub ibn Wa’il. Two Sunni compilations carry the same historical report via Abu Hilal. The disputed total and invented direct dialogue were omitted. The dirham purchase on credit and night distribution retain the narrative contrast. Editorial gate passed."
+            },
+            {
+              "at": "2026-12-10T22:52:16Z",
+              "type": "CHECKPOINT",
+              "step": "TTS_DONE",
+              "note": "Gemini Flash Sadaltager, 45.371 s. Independent audio QA confirmed the closing wording. Some case endings are soft at spoken pace."
+            },
+            {
+              "at": "2026-12-10T22:52:16Z",
+              "type": "CHECKPOINT",
+              "step": "ALIGNED",
+              "note": "Whisper small; 94 correct vocalized script words, 81.9% automatic exact match, zero interpolated. Compared key phrase timing and variable ASR spellings against source text."
             }
           ],
           "script_file": "factory/stories/07/07-short-02.txt",
-          "mode": "youtube"
+          "mode": "youtube",
+          "artifacts": {
+            "TTS_DONE": [
+              {
+                "path": "public/07-short-02/narration.flac",
+                "sha256": "d5159a50c2586340b4aa4b68ee874bbe9ae68e4e754f68f0d5d98ecf37daebf2",
+                "bytes": 1306780,
+                "recoverable_in_git": true
+              }
+            ],
+            "ALIGNED": [
+              {
+                "path": "src/episodes/07-short-02/captions.json",
+                "sha256": "eb697439679641c21163d466143336b9513c3d54250c18838f4a407d34783d9b",
+                "bytes": 12537,
+                "recoverable_in_git": true
+              }
+            ]
+          }
         },
         {
           "id": "07-short-03",
