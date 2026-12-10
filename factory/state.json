@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-10T20:40:27Z",
+  "updated_at": "2026-12-10T22:48:00Z",
   "stories": [
     {
       "id": "01",
@@ -1868,22 +1868,30 @@
         },
         {
           "id": "07-short-02",
-          "title": "جاءته ٤٠٠٠ درهم مساءً… واستدان علف ناقته صباحاً! #Shorts",
+          "title": "كيف وزّع ابن عمر آلاف الدراهم ثم طلب علفًا بالدَّين؟ #Shorts",
           "format": "short",
           "score": 9.0,
           "editorial_pass": true,
           "origin": "AI_GENERATED",
-          "status": "TODO",
-          "agent": null,
-          "started_at": null,
+          "status": "IN_PROGRESS",
+          "agent": "cloud",
+          "started_at": "2026-12-10T22:48:00Z",
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
             "SCRIPT_READY"
           ],
           "last_step": "SCRIPT_READY",
-          "log": [],
-          "script_file": "factory/stories/07/07-short-02.txt"
+          "log": [
+            {
+              "at": "2026-12-10T22:48:00Z",
+              "type": "ENTRY",
+              "step": "TTS_DONE",
+              "note": "AI_GENERATED. Kept the chapter episode and attributed it to Ayyub ibn Wa’il. Two Sunni compilations carry the same historical report via Abu Hilal. The disputed total and invented direct dialogue were omitted. The dirham purchase on credit and night distribution retain the narrative contrast. Editorial gate passed."
+            }
+          ],
+          "script_file": "factory/stories/07/07-short-02.txt",
+          "mode": "youtube"
         },
         {
           "id": "07-short-03",

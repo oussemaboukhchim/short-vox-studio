@@ -80,8 +80,8 @@
     },
     {
       "id": "07-short-02",
-      "title": "جاءته ٤٠٠٠ درهم مساءً… واستدان علف ناقته صباحاً! #Shorts",
-      "thumbnail_text": "يَسْتَدِينُ فِي الصَّبَاحِ!",
+      "title": "كيف وزّع ابن عمر آلاف الدراهم ثم طلب علفًا بالدَّين؟ #Shorts",
+      "thumbnail_text": "آلَافُ الدَّرَاهِمِ… وَدِرْهَمٌ وَاحِدٌ",
       "score": 9.0,
       "editorial_pass": true,
       "score_breakdown": {
@@ -91,40 +91,43 @@
         "loop": 1.6,
         "fidelity": 1.8
       },
-      "reason": "Paradoxe concret immédiat (4000 dirhams le soir vs crédit le matin), enquête d'un témoin au marché, chute mémorable.",
+      "reason": "Le contraste entre une somme importante distribuée la veille et la petite demande au marché est directement lisible.",
       "editorial_review": {
-        "cold_read_summary": "Un témoin voit Ibn Umar recevoir 4000 dirhams puis acheter à crédit le lendemain ; il découvre qu'il a tout donné aux pauvres dans la nuit.",
-        "main_objection": "Le spectateur pourrait croire à de la pauvreté s'il ne comprend pas la vitesse de la générosité.",
-        "objection_resolution": "Contraste explicite entre la veille au soir et le lendemain matin, puis cri du témoin aux marchands."
+        "cold_read_summary": "Le témoin apprend que de l’argent arrive chez Ibn ʿUmar, le voit demander un achat à crédit, puis découvre que l’argent et la couverture ont été donnés.",
+        "main_objection": "Les montants divergent entre le chapitre et les recueils. Les recueils consultés transmettent le même récit, pas deux témoignages indépendants.",
+        "objection_resolution": "Attribuer le récit à Ayyub, employer des milliers sans total, conserver le dirham du fourrage et éviter les dialogues recomposés."
       },
       "sources": [
         {
-          "book": "سير أعلام النبلاء للذهبي",
-          "reference": "ج٣، ترجمة عبد الله بن عمر",
-          "grading": "أثر مشهور في التراجم",
-          "corroborates": "Récit d'Ayyub ibn Wa'il al-Rasibi sur les 4000 dirhams, le manteau et le fourrage à crédit."
+          "book": "حلية الأولياء",
+          "reference": "ج١ ص٢٩٦–٢٩٧، ترجمة عبد الله بن عمر",
+          "grading": "أثر تاريخي من رواية أيوب بن وائل؛ يروى بإسناد أبي هلال",
+          "url": "https://shamela.ws/book/10495/294",
+          "corroborates": "Témoignage d’Ayyub, fourrage à crédit, distribution nocturne et couverture donnée."
         },
         {
-          "book": "تاريخ دمشق لابن عساكر",
-          "reference": "ترجمة عبد الله بن عمر",
-          "grading": "أثر تاريخي",
-          "corroborates": "Appel d'Ayyub ibn Wa'il aux marchands du marché."
+          "book": "تاريخ دمشق",
+          "reference": "ج٣١ ص١٤٠–١٤١، ترجمة عبد الله بن عمر",
+          "grading": "نفس الخبر من طريق أبي هلال عن أيوب بن وائل",
+          "url": "https://shamela.ws/book/71/13789",
+          "corroborates": "Autre compilation du même récit et somme de plusieurs milliers."
         }
       ],
       "dramatic_words": [
-        "بِالدَّيْنِ",
-        "فَرَّقَ الْمَالَ كُلَّهُ"
+        "آلَافُ الدَّرَاهِمِ",
+        "عَلَفًا بِدِرْهَمٍ",
+        "وَزَّعَ الْمَالَ"
       ],
       "script_file": "factory/stories/07/07-short-02.txt",
       "youtube_meta": {
-        "title": "جاءته ٤٠٠٠ درهم مساءً… واستدان علف ناقته صباحاً! #Shorts",
-        "description": "كيف يُمسِي عبد الله بن عمر رضي الله عنهما ومعه أربعة آلاف درهم وثوب فاخر، ثم يُصبِح في السوق يشتري علف راحلته بالدَّين؟ قصة عجيبة في الجود والزهد.\n\nالمصادر:\n• سير أعلام النبلاء للإمام الذهبي، ج٣، ترجمة عبد الله بن عمر رضي الله عنهما.\n• تاريخ دمشق لابن عساكر، ترجمة عبد الله بن عمر.\n\nشاهد القصة الكاملة لعبد الله بن عمر رضي الله عنهما في الفيديو الطويل:\nhttps://youtu.be/ZVT1sFCk4rQ\n\n#عبدالله_بن_عمر #الصدقة #الزهد #قصص_الصحابة #Shorts",
+        "title": "كيف وزّع ابن عمر آلاف الدراهم ثم طلب علفًا بالدَّين؟ #Shorts",
+        "description": "يروي أيوب بن وائل أن عبد الله بن عمر رضي الله عنهما طلب علفًا لراحلته بالدَّين، بعد أن وزّع مالًا كثيرًا في الليلة السابقة.\n\nالمصادر:\n• حلية الأولياء لأبي نعيم، ج١ ص٢٩٦–٢٩٧: https://shamela.ws/book/10495/294\n• تاريخ دمشق لابن عساكر، ج٣١ ص١٤٠–١٤١: https://shamela.ws/book/71/13789\n\nالقصة الكاملة لعبد الله بن عمر رضي الله عنهما: https://youtu.be/ZVT1sFCk4rQ\n\n#عبدالله_بن_عمر #الصدقة #الزهد #قصص_الصحابة #Shorts",
         "tags": [
           "عبد الله بن عمر",
           "الزهد",
           "الكرم",
           "قصص الصحابة",
-          "سير أعلام النبلاء",
+          "الصدقة",
           "Shorts"
         ],
         "containsSyntheticMedia": true,
