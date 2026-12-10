@@ -174,8 +174,8 @@ const IbnUmarNightPrayer = () => {
       )}
       <InkBlackout frame={frame} start={inkStart} dur={10} color="#292739" autoUnmount />
       {well > 0 && <AbsoluteFill style={{opacity: well}}><WellSketch time={time} /></AbsoluteFill>}
-      {calm > 0 && <VoxProStrip bg="#d9c195" color="#282632" fontSize={87} rotate={-2} entrance="none"
-        style={{position: 'absolute', top: 295, right: 162, opacity: calm}}>لَمْ تُرَعْ</VoxProStrip>}
+      {calm > 0 && <VoxProStrip bg="#d9c195" color="#282632" fontSize={81} rotate={-2} entrance="none"
+        style={{position: 'absolute', top: 667, right: 105, opacity: calm}}>لَمْ تُرَعْ</VoxProStrip>}
       <SlantedSheet frame={frame} start={sheetStart} until={at(passage)} color="#e2c599"><QuotedCounsel time={time} /></SlantedSheet>
       {time >= passage && time < change && <QuotedCounsel time={time} />}
       <VoxCaptions cues={captions.cues} tactile top={1460} fontSize={62}

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-10T20:27:05Z",
+  "updated_at": "2026-12-10T20:33:49Z",
   "stories": [
     {
       "id": "01",
@@ -1726,6 +1726,30 @@
               "type": "CHECKPOINT",
               "step": "COMPOSED",
               "note": "npm typecheck, preflight and ypp_ok=true with zero warnings; 10 stills plus 3 targeted rerenders inspected. Well sectional drawing, two cutouts, a named transmission graphic, archival quote, two physical transitions, 14 SFX, tactile captions at 1460, official ending CTA with delayed picture."
+            },
+            {
+              "at": "2026-12-10T20:32:25Z",
+              "type": "CHECKPOINT",
+              "step": "RENDERED",
+              "note": "Remotion H.264 rendered 1,684 frames at 1080×1920 and 30 fps."
+            },
+            {
+              "at": "2026-12-10T20:32:41Z",
+              "type": "CHECKPOINT",
+              "step": "MASTERED",
+              "note": "EBU R128 two-pass mastering at −14 LUFS. Final fast-start H.264/AAC MP4 is the upload artifact."
+            },
+            {
+              "at": "2026-12-10T20:33:28Z",
+              "type": "INVALIDATE",
+              "step": "COMPOSED,RENDERED,MASTERED",
+              "note": "Final QA: move the reassurance card off the protagonist’s face before verification."
+            },
+            {
+              "at": "2026-12-10T20:33:49Z",
+              "type": "CHECKPOINT",
+              "step": "COMPOSED",
+              "note": "Corrected reassurance card verified at frame 860: the face and hands are clear. TypeScript and static Short audit pass."
             }
           ],
           "script_file": "factory/stories/07/07-short-01.txt",
@@ -1770,7 +1794,7 @@
             "COMPOSED": [
               {
                 "path": "src/episodes/07-short-01/IbnUmarNightPrayer.tsx",
-                "sha256": "04aa76317de133f8b7730063c112b21c115239a70c4802303da7ca5538cc7d5c",
+                "sha256": "f2bee9afb8f0622d81f378c1e48fd20703db9474e3332799fde7363dab1d46c1",
                 "bytes": 12863,
                 "recoverable_in_git": true
               }

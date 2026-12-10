@@ -33,3 +33,17 @@
 - `2026-12-10T20:27:04Z` — **CHECKPOINT** (`ALIGNED`): Whisper small, 92 words, 85.9% exact match, 0 interpolated. Complete vocalized script projected onto recognized timings.
 - `2026-12-10T20:27:05Z` — **CHECKPOINT** (`ASSETS_READY`): Nine original period stills. Silent Frame 0 checked at phone size; the exposed gaze and braced hand make the moment readable. Green-key proofs inspected.
 - `2026-12-10T20:27:05Z` — **CHECKPOINT** (`COMPOSED`): npm typecheck, preflight and ypp_ok=true with zero warnings; 10 stills plus 3 targeted rerenders inspected. Well sectional drawing, two cutouts, a named transmission graphic, archival quote, two physical transitions, 14 SFX, tactile captions at 1460, official ending CTA with delayed picture.
+- `2026-12-10T20:32:25Z` — **CHECKPOINT** (`RENDERED`): Remotion H.264 rendered 1,684 frames at 1080×1920 and 30 fps.
+- `2026-12-10T20:32:41Z` — **CHECKPOINT** (`MASTERED`): EBU R128 two-pass mastering at −14 LUFS. Final fast-start H.264/AAC MP4 is the upload artifact.
+- `2026-12-10T20:33:28Z` — **INVALIDATE** (`COMPOSED,RENDERED,MASTERED`): Final QA: move the reassurance card off the protagonist’s face before verification.
+- `2026-12-10T20:33:49Z` — **CHECKPOINT** (`COMPOSED`): Corrected reassurance card verified at frame 860: the face and hands are clear. TypeScript and static Short audit pass.
+
+## Producer Notes
+<!-- PRODUCER_NOTES_START -->
+### 4-Dimension QA Verdicts
+
+- **Historical & Religious** — PASS. The selected Ibn ʿUmar episode follows the single account in [Ṣaḥīḥ al-Bukhārī 1121–1122](https://shamela.ws/book/1681/1822). The initial draft included the brocade reported with distinct visions in [1156–1157](https://shamela.ws/book/1681/1875) and an unsupported claim that he never skipped the practice until death. This production follows the report that Hafsa passed on his vision and he slept little at night thereafter. No visual depiction of the Prophet ﷺ, angels or the hereafter. The well is a diagram of the narrated comparison. The quotation is presented with no audible score behind it.
+- **Editorial** — PASS. The opening proposes a concrete question about the disturbing vision. The relay through his sister establishes how the prophetic advice reached him. The final action is night prayer. The chapter defines the episode; the named primary report fixes the quotations and details.
+- **Artistic** — Still preview PASS. A braced hand and front three-quarter gaze earn the opening at phone size. The well illustration alters visual grammar within the dream. The light warms as the scene returns to Hafsa, and the paper relay turns into the authenticated quote. The young man's prayer reprises the reed mat. The Muʾta benchmark was inspected after the direction choice. Thirteen stills checked.
+- **Technical & Delivery** — TypeScript, preflight and static Short audit pass without audit warnings. Word timing project retains all 92 script words and zero interpolated words. A second audio model independently transcribed the final quotation and consequence correctly. Final master and platform confirmation pending.
+<!-- PRODUCER_NOTES_END -->
