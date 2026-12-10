@@ -19,8 +19,8 @@
   "shorts": [
     {
       "id": "07-short-01",
-      "title": "جملة واحدة من النبي ﷺ غيّرت ليل ابن عمر طوال حياته! #Shorts",
-      "thumbnail_text": "نِعْمَ الرَّجُلُ عَبْدُ اللَّهِ",
+      "title": "جملة واحدة من النبي ﷺ غيّرت ليالي ابن عمر #Shorts",
+      "thumbnail_text": "رُؤْيَا غَيَّرَتْ لَيْلَهُ",
       "score": 9.2,
       "editorial_pass": true,
       "score_breakdown": {
@@ -30,34 +30,29 @@
         "loop": 1.6,
         "fidelity": 2.0
       },
-      "reason": "Rêve immédiatement visuel, parole prophétique authentifiée (Muttafaq 'alayh) et transformation concrète sur 70 ans.",
+      "reason": "La scène du rêve pose une question concrète. Le conseil rapporté par Hafsa et le changement de rythme nocturne y répondent.",
       "editorial_review": {
-        "cold_read_summary": "Un jeune Compagnon fait un rêve marquant ; une seule remarque du Prophète ﷺ lui fait adopter la prière nocturne jusqu'à sa mort.",
-        "main_objection": "Ne jamais représenter visuellement le Prophète ﷺ lors du passage où Hafsa lui raconte le rêve.",
-        "objection_resolution": "Utiliser la calligraphie, la lumière nocturne et la silhouette du jeune Ibn Umar uniquement."
+        "cold_read_summary": "Un jeune Compagnon reconnaît des gens dans une vision inquiétante. Il la confie à sa sœur et le conseil du Prophète ﷺ transforme ses nuits.",
+        "main_objection": "Risque de fondre des visions distinctes et de faire de la scène religieuse un effet spectaculaire.",
+        "objection_resolution": "Suivre la recension de Bukhari 1121–1122 et faire porter la chute à la prière nocturne. Donner la parole prophétique sur une page sobre."
       },
       "sources": [
         {
           "book": "صحيح البخاري",
-          "reference": "حديث ١١٢١ و١١٥٦",
+          "reference": "١١٢١ و١١٢٢، ج٢ ص٤٩",
           "grading": "صحيح",
-          "corroborates": "Rêve d'Ibn Umar, parole du Prophète ﷺ et constance dans la prière nocturne."
-        },
-        {
-          "book": "صحيح مسلم",
-          "reference": "حديث ٢٤٧٩",
-          "grading": "صحيح",
-          "corroborates": "Texte complet de la vision de l'étoffe de soie et des deux anges."
+          "url": "https://shamela.ws/book/1681/1822",
+          "corroborates": "Jeunesse et sommeil au lieu de prière, vision, réassurance, transmission par Hafsa, conseil et veilles."
         }
       ],
       "dramatic_words": [
-        "لَا تُرَعْ",
-        "قِيَامَ اللَّيْلِ"
+        "لَمْ تُرَعْ",
+        "يُصَلِّي مِنَ اللَّيْلِ"
       ],
       "script_file": "factory/stories/07/07-short-01.txt",
       "youtube_meta": {
-        "title": "جملة واحدة من النبي ﷺ غيّرت ليل ابن عمر طوال حياته! #Shorts",
-        "description": "رؤيا عجيبة رآها عبد الله بن عمر رضي الله عنهما في شبابه، فقصّتها أخته حفصة رضي الله عنها على النبي ﷺ، فجاءت جملة واحدة غيّرت حياته حتى مات فوق الثمانين.\n\nالمصادر:\n• صحيح البخاري، حديث ١١٢١ و١١٥٦.\n• صحيح مسلم، كتاب فضائل الصحابة، حديث ٢٤٧٩.\n\nشاهد القصة الكاملة لعبد الله بن عمر رضي الله عنهما في الفيديو الطويل:\nhttps://youtu.be/ZVT1sFCk4rQ\n\n#عبدالله_بن_عمر #قيام_الليل #قصص_الصحابة #السيرة_النبوية #Shorts",
+        "title": "جملة واحدة من النبي ﷺ غيّرت ليالي ابن عمر #Shorts",
+        "description": "رؤيا رآها عبد الله بن عمر رضي الله عنهما وهو شاب ينام في المسجد. قصّها على أخته حفصة رضي الله عنها، فبلغت النبي ﷺ. ماذا قال، وكيف تغيّرت ليالي ابن عمر؟\n\nالمصدر: صحيح البخاري، حديثا ١١٢١ و١١٢٢، ج٢ ص٤٩: https://shamela.ws/book/1681/1822\n\nشاهد القصة الكاملة لعبد الله بن عمر رضي الله عنهما في الفيديو الطويل:\nhttps://youtu.be/ZVT1sFCk4rQ\n\n#عبدالله_بن_عمر #قيام_الليل #قصص_الصحابة #السيرة_النبوية #Shorts",
         "tags": [
           "عبد الله بن عمر",
           "قيام الليل",

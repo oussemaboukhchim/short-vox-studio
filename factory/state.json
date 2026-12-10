@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-10T01:09:50Z",
+  "updated_at": "2026-12-10T20:19:01Z",
   "stories": [
     {
       "id": "01",
@@ -1678,22 +1678,30 @@
       "shorts": [
         {
           "id": "07-short-01",
-          "title": "جملة واحدة من النبي ﷺ غيّرت ليل ابن عمر طوال حياته! #Shorts",
+          "title": "جملة واحدة من النبي ﷺ غيّرت ليالي ابن عمر #Shorts",
           "format": "short",
           "score": 9.2,
           "editorial_pass": true,
           "origin": "AI_GENERATED",
-          "status": "TODO",
-          "agent": null,
-          "started_at": null,
+          "status": "IN_PROGRESS",
+          "agent": "cloud",
+          "started_at": "2026-12-10T20:19:01Z",
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
             "SCRIPT_READY"
           ],
           "last_step": "SCRIPT_READY",
-          "log": [],
-          "script_file": "factory/stories/07/07-short-01.txt"
+          "log": [
+            {
+              "at": "2026-12-10T20:19:01Z",
+              "type": "ENTRY",
+              "step": "TTS_DONE",
+              "note": "AI_GENERATED. Retains the selected episode. Cold read and source gate pass: follow the single dream report of al-Bukhari 1121–1122, with Hafsa transmitting the vision and prayer night practice as payoff. Removed the conflation of separate visions and the unsubstantiated every-night lifetime claim. Use official ending CTA."
+            }
+          ],
+          "script_file": "factory/stories/07/07-short-01.txt",
+          "mode": "youtube"
         },
         {
           "id": "07-short-02",
