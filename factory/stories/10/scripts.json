@@ -1,0 +1,135 @@
+{
+  "story_id": "10",
+  "story_title": "عبد الله بن مسعود",
+  "manual": false,
+  "chapter_exploration": {
+    "verified_angles": [
+      "10-short-01: Premier Compagnon à réciter le Coran à voix haute devant Quraysh à la Ka'bah avec [QURAN:55:1-4] (Sirat Ibn Hisham, Urwa ibn al-Zubayr — Hasan).",
+      "10-short-02: «اقرأ عليّ القرآن» — récitation de Sourate An-Nisa [QURAN:4:41] jusqu'aux larmes du Prophète ﷺ (Bukhari 5050, Muslim 800 — Muttafaq 'alayh).",
+      "10-short-03: Les jambes frêles d'Ibn Mas'ud plus lourdes dans la Balance que le mont Uhud (Musnad Ahmad 3991 — Sahih)."
+    ],
+    "pending_angles": [
+      "Premier لقاء avec le Prophète ﷺ et la brebis stérile (à vérifier chaîne précise).",
+      "Son souhait unique à Tabuk lors de l'enterrement d'Abdullah Dhu al-Bijadayn (à vérifier chaîne précise)."
+    ],
+    "excluded_angles": [
+      "Listes de sentences isolées sans arc narratif."
+    ]
+  },
+  "shorts": [
+    {
+      "id": "10-short-01",
+      "title": "بلا قبيلة تحميه… أول من جهر بالقرآن أمام قريش! #Shorts",
+      "thumbnail_text": "أَوَّلُ جَاهِرٍ بِالْقُرْآنِ",
+      "score": 9.5,
+      "editorial_pass": true,
+      "score_breakdown": {
+        "hook": 2.0,
+        "drama": 2.0,
+        "visual": 2.0,
+        "loop": 1.7,
+        "fidelity": 1.8
+      },
+      "reason": "Courage saisissant d'un jeune berger sans clan face aux chefs de Quraysh, avec récitation API [QURAN:55:1-4] sur <VoxMushafExcerpt />.",
+      "editorial_review": {
+        "cold_read_summary": "Alors que les Compagnons cherchent quelqu'un protégé par un clan pour réciter le Coran à la Ka'bah, le frêle Ibn Mas'ud se porte volontaire, est frappé et revient prêt à recommencer.",
+        "main_objection": "Ne jamais synthétiser Sourate Ar-Rahman par TTS IA ; utiliser strictement l'API Coran [QURAN:55:1-4] + <VoxMushafExcerpt />.",
+        "objection_resolution": "Balise pure [QURAN:55:1-4] avec formule d'introduction respectueuse et coupure totale BGM."
+      },
+      "sources": [
+        {
+          "book": "سيرة ابن هشام",
+          "reference": "باب أول من جهر بالقرآن بمكة (رواية عروة بن الزبير)",
+          "grading": "حسن في السيرة",
+          "corroborates": "Volontariat d'Ibn Mas'ud, récitation de Sourate Ar-Rahman au Maqam, coups de Quraysh et sa réponse au retour."
+        }
+      ],
+      "dramatic_words": ["فَإِنَّ اللَّهَ سَيَمْنَعُنِي", "لَأُغَادِيَنَّهُمْ غَدًا"],
+      "script_file": "factory/stories/10/10-short-01.txt",
+      "youtube_meta": {
+        "title": "بلا قبيلة تحميه… أول من جهر بالقرآن أمام قريش! #Shorts",
+        "description": "حين تساءل الصحابة بمكة: من يُسمِع قريشاً القرآن جهراً عند الكعبة؟ تقدم الشاب النحيل عبد الله بن مسعود رضي الله عنه بلا عشيرة تحميه، وصدح بسورة الرحمن.\n\nالمصادر:\n• سيرة ابن هشام، خبر أول من جهر بالقرآن بمكة بعد رسول الله ﷺ (رواية عروة بن الزبير، إسناد حسن في السيرة).\n• القرآن الكريم: سورة الرحمن، الآيات ١–٤ (مصحف المدينة النبوية).\n\n#عبدالله_بن_مسعود #سورة_الرحمن #القرآن_الكريم #قصص_الصحابة #Shorts",
+        "tags": ["عبد الله بن مسعود", "سورة الرحمن", "القرآن الكريم", "قصص الصحابة", "سيرة ابن هشام", "Shorts"],
+        "containsSyntheticMedia": true
+      }
+    },
+    {
+      "id": "10-short-02",
+      "title": "الآية التي أبكت النبي ﷺ حين قرأها ابن مسعود! #Shorts",
+      "thumbnail_text": "حَسْبُكَ الْآنَ",
+      "score": 9.6,
+      "editorial_pass": true,
+      "score_breakdown": {
+        "hook": 2.0,
+        "drama": 2.0,
+        "visual": 1.8,
+        "loop": 1.8,
+        "fidelity": 2.0
+      },
+      "reason": "Hadith Muttafaq 'alayh (Bukhari 5050, Muslim 800), charge spirituelle bouleversante, mise en valeur idéale de [QURAN:4:41] via <VoxMushafExcerpt />.",
+      "editorial_review": {
+        "cold_read_summary": "Le Prophète ﷺ demande à Ibn Mas'ud de lui réciter le Coran ; à Sourate An-Nisa 4:41, le Prophète ﷺ lui dit «cela suffit» les yeux en larmes.",
+        "main_objection": "INTERDICTION ABSOLUE de représenter visuellement le Prophète ﷺ (aucun visage, aucune silhouette, aucune main).",
+        "objection_resolution": "Plans sur la lumière de la mosquée, le Mushaf officiel <VoxMushafExcerpt /> (4:41), la calligraphie et le visage recueilli d'Ibn Mas'ud uniquement."
+      },
+      "sources": [
+        {
+          "book": "صحيح البخاري",
+          "reference": "كتاب فضائل القرآن، حديث ٥٠٥٠",
+          "grading": "صحيح (متفق عليه)",
+          "corroborates": "Texte exact du dialogue, récitation de Sourate An-Nisa jusqu'à 4:41 et pleurs du Prophète ﷺ."
+        },
+        {
+          "book": "صحيح مسلم",
+          "reference": "كتاب صلاة المسافرين، حديث ٨٠٠",
+          "grading": "صحيح (متفق عليه)",
+          "corroborates": "Recension identique confirmant l'intégralité de la scène."
+        }
+      ],
+      "dramatic_words": ["حَسْبُكَ الْآنَ", "تَذْرِفَانِ"],
+      "script_file": "factory/stories/10/10-short-02.txt",
+      "youtube_meta": {
+        "title": "الآية التي أبكت النبي ﷺ حين قرأها ابن مسعود! #Shorts",
+        "description": "طلب رسول الله ﷺ من عبد الله بن مسعود رضي الله عنه أن يقرأ عليه القرآن، فتعجب ابن مسعود قائلاً: أقرأ عليك وعليك أنزل؟ فلما بلغ الآية ٤١ من سورة النساء فاضت عينا النبي ﷺ بالدموع.\n\nالمصادر:\n• صحيح البخاري، كتاب فضائل القرآن، حديث ٥٠٥٠.\n• صحيح مسلم، حديث ٨٠٠ (متفق عليه).\n• القرآن الكريم: سورة النساء، الآية ٤١ (مصحف المدينة النبوية).\n\n#عبدالله_بن_مسعود #سورة_النساء #القرآن_الكريم #قصص_الصحابة #صحيح_البخاري #Shorts",
+        "tags": ["عبد الله بن مسعود", "سورة النساء", "القرآن الكريم", "صحيح البخاري", "صحيح مسلم", "Shorts"],
+        "containsSyntheticMedia": true
+      }
+    },
+    {
+      "id": "10-short-03",
+      "title": "ضحكوا من نحافة ساقيه… فقال النبي ﷺ: أثقل من جبل أُحد! #Shorts",
+      "thumbnail_text": "أَثْقَلُ مِنْ جَبَلِ أُحُدٍ",
+      "score": 9.4,
+      "editorial_pass": true,
+      "score_breakdown": {
+        "hook": 2.0,
+        "drama": 1.8,
+        "visual": 2.0,
+        "loop": 1.6,
+        "fidelity": 2.0
+      },
+      "reason": "Contraste visuel saisissant (jambes frêles dans le vent vs la masse du mont Uhud dans la Balance), hadith Sahih (Musnad Ahmad 3991).",
+      "editorial_review": {
+        "cold_read_summary": "Des Compagnons rient des jambes très fines d'Ibn Mas'ud sur un arbre d'Arak ; le Prophète ﷺ leur apprend qu'elles pèsent plus lourd que le mont Uhud auprès d'Allah.",
+        "main_objection": "Ne jamais montrer visuellement le Prophète ﷺ lors de sa réponse.",
+        "objection_resolution": "Plans sur l'arbre d'Arak, le vent, la balance VOX face au mont Uhud et la calligraphie du hadith."
+      },
+      "sources": [
+        {
+          "book": "مسند الإمام أحمد",
+          "reference": "حديث ٣٩٩١ (مسند عبد الله بن مسعود)",
+          "grading": "صحيح (صححه الألباني ومحققو المسند)",
+          "corroborates": "Arbre d'Arak, vent, rire de certains présents et parole du Prophète ﷺ sur la Balance et le mont Uhud."
+        }
+      ],
+      "dramatic_words": ["مِنْ أُحُدٍ", "فِي الْمِيزَانِ"],
+      "script_file": "factory/stories/10/10-short-03.txt",
+      "youtube_meta": {
+        "title": "ضحكوا من نحافة ساقيه… فقال النبي ﷺ: أثقل من جبل أُحد! #Shorts",
+        "description": "صعد عبد الله بن مسعود رضي الله عنه شجرة أراك ليجتني سواكاً للنبي ﷺ، فضحك بعض الحاضرين من دقة ساقيه… فجاءت الشهادة النبوية التي تزن الجبال.\n\nالمصادر:\n• مسند الإمام أحمد، حديث ٣٩٩١ (صححه محققو المسند والألباني).\n\n#عبدالله_بن_مسعود #جبل_أحد #قصص_الصحابة #مسند_أحمد #Shorts",
+        "tags": ["عبد الله بن مسعود", "جبل أحد", "قصص الصحابة", "مسند أحمد", "Shorts"],
+        "containsSyntheticMedia": true
+      }
+    }
+  ]
+}

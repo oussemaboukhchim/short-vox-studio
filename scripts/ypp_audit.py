@@ -21,7 +21,7 @@ import quran_api
 
 ARABIC_DIACRITICS_RE = re.compile(r"[\u064B-\u065F\u0670\u0640]")
 BRACKET_CUE_RE = re.compile(r"\[[^\]]*\]")
-QUOTED_SPAN_RE = re.compile(r'(?:"[^"\n]*"|«[^»\n]*»|\([^)\n]*\)|\[[^\]\n]*\])')
+QUOTED_SPAN_RE = re.compile(r'(?:"[^"]{1,500}"|«[^»]{1,500}»|\([^)\n]*\)|\[[^\]\n]*\])')
 
 MODERN_BOOK_PATTERNS = [
     (r"خالد\s+محمد\s+خالد", "Credits modern author Khaled Mohammed Khaled (died 1996, not public domain)"),

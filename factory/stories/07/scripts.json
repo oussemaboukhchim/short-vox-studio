@@ -1,0 +1,141 @@
+{
+  "story_id": "07",
+  "story_title": "عبد الله بن عمر",
+  "manual": false,
+  "chapter_exploration": {
+    "verified_angles": [
+      "07-short-01: La vision nocturne d'Ibn Umar et la parole du Prophète ﷺ qui changea ses nuits (Bukhari 1121, Muslim 2479).",
+      "07-short-02: 4000 dirhams distribués le soir même, fourrage acheté à crédit le matin (Siyar A'lam al-Nubala', Tarikh Dimashq).",
+      "07-short-03: Refus ferme du califat pour ne pas faire couler une seule goutte de sang musulman (Siyar A'lam al-Nubala' 3/212, 3/226)."
+    ],
+    "pending_angles": [
+      "Refus du poste de juge face à Uthman (à vérifier précisément par chaîne avant production).",
+      "Réponse face à Al-Hajjaj sur Ibn al-Zubayr (contexte politique sensible à vérifier finement)."
+    ],
+    "excluded_angles": [
+      "Simples énumérations générales de traits de piété sans scène autonome."
+    ]
+  },
+  "shorts": [
+    {
+      "id": "07-short-01",
+      "title": "جملة واحدة من النبي ﷺ غيّرت ليل ابن عمر طوال حياته! #Shorts",
+      "thumbnail_text": "نِعْمَ الرَّجُلُ عَبْدُ اللَّهِ",
+      "score": 9.2,
+      "editorial_pass": true,
+      "score_breakdown": {
+        "hook": 2.0,
+        "drama": 1.8,
+        "visual": 1.8,
+        "loop": 1.6,
+        "fidelity": 2.0
+      },
+      "reason": "Rêve immédiatement visuel, parole prophétique authentifiée (Muttafaq 'alayh) et transformation concrète sur 70 ans.",
+      "editorial_review": {
+        "cold_read_summary": "Un jeune Compagnon fait un rêve marquant ; une seule remarque du Prophète ﷺ lui fait adopter la prière nocturne jusqu'à sa mort.",
+        "main_objection": "Ne jamais représenter visuellement le Prophète ﷺ lors du passage où Hafsa lui raconte le rêve.",
+        "objection_resolution": "Utiliser la calligraphie, la lumière nocturne et la silhouette du jeune Ibn Umar uniquement."
+      },
+      "sources": [
+        {
+          "book": "صحيح البخاري",
+          "reference": "حديث ١١٢١ و١١٥٦",
+          "grading": "صحيح",
+          "corroborates": "Rêve d'Ibn Umar, parole du Prophète ﷺ et constance dans la prière nocturne."
+        },
+        {
+          "book": "صحيح مسلم",
+          "reference": "حديث ٢٤٧٩",
+          "grading": "صحيح",
+          "corroborates": "Texte complet de la vision de l'étoffe de soie et des deux anges."
+        }
+      ],
+      "dramatic_words": ["لَا تُرَعْ", "قِيَامَ اللَّيْلِ"],
+      "script_file": "factory/stories/07/07-short-01.txt",
+      "youtube_meta": {
+        "title": "جملة واحدة من النبي ﷺ غيّرت ليل ابن عمر طوال حياته! #Shorts",
+        "description": "رؤيا عجيبة رآها عبد الله بن عمر رضي الله عنهما في شبابه، فقصّتها أخته حفصة رضي الله عنها على النبي ﷺ، فجاءت جملة واحدة غيّرت حياته حتى مات فوق الثمانين.\n\nالمصادر:\n• صحيح البخاري، حديث ١١٢١ و١١٥٦.\n• صحيح مسلم، كتاب فضائل الصحابة، حديث ٢٤٧٩.\n\n#عبدالله_بن_عمر #قيام_الليل #قصص_الصحابة #السيرة_النبوية #Shorts",
+        "tags": ["عبد الله بن عمر", "قيام الليل", "قصص الصحابة", "صحيح البخاري", "صحيح مسلم", "Shorts"],
+        "containsSyntheticMedia": true
+      }
+    },
+    {
+      "id": "07-short-02",
+      "title": "جاءته ٤٠٠٠ درهم مساءً… واستدان علف ناقته صباحاً! #Shorts",
+      "thumbnail_text": "يَسْتَدِينُ فِي الصَّبَاحِ!",
+      "score": 9.0,
+      "editorial_pass": true,
+      "score_breakdown": {
+        "hook": 2.0,
+        "drama": 1.8,
+        "visual": 1.8,
+        "loop": 1.6,
+        "fidelity": 1.8
+      },
+      "reason": "Paradoxe concret immédiat (4000 dirhams le soir vs crédit le matin), enquête d'un témoin au marché, chute mémorable.",
+      "editorial_review": {
+        "cold_read_summary": "Un témoin voit Ibn Umar recevoir 4000 dirhams puis acheter à crédit le lendemain ; il découvre qu'il a tout donné aux pauvres dans la nuit.",
+        "main_objection": "Le spectateur pourrait croire à de la pauvreté s'il ne comprend pas la vitesse de la générosité.",
+        "objection_resolution": "Contraste explicite entre la veille au soir et le lendemain matin, puis cri du témoin aux marchands."
+      },
+      "sources": [
+        {
+          "book": "سير أعلام النبلاء للذهبي",
+          "reference": "ج٣، ترجمة عبد الله بن عمر",
+          "grading": "أثر مشهور في التراجم",
+          "corroborates": "Récit d'Ayyub ibn Wa'il al-Rasibi sur les 4000 dirhams, le manteau et le fourrage à crédit."
+        },
+        {
+          "book": "تاريخ دمشق لابن عساكر",
+          "reference": "ترجمة عبد الله بن عمر",
+          "grading": "أثر تاريخي",
+          "corroborates": "Appel d'Ayyub ibn Wa'il aux marchands du marché."
+        }
+      ],
+      "dramatic_words": ["بِالدَّيْنِ", "فَرَّقَ الْمَالَ كُلَّهُ"],
+      "script_file": "factory/stories/07/07-short-02.txt",
+      "youtube_meta": {
+        "title": "جاءته ٤٠٠٠ درهم مساءً… واستدان علف ناقته صباحاً! #Shorts",
+        "description": "كيف يُمسِي عبد الله بن عمر رضي الله عنهما ومعه أربعة آلاف درهم وثوب فاخر، ثم يُصبِح في السوق يشتري علف راحلته بالدَّين؟ قصة عجيبة في الجود والزهد.\n\nالمصادر:\n• سير أعلام النبلاء للإمام الذهبي، ج٣، ترجمة عبد الله بن عمر رضي الله عنهما.\n• تاريخ دمشق لابن عساكر، ترجمة عبد الله بن عمر.\n\n#عبدالله_بن_عمر #الصدقة #الزهد #قصص_الصحابة #Shorts",
+        "tags": ["عبد الله بن عمر", "الزهد", "الكرم", "قصص الصحابة", "سير أعلام النبلاء", "Shorts"],
+        "containsSyntheticMedia": true
+      }
+    },
+    {
+      "id": "07-short-03",
+      "title": "هدّدوه بالقتل ليقبل الخلافة… فماذا قال ابن عمر؟ #Shorts",
+      "thumbnail_text": "لَا يُهْرَاقُ دَمٌ بِسَبَبِي",
+      "score": 8.8,
+      "editorial_pass": true,
+      "score_breakdown": {
+        "hook": 2.0,
+        "drama": 1.8,
+        "visual": 1.5,
+        "loop": 1.7,
+        "fidelity": 1.8
+      },
+      "reason": "Renversement saisissant (menacé de mort pour accepter le pouvoir), deux scènes parallèles et parole finale d'une grande portée morale.",
+      "editorial_review": {
+        "cold_read_summary": "Ibn Umar refuse deux fois le califat malgré les pressions, refusant qu'un seul musulman soit tué à cause de son pouvoir.",
+        "main_objection": "Éviter toute lecture politique partisane des troubles historiques.",
+        "objection_resolution": "Centrer uniquement sur le scrupule religieux d'Ibn Umar face à l'effusion de sang musulman."
+      },
+      "sources": [
+        {
+          "book": "سير أعلام النبلاء للذهبي",
+          "reference": "ج٣، ص٢١٢ وص٢٢٦",
+          "grading": "أثر تاريخي ثابت في السير",
+          "corroborates": "Refus d'Ibn Umar après Uthman («لا يهراق بسببي محجمة من دم») et face à Marwan («ما أحب أنها تكون لي سبعين عاما ويقتل بسببي رجل واحد»)."
+        }
+      ],
+      "dramatic_words": ["مِحْجَمَةٌ مِنْ دَمٍ", "رَجُلٌ وَاحِدٌ"],
+      "script_file": "factory/stories/07/07-short-03.txt",
+      "youtube_meta": {
+        "title": "هدّدوه بالقتل ليقبل الخلافة… فماذا قال ابن عمر؟ #Shorts",
+        "description": "عُرضت الخلافة على عبد الله بن عمر رضي الله عنهما أكثر من مرة، بل وتوعّدوه إن لم يخرج للبيعة، فاختار حفظ دماء المسلمين على الملك كله.\n\nالمصادر:\n• سير أعلام النبلاء للإمام الذهبي، ج٣، ص٢١٢ وص٢٢٦، ترجمة عبد الله بن عمر رضي الله عنهما.\n\n#عبدالله_بن_عمر #ورع_الصحابة #قصص_الصحابة #التاريخ_الإسلامي #Shorts",
+        "tags": ["عبد الله بن عمر", "الخلافة", "قصص الصحابة", "سير أعلام النبلاء", "Shorts"],
+        "containsSyntheticMedia": true
+      }
+    }
+  ]
+}

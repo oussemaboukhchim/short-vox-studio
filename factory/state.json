@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-07T23:00:02Z",
+  "updated_at": "2026-12-10T00:57:51Z",
   "stories": [
     {
       "id": "01",
@@ -1672,19 +1672,164 @@
       "id": "07",
       "title": "عبد الله بن عمر",
       "source_file": "Rijel hawla al rassoul/07 - عبد الله بن عمر.txt",
-      "scripts_status": "PENDING",
-      "scripts_source": null,
+      "scripts_status": "READY",
+      "scripts_source": "AI_GENERATED",
       "scripts_file": "factory/stories/07/scripts.json",
-      "shorts": []
+      "shorts": [
+        {
+          "id": "07-short-01",
+          "title": "جملة واحدة من النبي ﷺ غيّرت ليل ابن عمر طوال حياته! #Shorts",
+          "format": "short",
+          "score": 9.2,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/07/07-short-01.txt"
+        },
+        {
+          "id": "07-short-02",
+          "title": "جاءته ٤٠٠٠ درهم مساءً… واستدان علف ناقته صباحاً! #Shorts",
+          "format": "short",
+          "score": 9.0,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/07/07-short-02.txt"
+        },
+        {
+          "id": "07-short-03",
+          "title": "هدّدوه بالقتل ليقبل الخلافة… فماذا قال ابن عمر؟ #Shorts",
+          "format": "short",
+          "score": 8.8,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/07/07-short-03.txt"
+        }
+      ],
+      "chapter_exploration_summary": {
+        "verified": 3,
+        "pending": 2,
+        "excluded": 1
+      }
     },
     {
       "id": "08",
       "title": "بلال بن رباح",
       "source_file": "Rijel hawla al rassoul/08 - بلال بن رباح.txt",
-      "scripts_status": "PENDING",
-      "scripts_source": null,
+      "scripts_status": "READY",
+      "scripts_source": "AI_GENERATED",
       "scripts_file": "factory/stories/08/scripts.json",
-      "shorts": []
+      "shorts": [
+        {
+          "id": "08-short-01",
+          "title": "تحت صخرة الرمضاء… كيف هزم بلال جلاديه بكلمة واحدة؟ #Shorts",
+          "format": "short",
+          "score": 9.3,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/08/08-short-01.txt"
+        },
+        {
+          "id": "08-short-02",
+          "title": "يوم بدر: حين التقت عين بلال بجلاده أمية بن خلف! #Shorts",
+          "format": "short",
+          "score": 9.4,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/08/08-short-02.txt"
+        },
+        {
+          "id": "08-short-03",
+          "title": "العبد الذي أُهين في مكة… صعد فوق الكعبة ليؤذن! #Shorts",
+          "format": "short",
+          "score": 9.1,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/08/08-short-03.txt"
+        },
+        {
+          "id": "08-short-04",
+          "title": "لماذا بكى عمر والصحابة في آخر أذان لبلال؟ #Shorts",
+          "format": "short",
+          "score": 9.3,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/08/08-short-04.txt"
+        }
+      ],
+      "chapter_exploration_summary": {
+        "verified": 4,
+        "pending": 1,
+        "excluded": 1
+      }
     },
     {
       "id": "09",
@@ -2063,10 +2208,73 @@
       "id": "10",
       "title": "عبد الله بن مسعود",
       "source_file": "Rijel hawla al rassoul/10 - عبد الله بن مسعود.txt",
-      "scripts_status": "PENDING",
-      "scripts_source": null,
+      "scripts_status": "READY",
+      "scripts_source": "AI_GENERATED",
       "scripts_file": "factory/stories/10/scripts.json",
-      "shorts": []
+      "shorts": [
+        {
+          "id": "10-short-01",
+          "title": "بلا قبيلة تحميه… أول من جهر بالقرآن أمام قريش! #Shorts",
+          "format": "short",
+          "score": 9.5,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/10/10-short-01.txt"
+        },
+        {
+          "id": "10-short-02",
+          "title": "الآية التي أبكت النبي ﷺ حين قرأها ابن مسعود! #Shorts",
+          "format": "short",
+          "score": 9.6,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/10/10-short-02.txt"
+        },
+        {
+          "id": "10-short-03",
+          "title": "ضحكوا من نحافة ساقيه… فقال النبي ﷺ: أثقل من جبل أُحد! #Shorts",
+          "format": "short",
+          "score": 9.4,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/10/10-short-03.txt"
+        }
+      ],
+      "chapter_exploration_summary": {
+        "verified": 3,
+        "pending": 2,
+        "excluded": 1
+      }
     },
     {
       "id": "11",

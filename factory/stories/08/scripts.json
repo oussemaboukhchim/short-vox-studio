@@ -1,0 +1,183 @@
+{
+  "story_id": "08",
+  "story_title": "بلال بن رباح",
+  "manual": false,
+  "chapter_exploration": {
+    "verified_angles": [
+      "08-short-01: Torture de Bilal sous la roche brûlante («أحد أحد») et affranchissement par Abu Bakr (Bukhari 3754, Sirat Ibn Hisham).",
+      "08-short-02: Face-à-face entre Bilal et Umayya ibn Khalaf à Badr (Sahih al-Bukhari 2301).",
+      "08-short-03: L'Adhan de Bilal au sommet de la Ka'bah le jour de la Conquête de La Mecque (Sirat Ibn Hisham, Dala'il al-Nubuwwa).",
+      "08-short-04: Le dernier Adhan de Bilal en Syrie à la demande d'Umar ibn al-Khattab (Al-Bukhari al-Tarikh al-Awsat, Abu Dawud al-Zuhd — Hasan)."
+    ],
+    "pending_angles": [
+      "Demande en mariage de Bilal et de son frère par humilité («أنا بلال وهذا أخي عبدان من الحبشة»)."
+    ],
+    "excluded_angles": [
+      "Le récit du rêve où Bilal revient à Médine et y appelle à l'Adhan (classé très faible / munkar par Ibn Abd al-Hadi, Al-Dhahabi, Ibn Hajar et Al-Albani)."
+    ]
+  },
+  "shorts": [
+    {
+      "id": "08-short-01",
+      "title": "تحت صخرة الرمضاء… كيف هزم بلال جلاديه بكلمة واحدة؟ #Shorts",
+      "thumbnail_text": "أَحَدٌ… أَحَدٌ",
+      "score": 9.3,
+      "editorial_pass": true,
+      "score_breakdown": {
+        "hook": 2.0,
+        "drama": 2.0,
+        "visual": 1.8,
+        "loop": 1.5,
+        "fidelity": 2.0
+      },
+      "reason": "Scène fondatrice d'une force visuelle immédiate, dialogue d'Abu Bakr face à Umayya et conclusion authentifiée d'Umar (Bukhari 3754).",
+      "editorial_review": {
+        "cold_read_summary": "Torturé sous une roche brûlante pour une seule parole de reniement, Bilal répond «Ahad, Ahad» jusqu'à son rachat par Abu Bakr.",
+        "main_objection": "Éviter toute représentation graphique ou sanglante de la torture.",
+        "objection_resolution": "Représenter la chaleur du désert, l'ombre de la roche et la dignité du visage sans aucun gore."
+      },
+      "sources": [
+        {
+          "book": "صحيح البخاري",
+          "reference": "حديث ٣٧٥٤ (كتاب فضائل الصحابة)",
+          "grading": "صحيح",
+          "corroborates": "Parole d'Umar : «أبو بكر سيدنا وأعتق سيدنا»."
+        },
+        {
+          "book": "سيرة ابن هشام",
+          "reference": "باب ذكر بلال وتعذيبه",
+          "grading": "ثابت في السيرة",
+          "corroborates": "Torture sur la Ramda', «أحد أحد», rachat et affranchissement par Abu Bakr."
+        }
+      ],
+      "dramatic_words": ["أَحَدٌ، أَحَدٌ", "أَعْتَقَ سَيِّدَنَا"],
+      "script_file": "factory/stories/08/08-short-01.txt",
+      "youtube_meta": {
+        "title": "تحت صخرة الرمضاء… كيف هزم بلال جلاديه بكلمة واحدة؟ #Shorts",
+        "description": "في شدة حر مكة وتحت الصخرة الملتهبة، لم يطلب أمية بن خلف من بلال بن رباح رضي الله عنه إلا كلمة واحدة… فأبى، حتى اشتراه أبو بكر الصديق رضي الله عنه وأعتقه.\n\nالمصادر:\n• صحيح البخاري، كتاب فضائل الصحابة، حديث ٣٧٥٤.\n• سيرة ابن هشام، خبر إسلام بلال رضي الله عنه وتعذيبه وعتق أبي بكر له.\n\n#بلال_بن_رباح #أبو_بكر_الصديق #قصص_الصحابة #السيرة_النبوية #Shorts",
+        "tags": ["بلال بن رباح", "أبو بكر الصديق", "أحد أحد", "قصص الصحابة", "صحيح البخاري", "Shorts"],
+        "containsSyntheticMedia": true
+      }
+    },
+    {
+      "id": "08-short-02",
+      "title": "يوم بدر: حين التقت عين بلال بجلاده أمية بن خلف! #Shorts",
+      "thumbnail_text": "لَا نَجَوْتُ إِنْ نَجَا!",
+      "score": 9.4,
+      "editorial_pass": true,
+      "score_breakdown": {
+        "hook": 2.0,
+        "drama": 2.0,
+        "visual": 1.8,
+        "loop": 1.6,
+        "fidelity": 2.0
+      },
+      "reason": "Renversement historique saisissant authentifié par Sahih al-Bukhari 2301 (témoignage direct d'Abd al-Rahman ibn Awf).",
+      "editorial_review": {
+        "cold_read_summary": "À Badr, l'ancien maître qui torturait Bilal demande à être captif d'Abd al-Rahman ibn Awf, mais Bilal le reconnaît dans la bataille.",
+        "main_objection": "Ne pas présenter la scène comme une vengeance gratuite hors contexte de guerre.",
+        "objection_resolution": "Préciser explicitement que le combat faisait rage à Badr (conformément à Bukhari 2301)."
+      },
+      "sources": [
+        {
+          "book": "صحيح البخاري",
+          "reference": "كتاب الوكالة، حديث ٢٣٠١",
+          "grading": "صحيح",
+          "corroborates": "Récit complet d'Abd al-Rahman ibn Awf, cri de Bilal «رأس الكفر أمية بن خلف لا نجوت إن نجا» et mort d'Umayya à Badr."
+        }
+      ],
+      "dramatic_words": ["لَا نَجَوْتُ إِنْ نَجَا!", "يَوْمَ بَدْرٍ"],
+      "script_file": "factory/stories/08/08-short-02.txt",
+      "youtube_meta": {
+        "title": "يوم بدر: حين التقت عين بلال بجلاده أمية بن خلف! #Shorts",
+        "description": "في غزوة بدر، احتمى أمية بن خلف بعبد الرحمن بن عوف رضي الله عنه ليصبح أسيره… فلمحه بلال بن رباح رضي الله عنه في قلب المعركة. قصة ثابتة في صحيح البخاري.\n\nالمصادر:\n• صحيح البخاري، كتاب الوكالة، حديث ٢٣٠١ (رواية عبد الرحمن بن عوف رضي الله عنه).\n\n#بلال_بن_رباح #غزوة_بدر #قصص_الصحابة #صحيح_البخاري #Shorts",
+        "tags": ["بلال بن رباح", "غزوة بدر", "أمية بن خلف", "صحيح البخاري", "قصص الصحابة", "Shorts"],
+        "containsSyntheticMedia": true
+      }
+    },
+    {
+      "id": "08-short-03",
+      "title": "العبد الذي أُهين في مكة… صعد فوق الكعبة ليؤذن! #Shorts",
+      "thumbnail_text": "أَذَانٌ فَوْقَ الْكَعْبَةِ",
+      "score": 9.1,
+      "editorial_pass": true,
+      "score_breakdown": {
+        "hook": 2.0,
+        "drama": 1.8,
+        "visual": 2.0,
+        "loop": 1.5,
+        "fidelity": 1.8
+      },
+      "reason": "Contraste visuel et émotionnel puissant (traîné dans les rues de La Mecque → debout au sommet de la Ka'bah), sans représentation du Prophète ﷺ.",
+      "editorial_review": {
+        "cold_read_summary": "Le jour de la Conquête de La Mecque, l'ancien esclave torturé monte sur la Ka'bah appeler à la prière devant les notables de Quraysh.",
+        "main_objection": "Strict respect de l'interdiction de représenter visuellement le Prophète ﷺ lors de l'entrée dans la Ka'bah.",
+        "objection_resolution": "Montrer l'architecture de la Ka'bah, la lumière du ciel mecquois et Bilal au sommet uniquement."
+      },
+      "sources": [
+        {
+          "book": "سيرة ابن هشام",
+          "reference": "باب فتح مكة وأذان بلال فوق الكعبة",
+          "grading": "ثابت في السيرة",
+          "corroborates": "Ordre du Prophète ﷺ à Bilal de monter sur la Ka'bah et réaction de 'Attab ibn Asid et des notables."
+        },
+        {
+          "book": "دلائل النبوة للبيهقي",
+          "reference": "باب فتح مكة",
+          "grading": "ثابت في المغازي",
+          "corroborates": "Détails de l'Adhan de Bilal le jour de la Conquête."
+        }
+      ],
+      "dramatic_words": ["فَوْقَ ظَهْرِ الْكَعْبَةِ", "فَتْحِ مَكَّةَ"],
+      "script_file": "factory/stories/08/08-short-03.txt",
+      "youtube_meta": {
+        "title": "العبد الذي أُهين في مكة… صعد فوق الكعبة ليؤذن! #Shorts",
+        "description": "في نفس البلد الذي جُرّ فيه بالحبال وعُذّب تحت الصخرة، أمر النبي ﷺ بلال بن رباح رضي الله عنه يوم فتح مكة أن يصعد فوق الكعبة ويرفع الأذان أمام سادات قريش.\n\nالمصادر:\n• سيرة ابن هشام، خبر فتح مكة وأذان بلال فوق الكعبة.\n• دلائل النبوة للإمام البيهقي، باب فتح مكة.\n\n#بلال_بن_رباح #فتح_مكة #الكعبة #قصص_الصحابة #Shorts",
+        "tags": ["بلال بن رباح", "فتح مكة", "أذان بلال", "قصص الصحابة", "سيرة ابن هشام", "Shorts"],
+        "containsSyntheticMedia": true
+      }
+    },
+    {
+      "id": "08-short-04",
+      "title": "لماذا بكى عمر والصحابة في آخر أذان لبلال؟ #Shorts",
+      "thumbnail_text": "آخِرُ أَذَانٍ لِبِلَالٍ",
+      "score": 9.3,
+      "editorial_pass": true,
+      "score_breakdown": {
+        "hook": 2.0,
+        "drama": 2.0,
+        "visual": 1.7,
+        "loop": 1.6,
+        "fidelity": 2.0
+      },
+      "reason": "Charge émotionnelle immense, purification rigoureuse (récit Hasan d'al-Bukhari en Syrie uniquement ; récit faible du rêve écarté).",
+      "editorial_review": {
+        "cold_read_summary": "Après la mort du Prophète ﷺ, Bilal quitte Médine pour le Sham ; quand Umar lui demande un unique Adhan des années plus tard, tous les Compagnons fondent en larmes.",
+        "main_objection": "Ne pas contaminer le récit avec la version faible du rêve et du retour à Médine.",
+        "objection_resolution": "Suivre strictement la chaîne Hasan d'Aslam (mawla d'Umar) chez al-Bukhari (al-Tarikh al-Awsat) en Syrie."
+      },
+      "sources": [
+        {
+          "book": "التاريخ الأوسط للبخاري",
+          "reference": "رواية أسلم مولى عمر",
+          "grading": "حسن",
+          "corroborates": "Visite d'Umar en Syrie, Adhan de Bilal et pleurs intenses des Compagnons."
+        },
+        {
+          "book": "الزهد لأبي داود وسير أعلام النبلاء للذهبي",
+          "reference": "ترجمة بلال بن رباح رضي الله عنه",
+          "grading": "حسن الإسناد",
+          "corroborates": "Dialogue de Bilal avec Abu Bakr («إن كنت أعتقتني لله فدعني») et départ vers le Sham."
+        }
+      ],
+      "dramatic_words": ["أَعْتَقْتُكَ لِلَّهِ", "أَشَدَّهُمْ بُكَاءً"],
+      "script_file": "factory/stories/08/08-short-04.txt",
+      "youtube_meta": {
+        "title": "لماذا بكى عمر والصحابة في آخر أذان لبلال؟ #Shorts",
+        "description": "بعد وفاة النبي ﷺ، لم يطق بلال بن رباح رضي الله عنه أن يؤذن في المدينة وخرج مرابطاً إلى الشام… حتى جاء أمير المؤمنين عمر رضي الله عنه ورجاه أن يؤذن صلاة واحدة.\n\nالمصادر:\n• التاريخ الأوسط للإمام البخاري (رواية أسلم مولى عمر، إسناد حسن).\n• سير أعلام النبلاء للذهبي، ترجمة بلال بن رباح رضي الله عنه.\n\n#بلال_بن_رباح #عمر_بن_الخطاب #قصص_الصحابة #حب_النبي #Shorts",
+        "tags": ["بلال بن رباح", "آخر أذان لبلال", "عمر بن الخطاب", "قصص الصحابة", "سير أعلام النبلاء", "Shorts"],
+        "containsSyntheticMedia": true
+      }
+    }
+  ]
+}

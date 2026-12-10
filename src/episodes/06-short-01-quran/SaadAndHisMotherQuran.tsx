@@ -21,16 +21,19 @@ const speech = (phrase: string) => {
 };
 
 const quranRange = captions.quranRanges[0];
-const question = speech('فكيف يثبت على دينه').start;
-const identity = speech('هذا ما واجهه الصحابي').start;
-const questionEnd = speech('ويبر أمه').end;
-const mother = speech('ذكّرته أمه بوصية').start;
-const insist = speech('وقالت له إنها أمه').start;
-const waiting = speech('ومضت على ما أقسمت عليه').start;
+const mushafData = quranRange.mushaf as MushafAyahData;
+
+const collapseHook = speech('فبقيت أياما').start;
+const identity = speech('إنه الصحابي').start;
+const motherPlan = speech('أرادت أمه').start;
+const motherQuote = speech('زعمت أن الله').start;
+const waiting = speech('امتنعت عن الطعام').start;
 const fainted = speech('حتى غشي عليها').start;
-const water = speech('فقام أخ لسعد فسقاها').start;
-const heldFirm = speech('وبقي سعد على إسلامه').start;
-const answer = speech('وجاء الجواب في القرآن').start;
+const water = speech('فقام أخوه عمارة').start;
+const stoodFirm = speech('فوقف سعد أمام أمه').start;
+const hundredSouls = speech('لو كانت لك مائة نفس').start;
+const sheAte = speech('فلما رأت صدق عزمه').start;
+const closingLine = speech('لم يطعها في الشرك').start;
 
 // Quran recitation window (from real Qari start through post-Ayah reverent pause)
 const quote = {from: quranRange.start, to: quranRange.muteTo};
@@ -40,19 +43,19 @@ const ctaPictureDelay = 13;
 const durationInFrames = ctaStart + ctaFrames;
 
 const shot = (index: number) => `06-short-01/shots/shot-${String(index).padStart(2, '0')}.jpg`;
-const mushafData = quranRange.mushaf as MushafAyahData;
 
 const cuts: CinemaShotCut[] = [
-  {from: 0, to: question, src: shot(1), s0: 1.025, s1: 1.11, x1: -15},
-  {from: question, to: identity, src: shot(2), s0: 1.045, s1: 1.125, x1: 12},
-  {from: identity, to: mother, src: shot(3), s0: 1.09, s1: 1.038, x0: 23},
-  {from: mother, to: insist, src: shot(4), s0: 1.045, s1: 1.11, y1: -16},
-  {from: insist, to: waiting, src: shot(1), s0: 1.11, s1: 1.18, x0: -27, x1: -22},
+  {from: 0, to: collapseHook, src: shot(1), s0: 1.025, s1: 1.11, x1: -15},
+  {from: collapseHook, to: identity, src: shot(2), s0: 1.045, s1: 1.125, x1: 12},
+  {from: identity, to: motherPlan, src: shot(3), s0: 1.09, s1: 1.038, x0: 23},
+  {from: motherPlan, to: motherQuote, src: shot(4), s0: 1.045, s1: 1.11, y1: -16},
+  {from: motherQuote, to: waiting, src: shot(1), s0: 1.11, s1: 1.18, x0: -27, x1: -22},
   {from: waiting, to: fainted, src: shot(5), s0: 1.045, s1: 1.11, x1: 12},
   {from: fainted, to: water, src: shot(6), s0: 1.13, s1: 1.04, y0: 28},
-  {from: water, to: heldFirm, src: shot(7), s0: 1.04, s1: 1.11, x1: -13},
-  {from: heldFirm, to: answer, src: shot(8), s0: 1.11, s1: 1.055, x0: -24},
-  {from: answer, to: (ctaStart + ctaPictureDelay + 2) / fps, src: shot(9), s0: 1.045, s1: 1.1, y1: -9},
+  {from: water, to: stoodFirm, src: shot(7), s0: 1.04, s1: 1.11, x1: -13},
+  {from: stoodFirm, to: sheAte, src: shot(8), s0: 1.11, s1: 1.055, x0: -24},
+  {from: sheAte, to: closingLine, src: shot(9), s0: 1.045, s1: 1.1, y1: -9},
+  {from: closingLine, to: (ctaStart + ctaPictureDelay + 2) / fps, src: shot(3), s0: 1.04, s1: 1.1, x1: -14},
 ];
 
 const PassageOfTime = ({time}: {time: number}) => {
@@ -91,7 +94,7 @@ const SaadAndHisMotherQuran = () => {
   const frame = useCurrentFrame();
   const time = frame / fps;
   const waitingOpacity = windowEnvelope(time, {from: waiting, to: fainted}, 0.21, 0.23);
-  const revealName = windowEnvelope(time, {from: identity + 0.38, to: mother - 0.2}, 0.21, 0.32);
+  const revealName = windowEnvelope(time, {from: identity + 0.2, to: motherPlan - 0.2}, 0.21, 0.32);
   const inkStart = at(waiting) - 12;
   const sheetStart = at(quranRange.muteFrom) - 10;
 
@@ -99,7 +102,7 @@ const SaadAndHisMotherQuran = () => {
     <VoxProStage filmGrain={0} filmVignette={0.23} boilHoldFrames={5}>
       <CinemaStage cuts={cuts} dust={false} overlayStrength={waitingOpacity * 0.48} />
 
-      {time >= 0.4 && time < Math.min(questionEnd, 5.1) && (
+      {time >= 0.4 && time < Math.min(collapseHook, 5.2) && (
         <VoxProStrip
           entrance="none"
           fontSize={72}
@@ -141,6 +144,7 @@ const SaadAndHisMotherQuran = () => {
         </AbsoluteFill>
       )}
 
+      {/* Official Option 1 QCF V2 Madani Mushaf excerpt with millisecond word-by-word highlighting */}
       <SlantedSheet frame={frame} start={sheetStart} color="#efdfb7" until={at(quote.from)}>
         <VoxMushafExcerpt data={mushafData} audioStartSec={quranRange.start} />
       </SlantedSheet>
@@ -176,26 +180,32 @@ const SaadAndHisMotherQuran = () => {
         duckDb={-6}
         fadeIn={13}
         fadeOut={33}
-        duck={[{from: 0, to: at(quranRange.muteFrom)}]}
+        duck={[
+          {from: 0, to: at(quranRange.muteFrom)},
+          {from: at(closingLine), to: ctaStart},
+        ]}
         mute={quranMuteFrames(captions.quranRanges, fps)}
       />
 
-      {/* Zero SFX inside the Quran recitation window (41.15s..75.42s) */}
+      {/* Zero SFX inside the Quran recitation window (60.31s..94.58s) */}
       <SfxTrack
         cues={[
           {at: at(0.4), event: 'titleHit', db: -35},
-          {at: at(question), event: 'slide', db: -38},
+          {at: at(collapseHook), event: 'slide', db: -38},
           {at: at(identity), event: 'printLand', db: -35},
-          {at: at(identity + 0.38), event: 'poseJump', db: -43},
-          {at: at(mother), event: 'slide', db: -38},
-          {at: at(insist), event: 'poseJump', db: -37},
+          {at: at(identity + 0.2), event: 'poseJump', db: -43},
+          {at: at(motherPlan), event: 'slide', db: -38},
+          {at: at(motherQuote), event: 'poseJump', db: -37},
           {at: inkStart, event: 'inkBlackout', db: -35},
           {at: at(waiting + 0.14), event: 'popIn', db: -41},
           {at: at(waiting + 0.21), event: 'scribble', db: -39},
           {at: at(fainted), event: 'slide', db: -39},
           {at: at(water), event: 'shapePop', db: -38},
-          {at: at(heldFirm), event: 'slide', db: -39},
+          {at: at(stoodFirm), event: 'slide', db: -38},
+          {at: at(hundredSouls), event: 'titleHit', db: -34},
+          {at: at(sheAte), event: 'slide', db: -39},
           {at: sheetStart, event: 'pageTurn', db: -38},
+          {at: at(closingLine), event: 'payoff', db: -36},
         ]}
       />
 
