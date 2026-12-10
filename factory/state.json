@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-10T22:52:16Z",
+  "updated_at": "2026-12-10T22:54:02Z",
   "stories": [
     {
       "id": "01",
@@ -1881,9 +1881,10 @@
           "completed_steps": [
             "SCRIPT_READY",
             "TTS_DONE",
-            "ALIGNED"
+            "ALIGNED",
+            "ASSETS_READY"
           ],
-          "last_step": "ALIGNED",
+          "last_step": "ASSETS_READY",
           "log": [
             {
               "at": "2026-12-10T22:48:00Z",
@@ -1902,6 +1903,12 @@
               "type": "CHECKPOINT",
               "step": "ALIGNED",
               "note": "Whisper small; 94 correct vocalized script words, 81.9% automatic exact match, zero interpolated. Compared key phrase timing and variable ASR spellings against source text."
+            },
+            {
+              "at": "2026-12-10T22:54:02Z",
+              "type": "CHECKPOINT",
+              "step": "ASSETS_READY",
+              "note": "Silent opening passed at phone size with feed scoop, seller’s eyes and protagonist’s empty palm clear. Rejected wide market variant showed a payment. Night gift insert crops faces to keep it illustrative. Three green-key props inspected."
             }
           ],
           "script_file": "factory/stories/07/07-short-02.txt",
@@ -1920,6 +1927,32 @@
                 "path": "src/episodes/07-short-02/captions.json",
                 "sha256": "eb697439679641c21163d466143336b9513c3d54250c18838f4a407d34783d9b",
                 "bytes": 12537,
+                "recoverable_in_git": true
+              }
+            ],
+            "ASSETS_READY": [
+              {
+                "path": "public/07-short-02/shots/shot-01.jpg",
+                "sha256": "18a0f0adbbde9d25290eda946376c915c3dc2c2b5e4b09baee9170277c70126f",
+                "bytes": 395965,
+                "recoverable_in_git": true
+              },
+              {
+                "path": "public/07-short-02/props/coin.png",
+                "sha256": "685e0ac79b966450b01d3540a8ebbc6f3bc2853123f243c696ac6238ee73de1c",
+                "bytes": 501827,
+                "recoverable_in_git": true
+              },
+              {
+                "path": "public/07-short-02/props/feed.png",
+                "sha256": "0a913eb1ca4d5dce8d435048363e6748ea8d4d5223f11ac433ffd9d3c2f5628d",
+                "bytes": 778802,
+                "recoverable_in_git": true
+              },
+              {
+                "path": "public/07-short-02/props/cloth.png",
+                "sha256": "55ae093ec46d62cdf91b311ab44e9ab20e156969cdf629aef485b8df0b458654",
+                "bytes": 809876,
                 "recoverable_in_git": true
               }
             ]
