@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-10T20:39:43Z",
+  "updated_at": "2026-12-10T20:40:27Z",
   "stories": [
     {
       "id": "01",
@@ -1683,11 +1683,11 @@
           "score": 9.2,
           "editorial_pass": true,
           "origin": "AI_GENERATED",
-          "status": "IN_PROGRESS",
+          "status": "DONE",
           "agent": "cloud",
           "started_at": "2026-12-10T20:19:01Z",
-          "finished_at": null,
-          "delivery": null,
+          "finished_at": "2026-12-10T20:40:27Z",
+          "delivery": "https://youtube.com/shorts/USMok35gJiA",
           "completed_steps": [
             "SCRIPT_READY",
             "TTS_DONE",
@@ -1696,9 +1696,10 @@
             "COMPOSED",
             "RENDERED",
             "MASTERED",
-            "VERIFIED"
+            "VERIFIED",
+            "DELIVERED"
           ],
-          "last_step": "VERIFIED",
+          "last_step": "DELIVERED",
           "log": [
             {
               "at": "2026-12-10T20:19:01Z",
@@ -1771,6 +1772,18 @@
               "type": "CHECKPOINT",
               "step": "VERIFIED",
               "note": "Final corrected 4×3 and targeted contact sheet pass; verify_video short profile passes without warnings. Waveform alignment checked at opening, Hafsa, hadith and CTA."
+            },
+            {
+              "at": "2026-12-10T20:40:27Z",
+              "type": "CHECKPOINT",
+              "step": "DELIVERED",
+              "note": "YouTube confirmed private visibility, synthetic-media disclosure and publishAt 2026-12-11T09:54:42Z, exactly 13 h 15 after verification."
+            },
+            {
+              "at": "2026-12-10T20:40:27Z",
+              "type": "EXIT",
+              "step": "DONE",
+              "note": "Publication confirmed for 11 December 2026 at 10:54:42 Africa/Tunis."
             }
           ],
           "script_file": "factory/stories/07/07-short-01.txt",
@@ -1841,6 +1854,16 @@
             "sha256": "e387d774b3e1d52cc3fe09ef1cb1fee3259f2ed844ec5279f6144d8f84350c1f",
             "verified_at": "2026-12-10T20:39:42Z",
             "profile": "short"
+          },
+          "delivery_proof": {
+            "video_id": "USMok35gJiA",
+            "url": "https://youtube.com/shorts/USMok35gJiA",
+            "privacy": "private",
+            "publish_at": "2026-12-11T09:54:42Z",
+            "confirmed_at": "2026-12-10T20:40:14Z",
+            "video_sha256": "e387d774b3e1d52cc3fe09ef1cb1fee3259f2ed844ec5279f6144d8f84350c1f",
+            "kind": "youtube",
+            "delivery_state": "youtube_scheduled_confirmed"
           }
         },
         {

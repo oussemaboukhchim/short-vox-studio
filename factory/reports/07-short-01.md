@@ -5,14 +5,14 @@
 - **Format**: `short`
 - **Score**: `9.2/10` (Origin: `AI_GENERATED`)
 - **Execution Mode**: `youtube`
-- **Status**: `IN_PROGRESS`
+- **Status**: `DONE`
 - **Current / Last Agent**: `cloud`
 - **Entered (UTC)**: `2026-12-10T20:19:01Z`
-- **Exited (UTC)**: `-`
-- **Delivery / YouTube**: _pending_
-- **Delivery State**: `-`
+- **Exited (UTC)**: `2026-12-10T20:40:27Z`
+- **Delivery / YouTube**: https://youtube.com/shorts/USMok35gJiA
+- **Delivery State**: `youtube_scheduled_confirmed`
 - **Verified (UTC)**: `2026-12-10T20:39:42Z`
-- **YouTube scheduled (UTC)**: `-`
+- **YouTube scheduled (UTC)**: `2026-12-11T09:54:42Z`
 
 ## Checkpoints (Resume from the first unchecked item)
 
@@ -24,7 +24,7 @@
 - [x] `RENDERED` — artifacts: `out/07-short-01/final-raw-v2.mp4`
 - [x] `MASTERED` — artifacts: `out/07-short-01/final-delivery-v2.mp4`
 - [x] `VERIFIED`
-- [ ] `DELIVERED`
+- [x] `DELIVERED`
 
 ## Activity Log
 
@@ -40,6 +40,8 @@
 - `2026-12-10T20:39:03Z` — **CHECKPOINT** (`RENDERED`): Corrected Remotion H.264 render, 1,684 frames, 1080×1920 at 30 fps.
 - `2026-12-10T20:39:19Z` — **CHECKPOINT** (`MASTERED`): Two-pass −14 LUFS mastering target and fast-start remux, exact file retained for verification and upload.
 - `2026-12-10T20:39:43Z` — **CHECKPOINT** (`VERIFIED`): Final corrected 4×3 and targeted contact sheet pass; verify_video short profile passes without warnings. Waveform alignment checked at opening, Hafsa, hadith and CTA.
+- `2026-12-10T20:40:27Z` — **CHECKPOINT** (`DELIVERED`): YouTube confirmed private visibility, synthetic-media disclosure and publishAt 2026-12-11T09:54:42Z, exactly 13 h 15 after verification.
+- `2026-12-10T20:40:27Z` — **EXIT** (`DONE`): Publication confirmed for 11 December 2026 at 10:54:42 Africa/Tunis.
 
 ## Producer Notes
 <!-- PRODUCER_NOTES_START -->
@@ -48,5 +50,5 @@
 - **Historical & Religious** — PASS. The selected Ibn ʿUmar episode follows the single account in [Ṣaḥīḥ al-Bukhārī 1121–1122](https://shamela.ws/book/1681/1822). The initial draft included the brocade reported with distinct visions in [1156–1157](https://shamela.ws/book/1681/1875) and an unsupported claim that he never skipped the practice until death. This production follows the report that Hafsa passed on his vision and he slept little at night thereafter. No visual depiction of the Prophet ﷺ, angels or the hereafter. The well is a diagram of the narrated comparison. The quotation is presented with no audible score behind it.
 - **Editorial** — PASS. The opening proposes a concrete question about the disturbing vision. The relay through his sister establishes how the prophetic advice reached him. The final action is night prayer. The chapter defines the episode; the named primary report fixes the quotations and details.
 - **Artistic** — PASS. A braced hand and front three-quarter gaze earn the opening at phone size. The well illustration alters visual grammar within the dream. The light warms as the scene returns to Hafsa, and the paper relay turns into the authenticated quote. The young man's prayer reprises the reed mat. The Muʾta benchmark was inspected after the direction choice. Thirteen pre-render stills, the corrected reassurance frame and two 4×3 sheets from the corrected final MP4 were inspected. The reassurance card clears the gaze and the CTA voice and captions lead its picture.
-- **Technical & Delivery** — TypeScript, preflight and static Short audit pass without audit warnings. Word timing project retains all 92 script words and zero interpolated words. A second audio model independently transcribed the final quotation and consequence correctly. Final master PASS. 1080×1920, 30 fps, 56.133 s, -14.4 LUFS and -2.0 dB true peak. Opening, Hafsa, hadith with close, and CTA show less than 0.4 ms absolute waveform drift. Verified at 2026-12-10T20:39:42Z with SHA-256 `e387d774b3e1d52cc3fe09ef1cb1fee3259f2ed844ec5279f6144d8f84350c1f`. YouTube confirmation pending.
+- **Technical & Delivery** — PASS. TypeScript, preflight and static Short audit pass without audit warnings. Word timing project retains all 92 script words and zero interpolated words. A second audio model independently transcribed the final quotation and consequence correctly. Final master PASS. 1080×1920, 30 fps, 56.133 s, -14.4 LUFS and -2.0 dB true peak. Opening, Hafsa, hadith with close, and CTA show less than 0.4 ms absolute waveform drift. Verified at 2026-12-10T20:39:42Z with SHA-256 `e387d774b3e1d52cc3fe09ef1cb1fee3259f2ed844ec5279f6144d8f84350c1f`. YouTube confirmed private visibility, synthetic-media disclosure and publication at 2026-12-11T09:54:42Z (2026-12-11T10:54:42+01:00 in Tunis). Video ID `USMok35gJiA`.
 <!-- PRODUCER_NOTES_END -->
