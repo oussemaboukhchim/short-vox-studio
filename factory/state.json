@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-12T22:48:08Z",
+  "updated_at": "2026-12-12T22:48:56Z",
   "stories": [
     {
       "id": "01",
@@ -2054,9 +2054,10 @@
             "SCRIPT_READY",
             "TTS_DONE",
             "ALIGNED",
-            "ASSETS_READY"
+            "ASSETS_READY",
+            "COMPOSED"
           ],
-          "last_step": "ASSETS_READY",
+          "last_step": "COMPOSED",
           "log": [
             {
               "at": "2026-12-12T22:43:16Z",
@@ -2081,6 +2082,12 @@
               "type": "CHECKPOINT",
               "step": "ASSETS_READY",
               "note": "Silent phone-sized opening inspected: steady eye-line and the open hand carry the stakes. Nine reconstructed scenes and two transparent prop proofs inspected."
+            },
+            {
+              "at": "2026-12-12T22:48:56Z",
+              "type": "CHECKPOINT",
+              "step": "COMPOSED",
+              "note": "TypeScript, preflight, ypp_ok=true and no audit warnings. 12 pre-render stills approved. 2 physical transitions, hand and mat cutouts, exact archival quote with modern captions hidden, 15 SFX, captions at 1460 and layered official ending CTA."
             }
           ],
           "script_file": "factory/stories/07/07-short-03.txt",
@@ -2119,6 +2126,14 @@
                 "path": "public/07-short-03/props/mat.png",
                 "sha256": "34194024ef474be8991621d14c01b090c2fe241f38ca018bc3f39466437657fc",
                 "bytes": 535387,
+                "recoverable_in_git": true
+              }
+            ],
+            "COMPOSED": [
+              {
+                "path": "src/episodes/07-short-03/IbnUmarRefusal.tsx",
+                "sha256": "ceeacda4210bef14144154d56760bbd1b40e58ab0ea1860dc0f853120e5806c7",
+                "bytes": 11177,
                 "recoverable_in_git": true
               }
             ]
