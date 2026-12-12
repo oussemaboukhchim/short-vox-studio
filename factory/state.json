@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-12T22:53:51Z",
+  "updated_at": "2026-12-12T22:54:35Z",
   "stories": [
     {
       "id": "01",
@@ -2045,11 +2045,11 @@
           "score": 8.8,
           "editorial_pass": true,
           "origin": "AI_GENERATED",
-          "status": "IN_PROGRESS",
+          "status": "DONE",
           "agent": "cloud",
           "started_at": "2026-12-12T22:43:16Z",
-          "finished_at": null,
-          "delivery": null,
+          "finished_at": "2026-12-12T22:54:35Z",
+          "delivery": "https://youtube.com/shorts/zJ6K2grJm0g",
           "completed_steps": [
             "SCRIPT_READY",
             "TTS_DONE",
@@ -2058,9 +2058,10 @@
             "COMPOSED",
             "RENDERED",
             "MASTERED",
-            "VERIFIED"
+            "VERIFIED",
+            "DELIVERED"
           ],
-          "last_step": "VERIFIED",
+          "last_step": "DELIVERED",
           "log": [
             {
               "at": "2026-12-12T22:43:16Z",
@@ -2109,6 +2110,18 @@
               "type": "CHECKPOINT",
               "step": "VERIFIED",
               "note": "Final 4×3 and targeted visual review pass. Short technical verifier passes without warnings. Five sync checks confirmed voice and CTA."
+            },
+            {
+              "at": "2026-12-12T22:54:35Z",
+              "type": "CHECKPOINT",
+              "step": "DELIVERED",
+              "note": "YouTube API confirmed private visibility, synthetic media and publishAt 2026-12-13T12:08:51Z."
+            },
+            {
+              "at": "2026-12-12T22:54:35Z",
+              "type": "EXIT",
+              "step": "DONE",
+              "note": "Publication confirmed for 13 December 2026 at 13:08:51 Africa/Tunis, 13 h 15 after validation."
             }
           ],
           "script_file": "factory/stories/07/07-short-03.txt",
@@ -2179,6 +2192,16 @@
             "sha256": "0a78390c780dad553e6418558e0b738bbbf62e4e189bb515bfb150a7069e79aa",
             "verified_at": "2026-12-12T22:53:51Z",
             "profile": "short"
+          },
+          "delivery_proof": {
+            "video_id": "zJ6K2grJm0g",
+            "url": "https://youtube.com/shorts/zJ6K2grJm0g",
+            "privacy": "private",
+            "publish_at": "2026-12-13T12:08:51Z",
+            "confirmed_at": "2026-12-12T22:54:16Z",
+            "video_sha256": "0a78390c780dad553e6418558e0b738bbbf62e4e189bb515bfb150a7069e79aa",
+            "kind": "youtube",
+            "delivery_state": "youtube_scheduled_confirmed"
           }
         },
         {
