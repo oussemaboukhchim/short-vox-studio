@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-12T22:43:16Z",
+  "updated_at": "2026-12-12T22:48:08Z",
   "stories": [
     {
       "id": "01",
@@ -2051,19 +2051,78 @@
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
-            "SCRIPT_READY"
+            "SCRIPT_READY",
+            "TTS_DONE",
+            "ALIGNED",
+            "ASSETS_READY"
           ],
-          "last_step": "SCRIPT_READY",
+          "last_step": "ASSETS_READY",
           "log": [
             {
               "at": "2026-12-12T22:43:16Z",
               "type": "ENTRY",
               "step": "TTS_DONE",
               "note": "AI_GENERATED. Resumes the December 11 editorial prep after confirmed next selection. Single historical report from al-Hasan in Ibn Sa’d, al-Tabaqat 4:141; corrected the exact quote and omitted the separate Marwan encounter. Purpose: the reply is repeated after the offer becomes a threat."
+            },
+            {
+              "at": "2026-12-12T22:48:08Z",
+              "type": "CHECKPOINT",
+              "step": "TTS_DONE",
+              "note": "Sadaltager Gemini Flash TTS. Closing simplified for oral clarity in the second take (38.171 s). Independent audio check and Whisper both recover the historical quote and the final reply."
+            },
+            {
+              "at": "2026-12-12T22:48:08Z",
+              "type": "CHECKPOINT",
+              "step": "ALIGNED",
+              "note": "Whisper small: 68 vocalized script words, 80.9% normalized exact match, zero interpolated; reviewed name, quote and closing cue boundaries."
+            },
+            {
+              "at": "2026-12-12T22:48:08Z",
+              "type": "CHECKPOINT",
+              "step": "ASSETS_READY",
+              "note": "Silent phone-sized opening inspected: steady eye-line and the open hand carry the stakes. Nine reconstructed scenes and two transparent prop proofs inspected."
             }
           ],
           "script_file": "factory/stories/07/07-short-03.txt",
-          "mode": "youtube"
+          "mode": "youtube",
+          "artifacts": {
+            "TTS_DONE": [
+              {
+                "path": "public/07-short-03/narration.flac",
+                "sha256": "a0cbe444140aaec098d788f2fb73c7023689ffce7d450f9f9d9d9e929144968e",
+                "bytes": 1078402,
+                "recoverable_in_git": true
+              }
+            ],
+            "ALIGNED": [
+              {
+                "path": "src/episodes/07-short-03/captions.json",
+                "sha256": "26b35aba4174e782a5415941376e33a210fc48e44a98bf33fbc2689d93df3b3d",
+                "bytes": 9257,
+                "recoverable_in_git": true
+              }
+            ],
+            "ASSETS_READY": [
+              {
+                "path": "public/07-short-03/shots/shot-01.jpg",
+                "sha256": "782dc422234320238a00d9565ab38416970ece069f42e96c5b7a01e1676e65d0",
+                "bytes": 500600,
+                "recoverable_in_git": true
+              },
+              {
+                "path": "public/07-short-03/props/hand.png",
+                "sha256": "8c456b75ee3a8d91ff00a7bae92fab897a2c5c627d89774787f4d01d8f36cd1f",
+                "bytes": 726487,
+                "recoverable_in_git": true
+              },
+              {
+                "path": "public/07-short-03/props/mat.png",
+                "sha256": "34194024ef474be8991621d14c01b090c2fe241f38ca018bc3f39466437657fc",
+                "bytes": 535387,
+                "recoverable_in_git": true
+              }
+            ]
+          }
         },
         {
           "id": "07-long-01",
