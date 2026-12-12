@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-10T23:01:11Z",
+  "updated_at": "2026-12-12T22:43:16Z",
   "stories": [
     {
       "id": "01",
@@ -2040,22 +2040,30 @@
         },
         {
           "id": "07-short-03",
-          "title": "هدّدوه بالقتل ليقبل الخلافة… فماذا قال ابن عمر؟ #Shorts",
+          "title": "عرضوا عليه الخلافة ثم هدّدوه… فبماذا أجاب ابن عمر؟ #Shorts",
           "format": "short",
           "score": 8.8,
           "editorial_pass": true,
           "origin": "AI_GENERATED",
-          "status": "TODO",
-          "agent": null,
-          "started_at": null,
+          "status": "IN_PROGRESS",
+          "agent": "cloud",
+          "started_at": "2026-12-12T22:43:16Z",
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
             "SCRIPT_READY"
           ],
           "last_step": "SCRIPT_READY",
-          "log": [],
-          "script_file": "factory/stories/07/07-short-03.txt"
+          "log": [
+            {
+              "at": "2026-12-12T22:43:16Z",
+              "type": "ENTRY",
+              "step": "TTS_DONE",
+              "note": "AI_GENERATED. Resumes the December 11 editorial prep after confirmed next selection. Single historical report from al-Hasan in Ibn Sa’d, al-Tabaqat 4:141; corrected the exact quote and omitted the separate Marwan encounter. Purpose: the reply is repeated after the offer becomes a threat."
+            }
+          ],
+          "script_file": "factory/stories/07/07-short-03.txt",
+          "mode": "youtube"
         },
         {
           "id": "07-long-01",

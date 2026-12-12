@@ -149,8 +149,8 @@
     },
     {
       "id": "07-short-03",
-      "title": "هدّدوه بالقتل ليقبل الخلافة… فماذا قال ابن عمر؟ #Shorts",
-      "thumbnail_text": "لَا يُهْرَاقُ دَمٌ بِسَبَبِي",
+      "title": "عرضوا عليه الخلافة ثم هدّدوه… فبماذا أجاب ابن عمر؟ #Shorts",
+      "thumbnail_text": "عَرْضٌ تَحَوَّلَ إِلَى تَهْدِيدٍ",
       "score": 8.8,
       "editorial_pass": true,
       "score_breakdown": {
@@ -160,33 +160,35 @@
         "loop": 1.7,
         "fidelity": 1.8
       },
-      "reason": "Renversement saisissant (menacé de mort pour accepter le pouvoir), deux scènes parallèles et parole finale d'une grande portée morale.",
+      "reason": "Une seule confrontation. La proposition devient une menace, puis la même réponse prend un autre poids.",
       "editorial_review": {
-        "cold_read_summary": "Ibn Umar refuse deux fois le califat malgré les pressions, refusant qu'un seul musulman soit tué à cause de son pouvoir.",
-        "main_objection": "Éviter toute lecture politique partisane des troubles historiques.",
-        "objection_resolution": "Centrer uniquement sur le scrupule religieux d'Ibn Umar face à l'effusion de sang musulman."
+        "cold_read_summary": "Un groupe propose la bayʿa à Ibn ʿUmar. Sa réponse refuse que du sang soit versé en raison de son accession. La menace ne le fait pas changer de réponse.",
+        "main_objection": "Mélanger deux propositions de califat distantes et faire passer une variation moderne pour une citation exacte.",
+        "objection_resolution": "Retenir seulement le premier récit du chapitre, l’attribuer à al-Hassan et citer le texte de la recension d’Ibn Saʿd."
       },
       "sources": [
         {
-          "book": "سير أعلام النبلاء للذهبي",
-          "reference": "ج٣، ص٢١٢ وص٢٢٦",
-          "grading": "أثر تاريخي ثابت في السير",
-          "corroborates": "Refus d'Ibn Umar après Uthman («لا يهراق بسببي محجمة من دم») et face à Marwan («ما أحب أنها تكون لي سبعين عاما ويقتل بسببي رجل واحد»)."
+          "book": "الطبقات الكبرى لابن سعد",
+          "reference": "ج٤ ص١٤١، ترجمة عبد الله بن عمر",
+          "grading": "أثر تاريخي من رواية الحسن",
+          "url": "https://shamela.ws/book/146/1525",
+          "corroborates": "Offre après la mort de ʿUthmān, refus formulé en termes de sang versé, menace et reprise du refus."
         }
       ],
       "dramatic_words": [
-        "مِحْجَمَةٌ مِنْ دَمٍ",
-        "رَجُلٌ وَاحِدٌ"
+        "الْخِلَافَةَ",
+        "لَا يُهْرَاقُ فِي سَبَبِي",
+        "أَعَادَ عَلَيْهِمْ جَوَابَهُ"
       ],
       "script_file": "factory/stories/07/07-short-03.txt",
       "youtube_meta": {
-        "title": "هدّدوه بالقتل ليقبل الخلافة… فماذا قال ابن عمر؟ #Shorts",
-        "description": "عُرضت الخلافة على عبد الله بن عمر رضي الله عنهما أكثر من مرة، بل وتوعّدوه إن لم يخرج للبيعة، فاختار حفظ دماء المسلمين على الملك كله.\n\nالمصادر:\n• سير أعلام النبلاء للإمام الذهبي، ج٣، ص٢١٢ وص٢٢٦، ترجمة عبد الله بن عمر رضي الله عنهما.\n\nشاهد القصة الكاملة لعبد الله بن عمر رضي الله عنهما في الفيديو الطويل:\nhttps://youtu.be/ZVT1sFCk4rQ\n\n#عبدالله_بن_عمر #ورع_الصحابة #قصص_الصحابة #التاريخ_الإسلامي #Shorts",
+        "title": "عرضوا عليه الخلافة ثم هدّدوه… فبماذا أجاب ابن عمر؟ #Shorts",
+        "description": "يروي الحسن أن قومًا عرضوا الخلافة على عبد الله بن عمر رضي الله عنهما بعد مقتل عثمان رضي الله عنه. وحين هدّدوه ليقبل البيعة، أعاد عليهم جوابه.\n\nالمصدر: الطبقات الكبرى لابن سعد، ج٤ ص١٤١: https://shamela.ws/book/146/1525\n\nالقصة الكاملة لعبد الله بن عمر رضي الله عنهما: https://youtu.be/ZVT1sFCk4rQ\n\n#عبدالله_بن_عمر #قصص_الصحابة #التاريخ_الإسلامي #Shorts",
         "tags": [
           "عبد الله بن عمر",
           "الخلافة",
           "قصص الصحابة",
-          "سير أعلام النبلاء",
+          "الطبقات الكبرى",
           "Shorts"
         ],
         "containsSyntheticMedia": true,
