@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-13T22:50:55Z",
+  "updated_at": "2026-12-13T22:54:54Z",
   "stories": [
     {
       "id": "01",
@@ -2250,19 +2250,51 @@
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
-            "SCRIPT_READY"
+            "SCRIPT_READY",
+            "TTS_DONE",
+            "ALIGNED"
           ],
-          "last_step": "SCRIPT_READY",
+          "last_step": "ALIGNED",
           "log": [
             {
               "at": "2026-12-13T22:50:55Z",
               "type": "ENTRY",
               "step": "TTS_DONE",
               "note": "First TODO Short selected: factory next returned 07-long-01 (format long), outside the one-Short run, so proceed to the next eligible Short. AI_GENERATED. The chapter supplies the episode and scene. Verified Sira report via Ibn Ishaq and the exact Umar statement in al-Bukhari 3754. Omitted embellished demand and purchase terms."
+            },
+            {
+              "at": "2026-12-13T22:54:54Z",
+              "type": "CHECKPOINT",
+              "step": "TTS_DONE",
+              "note": "Gemini Flash Sadaltager, 45.531 s. Whisper and secondary audio review recovered both repetitions and the exact concluding words."
+            },
+            {
+              "at": "2026-12-13T22:54:54Z",
+              "type": "CHECKPOINT",
+              "step": "ALIGNED",
+              "note": "Whisper small, 76 exact vocalized script words, 82.9% normalized exact match, zero interpolated. Both repetitions have distinct aligned cues."
             }
           ],
           "script_file": "factory/stories/08/08-short-01.txt",
-          "mode": "youtube"
+          "mode": "youtube",
+          "artifacts": {
+            "TTS_DONE": [
+              {
+                "path": "public/08-short-01/narration.flac",
+                "sha256": "7d2a52fe7eb45ff39e7da6bba64488eb17583da19822396b66baef005edb701a",
+                "bytes": 1260031,
+                "recoverable_in_git": true
+              }
+            ],
+            "ALIGNED": [
+              {
+                "path": "src/episodes/08-short-01/captions.json",
+                "sha256": "b841c932a5ea6795d0dec14062f4d1d1e8b0a620380a31bbea928ff64f03945b",
+                "bytes": 10441,
+                "recoverable_in_git": true
+              }
+            ]
+          }
         },
         {
           "id": "08-short-02",
