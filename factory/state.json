@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-13T22:56:02Z",
+  "updated_at": "2026-12-13T22:57:13Z",
   "stories": [
     {
       "id": "01",
@@ -2253,9 +2253,10 @@
             "SCRIPT_READY",
             "TTS_DONE",
             "ALIGNED",
-            "ASSETS_READY"
+            "ASSETS_READY",
+            "COMPOSED"
           ],
-          "last_step": "ASSETS_READY",
+          "last_step": "COMPOSED",
           "log": [
             {
               "at": "2026-12-13T22:50:55Z",
@@ -2280,6 +2281,12 @@
               "type": "CHECKPOINT",
               "step": "ASSETS_READY",
               "note": "Frame 0 corrected to isolate Bilal against hard light and a separately framed rock. Silent phone-scale inspection and transparent asset proofs passed. Eight matching supporting images inspected."
+            },
+            {
+              "at": "2026-12-13T22:57:13Z",
+              "type": "CHECKPOINT",
+              "step": "COMPOSED",
+              "note": "TypeScript, preflight, ypp_ok=true without warnings. Twelve previews, four scene updates and three contrast checks inspected. Two physical transitions, three distinctive visual treatments, 15 SFX and tactile captions at 1460 with layered ending CTA."
             }
           ],
           "script_file": "factory/stories/08/08-short-01.txt",
@@ -2318,6 +2325,14 @@
                 "path": "public/08-short-01/props/wool.png",
                 "sha256": "2f54be74723ab77ca6617dc8d1d1b22bb5160028cedc9cfc70473fb1f1476fba",
                 "bytes": 901136,
+                "recoverable_in_git": true
+              }
+            ],
+            "COMPOSED": [
+              {
+                "path": "src/episodes/08-short-01/BilalStoodFirm.tsx",
+                "sha256": "6ce098acd10ed69cf90e2dba0f387be1c6cfc8a2eaab604b5f6fa70727203340",
+                "bytes": 11063,
                 "recoverable_in_git": true
               }
             ]
