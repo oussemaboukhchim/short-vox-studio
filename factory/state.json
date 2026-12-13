@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-12T22:54:35Z",
+  "updated_at": "2026-12-13T22:50:55Z",
   "stories": [
     {
       "id": "01",
@@ -2239,22 +2239,30 @@
       "shorts": [
         {
           "id": "08-short-01",
-          "title": "تحت صخرة الرمضاء… كيف هزم بلال جلاديه بكلمة واحدة؟ #Shorts",
+          "title": "تحت صخرة في حرّ مكة… بماذا أجاب بلال؟ #Shorts",
           "format": "short",
           "score": 9.3,
           "editorial_pass": true,
           "origin": "AI_GENERATED",
-          "status": "TODO",
-          "agent": null,
-          "started_at": null,
+          "status": "IN_PROGRESS",
+          "agent": "cloud",
+          "started_at": "2026-12-13T22:50:55Z",
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
             "SCRIPT_READY"
           ],
           "last_step": "SCRIPT_READY",
-          "log": [],
-          "script_file": "factory/stories/08/08-short-01.txt"
+          "log": [
+            {
+              "at": "2026-12-13T22:50:55Z",
+              "type": "ENTRY",
+              "step": "TTS_DONE",
+              "note": "First TODO Short selected: factory next returned 07-long-01 (format long), outside the one-Short run, so proceed to the next eligible Short. AI_GENERATED. The chapter supplies the episode and scene. Verified Sira report via Ibn Ishaq and the exact Umar statement in al-Bukhari 3754. Omitted embellished demand and purchase terms."
+            }
+          ],
+          "script_file": "factory/stories/08/08-short-01.txt",
+          "mode": "youtube"
         },
         {
           "id": "08-short-02",
