@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-13T22:54:54Z",
+  "updated_at": "2026-12-13T22:56:02Z",
   "stories": [
     {
       "id": "01",
@@ -2252,9 +2252,10 @@
           "completed_steps": [
             "SCRIPT_READY",
             "TTS_DONE",
-            "ALIGNED"
+            "ALIGNED",
+            "ASSETS_READY"
           ],
-          "last_step": "ALIGNED",
+          "last_step": "ASSETS_READY",
           "log": [
             {
               "at": "2026-12-13T22:50:55Z",
@@ -2273,6 +2274,12 @@
               "type": "CHECKPOINT",
               "step": "ALIGNED",
               "note": "Whisper small, 76 exact vocalized script words, 82.9% normalized exact match, zero interpolated. Both repetitions have distinct aligned cues."
+            },
+            {
+              "at": "2026-12-13T22:56:02Z",
+              "type": "CHECKPOINT",
+              "step": "ASSETS_READY",
+              "note": "Frame 0 corrected to isolate Bilal against hard light and a separately framed rock. Silent phone-scale inspection and transparent asset proofs passed. Eight matching supporting images inspected."
             }
           ],
           "script_file": "factory/stories/08/08-short-01.txt",
@@ -2291,6 +2298,26 @@
                 "path": "src/episodes/08-short-01/captions.json",
                 "sha256": "b841c932a5ea6795d0dec14062f4d1d1e8b0a620380a31bbea928ff64f03945b",
                 "bytes": 10441,
+                "recoverable_in_git": true
+              }
+            ],
+            "ASSETS_READY": [
+              {
+                "path": "public/08-short-01/shots/shot-01.jpg",
+                "sha256": "34e5dc94fc845624d1654b3a7e627c7857a27864cb7b30204b84ac15c8acdeb1",
+                "bytes": 371903,
+                "recoverable_in_git": true
+              },
+              {
+                "path": "public/08-short-01/props/basalt.png",
+                "sha256": "4a88ccdb7d3eca59a0f27fb97005d954c49e91160307f11979ee49e97d4758a7",
+                "bytes": 797727,
+                "recoverable_in_git": true
+              },
+              {
+                "path": "public/08-short-01/props/wool.png",
+                "sha256": "2f54be74723ab77ca6617dc8d1d1b22bb5160028cedc9cfc70473fb1f1476fba",
+                "bytes": 901136,
                 "recoverable_in_git": true
               }
             ]
