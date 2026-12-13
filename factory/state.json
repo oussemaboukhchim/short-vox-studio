@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-13T22:57:13Z",
+  "updated_at": "2026-12-13T23:03:13Z",
   "stories": [
     {
       "id": "01",
@@ -2254,9 +2254,12 @@
             "TTS_DONE",
             "ALIGNED",
             "ASSETS_READY",
-            "COMPOSED"
+            "COMPOSED",
+            "RENDERED",
+            "MASTERED",
+            "VERIFIED"
           ],
-          "last_step": "COMPOSED",
+          "last_step": "VERIFIED",
           "log": [
             {
               "at": "2026-12-13T22:50:55Z",
@@ -2287,6 +2290,24 @@
               "type": "CHECKPOINT",
               "step": "COMPOSED",
               "note": "TypeScript, preflight, ypp_ok=true without warnings. Twelve previews, four scene updates and three contrast checks inspected. Two physical transitions, three distinctive visual treatments, 15 SFX and tactile captions at 1460 with layered ending CTA."
+            },
+            {
+              "at": "2026-12-13T23:02:27Z",
+              "type": "CHECKPOINT",
+              "step": "RENDERED",
+              "note": "Remotion H.264 rendered 1,647 frames at 1080×1920 and 30 fps."
+            },
+            {
+              "at": "2026-12-13T23:02:46Z",
+              "type": "CHECKPOINT",
+              "step": "MASTERED",
+              "note": "Two-pass EBU R128 with −14 LUFS target and fast-start H.264/AAC output."
+            },
+            {
+              "at": "2026-12-13T23:03:13Z",
+              "type": "CHECKPOINT",
+              "step": "VERIFIED",
+              "note": "Final contact sheets and waveform checks pass. Short technical verification recorded UTC with zero warnings."
             }
           ],
           "script_file": "factory/stories/08/08-short-01.txt",
@@ -2335,7 +2356,28 @@
                 "bytes": 11063,
                 "recoverable_in_git": true
               }
+            ],
+            "RENDERED": [
+              {
+                "path": "out/08-short-01/final-raw.mp4",
+                "sha256": "b2655801461b042d78788da9911357aa3880c654fa8bfd5114b8a80226018a7a",
+                "bytes": 36349474,
+                "recoverable_in_git": false
+              }
+            ],
+            "MASTERED": [
+              {
+                "path": "out/08-short-01/final-delivery.mp4",
+                "sha256": "bdebb4f26ea86942456766005de94732f98edb392311cfc2d8d934def5295ca2",
+                "bytes": 35888840,
+                "recoverable_in_git": false
+              }
             ]
+          },
+          "verification": {
+            "sha256": "bdebb4f26ea86942456766005de94732f98edb392311cfc2d8d934def5295ca2",
+            "verified_at": "2026-12-13T23:03:13Z",
+            "profile": "short"
           }
         },
         {
