@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-14T22:47:58Z",
+  "updated_at": "2026-12-14T22:49:05Z",
   "stories": [
     {
       "id": "01",
@@ -2419,9 +2419,10 @@
             "SCRIPT_READY",
             "TTS_DONE",
             "ALIGNED",
-            "ASSETS_READY"
+            "ASSETS_READY",
+            "COMPOSED"
           ],
-          "last_step": "ASSETS_READY",
+          "last_step": "COMPOSED",
           "log": [
             {
               "at": "2026-12-14T22:43:30Z",
@@ -2446,6 +2447,12 @@
               "type": "CHECKPOINT",
               "step": "ASSETS_READY",
               "note": "Nine period-styled scenes and two transparent props. Checked the three-person opening silently on a phone scale. It keeps the three people distinct without depicting combat."
+            },
+            {
+              "at": "2026-12-14T22:49:05Z",
+              "type": "CHECKPOINT",
+              "step": "COMPOSED",
+              "note": "TypeScript, preflight and ypp_ok=true with no warnings. Twelve stills and two label corrections approved. Two physical transitions, correspondence graphic, sourced quote treatment, 15 SFX, tactile lower captions and layered ending CTA."
             }
           ],
           "script_file": "factory/stories/08/08-short-02.txt",
@@ -2484,6 +2491,14 @@
                 "path": "public/08-short-02/props/wool.png",
                 "sha256": "bcd55a8d975dc4b6170da7a5f3c9c25b8be842a4e11917466e30420818f3a9a1",
                 "bytes": 844623,
+                "recoverable_in_git": true
+              }
+            ],
+            "COMPOSED": [
+              {
+                "path": "src/episodes/08-short-02/BilalAtBadr.tsx",
+                "sha256": "8c5cd263a16f262fdf89fd8468e2a0709326bde04b4eeb53f98b2c9aefaabea6",
+                "bytes": 11849,
                 "recoverable_in_git": true
               }
             ]
