@@ -11,7 +11,7 @@
 - **Exited (UTC)**: `-`
 - **Delivery / YouTube**: _pending_
 - **Delivery State**: `-`
-- **Verified (UTC)**: `-`
+- **Verified (UTC)**: `2026-12-14T22:55:05Z`
 - **YouTube scheduled (UTC)**: `-`
 
 ## Checkpoints (Resume from the first unchecked item)
@@ -21,9 +21,9 @@
 - [x] `ALIGNED` — artifacts: `src/episodes/08-short-02/captions.json`
 - [x] `ASSETS_READY` — artifacts: `public/08-short-02/shots/shot-01.jpg`, `public/08-short-02/props/letter.png`, `public/08-short-02/props/wool.png`
 - [x] `COMPOSED` — artifacts: `src/episodes/08-short-02/BilalAtBadr.tsx`
-- [ ] `RENDERED`
-- [ ] `MASTERED`
-- [ ] `VERIFIED`
+- [x] `RENDERED` — artifacts: `out/08-short-02/final-raw.mp4`
+- [x] `MASTERED` — artifacts: `out/08-short-02/final-delivery.mp4`
+- [x] `VERIFIED`
 - [ ] `DELIVERED`
 
 ## Activity Log
@@ -33,6 +33,9 @@
 - `2026-12-14T22:47:58Z` — **CHECKPOINT** (`ALIGNED`): Whisper small, 98 exact vocalized script words, 86.7% normalized exact match, zero interpolated. Identity, quoted speech and closing timings checked.
 - `2026-12-14T22:47:58Z` — **CHECKPOINT** (`ASSETS_READY`): Nine period-styled scenes and two transparent props. Checked the three-person opening silently on a phone scale. It keeps the three people distinct without depicting combat.
 - `2026-12-14T22:49:05Z` — **CHECKPOINT** (`COMPOSED`): TypeScript, preflight and ypp_ok=true with no warnings. Twelve stills and two label corrections approved. Two physical transitions, correspondence graphic, sourced quote treatment, 15 SFX, tactile lower captions and layered ending CTA.
+- `2026-12-14T22:54:22Z` — **CHECKPOINT** (`RENDERED`): Remotion H.264, 1,728 frames, 1080×1920 at 30 fps.
+- `2026-12-14T22:54:39Z` — **CHECKPOINT** (`MASTERED`): Two-pass EBU R128 to −14 LUFS target and fast-start H.264/AAC.
+- `2026-12-14T22:55:05Z` — **CHECKPOINT** (`VERIFIED`): Final 4×3 and targeted visual reviews passed. Technical Short verification and five voice/CTA timing comparisons passed.
 
 ## Producer Notes
 <!-- PRODUCER_NOTES_START -->
@@ -40,6 +43,6 @@
 
 - **Historical & Religious** — PASS. Chapter 08 supplies the recognition at Badr. [Al-Bukhari 2301](https://shamela.ws/book/1681/3653) fixes the core timing, prior agreement, quotation and outcome. [Ibn Sayyid al-Nas 1:302](https://shamela.ws/book/23653/299) supports the earlier persecution, and the exact words follow the Bukhari recension. The correspondence depiction is a visual analogy. No Prophet depiction, weapons in use, strikes, wounds or bodies.
 - **Editorial** — PASS. The story starts with two relationships tied to one person, with the written pledge as context and the recognition as its turning point. The last sentence names Umayya explicitly. The unrelated Long remains outside this Short execution.
-- **Artistic** — Assets pass. The three figures and dusk camp lights were inspected at phone size. Two interlinked paper slips for the agreement and a separate graphic treatment for Bilal’s exact words are independent of the cinema sequence. The Muʾta benchmark was inspected after choosing the direction. Final review pending.
-- **Technical & Delivery** — TypeScript, preflight and the static Short audit pass with zero warnings. 98 vocalized script words, 86.7% normalized exact match, zero interpolated. Independent audio check recovered the quotation and the close. Master and platform confirmation pending.
+- **Artistic** — PASS. The three figures and dusk camp lights were inspected at phone size. Two interlinked paper slips for the agreement and a separate graphic treatment for Bilal’s exact words are independent of the cinema sequence. The Muʾta benchmark was inspected after choosing the direction. Reviewed fourteen pre-render stills and two 4×3 sheets from the final MP4. Faces, agreement, quotation and layered CTA are legible at phone scale.
+- **Technical & Delivery** — Master PASS. TypeScript, preflight and the static Short audit pass with zero warnings. 98 vocalized script words, 86.7% normalized exact match, zero interpolated. Independent audio check recovered the quotation and the close. Master: 1080×1920 at 30 fps, 57.600 s, -14.2 LUFS and -1.9 dB true peak. Five waveform checks found no offset at 0.25 ms resolution. Validated at 2026-12-14T22:55:05Z with SHA-256 `661d3142a27df9fda3ba0e2df239c5363ae46a05b268de41f7fe47a816e9c33b`. YouTube confirmation pending.
 <!-- PRODUCER_NOTES_END -->
