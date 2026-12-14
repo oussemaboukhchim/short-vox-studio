@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-14T22:43:30Z",
+  "updated_at": "2026-12-14T22:47:58Z",
   "stories": [
     {
       "id": "01",
@@ -2416,19 +2416,78 @@
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
-            "SCRIPT_READY"
+            "SCRIPT_READY",
+            "TTS_DONE",
+            "ALIGNED",
+            "ASSETS_READY"
           ],
-          "last_step": "SCRIPT_READY",
+          "last_step": "ASSETS_READY",
           "log": [
             {
               "at": "2026-12-14T22:43:30Z",
               "type": "ENTRY",
               "step": "TTS_DONE",
               "note": "First eligible pending Short. Factory next still points to 07-long-01; this cycle is Short only. AI_GENERATED. Retained the chapter’s recognition at Badr, aligned the sequence and exact words to al-Bukhari 2301, and cited Uyun al-athar for the earlier persecution."
+            },
+            {
+              "at": "2026-12-14T22:47:58Z",
+              "type": "CHECKPOINT",
+              "step": "TTS_DONE",
+              "note": "Gemini Flash Sadaltager, final take 48.211 s. Cold-read clarification makes the final subject explicit. A separate audio transcription recovered the exact reported words and conclusion."
+            },
+            {
+              "at": "2026-12-14T22:47:58Z",
+              "type": "CHECKPOINT",
+              "step": "ALIGNED",
+              "note": "Whisper small, 98 exact vocalized script words, 86.7% normalized exact match, zero interpolated. Identity, quoted speech and closing timings checked."
+            },
+            {
+              "at": "2026-12-14T22:47:58Z",
+              "type": "CHECKPOINT",
+              "step": "ASSETS_READY",
+              "note": "Nine period-styled scenes and two transparent props. Checked the three-person opening silently on a phone scale. It keeps the three people distinct without depicting combat."
             }
           ],
           "script_file": "factory/stories/08/08-short-02.txt",
-          "mode": "youtube"
+          "mode": "youtube",
+          "artifacts": {
+            "TTS_DONE": [
+              {
+                "path": "public/08-short-02/narration.flac",
+                "sha256": "f9f9b1f5e6fa04eb324210377e14cbc58a4fa072ab676949a434a2df4a93a032",
+                "bytes": 1308796,
+                "recoverable_in_git": true
+              }
+            ],
+            "ALIGNED": [
+              {
+                "path": "src/episodes/08-short-02/captions.json",
+                "sha256": "a0071ebe33d033bd84f8458688dc8a05364ee4f318e3cbc1ce8b2502381c89c9",
+                "bytes": 13155,
+                "recoverable_in_git": true
+              }
+            ],
+            "ASSETS_READY": [
+              {
+                "path": "public/08-short-02/shots/shot-01.jpg",
+                "sha256": "dca7abdd9a045260ba4043ce29210ca7a9dc7e7fee4458df9f8dc3739076c2c2",
+                "bytes": 389030,
+                "recoverable_in_git": true
+              },
+              {
+                "path": "public/08-short-02/props/letter.png",
+                "sha256": "6246f53877cd526788a7c254b9c3be74b4791e32eb0976aaa3cb17eb5ee91315",
+                "bytes": 794728,
+                "recoverable_in_git": true
+              },
+              {
+                "path": "public/08-short-02/props/wool.png",
+                "sha256": "bcd55a8d975dc4b6170da7a5f3c9c25b8be842a4e11917466e30420818f3a9a1",
+                "bytes": 844623,
+                "recoverable_in_git": true
+              }
+            ]
+          }
         },
         {
           "id": "08-short-03",
