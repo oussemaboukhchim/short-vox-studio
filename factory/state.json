@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-13T23:04:06Z",
+  "updated_at": "2026-12-14T22:43:30Z",
   "stories": [
     {
       "id": "01",
@@ -2405,22 +2405,30 @@
         },
         {
           "id": "08-short-02",
-          "title": "يوم بدر: حين التقت عين بلال بجلاده أمية بن خلف! #Shorts",
+          "title": "يوم بدر… من الرجل الذي عرفه بلال مع عبد الرحمن؟ #Shorts",
           "format": "short",
           "score": 9.4,
           "editorial_pass": true,
           "origin": "AI_GENERATED",
-          "status": "TODO",
-          "agent": null,
-          "started_at": null,
+          "status": "IN_PROGRESS",
+          "agent": "cloud",
+          "started_at": "2026-12-14T22:43:30Z",
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
             "SCRIPT_READY"
           ],
           "last_step": "SCRIPT_READY",
-          "log": [],
-          "script_file": "factory/stories/08/08-short-02.txt"
+          "log": [
+            {
+              "at": "2026-12-14T22:43:30Z",
+              "type": "ENTRY",
+              "step": "TTS_DONE",
+              "note": "First eligible pending Short. Factory next still points to 07-long-01; this cycle is Short only. AI_GENERATED. Retained the chapter’s recognition at Badr, aligned the sequence and exact words to al-Bukhari 2301, and cited Uyun al-athar for the earlier persecution."
+            }
+          ],
+          "script_file": "factory/stories/08/08-short-02.txt",
+          "mode": "youtube"
         },
         {
           "id": "08-short-03",

@@ -73,8 +73,8 @@
     },
     {
       "id": "08-short-02",
-      "title": "يوم بدر: حين التقت عين بلال بجلاده أمية بن خلف! #Shorts",
-      "thumbnail_text": "لَا نَجَوْتُ إِنْ نَجَا!",
+      "title": "يوم بدر… من الرجل الذي عرفه بلال مع عبد الرحمن؟ #Shorts",
+      "thumbnail_text": "مَنْ رَآهُ بِلَالٌ؟",
       "score": 9.4,
       "editorial_pass": true,
       "score_breakdown": {
@@ -84,28 +84,37 @@
         "loop": 1.6,
         "fidelity": 2.0
       },
-      "reason": "Renversement historique saisissant authentifié par Sahih al-Bukhari 2301 (témoignage direct d'Abd al-Rahman ibn Awf).",
+      "reason": "Le même homme se trouve au croisement de deux relations attestées. La reconnaissance déclenche le récit.",
       "editorial_review": {
-        "cold_read_summary": "À Badr, l'ancien maître qui torturait Bilal demande à être captif d'Abd al-Rahman ibn Awf, mais Bilal le reconnaît dans la bataille.",
-        "main_objection": "Ne pas présenter la scène comme une vengeance gratuite hors contexte de guerre.",
-        "objection_resolution": "Préciser explicitement que le combat faisait rage à Badr (conformément à Bukhari 2301)."
+        "cold_read_summary": "Bilal aperçoit l’homme qu’ʿAbd al-Rahman protège à Badr. Le récit explique le lien de chacun avec Umayya, puis revient à la parole rapportée.",
+        "main_objection": "Confondre les versions de la sira et d’al-Bukhari ou attribuer des intentions.",
+        "objection_resolution": "Suivre la version d’ʿAbd al-Rahman, utiliser la sira seulement pour le contexte de La Mecque et résumer la mort sans montrer la violence."
       },
       "sources": [
         {
           "book": "صحيح البخاري",
-          "reference": "كتاب الوكالة، حديث ٢٣٠١",
+          "reference": "حديث ٢٣٠١، ج٣ ص٩٨",
           "grading": "صحيح",
-          "corroborates": "Récit complet d'Abd al-Rahman ibn Awf, cri de Bilal «رأس الكفر أمية بن خلف لا نجوت إن نجا» et mort d'Umayya à Badr."
+          "url": "https://shamela.ws/book/1681/3653",
+          "corroborates": "Accord, tentative de mettre Umayya à l’abri, reconnaissance, parole exacte de Bilal et issue à Badr."
+        },
+        {
+          "book": "عيون الأثر لابن سيد الناس",
+          "reference": "ج١ ص٣٠٢، رواية ابن إسحاق",
+          "grading": "خبر في السيرة",
+          "url": "https://shamela.ws/book/23653/299",
+          "corroborates": "Contexte de la persécution de Bilal à La Mecque mentionné dans le chapitre."
         }
       ],
       "dramatic_words": [
-        "لَا نَجَوْتُ إِنْ نَجَا!",
-        "يَوْمَ بَدْرٍ"
+        "بِلَالُ بْنُ رَبَاحٍ",
+        "اتِّفَاقٌ مَكْتُوبٌ",
+        "لَا نَجَوْتُ إِنْ نَجَا أُمَيَّةُ"
       ],
       "script_file": "factory/stories/08/08-short-02.txt",
       "youtube_meta": {
-        "title": "يوم بدر: حين التقت عين بلال بجلاده أمية بن خلف! #Shorts",
-        "description": "في غزوة بدر، احتمى أمية بن خلف بعبد الرحمن بن عوف رضي الله عنه ليصبح أسيره… فلمحه بلال بن رباح رضي الله عنه في قلب المعركة. قصة ثابتة في صحيح البخاري.\n\nالمصادر:\n• صحيح البخاري، كتاب الوكالة، حديث ٢٣٠١ (رواية عبد الرحمن بن عوف رضي الله عنه).\n\n#بلال_بن_رباح #غزوة_بدر #قصص_الصحابة #صحيح_البخاري #Shorts",
+        "title": "يوم بدر… من الرجل الذي عرفه بلال مع عبد الرحمن؟ #Shorts",
+        "description": "رواية عبد الرحمن بن عوف رضي الله عنه عمّا جرى يوم بدر حين أبصر بلال بن رباح رضي الله عنه أمية بن خلف.\n\nالمصادر:\n• صحيح البخاري، حديث ٢٣٠١، ج٣ ص٩٨: https://shamela.ws/book/1681/3653\n• عيون الأثر لابن سيد الناس، رواية ابن إسحاق، ج١ ص٣٠٢: https://shamela.ws/book/23653/299\n\n#بلال_بن_رباح #غزوة_بدر #قصص_الصحابة #صحيح_البخاري #Shorts",
         "tags": [
           "بلال بن رباح",
           "غزوة بدر",
