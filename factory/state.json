@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-15T22:45:24Z",
+  "updated_at": "2026-12-15T22:49:41Z",
   "stories": [
     {
       "id": "01",
@@ -2582,19 +2582,78 @@
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
-            "SCRIPT_READY"
+            "SCRIPT_READY",
+            "TTS_DONE",
+            "ALIGNED",
+            "ASSETS_READY"
           ],
-          "last_step": "SCRIPT_READY",
+          "last_step": "ASSETS_READY",
           "log": [
             {
               "at": "2026-12-15T22:45:24Z",
               "type": "ENTRY",
               "step": "TTS_DONE",
               "note": "First eligible TODO Short; factory next returned 07-long-01 and this run is for one Short. AI_GENERATED: retains the chapter’s conquest scene, distinguishes al-Azraqi’s historical roof report from al-Bukhari’s entry account, and removes variant attendee dialogue."
+            },
+            {
+              "at": "2026-12-15T22:49:41Z",
+              "type": "CHECKPOINT",
+              "step": "TTS_DONE",
+              "note": "Gemini Sadaltager, 49.051 s spoken narration. A separate audio check recovered the entry, the chronology attribution and the final line."
+            },
+            {
+              "at": "2026-12-15T22:49:41Z",
+              "type": "CHECKPOINT",
+              "step": "ALIGNED",
+              "note": "Whisper small, 79 exact vocalized script words, 82.3% normalized match, zero interpolated. Reviewed source and final phrase anchors."
+            },
+            {
+              "at": "2026-12-15T22:49:41Z",
+              "type": "CHECKPOINT",
+              "step": "ASSETS_READY",
+              "note": "Nine reconstructed shots and two isolated textile/door props reviewed. Silent phone-scale hook has legible upward-facing portrait and historical courtyard depth."
             }
           ],
           "script_file": "factory/stories/08/08-short-03.txt",
-          "mode": "youtube"
+          "mode": "youtube",
+          "artifacts": {
+            "TTS_DONE": [
+              {
+                "path": "public/08-short-03/narration.flac",
+                "sha256": "081f3a36afa0f3111f941522cc3798dab41afcfa81efbce566fb1794da74eee8",
+                "bytes": 1395727,
+                "recoverable_in_git": true
+              }
+            ],
+            "ALIGNED": [
+              {
+                "path": "src/episodes/08-short-03/captions.json",
+                "sha256": "fbc6e5bbb69b0f6a1644a7021f0eedfcc742abdec7992c0e82dd2ab4c8f46c99",
+                "bytes": 10730,
+                "recoverable_in_git": true
+              }
+            ],
+            "ASSETS_READY": [
+              {
+                "path": "public/08-short-03/shots/shot-01.jpg",
+                "sha256": "ea29ddbb4d18e15de8e6bff9be07640fe6b748651822b3a61ab9000cdc111488",
+                "bytes": 507074,
+                "recoverable_in_git": true
+              },
+              {
+                "path": "public/08-short-03/props/door.png",
+                "sha256": "61310a4f83c07e04f7198d7e8da6eab3a19a1b7959237518460fdddf885047bf",
+                "bytes": 1126272,
+                "recoverable_in_git": true
+              },
+              {
+                "path": "public/08-short-03/props/cloth.png",
+                "sha256": "d9a842dd2552cbdc54070cbb2340683909f182d58558b29e9ae6f1a1d8b6f57d",
+                "bytes": 1319497,
+                "recoverable_in_git": true
+              }
+            ]
+          }
         },
         {
           "id": "08-short-04",
