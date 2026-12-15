@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-15T22:49:41Z",
+  "updated_at": "2026-12-15T22:51:23Z",
   "stories": [
     {
       "id": "01",
@@ -2585,9 +2585,10 @@
             "SCRIPT_READY",
             "TTS_DONE",
             "ALIGNED",
-            "ASSETS_READY"
+            "ASSETS_READY",
+            "COMPOSED"
           ],
-          "last_step": "ASSETS_READY",
+          "last_step": "COMPOSED",
           "log": [
             {
               "at": "2026-12-15T22:45:24Z",
@@ -2612,6 +2613,12 @@
               "type": "CHECKPOINT",
               "step": "ASSETS_READY",
               "note": "Nine reconstructed shots and two isolated textile/door props reviewed. Silent phone-scale hook has legible upward-facing portrait and historical courtyard depth."
+            },
+            {
+              "at": "2026-12-15T22:51:23Z",
+              "type": "CHECKPOINT",
+              "step": "COMPOSED",
+              "note": "Typecheck, preflight and ypp_ok=true; 12 preview frames reviewed with 3 visual pillars, 2 physical transitions, 15 SFX and layered ending CTA."
             }
           ],
           "script_file": "factory/stories/08/08-short-03.txt",
@@ -2650,6 +2657,14 @@
                 "path": "public/08-short-03/props/cloth.png",
                 "sha256": "d9a842dd2552cbdc54070cbb2340683909f182d58558b29e9ae6f1a1d8b6f57d",
                 "bytes": 1319497,
+                "recoverable_in_git": true
+              }
+            ],
+            "COMPOSED": [
+              {
+                "path": "src/episodes/08-short-03/BilalAtTheKaaba.tsx",
+                "sha256": "5d4db0d523a77964b8bcef1ffa643d05f2a9ae5cbe566ba4a9e2e016564d2da2",
+                "bytes": 10669,
                 "recoverable_in_git": true
               }
             ]
