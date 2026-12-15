@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-15T22:56:47Z",
+  "updated_at": "2026-12-15T22:57:25Z",
   "stories": [
     {
       "id": "01",
@@ -2576,11 +2576,11 @@
           "score": 9.1,
           "editorial_pass": true,
           "origin": "AI_GENERATED",
-          "status": "IN_PROGRESS",
+          "status": "DONE",
           "agent": "cloud",
           "started_at": "2026-12-15T22:45:24Z",
-          "finished_at": null,
-          "delivery": null,
+          "finished_at": "2026-12-15T22:57:25Z",
+          "delivery": "https://youtube.com/shorts/gnnei_2APVw",
           "completed_steps": [
             "SCRIPT_READY",
             "TTS_DONE",
@@ -2589,9 +2589,10 @@
             "COMPOSED",
             "RENDERED",
             "MASTERED",
-            "VERIFIED"
+            "VERIFIED",
+            "DELIVERED"
           ],
-          "last_step": "VERIFIED",
+          "last_step": "DELIVERED",
           "log": [
             {
               "at": "2026-12-15T22:45:24Z",
@@ -2640,6 +2641,18 @@
               "type": "CHECKPOINT",
               "step": "VERIFIED",
               "note": "Master passed verify_video profile short without warnings; two visual review sheets and narration/CTA sync checked. Verified UTC is recorded from the final MP4 verification."
+            },
+            {
+              "at": "2026-12-15T22:57:25Z",
+              "type": "CHECKPOINT",
+              "step": "DELIVERED",
+              "note": "YouTube API confirmed gnnei_2APVw private and synthetic media declared, scheduled 2026-12-16T12:11:47Z (13:11:47 Tunis)."
+            },
+            {
+              "at": "2026-12-15T22:57:25Z",
+              "type": "EXIT",
+              "step": "DONE",
+              "note": "One Short scheduled; API-confirmed private visibility and publishAt exactly 13 h 15 after VERIFIED."
             }
           ],
           "script_file": "factory/stories/08/08-short-03.txt",
@@ -2718,6 +2731,16 @@
             "sha256": "881f11336d86eac514bf7e7f906c8c1ddef89823cd8ef773c0c0e3d6c886d157",
             "verified_at": "2026-12-15T22:56:47Z",
             "profile": "short"
+          },
+          "delivery_proof": {
+            "video_id": "gnnei_2APVw",
+            "url": "https://youtube.com/shorts/gnnei_2APVw",
+            "privacy": "private",
+            "publish_at": "2026-12-16T12:11:47Z",
+            "confirmed_at": "2026-12-15T22:57:18Z",
+            "video_sha256": "881f11336d86eac514bf7e7f906c8c1ddef89823cd8ef773c0c0e3d6c886d157",
+            "kind": "youtube",
+            "delivery_state": "youtube_scheduled_confirmed"
           }
         },
         {
