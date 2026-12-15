@@ -11,7 +11,7 @@
 - **Exited (UTC)**: `-`
 - **Delivery / YouTube**: _pending_
 - **Delivery State**: `-`
-- **Verified (UTC)**: `-`
+- **Verified (UTC)**: `2026-12-15T22:56:47Z`
 - **YouTube scheduled (UTC)**: `-`
 
 ## Checkpoints (Resume from the first unchecked item)
@@ -21,9 +21,9 @@
 - [x] `ALIGNED` — artifacts: `src/episodes/08-short-03/captions.json`
 - [x] `ASSETS_READY` — artifacts: `public/08-short-03/shots/shot-01.jpg`, `public/08-short-03/props/door.png`, `public/08-short-03/props/cloth.png`
 - [x] `COMPOSED` — artifacts: `src/episodes/08-short-03/BilalAtTheKaaba.tsx`
-- [ ] `RENDERED`
-- [ ] `MASTERED`
-- [ ] `VERIFIED`
+- [x] `RENDERED` — artifacts: `out/08-short-03/final-raw.mp4`
+- [x] `MASTERED` — artifacts: `out/08-short-03/final-delivery.mp4`
+- [x] `VERIFIED` — artifacts: `out/08-short-03/final-delivery.mp4`
 - [ ] `DELIVERED`
 
 ## Activity Log
@@ -33,6 +33,9 @@
 - `2026-12-15T22:49:41Z` — **CHECKPOINT** (`ALIGNED`): Whisper small, 79 exact vocalized script words, 82.3% normalized match, zero interpolated. Reviewed source and final phrase anchors.
 - `2026-12-15T22:49:41Z` — **CHECKPOINT** (`ASSETS_READY`): Nine reconstructed shots and two isolated textile/door props reviewed. Silent phone-scale hook has legible upward-facing portrait and historical courtyard depth.
 - `2026-12-15T22:51:23Z` — **CHECKPOINT** (`COMPOSED`): Typecheck, preflight and ypp_ok=true; 12 preview frames reviewed with 3 visual pillars, 2 physical transitions, 15 SFX and layered ending CTA.
+- `2026-12-15T22:56:07Z` — **CHECKPOINT** (`RENDERED`): Remotion H.264, 1,753 frames at 1080×1920 and 30 fps.
+- `2026-12-15T22:56:26Z` — **CHECKPOINT** (`MASTERED`): Two-pass EBU R128 targeting −14 LUFS and fast-start H.264/AAC.
+- `2026-12-15T22:56:47Z` — **CHECKPOINT** (`VERIFIED`): Master passed verify_video profile short without warnings; two visual review sheets and narration/CTA sync checked. Verified UTC is recorded from the final MP4 verification.
 
 ## Producer Notes
 <!-- PRODUCER_NOTES_START -->
@@ -40,6 +43,6 @@
 
 - **Historical & Religious** — PASS. Chapter 08 anchors Bilal’s return to Mecca and the call to prayer. The rooftop call is attributed to [Al-Azraqi, Akhbar Makka 1:383, report 337](https://shamela.ws/book/115123/365). The participation in entering the Kaaba is distinct in [al-Bukhari 4289](https://shamela.ws/book/1681/6310). The earlier pressure is reported [through Ibn Ishaq](https://shamela.ws/book/10495/146). The chronology does not specify the exact time between entry and call. No disputed dialogue, Prophet depiction, simulated adhan or reenacted physical abuse. The architecture and its fabric are period-inspired reconstructions.
 - **Editorial** — PASS. Bilal’s identity supplies the contrast between two scenes in the same city. The opening question pays off in the last line without dramatized audience dialogue. Factory next first returned a Long. This run used the first eligible Short after it.
-- **Artistic** — Assets pass. Silent opening and nine scenes inspected. The geometric entrance view and a separate rooftop illustration assign their own sources to their claims. Calibration used the Muʾta reference after deciding on the main scene. Final visual verification pending.
-- **Technical & Delivery** — Initial controls pass. 79 vocalized words retained, 82.3% normalized match, zero interpolated. An independent audio transcription recovered the wording of the entry and rooftop report. TypeScript and Short audit passed. Final master and scheduling pending.
+- **Artistic** — PASS. Silent opening and nine scenes inspected. The geometric entrance view and a separate rooftop illustration assign their own sources to their claims. Calibration used the Muʾta reference after deciding on the main scene. Reviewed the 4×3 contact sheet and 12 targeted frames of the mastered export, including the first frame, both source views and the official ending CTA. The ending CTA picture enters 14 frames after its voice.
+- **Technical & Delivery** — Master PASS. 79 vocalized words retained, 82.3% normalized match, zero interpolated. An independent audio transcription recovered the wording of the entry and rooftop report. TypeScript and Short audit passed. Final H.264/AAC master: 1080×1920, 30 fps, 58.433 s, -14.1 LUFS, -1.8 dBFS true peak, 0.067 s stream delta. Maximum measured narration/CTA waveform offset at five anchors was 0.0003 s. YouTube confirmation pending.
 <!-- PRODUCER_NOTES_END -->
