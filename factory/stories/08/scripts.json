@@ -128,7 +128,7 @@
     },
     {
       "id": "08-short-03",
-      "title": "العبد الذي أُهين في مكة… صعد فوق الكعبة ليؤذن! #Shorts",
+      "title": "من صاحب الأذان فوق الكعبة يوم فتح مكة؟ #Shorts",
       "thumbnail_text": "أَذَانٌ فَوْقَ الْكَعْبَةِ",
       "score": 9.1,
       "editorial_pass": true,
@@ -139,34 +139,44 @@
         "loop": 1.5,
         "fidelity": 1.8
       },
-      "reason": "Contraste visuel et émotionnel puissant (traîné dans les rues de La Mecque → debout au sommet de la Ka'bah), sans représentation du Prophète ﷺ.",
+      "reason": "Le même lieu donne son poids au passage du refus de renoncer à la foi à l’appel public à la prière.",
       "editorial_review": {
-        "cold_read_summary": "Le jour de la Conquête de La Mecque, l'ancien esclave torturé monte sur la Ka'bah appeler à la prière devant les notables de Quraysh.",
-        "main_objection": "Strict respect de l'interdiction de représenter visuellement le Prophète ﷺ lors de l'entrée dans la Ka'bah.",
-        "objection_resolution": "Montrer l'architecture de la Ka'bah, la lumière du ciel mecquois et Bilal au sommet uniquement."
+        "cold_read_summary": "L’annonce de l’appel à la prière mène à Bilal, puis aux années qui séparent les deux scènes mecquoises.",
+        "main_objection": "Confondre l’entrée attestée dans al-Bukhari avec le récit de l’appel sur le toit, ou créer des paroles de témoins.",
+        "objection_resolution": "Attribuer la scène du toit aux chroniques, référencer séparément l’entrée et resserrer le récit sur Bilal et sa voix."
       },
       "sources": [
         {
-          "book": "سيرة ابن هشام",
-          "reference": "باب فتح مكة وأذان بلال فوق الكعبة",
-          "grading": "ثابت في السيرة",
-          "corroborates": "Ordre du Prophète ﷺ à Bilal de monter sur la Ka'bah et réaction de 'Attab ibn Asid et des notables."
+          "book": "أخبار مكة للأزرقي",
+          "reference": "ج١ ص٣٨٣، خبر ٣٣٧",
+          "grading": "خبر تاريخي عن ابن أبي مليكة",
+          "url": "https://shamela.ws/book/115123/365",
+          "corroborates": "Appel de Bilal depuis le toit le jour de la conquête."
         },
         {
-          "book": "دلائل النبوة للبيهقي",
-          "reference": "باب فتح مكة",
-          "grading": "ثابت في المغازي",
-          "corroborates": "Détails de l'Adhan de Bilal le jour de la Conquête."
+          "book": "صحيح البخاري",
+          "reference": "حديث ٤٢٨٩",
+          "grading": "صحيح",
+          "url": "https://shamela.ws/book/1681/6310",
+          "corroborates": "Bilal figure parmi les personnes entrées dans la Kaaba le jour de la conquête."
+        },
+        {
+          "book": "حلية الأولياء، رواية ابن إسحاق",
+          "reference": "ج١ ص١٤٨",
+          "grading": "خبر في السيرة",
+          "url": "https://shamela.ws/book/10495/146",
+          "corroborates": "Les persécutions subies à La Mecque et la fermeté de Bilal."
         }
       ],
       "dramatic_words": [
-        "فَوْقَ ظَهْرِ الْكَعْبَةِ",
-        "فَتْحِ مَكَّةَ"
+        "مِنْ فَوْقِ الْكَعْبَةِ",
+        "فَثَبَتَ عَلَى إِسْلَامِهِ",
+        "بِالدَّعْوَةِ إِلَى الصَّلَاةِ"
       ],
       "script_file": "factory/stories/08/08-short-03.txt",
       "youtube_meta": {
-        "title": "العبد الذي أُهين في مكة… صعد فوق الكعبة ليؤذن! #Shorts",
-        "description": "في نفس البلد الذي جُرّ فيه بالحبال وعُذّب تحت الصخرة، أمر النبي ﷺ بلال بن رباح رضي الله عنه يوم فتح مكة أن يصعد فوق الكعبة ويرفع الأذان أمام سادات قريش.\n\nالمصادر:\n• سيرة ابن هشام، خبر فتح مكة وأذان بلال فوق الكعبة.\n• دلائل النبوة للإمام البيهقي، باب فتح مكة.\n\n#بلال_بن_رباح #فتح_مكة #الكعبة #قصص_الصحابة #Shorts",
+        "title": "من صاحب الأذان فوق الكعبة يوم فتح مكة؟ #Shorts",
+        "description": "بلال بن رباح رضي الله عنه في مكة، من الثبات في زمن الأذى إلى الأذان يوم الفتح كما ترويه أخبار مكة.\n\nالمصادر:\n• أخبار مكة للأزرقي، ج١ ص٣٨٣، خبر ٣٣٧: https://shamela.ws/book/115123/365\n• صحيح البخاري، حديث ٤٢٨٩، في دخول الكعبة يوم الفتح: https://shamela.ws/book/1681/6310\n• رواية ابن إسحاق في حلية الأولياء، ج١ ص١٤٨، في ثبات بلال: https://shamela.ws/book/10495/146\n\n#بلال_بن_رباح #فتح_مكة #قصص_الصحابة #الأذان #Shorts",
         "tags": [
           "بلال بن رباح",
           "فتح مكة",

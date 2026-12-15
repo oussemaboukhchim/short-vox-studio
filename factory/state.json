@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-14T22:55:49Z",
+  "updated_at": "2026-12-15T22:45:24Z",
   "stories": [
     {
       "id": "01",
@@ -2571,22 +2571,30 @@
         },
         {
           "id": "08-short-03",
-          "title": "العبد الذي أُهين في مكة… صعد فوق الكعبة ليؤذن! #Shorts",
+          "title": "من صاحب الأذان فوق الكعبة يوم فتح مكة؟ #Shorts",
           "format": "short",
           "score": 9.1,
           "editorial_pass": true,
           "origin": "AI_GENERATED",
-          "status": "TODO",
-          "agent": null,
-          "started_at": null,
+          "status": "IN_PROGRESS",
+          "agent": "cloud",
+          "started_at": "2026-12-15T22:45:24Z",
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
             "SCRIPT_READY"
           ],
           "last_step": "SCRIPT_READY",
-          "log": [],
-          "script_file": "factory/stories/08/08-short-03.txt"
+          "log": [
+            {
+              "at": "2026-12-15T22:45:24Z",
+              "type": "ENTRY",
+              "step": "TTS_DONE",
+              "note": "First eligible TODO Short; factory next returned 07-long-01 and this run is for one Short. AI_GENERATED: retains the chapter’s conquest scene, distinguishes al-Azraqi’s historical roof report from al-Bukhari’s entry account, and removes variant attendee dialogue."
+            }
+          ],
+          "script_file": "factory/stories/08/08-short-03.txt",
+          "mode": "youtube"
         },
         {
           "id": "08-short-04",
