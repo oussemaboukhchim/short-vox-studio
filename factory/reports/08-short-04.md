@@ -5,14 +5,14 @@
 - **Format**: `short`
 - **Score**: `9.3/10` (Origin: `AI_GENERATED`)
 - **Execution Mode**: `youtube`
-- **Status**: `IN_PROGRESS`
+- **Status**: `DONE`
 - **Current / Last Agent**: `cloud`
 - **Entered (UTC)**: `2026-12-17T22:48:01Z`
-- **Exited (UTC)**: `-`
-- **Delivery / YouTube**: _pending_
-- **Delivery State**: `-`
+- **Exited (UTC)**: `2026-12-17T23:01:51Z`
+- **Delivery / YouTube**: https://youtube.com/shorts/sjufEtU_Ms8
+- **Delivery State**: `youtube_scheduled_confirmed`
 - **Verified (UTC)**: `2026-12-17T23:01:03Z`
-- **YouTube scheduled (UTC)**: `-`
+- **YouTube scheduled (UTC)**: `2026-12-18T12:16:03Z`
 
 ## Checkpoints (Resume from the first unchecked item)
 
@@ -24,7 +24,7 @@
 - [x] `RENDERED` — artifacts: `out/08-short-04/final-raw.mp4`
 - [x] `MASTERED` — artifacts: `out/08-short-04/final-delivery.mp4`
 - [x] `VERIFIED` — artifacts: `out/08-short-04/final-delivery.mp4`
-- [ ] `DELIVERED`
+- [x] `DELIVERED`
 
 ## Activity Log
 
@@ -36,6 +36,8 @@
 - `2026-12-17T23:00:23Z` — **CHECKPOINT** (`RENDERED`): Remotion H.264; 1,789 rendered frames, 1080×1920 at 30 fps.
 - `2026-12-17T23:00:41Z` — **CHECKPOINT** (`MASTERED`): Two-pass EBU R128 master targeting −14 LUFS; fast-start optimized MP4.
 - `2026-12-17T23:01:03Z` — **CHECKPOINT** (`VERIFIED`): Passed Short profile with no warnings, two final review sheets and voice/CTA sync. Verified UTC recorded from this MP4.
+- `2026-12-17T23:01:51Z` — **CHECKPOINT** (`DELIVERED`): YouTube confirmed private visibility and synthetic media declared for sjufEtU_Ms8, scheduled 2026-12-18T12:16:03Z.
+- `2026-12-17T23:01:51Z` — **EXIT** (`DONE`): One Short scheduled. API confirmed the publication time 13 hours and 15 minutes after VERIFIED.
 
 ## Producer Notes
 <!-- PRODUCER_NOTES_START -->
@@ -52,5 +54,5 @@ The chapter’s final scene supplied the question about what the listeners heard
 
 ### Final Controls
 
-Passed TypeScript, preflight and the Short YPP audit. The master passed the 4×3 review and a second 12-frame inspection targeting the map, source quote, emotional payoff and CTA. H.264/AAC, 1080×1920 at 30 fps, 59.633 s, -14.5 LUFS, -1.9 dBFS true peak and 0.067 s stream delta. Five measured voice and CTA anchors stayed within 0.0003 s of their expected positions. A second Arabic transcription confirmed the transition after the reference to the Prophet’s death. YouTube confirmation pending.
+Passed TypeScript, preflight and the Short YPP audit. The master passed the 4×3 review and a second 12-frame inspection targeting the map, source quote, emotional payoff and CTA. H.264/AAC, 1080×1920 at 30 fps, 59.633 s, -14.5 LUFS, -1.9 dBFS true peak and 0.067 s stream delta. Five measured voice and CTA anchors stayed within 0.0003 s of their expected positions. A second Arabic transcription confirmed the transition after the reference to the Prophet’s death. YouTube confirmed private visibility, synthetic-media disclosure, and publication at 2026-12-18T12:16:03Z (2026-12-18T13:16:03+01:00, Tunis), 13 hours and 15 minutes after verification.
 <!-- PRODUCER_NOTES_END -->
