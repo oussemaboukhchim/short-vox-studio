@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-17T22:53:14Z",
+  "updated_at": "2026-12-17T22:55:21Z",
   "stories": [
     {
       "id": "01",
@@ -2759,9 +2759,10 @@
             "SCRIPT_READY",
             "TTS_DONE",
             "ALIGNED",
-            "ASSETS_READY"
+            "ASSETS_READY",
+            "COMPOSED"
           ],
-          "last_step": "ASSETS_READY",
+          "last_step": "COMPOSED",
           "log": [
             {
               "at": "2026-12-17T22:48:01Z",
@@ -2786,6 +2787,12 @@
               "type": "CHECKPOINT",
               "step": "ASSETS_READY",
               "note": "Nine original 35mm scenes inspected. The anonymous listener’s lifted gaze and hand on the cloak read silently at mobile size."
+            },
+            {
+              "at": "2026-12-17T22:55:21Z",
+              "type": "CHECKPOINT",
+              "step": "COMPOSED",
+              "note": "Typecheck, preflight and ypp_ok=true. Reviewed 12 preview frames and two closer quote-credit checks. Three visual pillars, two physical transitions, 14 SFX and layered ending CTA."
             }
           ],
           "script_file": "factory/stories/08/08-short-04.txt",
@@ -2812,6 +2819,14 @@
                 "path": "public/08-short-04/shots/shot-01.jpg",
                 "sha256": "e4ca875b3831ae95e4c1bfbcd9084ff7467377aca723cfd6aebac92f22159238",
                 "bytes": 315241,
+                "recoverable_in_git": true
+              }
+            ],
+            "COMPOSED": [
+              {
+                "path": "src/episodes/08-short-04/BilalInAlSham.tsx",
+                "sha256": "ded5a86d477468f846d67311a12625fa321f85efb920424614f8a9642b4a35ed",
+                "bytes": 9376,
                 "recoverable_in_git": true
               }
             ]
