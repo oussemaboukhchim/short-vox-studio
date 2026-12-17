@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-17T22:48:01Z",
+  "updated_at": "2026-12-17T22:53:14Z",
   "stories": [
     {
       "id": "01",
@@ -2756,19 +2756,66 @@
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
-            "SCRIPT_READY"
+            "SCRIPT_READY",
+            "TTS_DONE",
+            "ALIGNED",
+            "ASSETS_READY"
           ],
-          "last_step": "SCRIPT_READY",
+          "last_step": "ASSETS_READY",
           "log": [
             {
               "at": "2026-12-17T22:48:01Z",
               "type": "ENTRY",
               "step": "TTS_DONE",
               "note": "First eligible Short after queued Long. AI_GENERATED edit limited to the chapter’s Shām scene and Aslam’s eyewitness account in al-Tarikh al-Awsat 199."
+            },
+            {
+              "at": "2026-12-17T22:53:14Z",
+              "type": "CHECKPOINT",
+              "step": "TTS_DONE",
+              "note": "Gemini Sadaltager Arabic narration, 50.28 s. No simulated call to prayer or imitated historical voice."
+            },
+            {
+              "at": "2026-12-17T22:53:14Z",
+              "type": "CHECKPOINT",
+              "step": "ALIGNED",
+              "note": "Whisper small, 93 exact vocalized words, 82.8% normalized match, zero interpolated. Checked opening, Aslam report and final line."
+            },
+            {
+              "at": "2026-12-17T22:53:14Z",
+              "type": "CHECKPOINT",
+              "step": "ASSETS_READY",
+              "note": "Nine original 35mm scenes inspected. The anonymous listener’s lifted gaze and hand on the cloak read silently at mobile size."
             }
           ],
           "script_file": "factory/stories/08/08-short-04.txt",
-          "mode": "youtube"
+          "mode": "youtube",
+          "artifacts": {
+            "TTS_DONE": [
+              {
+                "path": "public/08-short-04/narration.flac",
+                "sha256": "dc978ef6271bba7faebce64e6be7315455ae99b5311444a8067fd5251fc9fc55",
+                "bytes": 1252644,
+                "recoverable_in_git": true
+              }
+            ],
+            "ALIGNED": [
+              {
+                "path": "src/episodes/08-short-04/captions.json",
+                "sha256": "4c49f85e04636d538c206a42882fc758d3e1d71ed62453bda93d70ee9b0ab7cd",
+                "bytes": 12275,
+                "recoverable_in_git": true
+              }
+            ],
+            "ASSETS_READY": [
+              {
+                "path": "public/08-short-04/shots/shot-01.jpg",
+                "sha256": "e4ca875b3831ae95e4c1bfbcd9084ff7467377aca723cfd6aebac92f22159238",
+                "bytes": 315241,
+                "recoverable_in_git": true
+              }
+            ]
+          }
         }
       ],
       "chapter_exploration_summary": {
