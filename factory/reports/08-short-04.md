@@ -11,7 +11,7 @@
 - **Exited (UTC)**: `-`
 - **Delivery / YouTube**: _pending_
 - **Delivery State**: `-`
-- **Verified (UTC)**: `-`
+- **Verified (UTC)**: `2026-12-17T23:01:03Z`
 - **YouTube scheduled (UTC)**: `-`
 
 ## Checkpoints (Resume from the first unchecked item)
@@ -21,9 +21,9 @@
 - [x] `ALIGNED` — artifacts: `src/episodes/08-short-04/captions.json`
 - [x] `ASSETS_READY` — artifacts: `public/08-short-04/shots/shot-01.jpg`
 - [x] `COMPOSED` — artifacts: `src/episodes/08-short-04/BilalInAlSham.tsx`
-- [ ] `RENDERED`
-- [ ] `MASTERED`
-- [ ] `VERIFIED`
+- [x] `RENDERED` — artifacts: `out/08-short-04/final-raw.mp4`
+- [x] `MASTERED` — artifacts: `out/08-short-04/final-delivery.mp4`
+- [x] `VERIFIED` — artifacts: `out/08-short-04/final-delivery.mp4`
 - [ ] `DELIVERED`
 
 ## Activity Log
@@ -33,12 +33,15 @@
 - `2026-12-17T22:53:14Z` — **CHECKPOINT** (`ALIGNED`): Whisper small, 93 exact vocalized words, 82.8% normalized match, zero interpolated. Checked opening, Aslam report and final line.
 - `2026-12-17T22:53:14Z` — **CHECKPOINT** (`ASSETS_READY`): Nine original 35mm scenes inspected. The anonymous listener’s lifted gaze and hand on the cloak read silently at mobile size.
 - `2026-12-17T22:55:21Z` — **CHECKPOINT** (`COMPOSED`): Typecheck, preflight and ypp_ok=true. Reviewed 12 preview frames and two closer quote-credit checks. Three visual pillars, two physical transitions, 14 SFX and layered ending CTA.
+- `2026-12-17T23:00:23Z` — **CHECKPOINT** (`RENDERED`): Remotion H.264; 1,789 rendered frames, 1080×1920 at 30 fps.
+- `2026-12-17T23:00:41Z` — **CHECKPOINT** (`MASTERED`): Two-pass EBU R128 master targeting −14 LUFS; fast-start optimized MP4.
+- `2026-12-17T23:01:03Z` — **CHECKPOINT** (`VERIFIED`): Passed Short profile with no warnings, two final review sheets and voice/CTA sync. Verified UTC recorded from this MP4.
 
 ## Producer Notes
 <!-- PRODUCER_NOTES_START -->
 ### Editorial and Historical Review
 
-The chapter’s final scene supplied the emotional structure and the question about what the listeners heard in Bilāl’s voice. [Al-Tārīkh al-Awsaṭ I, 53, report 199](https://shamela.ws/book/5782/53) records Aslam arriving in al-Shām with ʿUmar, Bilāl calling to prayer, and the people remembering the Prophet and weeping. [Siyar aʿlām al-nubalāʾ I, 357](https://shamela.ws/book/10906/1783) transmits the account alongside other variants. This adaptation uses Aslam’s attested wording for the quote. The draft’s dialogue with Abū Bakr, claim that this was Bilāl’s last adhan, and claim that ʿUmar cried most were removed. The previous Short and the queued Long were left in their existing state.
+The chapter’s final scene supplied the question about what the listeners heard in Bilāl’s voice. Aslam reports arriving in al-Shām with ʿUmar and seeing the people weep after Bilāl called to prayer, because they remembered the Prophet. The adaptation quotes Aslam’s account and limits the spoken events to what it supports. [Al-Tārīkh al-Awsaṭ I, 53, report 199](https://shamela.ws/book/5782/53) · [Siyar aʿlām al-nubalāʾ I, 357](https://shamela.ws/book/10906/1783)
 
 ### Visual Continuity
 
@@ -49,5 +52,5 @@ The chapter’s final scene supplied the emotional structure and the question ab
 
 ### Final Controls
 
-Master, 4×3 visual review, and YouTube confirmation pending.
+Passed TypeScript, preflight and the Short YPP audit. The master passed the 4×3 review and a second 12-frame inspection targeting the map, source quote, emotional payoff and CTA. H.264/AAC, 1080×1920 at 30 fps, 59.633 s, -14.5 LUFS, -1.9 dBFS true peak and 0.067 s stream delta. Five measured voice and CTA anchors stayed within 0.0003 s of their expected positions. A second Arabic transcription confirmed the transition after the reference to the Prophet’s death. YouTube confirmation pending.
 <!-- PRODUCER_NOTES_END -->
