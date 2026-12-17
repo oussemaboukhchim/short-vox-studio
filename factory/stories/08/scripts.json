@@ -190,8 +190,8 @@
     },
     {
       "id": "08-short-04",
-      "title": "لماذا بكى عمر والصحابة في آخر أذان لبلال؟ #Shorts",
-      "thumbnail_text": "آخِرُ أَذَانٍ لِبِلَالٍ",
+      "title": "لماذا أبكى أذان بلال الناس في الشام؟ #Shorts",
+      "thumbnail_text": "أَذَانٌ أَبْكَى النَّاسَ",
       "score": 9.3,
       "editorial_pass": true,
       "score_breakdown": {
@@ -201,40 +201,37 @@
         "loop": 1.6,
         "fidelity": 2.0
       },
-      "reason": "Charge émotionnelle immense, purification rigoureuse (récit Hasan d'al-Bukhari en Syrie uniquement ; récit faible du rêve écarté).",
+      "reason": "The call brings back a shared memory. Aslam's eyewitness account supports the ending.",
       "editorial_review": {
-        "cold_read_summary": "Après la mort du Prophète ﷺ, Bilal quitte Médine pour le Sham ; quand Umar lui demande un unique Adhan des années plus tard, tous les Compagnons fondent en larmes.",
-        "main_objection": "Ne pas contaminer le récit avec la version faible du rêve et du retour à Médine.",
-        "objection_resolution": "Suivre strictement la chaîne Hasan d'Aslam (mawla d'Umar) chez al-Bukhari (al-Tarikh al-Awsat) en Syrie."
+        "cold_read_summary": "Bilal calls to prayer during Umar’s visit to al-Sham. Aslam sees listeners weep as they remember the Prophet.",
+        "main_objection": "The draft treated the call as Bilal’s last and reported that Umar wept the most.",
+        "objection_resolution": "Use only the details common to the chapter and Aslam’s eyewitness account, with no claim about subsequent calls or individual reactions."
       },
       "sources": [
         {
           "book": "التاريخ الأوسط للبخاري",
-          "reference": "رواية أسلم مولى عمر",
-          "grading": "حسن",
-          "corroborates": "Visite d'Umar en Syrie, Adhan de Bilal et pleurs intenses des Compagnons."
+          "reference": "ج١ ص٥٣، الأثر ١٩٩، رواية أسلم, https://shamela.ws/book/5782/53",
+          "corroborates": "Bilal was the Prophet’s muezzin. Aslam accompanied Umar to al-Sham and saw people weep when Bilal called to prayer."
         },
         {
-          "book": "الزهد لأبي داود وسير أعلام النبلاء للذهبي",
-          "reference": "ترجمة بلال بن رباح رضي الله عنه",
-          "grading": "حسن الإسناد",
-          "corroborates": "Dialogue de Bilal avec Abu Bakr («إن كنت أعتقتني لله فدعني») et départ vers le Sham."
+          "book": "سير أعلام النبلاء للذهبي",
+          "reference": "ج١ ص٣٥٧, https://shamela.ws/book/10906/1783",
+          "corroborates": "Transmits Aslam’s report and a longer version in the biography."
         }
       ],
       "dramatic_words": [
-        "أَعْتَقْتُكَ لِلَّهِ",
-        "أَشَدَّهُمْ بُكَاءً"
+        "أَذَّنَ بِلَالٌ",
+        "فَلَمْ أَرَ يَوْمًا أَكْثَرَ بَاكِيًا مِنْهُ"
       ],
       "script_file": "factory/stories/08/08-short-04.txt",
       "youtube_meta": {
-        "title": "لماذا بكى عمر والصحابة في آخر أذان لبلال؟ #Shorts",
-        "description": "بعد وفاة النبي ﷺ، لم يطق بلال بن رباح رضي الله عنه أن يؤذن في المدينة وخرج مرابطاً إلى الشام… حتى جاء أمير المؤمنين عمر رضي الله عنه ورجاه أن يؤذن صلاة واحدة.\n\nالمصادر:\n• التاريخ الأوسط للإمام البخاري (رواية أسلم مولى عمر، إسناد حسن).\n• سير أعلام النبلاء للذهبي، ترجمة بلال بن رباح رضي الله عنه.\n\n#بلال_بن_رباح #عمر_بن_الخطاب #قصص_الصحابة #حب_النبي #Shorts",
+        "title": "لماذا أبكى أذان بلال الناس في الشام؟ #Shorts",
+        "description": "يوم قدم عمر بن الخطاب رضي الله عنه الشام، أذّن بلال رضي الله عنه، فتذكّر الناس النبي صلى الله عليه وسلم وبكوا. يروي أسلم، الذي كان مع عمر، ما رآه يومها.\n\nالمصادر\n• التاريخ الأوسط للبخاري، ج١ ص٥٣، الأثر ١٩٩، رواية أسلم: https://shamela.ws/book/5782/53\n• سير أعلام النبلاء للذهبي، ج١ ص٣٥٧، ترجمة بلال: https://shamela.ws/book/10906/1783\n\n#بلال_بن_رباح #عمر_بن_الخطاب #قصص_الصحابة #الأذان #Shorts",
         "tags": [
           "بلال بن رباح",
-          "آخر أذان لبلال",
+          "أذان بلال في الشام",
           "عمر بن الخطاب",
           "قصص الصحابة",
-          "سير أعلام النبلاء",
           "Shorts"
         ],
         "containsSyntheticMedia": true

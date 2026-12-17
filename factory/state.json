@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-15T22:57:25Z",
+  "updated_at": "2026-12-17T22:48:01Z",
   "stories": [
     {
       "id": "01",
@@ -2745,22 +2745,30 @@
         },
         {
           "id": "08-short-04",
-          "title": "لماذا بكى عمر والصحابة في آخر أذان لبلال؟ #Shorts",
+          "title": "لماذا أبكى أذان بلال الناس في الشام؟ #Shorts",
           "format": "short",
           "score": 9.3,
           "editorial_pass": true,
           "origin": "AI_GENERATED",
-          "status": "TODO",
-          "agent": null,
-          "started_at": null,
+          "status": "IN_PROGRESS",
+          "agent": "cloud",
+          "started_at": "2026-12-17T22:48:01Z",
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
             "SCRIPT_READY"
           ],
           "last_step": "SCRIPT_READY",
-          "log": [],
-          "script_file": "factory/stories/08/08-short-04.txt"
+          "log": [
+            {
+              "at": "2026-12-17T22:48:01Z",
+              "type": "ENTRY",
+              "step": "TTS_DONE",
+              "note": "First eligible Short after queued Long. AI_GENERATED edit limited to the chapter’s Shām scene and Aslam’s eyewitness account in al-Tarikh al-Awsat 199."
+            }
+          ],
+          "script_file": "factory/stories/08/08-short-04.txt",
+          "mode": "youtube"
         }
       ],
       "chapter_exploration_summary": {
