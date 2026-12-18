@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-18T23:02:45Z",
+  "updated_at": "2026-12-18T23:03:22Z",
   "stories": [
     {
       "id": "01",
@@ -3300,11 +3300,11 @@
           "score": 9.5,
           "editorial_pass": true,
           "origin": "AI_GENERATED",
-          "status": "IN_PROGRESS",
+          "status": "DONE",
           "agent": "cloud",
           "started_at": "2026-12-18T22:47:49Z",
-          "finished_at": null,
-          "delivery": null,
+          "finished_at": "2026-12-18T23:03:22Z",
+          "delivery": "https://youtube.com/shorts/D5zQyeZO4mc",
           "completed_steps": [
             "SCRIPT_READY",
             "TTS_DONE",
@@ -3313,9 +3313,10 @@
             "COMPOSED",
             "RENDERED",
             "MASTERED",
-            "VERIFIED"
+            "VERIFIED",
+            "DELIVERED"
           ],
-          "last_step": "VERIFIED",
+          "last_step": "DELIVERED",
           "log": [
             {
               "at": "2026-12-18T22:47:49Z",
@@ -3364,6 +3365,18 @@
               "type": "CHECKPOINT",
               "step": "VERIFIED",
               "note": "Short profile passed without warning; final 4×3 and targeted frames approved, authentic recitation and quiet margins checked. UTC recorded from final file."
+            },
+            {
+              "at": "2026-12-18T23:03:21Z",
+              "type": "CHECKPOINT",
+              "step": "DELIVERED",
+              "note": "YouTube confirmed D5zQyeZO4mc private with synthetic media declared and scheduled 2026-12-19T12:17:45Z."
+            },
+            {
+              "at": "2026-12-18T23:03:22Z",
+              "type": "EXIT",
+              "step": "DONE",
+              "note": "One scheduled Short; API confirmed publication 13 hours and 15 minutes after verification."
             }
           ],
           "script_file": "factory/stories/10/10-short-01.txt",
@@ -3436,6 +3449,16 @@
             "sha256": "998f6b5ed555552b2478205db896b42135470001d4df2186648526819aeec463",
             "verified_at": "2026-12-18T23:02:45Z",
             "profile": "short"
+          },
+          "delivery_proof": {
+            "video_id": "D5zQyeZO4mc",
+            "url": "https://youtube.com/shorts/D5zQyeZO4mc",
+            "privacy": "private",
+            "publish_at": "2026-12-19T12:17:45Z",
+            "confirmed_at": "2026-12-18T23:03:15Z",
+            "video_sha256": "998f6b5ed555552b2478205db896b42135470001d4df2186648526819aeec463",
+            "kind": "youtube",
+            "delivery_state": "youtube_scheduled_confirmed"
           }
         },
         {
