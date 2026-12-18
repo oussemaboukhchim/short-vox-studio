@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-17T23:01:51Z",
+  "updated_at": "2026-12-18T22:47:49Z",
   "stories": [
     {
       "id": "01",
@@ -3295,22 +3295,30 @@
       "shorts": [
         {
           "id": "10-short-01",
-          "title": "بلا قبيلة تحميه… أول من جهر بالقرآن أمام قريش! #Shorts",
+          "title": "لماذا أراد ابن مسعود أن يقرأ على قريش مرة أخرى؟ #Shorts",
           "format": "short",
           "score": 9.5,
           "editorial_pass": true,
           "origin": "AI_GENERATED",
-          "status": "TODO",
-          "agent": null,
-          "started_at": null,
+          "status": "IN_PROGRESS",
+          "agent": "cloud",
+          "started_at": "2026-12-18T22:47:49Z",
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
             "SCRIPT_READY"
           ],
           "last_step": "SCRIPT_READY",
-          "log": [],
-          "script_file": "factory/stories/10/10-short-01.txt"
+          "log": [
+            {
+              "at": "2026-12-18T22:47:49Z",
+              "type": "ENTRY",
+              "step": "TTS_DONE",
+              "note": "First eligible Short; factory next returned a Long. Script from chapter 10, using Ibn Ishaq’s sira account with verbal attribution. Separate API recitation of Al-Rahman 1–2."
+            }
+          ],
+          "script_file": "factory/stories/10/10-short-01.txt",
+          "mode": "youtube"
         },
         {
           "id": "10-short-02",
