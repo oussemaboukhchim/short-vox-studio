@@ -1,0 +1,691 @@
+{
+  "language": "ar",
+  "duration": 58.423,
+  "wordCount": 82,
+  "alignmentStats": {
+    "script_words": 82,
+    "asr_words": 83,
+    "equal": 61,
+    "replaced": 21,
+    "interpolated": 0,
+    "dropped_asr": 0,
+    "match_ratio": 0.744,
+    "interpolated_ratio": 0.0
+  },
+  "quranRanges": [
+    {
+      "ref": "55:1-2",
+      "surah": 55,
+      "ayahStart": 1,
+      "ayahEnd": 2,
+      "surahNameAr": "سُورَةُ الرَّحۡمَٰن",
+      "surahNameEn": "Ar-Rahmaan",
+      "qari": "alafasy",
+      "qariName": "Mishary Rashid Alafasy",
+      "qariNameAr": "مشاري بن راشد العفاسي",
+      "istiadha": false,
+      "basmala": false,
+      "textUthmani": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ٱلرَّحْمَٰنُ عَلَّمَ ٱلْقُرْءَانَ",
+      "start": 31.79,
+      "end": 41.273,
+      "muteFrom": 31.34,
+      "muteTo": 41.873,
+      "pauseBefore": 0.45,
+      "pauseAfter": 0.6,
+      "mushaf": {
+        "ref": "55:1-2",
+        "surah": 55,
+        "ayah": 1,
+        "surahNameAr": "سُورَةُ الرَّحۡمَٰن",
+        "surahNameEn": "Ar-Rahmaan",
+        "pageNumber": 531,
+        "fontFamily": "QCF_P531",
+        "fontFile": "fonts/qcf-v2/p531.woff2",
+        "qari": "alafasy",
+        "qariName": "Mishary Rashid Alafasy",
+        "qariNameAr": "مشاري بن راشد العفاسي",
+        "durationSec": 9.14,
+        "audioUrl": "https://verses.quran.com/Alafasy/mp3/055001.mp3",
+        "audioFile": null,
+        "lines": [
+          {
+            "lineNumber": 7,
+            "words": [
+              {
+                "position": 1,
+                "codeV2": "ﱧ",
+                "textUthmani": "ٱلرَّحْمَـٰنُ",
+                "lineNumber": 7,
+                "pageNumber": 531,
+                "isEnd": false,
+                "start": 0.03,
+                "end": 4.1
+              },
+              {
+                "position": 2,
+                "codeV2": "ﱨ",
+                "textUthmani": "١",
+                "lineNumber": 7,
+                "pageNumber": 531,
+                "isEnd": true,
+                "start": 4.1,
+                "end": 4.1
+              },
+              {
+                "position": 3,
+                "codeV2": "ﱩ",
+                "textUthmani": "عَلَّمَ",
+                "lineNumber": 7,
+                "pageNumber": 531,
+                "isEnd": false,
+                "start": 4.77,
+                "end": 5.59
+              },
+              {
+                "position": 4,
+                "codeV2": "ﱪ",
+                "textUthmani": "ٱلْقُرْءَانَ",
+                "lineNumber": 7,
+                "pageNumber": 531,
+                "isEnd": false,
+                "start": 5.6,
+                "end": 9.14
+              },
+              {
+                "position": 5,
+                "codeV2": "ﱫ",
+                "textUthmani": "٢",
+                "lineNumber": 7,
+                "pageNumber": 531,
+                "isEnd": true,
+                "start": 9.14,
+                "end": 9.14
+              }
+            ]
+          }
+        ],
+        "ayahEnd": 2
+      }
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 2.18,
+      "words": [
+        {
+          "text": "أَرَادُوا",
+          "start": 0.0,
+          "end": 0.28
+        },
+        {
+          "text": "رَجُلًا",
+          "start": 0.28,
+          "end": 0.88
+        },
+        {
+          "text": "تَحْمِيهِ",
+          "start": 0.88,
+          "end": 1.38
+        },
+        {
+          "text": "عَشِيرَتُهُ.",
+          "start": 1.38,
+          "end": 2.18
+        }
+      ]
+    },
+    {
+      "start": 2.18,
+      "end": 4.6,
+      "words": [
+        {
+          "text": "فَتَقَدَّمَ",
+          "start": 2.18,
+          "end": 3.3
+        },
+        {
+          "text": "الرَّجُلُ",
+          "start": 3.3,
+          "end": 3.72
+        },
+        {
+          "text": "الَّذِي",
+          "start": 3.72,
+          "end": 3.98
+        },
+        {
+          "text": "خَافُوا",
+          "start": 3.98,
+          "end": 4.6
+        }
+      ]
+    },
+    {
+      "start": 4.6,
+      "end": 5.12,
+      "words": [
+        {
+          "text": "عَلَيْهِ!",
+          "start": 4.6,
+          "end": 5.12
+        }
+      ]
+    },
+    {
+      "start": 5.78,
+      "end": 6.92,
+      "words": [
+        {
+          "text": "فِي",
+          "start": 5.78,
+          "end": 6.04
+        },
+        {
+          "text": "مَكَّةَ،",
+          "start": 6.04,
+          "end": 6.92
+        }
+      ]
+    },
+    {
+      "start": 6.92,
+      "end": 8.685,
+      "words": [
+        {
+          "text": "أَرَادَ",
+          "start": 6.92,
+          "end": 7.36
+        },
+        {
+          "text": "الصَّحَابَةُ",
+          "start": 7.36,
+          "end": 7.98
+        },
+        {
+          "text": "أَنْ",
+          "start": 7.98,
+          "end": 8.14
+        },
+        {
+          "text": "يُسْمِعُوا",
+          "start": 8.14,
+          "end": 8.685
+        }
+      ]
+    },
+    {
+      "start": 8.685,
+      "end": 11.2,
+      "words": [
+        {
+          "text": "قُرَيْشًا",
+          "start": 8.685,
+          "end": 9.14
+        },
+        {
+          "text": "الْقُرْآنَ",
+          "start": 9.14,
+          "end": 9.96
+        },
+        {
+          "text": "جَهْرًا.",
+          "start": 9.96,
+          "end": 11.2
+        }
+      ]
+    },
+    {
+      "start": 11.2,
+      "end": 12.22,
+      "words": [
+        {
+          "text": "فَقَالَ",
+          "start": 11.2,
+          "end": 11.6
+        },
+        {
+          "text": "عَبْدُ",
+          "start": 11.6,
+          "end": 11.84
+        },
+        {
+          "text": "اللَّهِ",
+          "start": 11.84,
+          "end": 12.06
+        },
+        {
+          "text": "بْنُ",
+          "start": 12.06,
+          "end": 12.22
+        }
+      ]
+    },
+    {
+      "start": 12.22,
+      "end": 14.04,
+      "words": [
+        {
+          "text": "مَسْعُودٍ",
+          "start": 12.22,
+          "end": 12.62
+        },
+        {
+          "text": "رَضِيَ",
+          "start": 12.62,
+          "end": 12.96
+        },
+        {
+          "text": "اللَّهُ",
+          "start": 12.96,
+          "end": 13.1
+        },
+        {
+          "text": "عَنْهُ:",
+          "start": 13.1,
+          "end": 14.04
+        }
+      ]
+    },
+    {
+      "start": 14.04,
+      "end": 14.26,
+      "words": [
+        {
+          "text": "أَنَا.",
+          "start": 14.04,
+          "end": 14.26
+        }
+      ]
+    },
+    {
+      "start": 15.04,
+      "end": 16.72,
+      "words": [
+        {
+          "text": "وَفِي",
+          "start": 15.04,
+          "end": 15.38
+        },
+        {
+          "text": "خَبَرِ",
+          "start": 15.38,
+          "end": 15.68
+        },
+        {
+          "text": "ابْنِ",
+          "start": 15.68,
+          "end": 15.86
+        },
+        {
+          "text": "إِسْحَاقَ،",
+          "start": 15.86,
+          "end": 16.72
+        }
+      ]
+    },
+    {
+      "start": 16.72,
+      "end": 17.988,
+      "words": [
+        {
+          "text": "لَمَّا",
+          "start": 16.72,
+          "end": 16.86
+        },
+        {
+          "text": "خَافُوا",
+          "start": 16.86,
+          "end": 17.3
+        },
+        {
+          "text": "عَلَيْهِ،",
+          "start": 17.3,
+          "end": 17.988
+        }
+      ]
+    },
+    {
+      "start": 17.988,
+      "end": 18.4,
+      "words": [
+        {
+          "text": "قَالَ:",
+          "start": 17.988,
+          "end": 18.4
+        }
+      ]
+    },
+    {
+      "start": 18.4,
+      "end": 19.38,
+      "words": [
+        {
+          "text": "دَعُونِي،",
+          "start": 18.4,
+          "end": 19.38
+        }
+      ]
+    },
+    {
+      "start": 19.38,
+      "end": 21.6,
+      "words": [
+        {
+          "text": "فَإِنَّ",
+          "start": 19.38,
+          "end": 19.74
+        },
+        {
+          "text": "اللَّهَ",
+          "start": 19.74,
+          "end": 20.06
+        },
+        {
+          "text": "سَيَمْنَعُنِي.",
+          "start": 20.06,
+          "end": 21.6
+        }
+      ]
+    },
+    {
+      "start": 21.6,
+      "end": 22.78,
+      "words": [
+        {
+          "text": "وَفِي",
+          "start": 21.6,
+          "end": 22.0
+        },
+        {
+          "text": "الضُّحَى،",
+          "start": 22.0,
+          "end": 22.78
+        }
+      ]
+    },
+    {
+      "start": 22.78,
+      "end": 25.5,
+      "words": [
+        {
+          "text": "وَقُرَيْشٌ",
+          "start": 22.78,
+          "end": 23.54
+        },
+        {
+          "text": "جُلُوسٌ",
+          "start": 23.54,
+          "end": 24.06
+        },
+        {
+          "text": "فِي",
+          "start": 24.06,
+          "end": 24.32
+        },
+        {
+          "text": "مَجَالِسِهَا،",
+          "start": 24.32,
+          "end": 25.5
+        }
+      ]
+    },
+    {
+      "start": 25.5,
+      "end": 27.44,
+      "words": [
+        {
+          "text": "قَامَ",
+          "start": 25.5,
+          "end": 25.94
+        },
+        {
+          "text": "عِنْدَ",
+          "start": 25.94,
+          "end": 26.2
+        },
+        {
+          "text": "الْمَقَامِ",
+          "start": 26.2,
+          "end": 26.94
+        },
+        {
+          "text": "وَرَفَعَ",
+          "start": 26.94,
+          "end": 27.44
+        }
+      ]
+    },
+    {
+      "start": 27.44,
+      "end": 29.66,
+      "words": [
+        {
+          "text": "صَوْتَهُ",
+          "start": 27.44,
+          "end": 27.94
+        },
+        {
+          "text": "بِأَوَّلِ",
+          "start": 27.94,
+          "end": 28.46
+        },
+        {
+          "text": "سُورَةِ",
+          "start": 28.46,
+          "end": 28.94
+        },
+        {
+          "text": "الرَّحْمَنِ.",
+          "start": 28.94,
+          "end": 29.66
+        }
+      ]
+    },
+    {
+      "start": 29.66,
+      "end": 31.34,
+      "words": [
+        {
+          "text": "قَالَ",
+          "start": 29.66,
+          "end": 30.44
+        },
+        {
+          "text": "اللَّهُ",
+          "start": 30.44,
+          "end": 30.76
+        },
+        {
+          "text": "تَعَالَى:",
+          "start": 30.76,
+          "end": 31.34
+        }
+      ]
+    },
+    {
+      "start": 41.873,
+      "end": 44.18,
+      "words": [
+        {
+          "text": "فَقَامُوا",
+          "start": 41.873,
+          "end": 42.4
+        },
+        {
+          "text": "إِلَيْهِ",
+          "start": 42.4,
+          "end": 43.06
+        },
+        {
+          "text": "يُؤْذُونَهُ،",
+          "start": 43.06,
+          "end": 44.18
+        }
+      ]
+    },
+    {
+      "start": 44.18,
+      "end": 46.44,
+      "words": [
+        {
+          "text": "وَهُوَ",
+          "start": 44.18,
+          "end": 44.62
+        },
+        {
+          "text": "يُوَاصِلُ",
+          "start": 44.62,
+          "end": 45.36
+        },
+        {
+          "text": "الْقِرَاءَةَ.",
+          "start": 45.36,
+          "end": 46.44
+        }
+      ]
+    },
+    {
+      "start": 46.44,
+      "end": 49.02,
+      "words": [
+        {
+          "text": "ثُمَّ",
+          "start": 46.44,
+          "end": 47.0
+        },
+        {
+          "text": "رَجَعَ",
+          "start": 47.0,
+          "end": 47.6
+        },
+        {
+          "text": "إِلَى",
+          "start": 47.6,
+          "end": 47.84
+        },
+        {
+          "text": "أَصْحَابِهِ،",
+          "start": 47.84,
+          "end": 49.02
+        }
+      ]
+    },
+    {
+      "start": 49.02,
+      "end": 51.14,
+      "words": [
+        {
+          "text": "وَأَثَرُ",
+          "start": 49.02,
+          "end": 49.6
+        },
+        {
+          "text": "الضَّرْبِ",
+          "start": 49.6,
+          "end": 50.14
+        },
+        {
+          "text": "عَلَى",
+          "start": 50.14,
+          "end": 50.46
+        },
+        {
+          "text": "وَجْهِهِ.",
+          "start": 50.46,
+          "end": 51.14
+        }
+      ]
+    },
+    {
+      "start": 51.14,
+      "end": 53.04,
+      "words": [
+        {
+          "text": "وَبَعْدَ",
+          "start": 51.14,
+          "end": 52.02
+        },
+        {
+          "text": "كُلِّ",
+          "start": 52.02,
+          "end": 52.18
+        },
+        {
+          "text": "ذَلِكَ،",
+          "start": 52.18,
+          "end": 53.04
+        }
+      ]
+    },
+    {
+      "start": 53.04,
+      "end": 54.0,
+      "words": [
+        {
+          "text": "هَلْ",
+          "start": 53.04,
+          "end": 53.26
+        },
+        {
+          "text": "تَرَاجَعَ؟",
+          "start": 53.26,
+          "end": 54.0
+        }
+      ]
+    },
+    {
+      "start": 54.0,
+      "end": 54.909,
+      "words": [
+        {
+          "text": "قَالَ",
+          "start": 54.0,
+          "end": 54.36
+        },
+        {
+          "text": "لَهُمْ:",
+          "start": 54.36,
+          "end": 54.909
+        }
+      ]
+    },
+    {
+      "start": 54.909,
+      "end": 57.88,
+      "words": [
+        {
+          "text": "وَلَئِنْ",
+          "start": 54.909,
+          "end": 55.64
+        },
+        {
+          "text": "شِئْتُمْ",
+          "start": 55.64,
+          "end": 56.12
+        },
+        {
+          "text": "لَأُغَادِيَنَّهُمْ",
+          "start": 56.12,
+          "end": 57.16
+        },
+        {
+          "text": "بِمِثْلِهَا",
+          "start": 57.16,
+          "end": 57.88
+        }
+      ]
+    },
+    {
+      "start": 57.88,
+      "end": 58.34,
+      "words": [
+        {
+          "text": "غَدًا.",
+          "start": 57.88,
+          "end": 58.34
+        }
+      ]
+    }
+  ]
+}

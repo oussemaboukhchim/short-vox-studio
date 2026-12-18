@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-18T22:47:49Z",
+  "updated_at": "2026-12-18T22:55:13Z",
   "stories": [
     {
       "id": "01",
@@ -3306,19 +3306,72 @@
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
-            "SCRIPT_READY"
+            "SCRIPT_READY",
+            "TTS_DONE",
+            "ALIGNED",
+            "ASSETS_READY"
           ],
-          "last_step": "SCRIPT_READY",
+          "last_step": "ASSETS_READY",
           "log": [
             {
               "at": "2026-12-18T22:47:49Z",
               "type": "ENTRY",
               "step": "TTS_DONE",
               "note": "First eligible Short; factory next returned a Long. Script from chapter 10, using Ibn Ishaq’s sira account with verbal attribution. Separate API recitation of Al-Rahman 1–2."
+            },
+            {
+              "at": "2026-12-18T22:55:13Z",
+              "type": "CHECKPOINT",
+              "step": "TTS_DONE",
+              "note": "Gemini Sadaltager narration spliced with Alafasy recitation of 55:1–2 via the Quran API, independently transcribed."
+            },
+            {
+              "at": "2026-12-18T22:55:13Z",
+              "type": "CHECKPOINT",
+              "step": "ALIGNED",
+              "note": "82 exact vocalized narration words, 74.4% normalized match and zero interpolated. QCF V2 recitation timing follows decoded verse splice separately."
+            },
+            {
+              "at": "2026-12-18T22:55:13Z",
+              "type": "CHECKPOINT",
+              "step": "ASSETS_READY",
+              "note": "Nine period-inspired shots reviewed, including silent phone-size check; portable official Quran font for page 531."
             }
           ],
           "script_file": "factory/stories/10/10-short-01.txt",
-          "mode": "youtube"
+          "mode": "youtube",
+          "artifacts": {
+            "TTS_DONE": [
+              {
+                "path": "public/10-short-01/narration.flac",
+                "sha256": "73be1a394d412729c5f0310882893aacda57011ee54ad8dab2adcb6d14b9fdf0",
+                "bytes": 1587867,
+                "recoverable_in_git": true
+              }
+            ],
+            "ALIGNED": [
+              {
+                "path": "src/episodes/10-short-01/captions.json",
+                "sha256": "0404dd6629fd12fbf487e1a9c39280477c0b11b3b2528fe6b709bd55e4c52b68",
+                "bytes": 14176,
+                "recoverable_in_git": true
+              }
+            ],
+            "ASSETS_READY": [
+              {
+                "path": "public/10-short-01/shots/shot-01.jpg",
+                "sha256": "36152272bc55c7ba45815013a11851f7fd6e744752ebcbe58545720e5b108f23",
+                "bytes": 355028,
+                "recoverable_in_git": true
+              },
+              {
+                "path": "public/fonts/qcf-v2/p531.woff2",
+                "sha256": "b718978b5a09706a4475f73860a5adc81f3e68db701382742d4e331e0a123e9b",
+                "bytes": 155952,
+                "recoverable_in_git": true
+              }
+            ]
+          }
         },
         {
           "id": "10-short-02",
