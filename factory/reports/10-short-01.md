@@ -11,7 +11,7 @@
 - **Exited (UTC)**: `-`
 - **Delivery / YouTube**: _pending_
 - **Delivery State**: `-`
-- **Verified (UTC)**: `-`
+- **Verified (UTC)**: `2026-12-18T23:02:45Z`
 - **YouTube scheduled (UTC)**: `-`
 
 ## Checkpoints (Resume from the first unchecked item)
@@ -21,9 +21,9 @@
 - [x] `ALIGNED` — artifacts: `src/episodes/10-short-01/captions.json`
 - [x] `ASSETS_READY` — artifacts: `public/10-short-01/shots/shot-01.jpg`, `public/fonts/qcf-v2/p531.woff2`
 - [x] `COMPOSED` — artifacts: `src/episodes/10-short-01/IbnMasudAtTheMaqam.tsx`
-- [ ] `RENDERED`
-- [ ] `MASTERED`
-- [ ] `VERIFIED`
+- [x] `RENDERED` — artifacts: `out/10-short-01/final-raw.mp4`
+- [x] `MASTERED` — artifacts: `out/10-short-01/final-delivery.mp4`
+- [x] `VERIFIED` — artifacts: `out/10-short-01/final-delivery.mp4`
 - [ ] `DELIVERED`
 
 ## Activity Log
@@ -33,6 +33,9 @@
 - `2026-12-18T22:55:13Z` — **CHECKPOINT** (`ALIGNED`): 82 exact vocalized narration words, 74.4% normalized match and zero interpolated. QCF V2 recitation timing follows decoded verse splice separately.
 - `2026-12-18T22:55:13Z` — **CHECKPOINT** (`ASSETS_READY`): Nine period-inspired shots reviewed, including silent phone-size check; portable official Quran font for page 531.
 - `2026-12-18T22:56:19Z` — **CHECKPOINT** (`COMPOSED`): Typecheck, preflight, ypp_ok=true and 12 visually reviewed previews; Arabic captions, two physical VOX transitions, 16 SFX, silent sound bed during authentic QCF recitation, layered ending CTA.
+- `2026-12-18T23:02:05Z` — **CHECKPOINT** (`RENDERED`): Remotion H.264; 2,033 frames, 1080×1920 at 30 fps.
+- `2026-12-18T23:02:26Z` — **CHECKPOINT** (`MASTERED`): Two-pass EBU R128 targeting −14 LUFS; fast-start H.264 and AAC.
+- `2026-12-18T23:02:45Z` — **CHECKPOINT** (`VERIFIED`): Short profile passed without warning; final 4×3 and targeted frames approved, authentic recitation and quiet margins checked. UTC recorded from final file.
 
 ## Producer Notes
 <!-- PRODUCER_NOTES_START -->
@@ -48,5 +51,5 @@ Chapter 10 supplies the assembly's hesitation, Ibn Masʿūd’s decision to read
 
 ### Final Controls
 
-Master, 4×3 visual review, and YouTube confirmation pending.
+Passed TypeScript, episode preflight, and the Short YPP audit. The final master passed an evenly spaced 4×3 board and a targeted board covering the opening, source insert, both Mushaf highlights, and layered CTA. H.264/AAC, 1080×1920 at 30 fps, 67.767 s, -14.2 LUFS, -1.8 dBFS true peak, and 0.033 s stream delta. Five waveform checks on narration, recitation and CTA stayed within 0.0003 s of the expected timing. The measured quiet intervals on either side of the recitation confirmed the mute. YouTube confirmation pending.
 <!-- PRODUCER_NOTES_END -->
