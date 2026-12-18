@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-18T22:55:13Z",
+  "updated_at": "2026-12-18T22:56:19Z",
   "stories": [
     {
       "id": "01",
@@ -3309,9 +3309,10 @@
             "SCRIPT_READY",
             "TTS_DONE",
             "ALIGNED",
-            "ASSETS_READY"
+            "ASSETS_READY",
+            "COMPOSED"
           ],
-          "last_step": "ASSETS_READY",
+          "last_step": "COMPOSED",
           "log": [
             {
               "at": "2026-12-18T22:47:49Z",
@@ -3336,6 +3337,12 @@
               "type": "CHECKPOINT",
               "step": "ASSETS_READY",
               "note": "Nine period-inspired shots reviewed, including silent phone-size check; portable official Quran font for page 531."
+            },
+            {
+              "at": "2026-12-18T22:56:19Z",
+              "type": "CHECKPOINT",
+              "step": "COMPOSED",
+              "note": "Typecheck, preflight, ypp_ok=true and 12 visually reviewed previews; Arabic captions, two physical VOX transitions, 16 SFX, silent sound bed during authentic QCF recitation, layered ending CTA."
             }
           ],
           "script_file": "factory/stories/10/10-short-01.txt",
@@ -3368,6 +3375,14 @@
                 "path": "public/fonts/qcf-v2/p531.woff2",
                 "sha256": "b718978b5a09706a4475f73860a5adc81f3e68db701382742d4e331e0a123e9b",
                 "bytes": 155952,
+                "recoverable_in_git": true
+              }
+            ],
+            "COMPOSED": [
+              {
+                "path": "src/episodes/10-short-01/IbnMasudAtTheMaqam.tsx",
+                "sha256": "d9afd7fe8310638b1949ba82e831497af244ec1ee12a298348f77005bba332be",
+                "bytes": 9139,
                 "recoverable_in_git": true
               }
             ]

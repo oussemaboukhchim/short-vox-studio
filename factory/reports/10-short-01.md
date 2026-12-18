@@ -20,7 +20,7 @@
 - [x] `TTS_DONE` — artifacts: `public/10-short-01/narration.flac`
 - [x] `ALIGNED` — artifacts: `src/episodes/10-short-01/captions.json`
 - [x] `ASSETS_READY` — artifacts: `public/10-short-01/shots/shot-01.jpg`, `public/fonts/qcf-v2/p531.woff2`
-- [ ] `COMPOSED`
+- [x] `COMPOSED` — artifacts: `src/episodes/10-short-01/IbnMasudAtTheMaqam.tsx`
 - [ ] `RENDERED`
 - [ ] `MASTERED`
 - [ ] `VERIFIED`
@@ -32,7 +32,9 @@
 - `2026-12-18T22:55:13Z` — **CHECKPOINT** (`TTS_DONE`): Gemini Sadaltager narration spliced with Alafasy recitation of 55:1–2 via the Quran API, independently transcribed.
 - `2026-12-18T22:55:13Z` — **CHECKPOINT** (`ALIGNED`): 82 exact vocalized narration words, 74.4% normalized match and zero interpolated. QCF V2 recitation timing follows decoded verse splice separately.
 - `2026-12-18T22:55:13Z` — **CHECKPOINT** (`ASSETS_READY`): Nine period-inspired shots reviewed, including silent phone-size check; portable official Quran font for page 531.
+- `2026-12-18T22:56:19Z` — **CHECKPOINT** (`COMPOSED`): Typecheck, preflight, ypp_ok=true and 12 visually reviewed previews; Arabic captions, two physical VOX transitions, 16 SFX, silent sound bed during authentic QCF recitation, layered ending CTA.
 
+## Producer Notes
 <!-- PRODUCER_NOTES_START -->
 ### Historical and Editorial Review
 
