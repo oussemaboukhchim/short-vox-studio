@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-19T22:50:57Z",
+  "updated_at": "2026-12-19T22:57:26Z",
   "stories": [
     {
       "id": "01",
@@ -3478,9 +3478,12 @@
             "TTS_DONE",
             "ALIGNED",
             "ASSETS_READY",
-            "COMPOSED"
+            "COMPOSED",
+            "RENDERED",
+            "MASTERED",
+            "VERIFIED"
           ],
-          "last_step": "COMPOSED",
+          "last_step": "VERIFIED",
           "log": [
             {
               "at": "2026-12-19T22:44:35Z",
@@ -3511,6 +3514,24 @@
               "type": "CHECKPOINT",
               "step": "COMPOSED",
               "note": "TypeScript, preflight and YPP Short audit pass; 12 visual previews and revised quote checked, two physical transitions, 14 SFX, layered ending CTA. Alafasy waveform matches official word-timing reference at three anchors."
+            },
+            {
+              "at": "2026-12-19T22:56:45Z",
+              "type": "CHECKPOINT",
+              "step": "RENDERED",
+              "note": "Remotion H.264; 1,800 frames at 1080×1920 and 30 fps."
+            },
+            {
+              "at": "2026-12-19T22:57:06Z",
+              "type": "CHECKPOINT",
+              "step": "MASTERED",
+              "note": "Two-pass EBU R128 targeting −14 LUFS, with fast-start H.264/AAC."
+            },
+            {
+              "at": "2026-12-19T22:57:26Z",
+              "type": "CHECKPOINT",
+              "step": "VERIFIED",
+              "note": "Final Short passed without warnings; two visual sheets, waveform sync and recitation quiet intervals checked. UTC recorded from final file."
             }
           ],
           "script_file": "factory/stories/10/10-short-02.txt",
@@ -3553,7 +3574,36 @@
                 "bytes": 8790,
                 "recoverable_in_git": true
               }
+            ],
+            "RENDERED": [
+              {
+                "path": "out/10-short-02/final-raw.mp4",
+                "sha256": "e2367cb6d8c61ba9b0db39dd86967105c2d82aaaab5d2a8ccb2eeb36c1e71ae1",
+                "bytes": 35736574,
+                "recoverable_in_git": false
+              }
+            ],
+            "MASTERED": [
+              {
+                "path": "out/10-short-02/final-delivery.mp4",
+                "sha256": "f6fe18b88bdc9b9846591452bce185489ae3b8f47ef14f1f5cd6212826eef970",
+                "bytes": 35213051,
+                "recoverable_in_git": false
+              }
+            ],
+            "VERIFIED": [
+              {
+                "path": "out/10-short-02/final-delivery.mp4",
+                "sha256": "f6fe18b88bdc9b9846591452bce185489ae3b8f47ef14f1f5cd6212826eef970",
+                "bytes": 35213051,
+                "recoverable_in_git": false
+              }
             ]
+          },
+          "verification": {
+            "sha256": "f6fe18b88bdc9b9846591452bce185489ae3b8f47ef14f1f5cd6212826eef970",
+            "verified_at": "2026-12-19T22:57:26Z",
+            "profile": "short"
           }
         },
         {
