@@ -17,9 +17,9 @@
 ## Checkpoints (Resume from the first unchecked item)
 
 - [x] `SCRIPT_READY`
-- [ ] `TTS_DONE`
-- [ ] `ALIGNED`
-- [ ] `ASSETS_READY`
+- [x] `TTS_DONE` — artifacts: `public/10-short-02/narration.flac`
+- [x] `ALIGNED` — artifacts: `src/episodes/10-short-02/captions.json`
+- [x] `ASSETS_READY` — artifacts: `public/10-short-02/shots/shot-01.jpg`, `public/fonts/qcf-v2/p85.woff2`
 - [ ] `COMPOSED`
 - [ ] `RENDERED`
 - [ ] `MASTERED`
@@ -29,3 +29,22 @@
 ## Activity Log
 
 - `2026-12-19T22:44:35Z` — **ENTRY** (`TTS_DONE`): First eligible Short after queued Long. Chapter 10 with exact core dialogue from Bukhari and Muslim corroboration, verse An-Nisa 4:41 from Quran API.
+- `2026-12-19T22:49:27Z` — **CHECKPOINT** (`TTS_DONE`): Gemini Sadaltager narration with the authentic Alafasy recording of 4:41 from Quran API. Independently transcribed the opening, ayah, and conclusion.
+- `2026-12-19T22:49:27Z` — **CHECKPOINT** (`ALIGNED`): 68 exact vocalized narration words. 86.8% normalized ASR match, zero interpolated. Separate timing for verse, using QCF V2 page 85.
+- `2026-12-19T22:49:27Z` — **CHECKPOINT** (`ASSETS_READY`): Nine cinema shots reviewed, opening tested silently at phone scale. Official page 85 font for the verse.
+
+<!-- PRODUCER_NOTES_START -->
+### Historical and Editorial Review
+
+Chapter 10 gives the request, Ibn Masʿūd’s question, the verse, and the moment he turns toward the Prophet. The opening quotes Ibn Masʿūd’s own question. The reply and the words «حَسْبُكَ الْآنَ» follow the two linked Bukhārī accounts, and Muslim corroborates the sequence and the verse. [Ṣaḥīḥ al-Bukhārī 4582](https://shamela.ws/book/1681/6704) · [Ṣaḥīḥ al-Bukhārī, chapter on ending a reading](https://shamela.ws/book/735/7625) · [Ṣaḥīḥ Muslim 800](https://shamela.ws/book/711/2188)
+
+### Visual Continuity
+
+- Ibn Masʿūd carries over the long face, plain cream headwrap and indigo wool from the previous episode. An undecorated clay room with palm rafters provides a period-inspired setting in warm daylight. The waking gaze and parted lips are readable in the silent opening.
+- The props are plain room textures and fabric. All visible human poses in the historical sequence are Ibn Masʿūd’s. The reply is carried by an annotated source insert. The recollection at the end stays on Ibn Masʿūd’s reaction.
+- The verse receives its own scene in the Madani Mushaf layout and is heard in the Alafasy recording. The official layered CTA follows a pause. The Muʾta board was consulted for finish after defining the shots.
+
+### Final Controls
+
+Master, 4×3 visual review, and YouTube confirmation pending.
+<!-- PRODUCER_NOTES_END -->

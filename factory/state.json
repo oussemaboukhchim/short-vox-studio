@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-19T22:44:35Z",
+  "updated_at": "2026-12-19T22:49:27Z",
   "stories": [
     {
       "id": "01",
@@ -3474,19 +3474,72 @@
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
-            "SCRIPT_READY"
+            "SCRIPT_READY",
+            "TTS_DONE",
+            "ALIGNED",
+            "ASSETS_READY"
           ],
-          "last_step": "SCRIPT_READY",
+          "last_step": "ASSETS_READY",
           "log": [
             {
               "at": "2026-12-19T22:44:35Z",
               "type": "ENTRY",
               "step": "TTS_DONE",
               "note": "First eligible Short after queued Long. Chapter 10 with exact core dialogue from Bukhari and Muslim corroboration, verse An-Nisa 4:41 from Quran API."
+            },
+            {
+              "at": "2026-12-19T22:49:27Z",
+              "type": "CHECKPOINT",
+              "step": "TTS_DONE",
+              "note": "Gemini Sadaltager narration with the authentic Alafasy recording of 4:41 from Quran API. Independently transcribed the opening, ayah, and conclusion."
+            },
+            {
+              "at": "2026-12-19T22:49:27Z",
+              "type": "CHECKPOINT",
+              "step": "ALIGNED",
+              "note": "68 exact vocalized narration words. 86.8% normalized ASR match, zero interpolated. Separate timing for verse, using QCF V2 page 85."
+            },
+            {
+              "at": "2026-12-19T22:49:27Z",
+              "type": "CHECKPOINT",
+              "step": "ASSETS_READY",
+              "note": "Nine cinema shots reviewed, opening tested silently at phone scale. Official page 85 font for the verse."
             }
           ],
           "script_file": "factory/stories/10/10-short-02.txt",
-          "mode": "youtube"
+          "mode": "youtube",
+          "artifacts": {
+            "TTS_DONE": [
+              {
+                "path": "public/10-short-02/narration.flac",
+                "sha256": "24155e274c76a912c5f0e2e0975a3ab2a942c3941d468d9ba21a247105aa65df",
+                "bytes": 1426079,
+                "recoverable_in_git": true
+              }
+            ],
+            "ALIGNED": [
+              {
+                "path": "src/episodes/10-short-02/captions.json",
+                "sha256": "ca131ef9c8937282ceb9f68be578ca04dae80252e3bdfef36e321f602294c0bf",
+                "bytes": 14678,
+                "recoverable_in_git": true
+              }
+            ],
+            "ASSETS_READY": [
+              {
+                "path": "public/10-short-02/shots/shot-01.jpg",
+                "sha256": "0d06d1799e3c70cb4e712ec1980cd74aaf7281f7cc6b5997397f72233d77f122",
+                "bytes": 294999,
+                "recoverable_in_git": true
+              },
+              {
+                "path": "public/fonts/qcf-v2/p85.woff2",
+                "sha256": "48910cc64fa5b4864b3caea29446b8ba2a5108568a0e2a96e7b06e10da61ef49",
+                "bytes": 130476,
+                "recoverable_in_git": true
+              }
+            ]
+          }
         },
         {
           "id": "10-short-03",
