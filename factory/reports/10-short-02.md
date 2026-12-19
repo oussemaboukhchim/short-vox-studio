@@ -5,14 +5,14 @@
 - **Format**: `short`
 - **Score**: `9.6/10` (Origin: `AI_GENERATED`)
 - **Execution Mode**: `youtube`
-- **Status**: `IN_PROGRESS`
+- **Status**: `DONE`
 - **Current / Last Agent**: `cloud`
 - **Entered (UTC)**: `2026-12-19T22:44:35Z`
-- **Exited (UTC)**: `-`
-- **Delivery / YouTube**: _pending_
-- **Delivery State**: `-`
+- **Exited (UTC)**: `2026-12-19T22:58:05Z`
+- **Delivery / YouTube**: https://youtube.com/shorts/C1KtKYJFC-c
+- **Delivery State**: `youtube_scheduled_confirmed`
 - **Verified (UTC)**: `2026-12-19T22:57:26Z`
-- **YouTube scheduled (UTC)**: `-`
+- **YouTube scheduled (UTC)**: `2026-12-20T12:12:26Z`
 
 ## Checkpoints (Resume from the first unchecked item)
 
@@ -24,7 +24,7 @@
 - [x] `RENDERED` — artifacts: `out/10-short-02/final-raw.mp4`
 - [x] `MASTERED` — artifacts: `out/10-short-02/final-delivery.mp4`
 - [x] `VERIFIED` — artifacts: `out/10-short-02/final-delivery.mp4`
-- [ ] `DELIVERED`
+- [x] `DELIVERED`
 
 ## Activity Log
 
@@ -36,6 +36,8 @@
 - `2026-12-19T22:56:45Z` — **CHECKPOINT** (`RENDERED`): Remotion H.264; 1,800 frames at 1080×1920 and 30 fps.
 - `2026-12-19T22:57:06Z` — **CHECKPOINT** (`MASTERED`): Two-pass EBU R128 targeting −14 LUFS, with fast-start H.264/AAC.
 - `2026-12-19T22:57:26Z` — **CHECKPOINT** (`VERIFIED`): Final Short passed without warnings; two visual sheets, waveform sync and recitation quiet intervals checked. UTC recorded from final file.
+- `2026-12-19T22:58:05Z` — **CHECKPOINT** (`DELIVERED`): YouTube confirmed C1KtKYJFC-c private and synthetic media declared; publishAt 2026-12-20T12:12:26Z.
+- `2026-12-19T22:58:05Z` — **EXIT** (`DONE`): One scheduled Short; API confirmed publishAt exactly 13 h 15 after verification.
 
 ## Producer Notes
 <!-- PRODUCER_NOTES_START -->
@@ -51,5 +53,5 @@ Chapter 10 gives the request, Ibn Masʿūd’s question, the verse, and the mome
 
 ### Final Controls
 
-Passed TypeScript, episode preflight, and the Short YPP audit. The final master passed an evenly spaced 4×3 board and a targeted board covering the opening, source insert, both lines of the Mushaf excerpt, and layered CTA. H.264/AAC, 1080×1920 at 30 fps, 60.000 s, -14.2 LUFS, -1.9 dBFS true peak, and 0.100 s stream delta. Five waveform checks on narration, recitation and CTA stayed within 0.0000 s of the expected timing. The measured quiet intervals on either side of the recitation confirmed the mute. YouTube confirmation pending.
+Passed TypeScript, episode preflight, and the Short YPP audit. The final master passed an evenly spaced 4×3 board and a targeted board covering the opening, source insert, both lines of the Mushaf excerpt, and layered CTA. H.264/AAC, 1080×1920 at 30 fps, 60.000 s, -14.2 LUFS, -1.9 dBFS true peak, and 0.100 s stream delta. Five waveform checks on narration, recitation and CTA stayed within 0.0000 s of the expected timing. The measured quiet intervals on either side of the recitation confirmed the mute. YouTube confirmed private visibility and publication at 2026-12-20T12:12:26Z (2026-12-20T13:12:26+01:00, Tunis), 13 h 15 after verification. The audio narration and visual re-creations were disclosed as synthetic. The Quran recitation is the Alafasy recording.
 <!-- PRODUCER_NOTES_END -->

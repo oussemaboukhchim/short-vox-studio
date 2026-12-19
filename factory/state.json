@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-19T22:57:26Z",
+  "updated_at": "2026-12-19T22:58:05Z",
   "stories": [
     {
       "id": "01",
@@ -3468,11 +3468,11 @@
           "score": 9.6,
           "editorial_pass": true,
           "origin": "AI_GENERATED",
-          "status": "IN_PROGRESS",
+          "status": "DONE",
           "agent": "cloud",
           "started_at": "2026-12-19T22:44:35Z",
-          "finished_at": null,
-          "delivery": null,
+          "finished_at": "2026-12-19T22:58:05Z",
+          "delivery": "https://youtube.com/shorts/C1KtKYJFC-c",
           "completed_steps": [
             "SCRIPT_READY",
             "TTS_DONE",
@@ -3481,9 +3481,10 @@
             "COMPOSED",
             "RENDERED",
             "MASTERED",
-            "VERIFIED"
+            "VERIFIED",
+            "DELIVERED"
           ],
-          "last_step": "VERIFIED",
+          "last_step": "DELIVERED",
           "log": [
             {
               "at": "2026-12-19T22:44:35Z",
@@ -3532,6 +3533,18 @@
               "type": "CHECKPOINT",
               "step": "VERIFIED",
               "note": "Final Short passed without warnings; two visual sheets, waveform sync and recitation quiet intervals checked. UTC recorded from final file."
+            },
+            {
+              "at": "2026-12-19T22:58:05Z",
+              "type": "CHECKPOINT",
+              "step": "DELIVERED",
+              "note": "YouTube confirmed C1KtKYJFC-c private and synthetic media declared; publishAt 2026-12-20T12:12:26Z."
+            },
+            {
+              "at": "2026-12-19T22:58:05Z",
+              "type": "EXIT",
+              "step": "DONE",
+              "note": "One scheduled Short; API confirmed publishAt exactly 13 h 15 after verification."
             }
           ],
           "script_file": "factory/stories/10/10-short-02.txt",
@@ -3604,6 +3617,16 @@
             "sha256": "f6fe18b88bdc9b9846591452bce185489ae3b8f47ef14f1f5cd6212826eef970",
             "verified_at": "2026-12-19T22:57:26Z",
             "profile": "short"
+          },
+          "delivery_proof": {
+            "video_id": "C1KtKYJFC-c",
+            "url": "https://youtube.com/shorts/C1KtKYJFC-c",
+            "privacy": "private",
+            "publish_at": "2026-12-20T12:12:26Z",
+            "confirmed_at": "2026-12-19T22:57:58Z",
+            "video_sha256": "f6fe18b88bdc9b9846591452bce185489ae3b8f47ef14f1f5cd6212826eef970",
+            "kind": "youtube",
+            "delivery_state": "youtube_scheduled_confirmed"
           }
         },
         {
