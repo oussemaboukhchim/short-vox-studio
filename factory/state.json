@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-19T22:49:27Z",
+  "updated_at": "2026-12-19T22:50:57Z",
   "stories": [
     {
       "id": "01",
@@ -3477,9 +3477,10 @@
             "SCRIPT_READY",
             "TTS_DONE",
             "ALIGNED",
-            "ASSETS_READY"
+            "ASSETS_READY",
+            "COMPOSED"
           ],
-          "last_step": "ASSETS_READY",
+          "last_step": "COMPOSED",
           "log": [
             {
               "at": "2026-12-19T22:44:35Z",
@@ -3504,6 +3505,12 @@
               "type": "CHECKPOINT",
               "step": "ASSETS_READY",
               "note": "Nine cinema shots reviewed, opening tested silently at phone scale. Official page 85 font for the verse."
+            },
+            {
+              "at": "2026-12-19T22:50:57Z",
+              "type": "CHECKPOINT",
+              "step": "COMPOSED",
+              "note": "TypeScript, preflight and YPP Short audit pass; 12 visual previews and revised quote checked, two physical transitions, 14 SFX, layered ending CTA. Alafasy waveform matches official word-timing reference at three anchors."
             }
           ],
           "script_file": "factory/stories/10/10-short-02.txt",
@@ -3536,6 +3543,14 @@
                 "path": "public/fonts/qcf-v2/p85.woff2",
                 "sha256": "48910cc64fa5b4864b3caea29446b8ba2a5108568a0e2a96e7b06e10da61ef49",
                 "bytes": 130476,
+                "recoverable_in_git": true
+              }
+            ],
+            "COMPOSED": [
+              {
+                "path": "src/episodes/10-short-02/IbnMasudRecites.tsx",
+                "sha256": "1c46818c772e98295ca13f502045293be1618769a8b7249934aa2cbdc7870d89",
+                "bytes": 8790,
                 "recoverable_in_git": true
               }
             ]

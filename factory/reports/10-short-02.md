@@ -20,7 +20,7 @@
 - [x] `TTS_DONE` — artifacts: `public/10-short-02/narration.flac`
 - [x] `ALIGNED` — artifacts: `src/episodes/10-short-02/captions.json`
 - [x] `ASSETS_READY` — artifacts: `public/10-short-02/shots/shot-01.jpg`, `public/fonts/qcf-v2/p85.woff2`
-- [ ] `COMPOSED`
+- [x] `COMPOSED` — artifacts: `src/episodes/10-short-02/IbnMasudRecites.tsx`
 - [ ] `RENDERED`
 - [ ] `MASTERED`
 - [ ] `VERIFIED`
@@ -32,7 +32,9 @@
 - `2026-12-19T22:49:27Z` — **CHECKPOINT** (`TTS_DONE`): Gemini Sadaltager narration with the authentic Alafasy recording of 4:41 from Quran API. Independently transcribed the opening, ayah, and conclusion.
 - `2026-12-19T22:49:27Z` — **CHECKPOINT** (`ALIGNED`): 68 exact vocalized narration words. 86.8% normalized ASR match, zero interpolated. Separate timing for verse, using QCF V2 page 85.
 - `2026-12-19T22:49:27Z` — **CHECKPOINT** (`ASSETS_READY`): Nine cinema shots reviewed, opening tested silently at phone scale. Official page 85 font for the verse.
+- `2026-12-19T22:50:57Z` — **CHECKPOINT** (`COMPOSED`): TypeScript, preflight and YPP Short audit pass; 12 visual previews and revised quote checked, two physical transitions, 14 SFX, layered ending CTA. Alafasy waveform matches official word-timing reference at three anchors.
 
+## Producer Notes
 <!-- PRODUCER_NOTES_START -->
 ### Historical and Editorial Review
 
