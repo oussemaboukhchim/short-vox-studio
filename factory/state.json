@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-18T23:03:22Z",
+  "updated_at": "2026-12-19T22:44:35Z",
   "stories": [
     {
       "id": "01",
@@ -3463,22 +3463,30 @@
         },
         {
           "id": "10-short-02",
-          "title": "الآية التي أبكت النبي ﷺ حين قرأها ابن مسعود! #Shorts",
+          "title": "عند أي آية توقّف ابن مسعود عن القراءة؟ #Shorts",
           "format": "short",
           "score": 9.6,
           "editorial_pass": true,
           "origin": "AI_GENERATED",
-          "status": "TODO",
-          "agent": null,
-          "started_at": null,
+          "status": "IN_PROGRESS",
+          "agent": "cloud",
+          "started_at": "2026-12-19T22:44:35Z",
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
             "SCRIPT_READY"
           ],
           "last_step": "SCRIPT_READY",
-          "log": [],
-          "script_file": "factory/stories/10/10-short-02.txt"
+          "log": [
+            {
+              "at": "2026-12-19T22:44:35Z",
+              "type": "ENTRY",
+              "step": "TTS_DONE",
+              "note": "First eligible Short after queued Long. Chapter 10 with exact core dialogue from Bukhari and Muslim corroboration, verse An-Nisa 4:41 from Quran API."
+            }
+          ],
+          "script_file": "factory/stories/10/10-short-02.txt",
+          "mode": "youtube"
         },
         {
           "id": "10-short-03",

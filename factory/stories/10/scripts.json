@@ -68,7 +68,7 @@
     },
     {
       "id": "10-short-02",
-      "title": "الآية التي أبكت النبي ﷺ حين قرأها ابن مسعود! #Shorts",
+      "title": "عند أي آية توقّف ابن مسعود عن القراءة؟ #Shorts",
       "thumbnail_text": "حَسْبُكَ الْآنَ",
       "score": 9.6,
       "editorial_pass": true,
@@ -79,7 +79,7 @@
         "loop": 1.8,
         "fidelity": 2.0
       },
-      "reason": "Hadith Muttafaq 'alayh (Bukhari 5050, Muslim 800), charge spirituelle bouleversante, mise en valeur idéale de [QURAN:4:41] via <VoxMushafExcerpt />.",
+      "reason": "The opening question is Ibn Masʿud’s own. The listener learns the answer, hears the verse, and discovers what Ibn Masʿud saw when he turned.",
       "editorial_review": {
         "cold_read_summary": "Le Prophète ﷺ demande à Ibn Mas'ud de lui réciter le Coran ; à Sourate An-Nisa 4:41, le Prophète ﷺ lui dit «cela suffit» les yeux en larmes.",
         "main_objection": "INTERDICTION ABSOLUE de représenter visuellement le Prophète ﷺ (aucun visage, aucune silhouette, aucune main).",
@@ -88,15 +88,21 @@
       "sources": [
         {
           "book": "صحيح البخاري",
-          "reference": "كتاب فضائل القرآن، حديث ٥٠٥٠",
-          "grading": "صحيح (متفق عليه)",
-          "corroborates": "Texte exact du dialogue, récitation de Sourate An-Nisa jusqu'à 4:41 et pleurs du Prophète ﷺ."
+          "reference": "٤٥٨٢، https://shamela.ws/book/1681/6704",
+          "grading": "صحيح",
+          "corroborates": "The question, the reply «فإني أحب أن أسمعه من غيري», the verse and the tears."
+        },
+        {
+          "book": "صحيح البخاري",
+          "reference": "كتاب فضائل القرآن، باب قول المقرئ للقارئ حسبك، https://shamela.ws/book/735/7625",
+          "grading": "صحيح",
+          "corroborates": "The exact words «حسبك الآن» and Ibn Masud turning."
         },
         {
           "book": "صحيح مسلم",
-          "reference": "كتاب صلاة المسافرين، حديث ٨٠٠",
-          "grading": "صحيح (متفق عليه)",
-          "corroborates": "Recension identique confirmant l'intégralité de la scène."
+          "reference": "٨٠٠، https://shamela.ws/book/711/2188",
+          "grading": "صحيح",
+          "corroborates": "The request, Ibn Masud’s question, the verse and the tears, with its own wording."
         }
       ],
       "dramatic_words": [
@@ -105,12 +111,13 @@
       ],
       "script_file": "factory/stories/10/10-short-02.txt",
       "youtube_meta": {
-        "title": "الآية التي أبكت النبي ﷺ حين قرأها ابن مسعود! #Shorts",
-        "description": "طلب رسول الله ﷺ من عبد الله بن مسعود رضي الله عنه أن يقرأ عليه القرآن، فتعجب ابن مسعود قائلاً: أقرأ عليك وعليك أنزل؟ فلما بلغ الآية ٤١ من سورة النساء فاضت عينا النبي ﷺ بالدموع.\n\nالمصادر:\n• صحيح البخاري، كتاب فضائل القرآن، حديث ٥٠٥٠.\n• صحيح مسلم، حديث ٨٠٠ (متفق عليه).\n• القرآن الكريم: سورة النساء، الآية ٤١ (مصحف المدينة النبوية).\n\n#عبدالله_بن_مسعود #سورة_النساء #القرآن_الكريم #قصص_الصحابة #صحيح_البخاري #Shorts",
+        "title": "عند أي آية توقّف ابن مسعود عن القراءة؟ #Shorts",
+        "description": "قال رسول الله صلى الله عليه وسلم لعبد الله بن مسعود رضي الله عنه: «اقرأ عليّ». فقرأ من سورة النساء، وحين بلغ الآية ٤١ قال له: «حسبك الآن». فالتفت ابن مسعود فإذا عينا النبي صلى الله عليه وسلم تذرفان.\n\nالمصادر\n• صحيح البخاري، حديث ٤٥٨٢، وفيه «فإني أحب أن أسمعه من غيري»: https://shamela.ws/book/1681/6704\n• صحيح البخاري، كتاب فضائل القرآن، باب قول المقرئ للقارئ حسبك: https://shamela.ws/book/735/7625\n• صحيح مسلم، حديث ٨٠٠: https://shamela.ws/book/711/2188\n• سورة النساء، الآية ٤١، بتلاوة مشاري راشد العفاسي.\n\n#عبدالله_بن_مسعود #سورة_النساء #القرآن_الكريم #قصص_الصحابة #Shorts",
         "tags": [
           "عبد الله بن مسعود",
           "سورة النساء",
           "القرآن الكريم",
+          "قصص الصحابة",
           "صحيح البخاري",
           "صحيح مسلم",
           "Shorts"
