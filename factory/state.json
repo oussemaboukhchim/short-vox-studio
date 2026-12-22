@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-22T22:56:53Z",
+  "updated_at": "2026-12-22T23:08:27Z",
   "stories": [
     {
       "id": "01",
@@ -3646,9 +3646,12 @@
             "TTS_DONE",
             "ALIGNED",
             "ASSETS_READY",
-            "COMPOSED"
+            "COMPOSED",
+            "RENDERED",
+            "MASTERED",
+            "VERIFIED"
           ],
-          "last_step": "COMPOSED",
+          "last_step": "VERIFIED",
           "log": [
             {
               "at": "2026-12-22T22:50:55Z",
@@ -3679,6 +3682,24 @@
               "type": "CHECKPOINT",
               "step": "COMPOSED",
               "note": "Typecheck et ypp_ok=true. 9 plans sources, 17 bruitages, deux transitions. Aperçus contrôlés, sourire recadré et raccord corrigé à la frame 1673."
+            },
+            {
+              "at": "2026-12-22T23:07:17Z",
+              "type": "CHECKPOINT",
+              "step": "RENDERED",
+              "note": "Remotion Arak 1080 × 1920, 30 fps"
+            },
+            {
+              "at": "2026-12-22T23:07:50Z",
+              "type": "CHECKPOINT",
+              "step": "MASTERED",
+              "note": "Master deux passes -14 LUFS, faststart"
+            },
+            {
+              "at": "2026-12-22T23:08:27Z",
+              "type": "CHECKPOINT",
+              "step": "VERIFIED",
+              "note": "2026-12-22T23:08:10Z. Deux planches 4×3 inspectées. H264 1080×1920 30 fps, -14,5 LUFS, écart A/V 33 ms. Corrélation voix et CTA ≥ 0,987 sur cinq extraits."
             }
           ],
           "script_file": "factory/stories/10/10-short-03.txt",
@@ -3715,7 +3736,28 @@
                 "bytes": 7267,
                 "recoverable_in_git": true
               }
+            ],
+            "RENDERED": [
+              {
+                "path": "out/10-short-03/final-raw.mp4",
+                "sha256": "c416b7fd18af94ee3df406d4eadf59d250a930dae5f797f6f1f52b15153c8b7e",
+                "bytes": 30087830,
+                "recoverable_in_git": false
+              }
+            ],
+            "MASTERED": [
+              {
+                "path": "out/10-short-03/final-delivery.mp4",
+                "sha256": "6ea1466cf350a6ee7927b19d0736a6b679adf56c6eaa9b12b5497f836b7780f4",
+                "bytes": 29551790,
+                "recoverable_in_git": false
+              }
             ]
+          },
+          "verification": {
+            "sha256": "6ea1466cf350a6ee7927b19d0736a6b679adf56c6eaa9b12b5497f836b7780f4",
+            "verified_at": "2026-12-22T23:08:10Z",
+            "profile": "short"
           }
         }
       ],

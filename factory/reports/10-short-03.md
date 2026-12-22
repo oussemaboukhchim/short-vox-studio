@@ -11,7 +11,7 @@
 - **Exited (UTC)**: `-`
 - **Delivery / YouTube**: _pending_
 - **Delivery State**: `-`
-- **Verified (UTC)**: `-`
+- **Verified (UTC)**: `2026-12-22T23:08:10Z`
 - **YouTube scheduled (UTC)**: `-`
 
 ## Checkpoints (Resume from the first unchecked item)
@@ -21,9 +21,9 @@
 - [x] `ALIGNED` — artifacts: `src/episodes/10-short-03/captions.json`
 - [x] `ASSETS_READY` — artifacts: `public/10-short-03/shots/shot-01.jpg`
 - [x] `COMPOSED` — artifacts: `src/episodes/10-short-03/Arak.tsx`
-- [ ] `RENDERED`
-- [ ] `MASTERED`
-- [ ] `VERIFIED`
+- [x] `RENDERED` — artifacts: `out/10-short-03/final-raw.mp4`
+- [x] `MASTERED` — artifacts: `out/10-short-03/final-delivery.mp4`
+- [x] `VERIFIED`
 - [ ] `DELIVERED`
 
 ## Activity Log
@@ -33,6 +33,9 @@
 - `2026-12-22T22:52:30Z` — **CHECKPOINT** (`ALIGNED`): 104 mots, 34 groupes. Seconde transcription conforme au duel لهما dans la citation.
 - `2026-12-22T22:52:30Z` — **CHECKPOINT** (`ASSETS_READY`): Neuf plans. À 180 px sans son, étoffe soulevée et deux appuis lisibles au-dessus des témoins.
 - `2026-12-22T22:56:53Z` — **CHECKPOINT** (`COMPOSED`): Typecheck et ypp_ok=true. 9 plans sources, 17 bruitages, deux transitions. Aperçus contrôlés, sourire recadré et raccord corrigé à la frame 1673.
+- `2026-12-22T23:07:17Z` — **CHECKPOINT** (`RENDERED`): Remotion Arak 1080 × 1920, 30 fps
+- `2026-12-22T23:07:50Z` — **CHECKPOINT** (`MASTERED`): Master deux passes -14 LUFS, faststart
+- `2026-12-22T23:08:27Z` — **CHECKPOINT** (`VERIFIED`): 2026-12-22T23:08:10Z. Deux planches 4×3 inspectées. H264 1080×1920 30 fps, -14,5 LUFS, écart A/V 33 ms. Corrélation voix et CTA ≥ 0,987 sur cinq extraits.
 
 ## Producer Notes
 <!-- PRODUCER_NOTES_START -->
