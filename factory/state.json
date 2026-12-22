@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-22T23:08:27Z",
+  "updated_at": "2026-12-22T23:09:02Z",
   "stories": [
     {
       "id": "01",
@@ -3636,11 +3636,11 @@
           "score": 9.4,
           "editorial_pass": true,
           "origin": "AI_GENERATED",
-          "status": "IN_PROGRESS",
+          "status": "DONE",
           "agent": "cloud",
           "started_at": "2026-12-22T22:50:55Z",
-          "finished_at": null,
-          "delivery": null,
+          "finished_at": "2026-12-22T23:09:02Z",
+          "delivery": "https://youtube.com/shorts/AFia5PDOAAA",
           "completed_steps": [
             "SCRIPT_READY",
             "TTS_DONE",
@@ -3649,9 +3649,10 @@
             "COMPOSED",
             "RENDERED",
             "MASTERED",
-            "VERIFIED"
+            "VERIFIED",
+            "DELIVERED"
           ],
-          "last_step": "VERIFIED",
+          "last_step": "DELIVERED",
           "log": [
             {
               "at": "2026-12-22T22:50:55Z",
@@ -3700,6 +3701,18 @@
               "type": "CHECKPOINT",
               "step": "VERIFIED",
               "note": "2026-12-22T23:08:10Z. Deux planches 4×3 inspectées. H264 1080×1920 30 fps, -14,5 LUFS, écart A/V 33 ms. Corrélation voix et CTA ≥ 0,987 sur cinq extraits."
+            },
+            {
+              "at": "2026-12-22T23:09:01Z",
+              "type": "CHECKPOINT",
+              "step": "DELIVERED",
+              "note": "YouTube AFia5PDOAAA privé, médias synthétiques déclarés. publishAt 2026-12-23T12:23:10Z, exactement +13 h 15."
+            },
+            {
+              "at": "2026-12-22T23:09:02Z",
+              "type": "EXIT",
+              "step": "DONE",
+              "note": "Confirmation YouTube à 2026-12-22T23:08:44Z. Publication le 23 décembre 2026 à 13 h 23 min 10 s à Tunis."
             }
           ],
           "script_file": "factory/stories/10/10-short-03.txt",
@@ -3758,6 +3771,16 @@
             "sha256": "6ea1466cf350a6ee7927b19d0736a6b679adf56c6eaa9b12b5497f836b7780f4",
             "verified_at": "2026-12-22T23:08:10Z",
             "profile": "short"
+          },
+          "delivery_proof": {
+            "video_id": "AFia5PDOAAA",
+            "url": "https://youtube.com/shorts/AFia5PDOAAA",
+            "privacy": "private",
+            "publish_at": "2026-12-23T12:23:10Z",
+            "confirmed_at": "2026-12-22T23:08:44Z",
+            "video_sha256": "6ea1466cf350a6ee7927b19d0736a6b679adf56c6eaa9b12b5497f836b7780f4",
+            "kind": "youtube",
+            "delivery_state": "youtube_scheduled_confirmed"
           }
         }
       ],

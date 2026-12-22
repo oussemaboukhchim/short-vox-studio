@@ -5,14 +5,14 @@
 - **Format**: `short`
 - **Score**: `9.4/10` (Origin: `AI_GENERATED`)
 - **Execution Mode**: `youtube`
-- **Status**: `IN_PROGRESS`
+- **Status**: `DONE`
 - **Current / Last Agent**: `cloud`
 - **Entered (UTC)**: `2026-12-22T22:50:55Z`
-- **Exited (UTC)**: `-`
-- **Delivery / YouTube**: _pending_
-- **Delivery State**: `-`
+- **Exited (UTC)**: `2026-12-22T23:09:02Z`
+- **Delivery / YouTube**: https://youtube.com/shorts/AFia5PDOAAA
+- **Delivery State**: `youtube_scheduled_confirmed`
 - **Verified (UTC)**: `2026-12-22T23:08:10Z`
-- **YouTube scheduled (UTC)**: `-`
+- **YouTube scheduled (UTC)**: `2026-12-23T12:23:10Z`
 
 ## Checkpoints (Resume from the first unchecked item)
 
@@ -24,7 +24,7 @@
 - [x] `RENDERED` — artifacts: `out/10-short-03/final-raw.mp4`
 - [x] `MASTERED` — artifacts: `out/10-short-03/final-delivery.mp4`
 - [x] `VERIFIED`
-- [ ] `DELIVERED`
+- [x] `DELIVERED`
 
 ## Activity Log
 
@@ -36,6 +36,8 @@
 - `2026-12-22T23:07:17Z` — **CHECKPOINT** (`RENDERED`): Remotion Arak 1080 × 1920, 30 fps
 - `2026-12-22T23:07:50Z` — **CHECKPOINT** (`MASTERED`): Master deux passes -14 LUFS, faststart
 - `2026-12-22T23:08:27Z` — **CHECKPOINT** (`VERIFIED`): 2026-12-22T23:08:10Z. Deux planches 4×3 inspectées. H264 1080×1920 30 fps, -14,5 LUFS, écart A/V 33 ms. Corrélation voix et CTA ≥ 0,987 sur cinq extraits.
+- `2026-12-22T23:09:01Z` — **CHECKPOINT** (`DELIVERED`): YouTube AFia5PDOAAA privé, médias synthétiques déclarés. publishAt 2026-12-23T12:23:10Z, exactement +13 h 15.
+- `2026-12-22T23:09:02Z` — **EXIT** (`DONE`): Confirmation YouTube à 2026-12-22T23:08:44Z. Publication le 23 décembre 2026 à 13 h 23 min 10 s à Tunis.
 
 ## Producer Notes
 <!-- PRODUCER_NOTES_START -->
