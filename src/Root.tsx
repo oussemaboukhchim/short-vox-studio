@@ -28,6 +28,7 @@ import {bilalAtTheKaaba} from './episodes/08-short-03/BilalAtTheKaaba';
 import {bilalInAlSham} from './episodes/08-short-04/BilalInAlSham';
 import {ibnMasudAtTheMaqam} from './episodes/10-short-01/IbnMasudAtTheMaqam';
 import {ibnMasudRecites} from './episodes/10-short-02/IbnMasudRecites';
+import {arak} from './episodes/10-short-03/Arak';
 import {mutaBanner} from './episodes/01-short-02/MutaBanner';
 import {khalidConversion} from './episodes/01-short-01/KhalidConversion';
 import {jafarNegus} from './episodes/15-long-01/JafarNegus';
@@ -42,7 +43,7 @@ export type Episode = {
 };
 
 // Register every new Short (1080x1920) or Long Video (1920x1080) here.
-export const episodes: Episode[] = [starterShort, shortMusabMother, uhudStandard, musabAbyssinia, khalidConversion, mutaBanner, khalidReturns, khalidWill, abuDharrProclamation, ghifarAndAslam, zamzamThirtyNights, abuDharrTwoTribes, journeyToHear, abbasIntervenes, abuDharrAtRabadha, khalidSeeksAmmar, salmanSharesTheMeal, saadAndHisMother, saadAndHisMotherQuran, ibnUmarLong, ibnUmarNightPrayer, ibnUmarMarket, ibnUmarRefusal, bilalStoodFirm, bilalAtBadr, bilalAtTheKaaba, bilalInAlSham, ibnMasudAtTheMaqam, ibnMasudRecites, jafarNegus];
+export const episodes: Episode[] = [starterShort, shortMusabMother, uhudStandard, musabAbyssinia, khalidConversion, mutaBanner, khalidReturns, khalidWill, abuDharrProclamation, ghifarAndAslam, zamzamThirtyNights, abuDharrTwoTribes, journeyToHear, abbasIntervenes, abuDharrAtRabadha, khalidSeeksAmmar, salmanSharesTheMeal, saadAndHisMother, saadAndHisMotherQuran, ibnUmarLong, ibnUmarNightPrayer, ibnUmarMarket, ibnUmarRefusal, bilalStoodFirm, bilalAtBadr, bilalAtTheKaaba, bilalInAlSham, ibnMasudAtTheMaqam, ibnMasudRecites, arak, jafarNegus];
 
 export const RemotionRoot: React.FC = () => (
   <>

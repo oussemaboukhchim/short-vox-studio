@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-22T22:50:55Z",
+  "updated_at": "2026-12-22T22:56:53Z",
   "stories": [
     {
       "id": "01",
@@ -3642,19 +3642,81 @@
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
-            "SCRIPT_READY"
+            "SCRIPT_READY",
+            "TTS_DONE",
+            "ALIGNED",
+            "ASSETS_READY",
+            "COMPOSED"
           ],
-          "last_step": "SCRIPT_READY",
+          "last_step": "COMPOSED",
           "log": [
             {
               "at": "2026-12-22T22:50:55Z",
               "type": "ENTRY",
               "step": "TTS_DONE",
               "note": "Ch. 10, lignes 167–170. Du geste de cueillir au poids des deux jambes. Paroles selon Ahmad 3991."
+            },
+            {
+              "at": "2026-12-22T22:51:17Z",
+              "type": "CHECKPOINT",
+              "step": "TTS_DONE",
+              "note": "Gemini Sadaltager, 54.94 s"
+            },
+            {
+              "at": "2026-12-22T22:52:30Z",
+              "type": "CHECKPOINT",
+              "step": "ALIGNED",
+              "note": "104 mots, 34 groupes. Seconde transcription conforme au duel لهما dans la citation."
+            },
+            {
+              "at": "2026-12-22T22:52:30Z",
+              "type": "CHECKPOINT",
+              "step": "ASSETS_READY",
+              "note": "Neuf plans. À 180 px sans son, étoffe soulevée et deux appuis lisibles au-dessus des témoins."
+            },
+            {
+              "at": "2026-12-22T22:56:53Z",
+              "type": "CHECKPOINT",
+              "step": "COMPOSED",
+              "note": "Typecheck et ypp_ok=true. 9 plans sources, 17 bruitages, deux transitions. Aperçus contrôlés, sourire recadré et raccord corrigé à la frame 1673."
             }
           ],
           "script_file": "factory/stories/10/10-short-03.txt",
-          "mode": "youtube"
+          "mode": "youtube",
+          "artifacts": {
+            "TTS_DONE": [
+              {
+                "path": "public/10-short-03/narration.flac",
+                "sha256": "d131403d6388268ecc078d8cecd5fdcd1964f80fd647595c39d7a79924d87ce5",
+                "bytes": 1511889,
+                "recoverable_in_git": true
+              }
+            ],
+            "ALIGNED": [
+              {
+                "path": "src/episodes/10-short-03/captions.json",
+                "sha256": "7f322eb364e5af76ca7dbc6e8199ae4745ab3885822507908d44967be732872b",
+                "bytes": 14082,
+                "recoverable_in_git": true
+              }
+            ],
+            "ASSETS_READY": [
+              {
+                "path": "public/10-short-03/shots/shot-01.jpg",
+                "sha256": "05c63c779257279df73bc7630f1a847f844ad5a213640748662de9165b4923fb",
+                "bytes": 479644,
+                "recoverable_in_git": true
+              }
+            ],
+            "COMPOSED": [
+              {
+                "path": "src/episodes/10-short-03/Arak.tsx",
+                "sha256": "530b40d043c926c7163761d28d8670f404ae60aeabfd16e29ac38dc48b47a406",
+                "bytes": 7267,
+                "recoverable_in_git": true
+              }
+            ]
+          }
         }
       ],
       "chapter_exploration_summary": {
