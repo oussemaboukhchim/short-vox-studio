@@ -65,3 +65,4 @@
 | 2026-12-18T23:03:22Z | **EXIT** | `10-short-01` | `cloud` | `DONE` | [10-short-01.md](reports/10-short-01.md) | One scheduled Short; API confirmed publication 13 hours and 15 minutes after verification. |
 | 2026-12-19T22:44:35Z | **ENTRY** | `10-short-02` | `cloud` | `IN_PROGRESS (TTS_DONE)` | [10-short-02.md](reports/10-short-02.md) | First eligible Short after queued Long. Chapter 10 with exact core dialogue from Bukhari and Muslim corroboration, verse An-Nisa 4:41 from Quran API. |
 | 2026-12-19T22:58:05Z | **EXIT** | `10-short-02` | `cloud` | `DONE` | [10-short-02.md](reports/10-short-02.md) | One scheduled Short; API confirmed publishAt exactly 13 h 15 after verification. |
+| 2026-12-22T22:50:55Z | **ENTRY** | `10-short-03` | `cloud` | `IN_PROGRESS (TTS_DONE)` | [10-short-03.md](reports/10-short-03.md) | Ch. 10, lignes 167–170. Du geste de cueillir au poids des deux jambes. Paroles selon Ahmad 3991. |

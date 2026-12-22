@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-19T22:58:05Z",
+  "updated_at": "2026-12-22T22:50:55Z",
   "stories": [
     {
       "id": "01",
@@ -3631,22 +3631,30 @@
         },
         {
           "id": "10-short-03",
-          "title": "ضحكوا من نحافة ساقيه… فقال النبي ﷺ: أثقل من جبل أُحد! #Shorts",
+          "title": "لماذا ذكر النبي ﷺ جبل أُحد حين ضحكوا من ساقي ابن مسعود؟ #Shorts",
           "format": "short",
           "score": 9.4,
           "editorial_pass": true,
           "origin": "AI_GENERATED",
-          "status": "TODO",
-          "agent": null,
-          "started_at": null,
+          "status": "IN_PROGRESS",
+          "agent": "cloud",
+          "started_at": "2026-12-22T22:50:55Z",
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
             "SCRIPT_READY"
           ],
           "last_step": "SCRIPT_READY",
-          "log": [],
-          "script_file": "factory/stories/10/10-short-03.txt"
+          "log": [
+            {
+              "at": "2026-12-22T22:50:55Z",
+              "type": "ENTRY",
+              "step": "TTS_DONE",
+              "note": "Ch. 10, lignes 167–170. Du geste de cueillir au poids des deux jambes. Paroles selon Ahmad 3991."
+            }
+          ],
+          "script_file": "factory/stories/10/10-short-03.txt",
+          "mode": "youtube"
         }
       ],
       "chapter_exploration_summary": {
