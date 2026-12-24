@@ -14,14 +14,16 @@ Use this skill when running a structured factory production cycle on the 60 biog
 
 ---
 
+For autonomous 15–45 minute documentaries, use `factory/DOCUMENTARY_METHOD.md` and `next --format long` instead of this Short editorial flow. Never claim a long item during a Short schedule.
+
 ## Step 1 — Preflight, Sync (If Authorized) & Query Next Action
 ```bash
 python scripts/preflight.py
 python scripts/factory_cli.py doctor
-python scripts/factory_cli.py next
+python scripts/factory_cli.py next --format short
 ```
 - Run `git pull` first ONLY when working in `shared-git` or `youtube` mode with remote sync authorized.
-- `factory_cli.py next` uses **progressive disclosure**: it returns ONLY the context documents and tools needed for the returned `action` and `next_step`. Query `python scripts/factory_cli.py inventory --section <editorial|capabilities|components|audio|cli|references>` on demand when transitioning phases.
+- `factory_cli.py next --format short` uses **progressive disclosure**: it returns ONLY the context documents and tools needed for the returned `action` and `next_step`. Query `python scripts/factory_cli.py inventory --section <editorial|capabilities|components|audio|cli|references>` on demand when transitioning phases.
 
 ---
 
@@ -37,12 +39,12 @@ python scripts/factory_cli.py next
    - Load ONLY editorial context: [Goal-Driven Writing Skill](../goal-driven-historical-shorts/SKILL.md) (+ its 3 references), `factory/CHARTER.md`, `factory/SCRIPT_EXTRACTION_METHOD.md`, and the complete chapter `source_file`.
    - Explore the full narrative potential of the chapter (no forced quota; up to 10 standalone verified stories; overlap between Shorts is fine). Verify events & quotes in reliable Sunni primary sources. Record `chapter_exploration`, `sources`, `editorial_review` (cold-read summary + main objection), and explicit boolean `editorial_pass`.
    - Save `factory/stories/NN/scripts.json` and run `python scripts/factory_cli.py register-scripts --story NN --file factory/stories/NN/scripts.json`.
-   - If the user asked for editorial exploration only, stop and deliver here. Otherwise call `factory_cli.py next`.
+   - If the user asked for editorial exploration only, stop and deliver here. Otherwise call `factory_cli.py next --format short`.
 4. **`START_SHORT`**:
    - Read `script_file` and `script_origin`. Keep `MANUAL` scripts verbatim. For `AI_GENERATED` drafts, apply a cold-read review against `factory/CHARTER.md` and `factory/SCRIPT_EXTRACTION_METHOD.md` (and check pre-TTS pacing via `ypp_audit.py --script ... --source ...`).
    - Claim the production with explicit `--mode`:
      ```bash
-     python scripts/factory_cli.py enter <short-id> --agent <agent-id> --mode <local|shared-git|youtube> --note "concise direction"
+     python scripts/factory_cli.py enter <short-id> --format short --agent <agent-id> --mode <local|shared-git|youtube> --note "concise direction"
      ```
    - In `shared-git` mode, push the scoped claim immediately:
      `python scripts/factory_cli.py push-checkpoint --short <short-id> -m "enter(<short-id>): claim" --push`
