@@ -27,9 +27,15 @@
 | **Artistic Direction & Assets** | Locked script + `captions.json`, [`factory/VISUAL_HOOK_METHOD.md`](factory/VISUAL_HOOK_METHOD.md), [`src/engine/docs/ENGINE_CAPABILITIES.md`](src/engine/docs/ENGINE_CAPABILITIES.md), [`references/INDEX.md`](references/INDEX.md) *(finish bar only — never template)* | Script rubric, upload CLI details |
 | **Remotion Composition & Audio** | [`src/engine/docs/API_CHEATSHEET.md`](src/engine/docs/API_CHEATSHEET.md), [`src/engine/docs/TOOLS_CATALOG.md`](src/engine/docs/TOOLS_CATALOG.md), [`factory/cta/README.md`](factory/cta/README.md) *(Shorts)* or [`factory/LONG_VIDEO_METHOD.md`](factory/LONG_VIDEO_METHOD.md) *(Long)*, `public/audio/catalog.json` | Biography chapter, research notes |
 | **End-to-End Video Production** | [Produce VOX Video Skill](.agents/skills/produce-vox-video/SKILL.md) | — |
-| **Autonomous Factory Queue / Handoff** | [Autonomous Factory Skill](.agents/skills/autonomous-shorts-factory/SKILL.md), `python scripts/factory_cli.py next` *(progressive stage context)*, `factory_cli.py doctor` | Full inventory dump (use `factory_cli.py inventory --section ...` on demand) |
+| **Autonomous Factory Queue / Handoff** | [Autonomous Factory Skill](.agents/skills/autonomous-shorts-factory/SKILL.md), `python scripts/factory_cli.py next --format short` *(progressive stage context)*, `factory_cli.py doctor` | Full inventory dump (use `factory_cli.py inventory --section ...` on demand) |
 | **Multi-Role / Subagent Collaboration** | [`factory/AGENT_ARCHITECTURE.md`](factory/AGENT_ARCHITECTURE.md) *(dynamic solo or delegated roles + Visual Continuity Sheet)* | — |
 | **Quality Review & Institutional Memory** | [`factory/QUALITY_FRAMEWORK.md`](factory/QUALITY_FRAMEWORK.md) *(4 distinct dimensions)*, [`factory/LEARNING_LOG.md`](factory/LEARNING_LOG.md) | — |
+
+---
+
+## 2b. Long documentary profile (15–45 minutes)
+
+Read [`factory/DOCUMENTARY_METHOD.md`](factory/DOCUMENTARY_METHOD.md) for long-form editorial, chapter segmentation, audio/visual QA, recovery and report. `LONG_VIDEO_METHOD.md` remains the legacy 2–5 minute micro-film guide; never use the Short or micro-film runtime formula for a documentary. Long and Short queues are separate; automate `next --format long` / `next --format short`, assert the same format in `enter`, and preserve the shared register and existing deliveries. Do not use `--format all` in scheduled tasks.
 
 ---
 
@@ -41,7 +47,9 @@ python scripts/preflight.py
 
 # 2. In factory mode: inspect state consistency & get stage-scoped next action
 python scripts/factory_cli.py doctor
-python scripts/factory_cli.py next
+python scripts/factory_cli.py next --format short
+# Documentaries (15–45 min) have separate queue and context:
+python scripts/factory_cli.py next --format long
 
 # 3. Discover engine/CLI inventory on demand by focused section
 python scripts/factory_cli.py inventory --section <editorial|capabilities|components|audio|cli|references>
