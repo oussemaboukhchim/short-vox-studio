@@ -8,7 +8,7 @@ Manages:
 Commands:
   python scripts/factory_cli.py init-stories
   python scripts/factory_cli.py status
-  python scripts/factory_cli.py next [--full-inventory]
+  python scripts/factory_cli.py next [--format short|long|all] [--full-inventory]
   python scripts/factory_cli.py inventory [--section all|editorial|capabilities|components|audio|cli|references]
   python scripts/factory_cli.py doctor
   python scripts/factory_cli.py register-scripts --story 01 --file factory/stories/01/scripts.json
@@ -83,6 +83,9 @@ DOWNSTREAM_DEPENDENTS: dict[str, list[str]] = {
 
 MIN_SCORE = 8.0
 SHORT_WRITING_SKILL = ".agents/skills/goal-driven-historical-shorts/SKILL.md"
+DOCUMENTARY_METHOD = "factory/DOCUMENTARY_METHOD.md"
+# Known pre-existing Studio upload; never re-render or re-upload automatically.
+LEGACY_LONG_REVIEW = {"07-long-01": "https://studio.youtube.com/video/ZVT1sFCk4rQ/edit"}
 PRODUCER_NOTES_START = "<!-- PRODUCER_NOTES_START -->"
 PRODUCER_NOTES_END = "<!-- PRODUCER_NOTES_END -->"
 EPHEMERAL_PREFIXES = ("public/generated/", "out/", "tmp/", "dist/", "build/")
@@ -195,6 +198,7 @@ def render_report(story: dict, short: dict, preserved_notes: str = "") -> str:
         f"- **Story**: `{story['id']}` — {story['title']} (`{story['source_file']}`)",
         f"- **Title**: {short.get('title', '')}",
         f"- **Format**: `{short.get('format', 'short')}`",
+        *([f"- **Documentary target**: {short['documentary_target_minutes']} min; plan: `{short['documentary_plan_file']}`"] if short.get("documentary_target_minutes") else []),
         f"- **Score**: `{short.get('score', 'manual')}/10` (Origin: `{short.get('origin', 'AI_GENERATED')}`)",
         f"- **Execution Mode**: `{short.get('mode', 'local')}`",
         f"- **Status**: `{short['status']}`",
@@ -539,15 +543,14 @@ def collect_studio_inventory(section: str = "all") -> dict:
     }
 
 
-def stage_context_for_step(step: str, fmt: str = "short") -> dict:
+def stage_context_for_step(step: str, fmt: str = "short", documentary: bool = False) -> dict:
     """Progressive disclosure: return ONLY the docs and commands relevant to the current production step."""
     if step in ("SCRIPT_READY", "TTS_DONE", "ALIGNED"):
         return {
             "phase": "editorial_and_audio",
             "docs": [
                 "factory/CHARTER.md",
-                SHORT_WRITING_SKILL,
-                "factory/SCRIPT_EXTRACTION_METHOD.md" if fmt == "short" else "factory/LONG_VIDEO_METHOD.md",
+                *([SHORT_WRITING_SKILL, "factory/SCRIPT_EXTRACTION_METHOD.md"] if fmt == "short" else [DOCUMENTARY_METHOD if documentary else "factory/LONG_VIDEO_METHOD.md"]),
             ],
             "tools": ["scripts/preflight.py", "scripts/ypp_audit.py", "scripts/tts_gemini.py", "scripts/align_whisper.py", "scripts/sync_captions_text.py"],
             "inventory_hint": "Run `python scripts/factory_cli.py inventory --section editorial` if you need narrative references.",
@@ -558,6 +561,7 @@ def stage_context_for_step(step: str, fmt: str = "short") -> dict:
             "docs": [
                 "factory/CHARTER.md",
                 "factory/VISUAL_HOOK_METHOD.md",
+                *([DOCUMENTARY_METHOD] if documentary else []),
                 "src/engine/docs/ENGINE_CAPABILITIES.md",
                 "references/INDEX.md",
             ],
@@ -571,7 +575,7 @@ def stage_context_for_step(step: str, fmt: str = "short") -> dict:
             "docs": [
                 "src/engine/docs/API_CHEATSHEET.md",
                 "src/engine/docs/TOOLS_CATALOG.md",
-                "factory/cta/README.md" if fmt == "short" else "factory/LONG_VIDEO_METHOD.md",
+                "factory/cta/README.md" if fmt == "short" else DOCUMENTARY_METHOD if documentary else "factory/LONG_VIDEO_METHOD.md",
                 "public/audio/catalog.json",
             ],
             "tools": ["scripts/preview_stills.py", "scripts/ypp_audit.py", "scripts/preflight.py"],
@@ -582,6 +586,7 @@ def stage_context_for_step(step: str, fmt: str = "short") -> dict:
         "docs": [
             "factory/QUALITY_FRAMEWORK.md",
             "factory/CHARTER.md",
+            *([DOCUMENTARY_METHOD] if fmt == "long" else []),
         ],
         "tools": [
             "scripts/preview_stills.py",
@@ -602,15 +607,27 @@ def cmd_inventory(args: argparse.Namespace) -> None:
 def cmd_next(args: argparse.Namespace) -> None:
     state = load_state()
     full_inv = bool(getattr(args, "full_inventory", False))
+    requested = getattr(args, "format", "short")
+    deferred = []
+    for st in state.get("stories", []):
+        for sh in st.get("shorts", []):
+            if requested == "long" and sh.get("format") == "long" and sh.get("status") != "DONE" and (sh["id"] in LEGACY_LONG_REVIEW or not sh.get("documentary_target_minutes")):
+                deferred.append({"id": sh["id"], "studio": LEGACY_LONG_REVIEW.get(sh["id"]), "reason": "Legacy/micro production; reconcile any existing upload and review identity, duration, visibility and receipt manually before documentary production."})
+    def eligible(sh: dict) -> bool:
+        return (
+            (requested == "all" or sh.get("format", "short") == requested)
+            and not (requested == "long" and (sh["id"] in LEGACY_LONG_REVIEW or not sh.get("documentary_target_minutes")))
+        )
 
     # Priority 1: Any production currently IN_PROGRESS
     for st in state.get("stories", []):
         for sh in st.get("shorts", []):
-            if sh["status"] == "IN_PROGRESS":
+            if (sh["status"] == "IN_PROGRESS" or (requested == "long" and sh["status"] == "BLOCKED")) and eligible(sh):
                 nxt = next_step_for(sh)
                 fmt = sh.get("format", "short")
                 payload: dict = {
-                    "action": "RESUME_SHORT",
+                    "action": "RESUME_LONG" if requested == "long" else "RESUME_SHORT",
+                    "deferred_legacy": deferred,
                     "story_id": st["id"],
                     "story_title": st["title"],
                     "source_file": st["source_file"],
@@ -619,11 +636,15 @@ def cmd_next(args: argparse.Namespace) -> None:
                     "format": fmt,
                     "mode": sh.get("mode", "local"),
                     "agent": sh.get("agent"),
+                    "documentary_target_minutes": sh.get("documentary_target_minutes"),
+                    "plan_file": sh.get("documentary_plan_file"),
+                    "script_file": sh.get("script_file"),
+                    "script_origin": sh.get("origin", "AI_GENERATED"),
                     "report": f"factory/reports/{sh['id']}.md",
                     "completed_steps": sh.get("completed_steps", []),
                     "next_step": nxt,
                     "artifact_status": check_physical_artifacts(sh),
-                    "stage_context": stage_context_for_step(nxt, fmt=fmt),
+                    "stage_context": stage_context_for_step(nxt, fmt=fmt, documentary=bool(sh.get("documentary_target_minutes"))),
                     "instruction": (
                         f"Resume '{sh['id']}' from '{nxt}' (read factory/reports/{sh['id']}.md). "
                         "Check artifact_status for missing or drifted local files before continuing. "
@@ -638,7 +659,7 @@ def cmd_next(args: argparse.Namespace) -> None:
     # Priority 2: First TODO production in stories that already have scripts
     for st in state.get("stories", []):
         for sh in st.get("shorts", []):
-            if sh["status"] == "TODO":
+            if sh["status"] == "TODO" and eligible(sh):
                 scripts_file_rel = st.get("scripts_file")
                 script_file_rel = sh.get("script_file")
                 if not script_file_rel and scripts_file_rel:
@@ -660,7 +681,10 @@ def cmd_next(args: argparse.Namespace) -> None:
                 origin = sh.get("origin", "AI_GENERATED")
                 fmt = sh.get("format", "short")
                 payload = {
-                    "action": "START_SHORT",
+                    "action": "START_LONG" if requested == "long" else "START_SHORT",
+                    "deferred_legacy": deferred,
+                    "documentary_target_minutes": sh.get("documentary_target_minutes"),
+                    "plan_file": sh.get("documentary_plan_file"),
                     "story_id": st["id"],
                     "story_title": st["title"],
                     "source_file": st["source_file"],
@@ -671,11 +695,11 @@ def cmd_next(args: argparse.Namespace) -> None:
                     "short_id": sh["id"],
                     "short_title": sh.get("title"),
                     "score": sh.get("score"),
-                    "stage_context": stage_context_for_step("TTS_DONE", fmt=fmt),
+                    "stage_context": stage_context_for_step("TTS_DONE", fmt=fmt, documentary=bool(sh.get("documentary_target_minutes"))),
                     "instruction": (
                         f"Review '{script_file_rel or scripts_file_rel}' (origin={origin}; keep untouched if MANUAL). "
                         f"Confirm delivery mode (local | shared-git | youtube), then run: "
-                        f"python scripts/factory_cli.py enter {sh['id']} --agent <your-agent-id> --mode <local|shared-git|youtube>. "
+                        f"python scripts/factory_cli.py enter {sh['id']} {'--format ' + fmt + ' ' if requested != 'all' else ''}--agent <your-agent-id> --mode <local|shared-git|youtube>. "
                         "Use `python scripts/factory_cli.py inventory --section <capabilities|components|audio>` when entering artistic/composition phases."
                     ),
                 }
@@ -683,6 +707,29 @@ def cmd_next(args: argparse.Namespace) -> None:
                     payload["studio_inventory"] = collect_studio_inventory("all")
                 print(json.dumps(payload, ensure_ascii=False, indent=2))
                 return
+
+    if requested == "long":
+        # Documentary inventory is independent from the short scripts manifest.
+        # Do not overwrite reserved/manual/legacy productions; one documentary per unserved chapter.
+        for st in state.get("stories", []):
+            if any(sh.get("format") == "long" for sh in st.get("shorts", [])):
+                continue
+            sid = f"{st['id']}-long-01"
+            folder = f"factory/stories/{st['id']}"
+            payload = {
+                "action": "GENERATE_LONG", "format": "long", "story_id": st["id"],
+                "story_title": st["title"], "source_file": st["source_file"], "short_id": sid,
+                "script_file": f"{folder}/{sid}.txt", "plan_file": f"{folder}/{sid}-plan.json",
+                "target_duration_minutes": [15, 45], "deferred_legacy": deferred,
+                "editorial_context": [DOCUMENTARY_METHOD, "factory/CHARTER.md"],
+                "instruction": f"Read the complete chapter and {DOCUMENTARY_METHOD}. Create and review the documentary script and plan; register-long --story {st['id']} --id {sid} --title ... --script-file {folder}/{sid}.txt --plan-file {folder}/{sid}-plan.json --target-minutes <15-45>. Never alter short manifests or locked manual scripts. Then rerun next --format long.",
+            }
+            if full_inv:
+                payload["studio_inventory"] = collect_studio_inventory("all")
+            print(json.dumps(payload, ensure_ascii=False, indent=2))
+            return
+        print(json.dumps({"action": "ALL_DONE", "format": "long", "deferred_legacy": deferred, "message": "No unserved documentary chapter or ready documentary remains; reconcile deferred work manually."}, ensure_ascii=False, indent=2))
+        return
 
     # Priority 3: Next story with PENDING scripts
     for st in state.get("stories", []):
@@ -886,7 +933,7 @@ def cmd_register_scripts(args: argparse.Namespace) -> None:
         for sid_old, old_sh in existing_by_id.items():
             if sid_old in registered_ids:
                 continue
-            if prune_todo and old_sh.get("status") in ("TODO", "SKIPPED"):
+            if prune_todo and old_sh.get("format", "short") == "short" and old_sh.get("status") in ("TODO", "SKIPPED"):
                 continue
             registered.append(old_sh)
             preserved_unlisted += 1
@@ -917,6 +964,27 @@ def cmd_register_scripts(args: argparse.Namespace) -> None:
 
 def cmd_register_long(args: argparse.Namespace) -> None:
     """Register a 16:9 long-form production entry under a story."""
+    target = getattr(args, "target_minutes", None)
+    plan_file = getattr(args, "plan_file", None)
+    if target is not None or plan_file:
+        if not isinstance(target, int) or not 15 <= target <= 45 or not plan_file or not args.script_file:
+            raise ValueError("Documentary requires --target-minutes 15–45, --script-file and --plan-file.")
+        script_path = ROOT / args.script_file
+        plan_path = ROOT / plan_file
+        for path in (script_path, plan_path):
+            if not path.resolve().is_relative_to(ROOT.resolve()) or not path.is_file():
+                raise ValueError(f"Missing/non-repository documentary artifact: {path}")
+        if not script_path.read_text(encoding="utf-8").strip():
+            raise ValueError("Documentary script is empty.")
+        plan = json.loads(plan_path.read_text(encoding="utf-8"))
+        if not isinstance(plan, dict) or plan.get("editorial_pass") is not True or plan.get("target_minutes") != target:
+            raise ValueError("Documentary plan must record target_minutes and editorial_pass=true.")
+        for field in ("promise", "editorial_review"):
+            if not isinstance(plan.get(field), str) or not plan[field].strip():
+                raise ValueError(f"Missing documentary plan field: {field}")
+        for field in ("chapters", "sources"):
+            if not isinstance(plan.get(field), list) or not plan[field] or not all(isinstance(x, dict) for x in plan[field]):
+                raise ValueError(f"Documentary plan requires nonempty {field} objects.")
     with advisory_file_lock(state_lock_path()):
         state = load_state()
         story = find_story(state, args.story)
@@ -941,6 +1009,9 @@ def cmd_register_long(args: argparse.Namespace) -> None:
         }
         if args.script_file:
             entry["script_file"] = args.script_file
+        if target is not None:
+            entry["documentary_target_minutes"] = target
+            entry["documentary_plan_file"] = plan_file
         story.setdefault("shorts", []).append(entry)
         save_state(state)
     print(json.dumps({"registered_long": args.id, "story_id": story["id"], "format": "long"}, indent=2))
@@ -952,15 +1023,20 @@ def cmd_enter(args: argparse.Namespace) -> None:
 
     with advisory_file_lock(state_lock_path()):
         state = load_state()
+        story, short = find_short(state, args.short_id)
+        requested = getattr(args, "format", None)
+        if requested and short.get("format", "short") != requested:
+            raise ValueError(f"Production {short['id']} is not format={requested}.")
+        if requested == "long" and (short["id"] in LEGACY_LONG_REVIEW or not short.get("documentary_target_minutes")):
+            raise ValueError("Legacy/micro-film cannot be claimed by the documentary job; reconcile manually.")
         if not force:
             for st in state.get("stories", []):
                 for sh in st.get("shorts", []):
-                    if sh["status"] == "IN_PROGRESS" and sh["id"] != args.short_id:
+                    if sh["status"] == "IN_PROGRESS" and sh["id"] != args.short_id and sh.get("format", "short") == short.get("format", "short"):
                         raise SystemExit(
                             f"ERROR: '{sh['id']}' is already IN_PROGRESS! Resume it first (see `factory_cli.py next`) or pass --force."
                         )
 
-        story, short = find_short(state, args.short_id)
         if short["status"] == "DONE":
             raise SystemExit(f"ERROR: '{short['id']}' is already DONE.")
         if short["status"] == "IN_PROGRESS" and not force:
@@ -1017,6 +1093,10 @@ def cmd_checkpoint(args: argparse.Namespace) -> None:
             digest = report.get("sha256", "")
             if report.get("ok") is not True or report.get("profile") != expected_profile or not re.fullmatch(r"[0-9a-f]{64}", digest):
                 raise SystemExit(f"ERROR: Expected a successful final '{expected_profile}' verification report.")
+            if short.get("documentary_target_minutes") is not None:
+                duration = report.get("video", {}).get("duration_s")
+                if not isinstance(duration, (int, float)) or not 900 <= duration <= 2700:
+                    raise SystemExit("ERROR: Documentary verified duration must be 15–45 minutes (900–2700 seconds).")
             read_timestamp(report.get("verified_at"))
             proof = {"sha256": digest, "verified_at": report["verified_at"], "profile": expected_profile}
             prev_ver = short.get("verification")
@@ -1349,6 +1429,7 @@ def main() -> None:
     )
 
     p_next = sub.add_parser("next", help="Determine the next action with progressive stage-appropriate context")
+    p_next.add_argument("--format", choices=["short", "long", "all"], default="short", help="Isolate scheduled production; all is manual legacy inventory")
     p_next.add_argument("--full-inventory", action="store_true", help="Include full studio_inventory dump in output")
 
     p_reg = sub.add_parser("register-scripts", help="Validate and register manual or rated scripts")
@@ -1362,12 +1443,15 @@ def main() -> None:
     p_long.add_argument("--story", required=True, help="Story number, e.g. 15")
     p_long.add_argument("--id", required=True, help="Production ID, e.g. 15-long-01")
     p_long.add_argument("--title", required=True, help="Arabic/working episode title")
-    p_long.add_argument("--script-file", default=None, help="Optional script path")
+    p_long.add_argument("--script-file", default=None, help="Script path (required for documentary)")
+    p_long.add_argument("--plan-file", default=None, help="Reviewed documentary plan JSON")
+    p_long.add_argument("--target-minutes", type=int, default=None, help="15–45 minute documentary; omit only for legacy micro-film")
     p_long.add_argument("--score", type=float, default=9.0)
     p_long.add_argument("--manual", action="store_true")
 
     p_ent = sub.add_parser("enter", help="Write mandatory ENTRY trace and claim a production")
     p_ent.add_argument("short_id")
+    p_ent.add_argument("--format", choices=["short", "long"], default=None, help="Assert intended format; long requires documentary registration")
     p_ent.add_argument("--agent", default="studio-agent")
     p_ent.add_argument("--mode", choices=["local", "shared-git", "youtube"], default="local", help="Explicit delivery/sync mode (default: local)")
     p_ent.add_argument("--note", default="")
