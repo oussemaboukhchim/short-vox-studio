@@ -1,5 +1,7 @@
 # Méthode de Production — Vidéos Longues YouTube 16:9 (`2–5 min`, défaut `< 3 min`)
 
+> Ce document reste le profil historique des micro-films 2–5 min. Pour les documentaires autonomes de 15 à 45 minutes, lire [DOCUMENTARY_METHOD.md](DOCUMENTARY_METHOD.md).
+
 Ce document standardise la création des **micro-documentaires 16:9 (`1920×1080`, `24 fps`)** du studio `short-vox-studio` afin d'obtenir dès le 1er essai un rendu **VOX × Cinéma 35 mm** monétisable (YPP-safe) et distinct d'un épisode à l'autre.
 
 ---
