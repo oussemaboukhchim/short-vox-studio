@@ -67,3 +67,4 @@
 | 2026-12-19T22:58:05Z | **EXIT** | `10-short-02` | `cloud` | `DONE` | [10-short-02.md](reports/10-short-02.md) | One scheduled Short; API confirmed publishAt exactly 13 h 15 after verification. |
 | 2026-12-22T22:50:55Z | **ENTRY** | `10-short-03` | `cloud` | `IN_PROGRESS (TTS_DONE)` | [10-short-03.md](reports/10-short-03.md) | Ch. 10, lignes 167–170. Du geste de cueillir au poids des deux jambes. Paroles selon Ahmad 3991. |
 | 2026-12-22T23:09:02Z | **EXIT** | `10-short-03` | `cloud` | `DONE` | [10-short-03.md](reports/10-short-03.md) | Confirmation YouTube à 2026-12-22T23:08:44Z. Publication le 23 décembre 2026 à 13 h 23 min 10 s à Tunis. |
+| 2026-12-26T04:01:25Z | **ENTRY** | `11-short-01` | `cloud` | `IN_PROGRESS (TTS_DONE)` | [11-short-01.md](reports/11-short-01.md) | Six hommes, une monture. Le tissu et le secret de l’œuvre. Bukhari 4128. |

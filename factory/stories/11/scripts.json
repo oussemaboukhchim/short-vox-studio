@@ -1,0 +1,24 @@
+{
+  "story_id":"11","story_title":"أبو موسى الأشعري","manual":false,
+  "chapter_exploration":{
+    "verified_angles":["ذات الرقاع، مشقة السير وكراهة إظهار العمل، البخاري 4128"],
+    "pending_angles":["تقاسم الطعام عند الأشعريين","صوت أبي موسى بالقرآن","الوصول عند فتح خيبر","خطبة البصرة وطرقها","تفاصيل فتح تستر","الصيام في الحر"],
+    "excluded_angles":["حوار التحكيم المطول ونسبة المقاصد إلى طرفيه دون سند ثابت","تحديد آخر كلماته دون توثيق"]
+  },
+  "shorts":[{
+    "id":"11-short-01","format":"short",
+    "title":"لماذا كره أبو موسى الأشعري أن يحكي ما جرى لقدميه؟",
+    "thumbnail_text":"لماذا كره أن يرويها؟",
+    "score":9.0,"score_breakdown":{"hook":1.9,"drama":1.7,"visual":1.9,"loop":1.5,"fidelity":2},
+    "editorial_pass":true,"reason":"Le tissu relie la souffrance physique au désir apparent de garder son œuvre secrète.",
+    "editorial_review":{
+      "cold_read_summary":"Six hommes se partagent un chameau. Après avoir raconté la marche, Abou Moussa regrette d’avoir parlé de sa propre action.",
+      "main_objection":"Le motif reste une interprétation du rapporteur.",
+      "objection_resolution":"Distinguer la question du Compagnon du commentaire introduit par كأنه et garder le conditionnel dans la chute."
+    },
+    "sources":[{"book":"صحيح البخاري","reference":"كتاب المغازي، باب غزوة ذات الرقاع، 4128","grading":"صحيح","url":"https://sunnah.com/bukhari:4128","corroborates":"الستة والبعير والخرق وتسمية الغزوة وكراهة ذكر العمل وتفسير الراوي"}],
+    "dramatic_words":["بَعِيرٌ وَاحِدٌ","ذَاتَ الرِّقَاعِ","أَفْشَاهُ"],
+    "script_file":"factory/stories/11/11-short-01.txt",
+    "youtube_meta":{"title":"لماذا كره أبو موسى الأشعري أن يحكي ما جرى لقدميه؟ #Shorts","description":"ستة رجال يتناوبون على بعير واحد. فماذا قال أبو موسى الأشعري رضي الله عنه بعدما روى خبر غزوة ذات الرقاع؟\nالمصدر الصحيح البخاري، كتاب المغازي، باب غزوة ذات الرقاع، حديث 4128. https://sunnah.com/bukhari:4128\nمشاهد تمثيلية مولّدة بالذكاء الاصطناعي.\n#قصص_الصحابة #أبو_موسى_الأشعري #Shorts","tags":["أبو موسى الأشعري","ذات الرقاع","قصص الصحابة","Shorts"]}
+  }]
+}

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-22T23:09:02Z",
+  "updated_at": "2026-12-26T04:01:25Z",
   "stories": [
     {
       "id": "01",
@@ -3794,10 +3794,43 @@
       "id": "11",
       "title": "أبو موسى الأشعري",
       "source_file": "Rijel hawla al rassoul/11 - أبو موسى الأشعري.txt",
-      "scripts_status": "PENDING",
-      "scripts_source": null,
+      "scripts_status": "READY",
+      "scripts_source": "AI_GENERATED",
       "scripts_file": "factory/stories/11/scripts.json",
-      "shorts": []
+      "shorts": [
+        {
+          "id": "11-short-01",
+          "title": "لماذا كره أبو موسى الأشعري أن يحكي ما جرى لقدميه؟",
+          "format": "short",
+          "score": 9.0,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "IN_PROGRESS",
+          "agent": "cloud",
+          "started_at": "2026-12-26T04:01:25Z",
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [
+            {
+              "at": "2026-12-26T04:01:25Z",
+              "type": "ENTRY",
+              "step": "TTS_DONE",
+              "note": "Six hommes, une monture. Le tissu et le secret de l’œuvre. Bukhari 4128."
+            }
+          ],
+          "script_file": "factory/stories/11/11-short-01.txt",
+          "mode": "youtube"
+        }
+      ],
+      "chapter_exploration_summary": {
+        "verified": 1,
+        "pending": 6,
+        "excluded": 2
+      }
     },
     {
       "id": "12",
