@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-26T04:01:25Z",
+  "updated_at": "2026-12-26T04:06:53Z",
   "stories": [
     {
       "id": "01",
@@ -3805,10 +3805,10 @@
           "score": 9.0,
           "editorial_pass": true,
           "origin": "AI_GENERATED",
-          "status": "IN_PROGRESS",
+          "status": "BLOCKED",
           "agent": "cloud",
           "started_at": "2026-12-26T04:01:25Z",
-          "finished_at": null,
+          "finished_at": "2026-12-26T04:06:53Z",
           "delivery": null,
           "completed_steps": [
             "SCRIPT_READY"
@@ -3820,6 +3820,12 @@
               "type": "ENTRY",
               "step": "TTS_DONE",
               "note": "Six hommes, une monture. Le tissu et le secret de l’œuvre. Bukhari 4128."
+            },
+            {
+              "at": "2026-12-26T04:06:53Z",
+              "type": "EXIT",
+              "step": "BLOCKED",
+              "note": "SCRIPT_READY. TTS Gemini et accès YouTube indisponibles. Sept plans et composition préparatoire conservés. Aucun téléversement."
             }
           ],
           "script_file": "factory/stories/11/11-short-01.txt",
