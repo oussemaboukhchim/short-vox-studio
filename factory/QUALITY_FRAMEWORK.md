@@ -23,6 +23,7 @@
   - **Natural Arabic oral cadence**: Vivid spoken fusha, zero Wikipedia/report framing, clean rhythm, well-timed context (arriving when it clarifies action, not stalling it).
   - **Narrative progression**: Successive meaningful discoveries (not obligatory twists) keep the audience moving; the verified action makes the quality of the Companion perceptible. Refer to [Hudhayfa narrative analysis](../.agents/skills/goal-driven-historical-shorts/references/hudhayfa-narrative-analysis.md).
   - **Standalone value**: Overlap with other Shorts is fine; the narrative stands completely on its own.
+  - **Preferred loop and mid-story CTA**: First look for a natural replay transition and a pause for the official CTA; a complete non-looping conclusion or a CTA after the conclusion are valid fallbacks when the story requires them. Record the reason, not a penalty solely for their absence. Follow the [Short CTA policy](CHARTER.md).
 - **Evidence**:
   - Read-aloud test + `estimated_duration_s` (`ypp_audit.py --script ...`).
   - **`editorial_review` (Cold-Read + Objection)**: A reviewer (ideally independent and **blinded from the author's `/10` score**) answers:

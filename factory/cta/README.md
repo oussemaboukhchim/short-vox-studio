@@ -7,7 +7,7 @@ Le [ZIP compact](cta-sources.zip) contient le plan brut à 432 × 768 et 24 i/s,
 | Pendant le récit | « قبل أن نكمل أصدقائي » | 10 s, 300 images |
 | Après la conclusion | « أصدقائي، نبذل جهداً كبيراً » | 9,1 s, 273 images |
 
-**Politique CTA (voir [`factory/CHARTER.md`](../CHARTER.md) §4)** : `<ShortCta />` est la condition expérimentale par défaut sur les Shorts. Utiliser la version complète (mid-roll, 10 s) à une pause naturelle (en gardant ensemble la question et la réponse, vers 43–53 s si le récit s'y prête) pour les récits qui bouclent ou ménagent un palier dramatique ; utiliser la version de fin (`ending`, 9,1 s) après la conclusion sinon. N'omettre `<ShortCta />` que sur demande explicite de l'utilisateur.
+**Politique CTA (voir [`factory/CHARTER.md`](../CHARTER.md) §4)** : la combinaison préférée est la boucle narrative naturelle + `<ShortCta />` au milieu (mid-roll, 10 s). Rechercher une pause naturelle durant l'écriture, question et réponse ensemble, vers 43–53 s si adapté au récit. Si la pause au milieu nuit au récit, utiliser la version de fin (`ending`, 9,1 s) après la conclusion. Une fin sans boucle est autorisée si la boucle n'est pas naturelle ; ne jamais la forcer pour accompagner un CTA final. Un récit sans boucle peut néanmoins accueillir un CTA au milieu si cela fonctionne. N'omettre `<ShortCta />` que sur demande explicite de l'utilisateur.
 
 ## Montage dans Remotion
 

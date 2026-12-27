@@ -54,9 +54,9 @@
 
 ## 4. Short CTA Policy (Resolved Single Rule)
 
-- **Default Experimental Condition (Shorts)**: Include the official layered **`<ShortCta />`** (`src/cta/ShortCta.tsx`, documented in `factory/cta/README.md`) on every Short:
-  - **Mid-roll variant (`<ShortCta />`, 10 s / 300 f @ 30 fps)** at a natural narrative pause (keeping dialogue questions and answers together; targeting the ~43–53 s Hudhayfa window when the story naturally permits).
-  - **Ending variant (`<ShortCta ending />`, 9.1 s / 273 f @ 30 fps)** immediately after the conclusion for non-looping Shorts.
+- **Preferred Hudhayfa format (Shorts)**: Aim first for a natural narrative loop **and** the official layered **`<ShortCta />`** (`src/cta/ShortCta.tsx`, documented in `factory/cta/README.md`) in the middle. The user considers both features contributors to the reference's success; preserve them as the preferred replication condition, not an inflexible template or proven causal law. Every Short includes the CTA unless explicitly waived:
+  - **Preferred mid-roll variant (`<ShortCta />`, 10 s / 300 f @ 30 fps)** at a natural narrative pause (keeping dialogue questions and answers together; targeting the ~43–53 s Hudhayfa window when the story naturally permits). Plan this pause and a genuine loop at script-writing time.
+  - **Fallback ending variant (`<ShortCta ending />`, 9.1 s / 273 f @ 30 fps)** immediately after the conclusion when no suitable mid-story pause exists. A complete non-looping ending is allowed if no natural loop fits; do not force one (especially when using the ending CTA). A Short without a loop may still use mid-roll when appropriate. Briefly explain meaningful departures during editorial review; never reject a good story solely for these departures.
 - **Omission Rule**: Only omit `<ShortCta />` when explicitly requested by the user. Do **not** drop `<ShortCta />` solely on the basis of local retention drop during the CTA window (the subscriber/distribution causality remains untested).
 - **Long Videos (`16:9`)**: Use `<VoxCtaCard />` per `factory/LONG_VIDEO_METHOD.md` (never inline spoken mentions of specific other video titles).
 - **No Inline Spoken CTAs in `.txt`**: Never write a makeshift spoken subscription line inside the Arabic narration `.txt`; leave the pause/ending clean for `<ShortCta />`.

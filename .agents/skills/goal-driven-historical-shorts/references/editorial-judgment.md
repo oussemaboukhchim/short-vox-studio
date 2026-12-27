@@ -14,7 +14,7 @@ The user rejected optimization of the old Short: the goal is to replicate its su
 These are examples of prior editorial decisions, not a substitute for fresh source verification. Do not treat earlier numerical ratings as measured probabilities.
 
 ## Flexible evaluation
-Consider distinctiveness, curiosity, emotional resonance, progression, payoff, accessibility, visual potential and natural replay. Weight them according to the story; explain tradeoffs. A score is optional and subjective, not a prediction. Do not reject a story merely because it lacks dialogue, confrontation or a loop. Avoid revealing the entire payoff in the hook unless the remaining story creates a stronger question.
+Consider distinctiveness, curiosity, emotional resonance, progression, payoff, accessibility, visual potential and natural replay. Weight them according to the story; explain tradeoffs. A score is optional and subjective, not a prediction. Prefer natural replay plus a mid-story official CTA as the user's default. Use a real closing payoff without a loop if necessary; if no natural mid-story pause fits, use the ending CTA. Explain the tradeoff briefly. Do not reject a story merely because it lacks dialogue, confrontation or a loop. Avoid revealing the entire payoff in the hook unless the remaining story creates a stronger question.
 
 ## Testing the skill
 For future evaluation, compare blind outputs from a rigid template, this goal-driven approach, and full conversation context using the same chapter and model where possible. Check authenticity first, then editorial quality and audience appeal. Real-world replication requires multiple comparable published Shorts and matched observation windows; do not claim this design has already won such a test.
