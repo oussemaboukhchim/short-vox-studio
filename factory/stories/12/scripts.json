@@ -1,0 +1,363 @@
+{
+  "story_id": "12",
+  "story_title": "العباس بن عبد المطلب",
+  "manual": false,
+  "chapter_exploration": {
+    "verified_angles": [
+      "نداء أصحاب السمرة يوم حنين (مسلم 1775a و1856a)",
+      "استسقاء عمر بالعباس (البخاري 1010)",
+      "فداء العباس بعد بدر (البخاري 4018، 3008، 421)"
+    ],
+    "pending_angles": [
+      "إسلام العباس سرًا قبل بدر وإرسال أخبار قريش: سلسلة رواية أبي رافع وتوقيت الإسلام تحتاج إلى تحقيق مستقل.",
+      "العباس في بيعة العقبة الثانية: التثبت من إسناد خطاب كعب بن مالك وألفاظه؛ الحوار الحربي المفصل غير معتمد.",
+      "أنين الأسرى وإرخاء وثاق جميع الأسرى: تحتاج الرواية إلى تحقيق مستقل، لا تدمج مع الفداء.",
+      "ثناء النبي على العباس (صنو أبي) وتفاصيل وفاته وجنازته: تثبيت الألفاظ والأسانيد، ثم تقييم وجود قصة مستقلة."
+    ],
+    "excluded_angles": [
+      "تفاصيل شديدة التحديد عن نزول المطر أو إمساك اليد أو التبرك لم يثبتها حديث 1010، لا تذكر.",
+      "النوايا الباطنة، الإضافات الأدبية والأعداد والتفاصيل القتالية غير اللازمة؛ لم يُثبت النص الحديثي هذه التصورات.",
+      "نسبة كلمات متنازع عليها أو تاريخ إسلام محدد دون سند."
+    ]
+  },
+  "shorts": [
+    {
+      "id": "12-short-01",
+      "format": "short",
+      "title": "ما النداء الذي عاد به أصحاب الشجرة يوم حنين؟ | العباس بن عبد المطلب",
+      "thumbnail_text": "أَيْنَ أَصْحَابُ السَّمُرَةِ؟",
+      "score": 8.9,
+      "score_breakdown": {
+        "hook": 1.8,
+        "drama": 1.8,
+        "visual": 1.7,
+        "loop": 1.6,
+        "fidelity": 2
+      },
+      "editorial_pass": true,
+      "reason": "Le rappel d’une ancienne fidélité se matérialise dans un appel et sa réponse.",
+      "script_file": "factory/stories/12/12-short-01.txt",
+      "editorial_review": {
+        "review_mode": "separate_self_review",
+        "script_sha256": "9c2296bd0279992f49df41c7d8f81d6ef7b46f9b123cb7cc8677a8990cc47924",
+        "reviewed_title": "ما النداء الذي عاد به أصحاب الشجرة يوم حنين؟ | العباس بن عبد المطلب",
+        "cold_read_summary": "Le rappel d’une ancienne fidélité se matérialise dans un appel et sa réponse.",
+        "promise": "Quel appel a fait revenir les Compagnons de l’arbre ?",
+        "opening_excerpt": "تَفَرَّقَ الْمُسْلِمُونَ يَوْمَ حُنَيْنٍ... ثُمَّ نَادَى رَجُلٌ، وَإِذَا بِأَصْحَابِ الشَّجَرَةِ يَعُودُونَ! فَمَا قِصَّةُ هَذَا النِّدَاءِ؟",
+        "closing_excerpt": "وَجَاءَهُ جَوَابُهُمْ: «يَا لَبَّيْكَ، يَا لَبَّيْكَ!»",
+        "payoff": "On comprend pourquoi ce groupe est appelé, et on entend sa réponse attestée, بدون ادعاء أن العباس وحده حقق النصر.",
+        "progression": [
+          {
+            "excerpt": "إِنَّهُ الْعَبَّاسُ بْنُ عَبْدِ الْمُطَّلِبِ رَضِيَ اللَّهُ عَنْهُ. بَقِيَ مَعَ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَمَعَهُ أَبُو سُفْيَانَ بْنُ الْحَارِثِ رَضِيَ اللَّهُ عَنْهُ.",
+            "audience_effect": "Le protagoniste et le témoin du récit sont identifiés."
+          },
+          {
+            "excerpt": "وَخَصَّ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ أُنَاسًا بِالنِّدَاءِ، فَقَالَ لِلْعَبَّاسِ: «أَيْ عَبَّاسُ، نَادِ أَصْحَابَ السَّمُرَةِ».",
+            "audience_effect": "L’ordre vise un groupe précis, ce qui donne un sens au premier mystère."
+          },
+          {
+            "excerpt": "وَالسَّمُرَةُ هِيَ الشَّجَرَةُ الَّتِي بَايَعَ تَحْتَهَا الصَّحَابَةُ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يَوْمَ الْحُدَيْبِيَةِ.",
+            "audience_effect": "Le nom de l’arbre fait comprendre l’engagement antérieur."
+          },
+          {
+            "excerpt": "وَكَانَ الْعَبَّاسُ جَهُورَ الصَّوْتِ؛ فَنَادَى بِأَعْلَى صَوْتِهِ: «أَيْنَ أَصْحَابُ السَّمُرَةِ؟»",
+            "audience_effect": "Le commandement devient une action audible."
+          },
+          {
+            "excerpt": "فَعَادُوا؛ حَتَّى شَبَّهَ الْعَبَّاسُ عَوْدَتَهُمْ بِعَوْدَةِ الْبَقَرِ إِلَى أَوْلَادِهَا.",
+            "audience_effect": "La réponse collective est perceptible avant les mots finaux."
+          }
+        ],
+        "main_objection": "Le premier jet attribuait le rassemblement à une voix comme cause unique et généralisait le retour; le spectateur ignorait la signification de l’arbre.",
+        "objection_resolution": "Correction: ouverture limitée au retour des compagnons de l’arbre, identification du groupe avec Muslim 1856a; ne pas inventer de causalité militaire ni d’intention.",
+        "source_checks": [
+          {
+            "excerpt": "تَفَرَّقَ الْمُسْلِمُونَ يَوْمَ حُنَيْنٍ... ثُمَّ نَادَى رَجُلٌ، وَإِذَا بِأَصْحَابِ الشَّجَرَةِ يَعُودُونَ! فَمَا قِصَّةُ هَذَا النِّدَاءِ؟",
+            "reference": "1775a",
+            "finding": "Le retrait et le retour de ceux qui ont entendu sont attestés; ne pas généraliser à tous."
+          },
+          {
+            "excerpt": "إِنَّهُ الْعَبَّاسُ بْنُ عَبْدِ الْمُطَّلِبِ رَضِيَ اللَّهُ عَنْهُ. بَقِيَ مَعَ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَمَعَهُ أَبُو سُفْيَانَ بْنُ الْحَارِثِ رَضِيَ اللَّهُ عَنْهُ.",
+            "reference": "1775a",
+            "finding": "Al-Abbas et Abu Sufyan ibn al-Harith sont tous deux restés."
+          },
+          {
+            "excerpt": "وَخَصَّ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ أُنَاسًا بِالنِّدَاءِ، فَقَالَ لِلْعَبَّاسِ: «أَيْ عَبَّاسُ، نَادِ أَصْحَابَ السَّمُرَةِ».",
+            "reference": "1775a",
+            "finding": "Le commandement est cité exactement."
+          },
+          {
+            "excerpt": "وَالسَّمُرَةُ هِيَ الشَّجَرَةُ الَّتِي بَايَعَ تَحْتَهَا الصَّحَابَةُ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يَوْمَ الْحُدَيْبِيَةِ.",
+            "reference": "1856a",
+            "finding": "Jabir rapporte la bay’a sous la samura à Hudaybiya."
+          },
+          {
+            "excerpt": "وَكَانَ الْعَبَّاسُ جَهُورَ الصَّوْتِ؛ فَنَادَى بِأَعْلَى صَوْتِهِ: «أَيْنَ أَصْحَابُ السَّمُرَةِ؟»",
+            "reference": "1775a",
+            "finding": "Voix forte et appel exact en première personne dans le récit."
+          },
+          {
+            "excerpt": "فَعَادُوا؛ حَتَّى شَبَّهَ الْعَبَّاسُ عَوْدَتَهُمْ بِعَوْدَةِ الْبَقَرِ إِلَى أَوْلَادِهَا.",
+            "reference": "1775a",
+            "finding": "Comparaison rapportée par Al-Abbas, paraphrase."
+          },
+          {
+            "excerpt": "وَجَاءَهُ جَوَابُهُمْ: «يَا لَبَّيْكَ، يَا لَبَّيْكَ!»",
+            "reference": "1775a",
+            "finding": "Réponse citée dans le récit."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "book": "صحيح مسلم",
+          "reference": "1775a",
+          "grading": "صحيح",
+          "url": "https://sunnah.com/muslim:1775a",
+          "corroborates": "شهادة العباس: الثبات مع أبي سفيان بن الحارث، نداء أصحاب السمرة وعودتهم وجوابهم"
+        },
+        {
+          "book": "صحيح مسلم",
+          "reference": "1856a",
+          "grading": "صحيح",
+          "url": "https://sunnah.com/muslim:1856a",
+          "corroborates": "البيعة تحت السمرة يوم الحديبية"
+        }
+      ],
+      "narrative_plan": {
+        "cta_position": "mid",
+        "cta_after_excerpt": "يَوْمَ الْحُدَيْبِيَةِ.",
+        "loop": "natural_replay",
+        "rationale": "Après le contexte de la bay’a, juste avant l’appel, sans interrompre la citation ou la réponse. La réponse finale renvoie naturellement à la question d’ouverture; ne pas ajouter une formule artificielle. Un éventuel montage bouclé reste à vérifier."
+      },
+      "youtube_meta": {
+        "title": "ما النداء الذي عاد به أصحاب الشجرة يوم حنين؟ | العباس بن عبد المطلب #Shorts",
+        "description": "ما النداء الذي عاد به أصحاب الشجرة يوم حنين؟ | العباس بن عبد المطلب\nالمصادر: صحيح مسلم 1775a: شهادة العباس: الثبات مع أبي سفيان بن الحارث، نداء أصحاب السمرة وعودتهم وجوابهم https://sunnah.com/muslim:1775a\nصحيح مسلم 1856a: البيعة تحت السمرة يوم الحديبية https://sunnah.com/muslim:1856a\nمشاهد تمثيلية مولّدة بالذكاء الاصطناعي.\n#قصص_الصحابة #العباس_بن_عبد_المطلب #Shorts",
+        "tags": [
+          "العباس بن عبد المطلب",
+          "قصص الصحابة",
+          "Shorts"
+        ]
+      }
+    },
+    {
+      "id": "12-short-02",
+      "format": "short",
+      "title": "كيف كان عمر يستسقي بالعباس بعد وفاة النبي ﷺ؟",
+      "thumbnail_text": "فَاسْقِنَا",
+      "score": 8.35,
+      "score_breakdown": {
+        "hook": 1.65,
+        "drama": 1.55,
+        "visual": 1.65,
+        "loop": 1.5,
+        "fidelity": 2
+      },
+      "editorial_pass": true,
+      "reason": "Sécheresse, nom d’Al-Abbas, supplication adressée à Dieu, pluie.",
+      "script_file": "factory/stories/12/12-short-02.txt",
+      "editorial_review": {
+        "review_mode": "separate_self_review",
+        "script_sha256": "00382fa1c12ce40c8a0f243cbd220f150fe4a0d775ff9537cfa3dadc04c0b4f1",
+        "reviewed_title": "كيف كان عمر يستسقي بالعباس بعد وفاة النبي ﷺ؟",
+        "cold_read_summary": "Sécheresse, nom d’Al-Abbas, supplication adressée à Dieu, pluie.",
+        "promise": "Comment Umar demandait-il la pluie après la mort du Prophète ?",
+        "opening_excerpt": "إِذَا حُبِسَ الْمَطَرُ بَعْدَ وَفَاةِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، فَكَيْفَ كَانَ عُمَرُ بْنُ الْخَطَّابِ رَضِيَ اللَّهُ عَنْهُ يَسْتَسْقِي؟",
+        "closing_excerpt": "وَيَرْوِي أَنَسٌ رَضِيَ اللَّهُ عَنْهُ مَا كَانَ يَحْدُثُ بَعْدَ ذَلِكَ فِي كَلِمَةٍ وَاحِدَةٍ: «فَيُسْقَوْنَ».",
+        "payoff": "Le texte de la prière et la pluie rapportée donnent une réponse complète.",
+        "progression": [
+          {
+            "excerpt": "كَانَ عُمَرُ إِذَا أَصَابَ النَّاسَ الْقَحْطُ يَسْتَسْقِي بِالْعَبَّاسِ بْنِ عَبْدِ الْمُطَّلِبِ رَضِيَ اللَّهُ عَنْهُ، عَمِّ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ.",
+            "audience_effect": "Le personnage choisi apparaît, l’oncle du Prophète."
+          },
+          {
+            "excerpt": "وَفِي دُعَائِهِ كَانَ يَجْمَعُ بَيْنَ مَا كَانُوا يَفْعَلُونَهُ فِي حَيَاةِ النَّبِيِّ، وَمَا يَفْعَلُونَهُ بَعْدَ وَفَاتِهِ.",
+            "audience_effect": "La différence entre les deux périodes prépare la prière."
+          },
+          {
+            "excerpt": "فَيَقُولُ: «اللَّهُمَّ إِنَّا كُنَّا نَتَوَسَّلُ إِلَيْكَ بِنَبِيِّنَا فَتَسْقِينَا، وَإِنَّا نَتَوَسَّلُ إِلَيْكَ بِعَمِّ نَبِيِّنَا فَاسْقِنَا».",
+            "audience_effect": "La supplication répond précisément à la question initiale."
+          }
+        ],
+        "main_objection": "Le livre raconte un jour précis et une pluie avant de quitter le lieu; le hadith 1010 rapporte une pratique et ne confirme ni ce délai ni les gestes.",
+        "objection_resolution": "Utiliser le mode habituel du hadith; ne pas transformer la scène en débat doctrinal, ni interrompre la supplication.",
+        "source_checks": [
+          {
+            "excerpt": "إِذَا حُبِسَ الْمَطَرُ بَعْدَ وَفَاةِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، فَكَيْفَ كَانَ عُمَرُ بْنُ الْخَطَّابِ رَضِيَ اللَّهُ عَنْهُ يَسْتَسْقِي؟",
+            "reference": "1010",
+            "finding": "Le hadith rapporte une pratique au temps d’Umar, après la vie du Prophète."
+          },
+          {
+            "excerpt": "كَانَ عُمَرُ إِذَا أَصَابَ النَّاسَ الْقَحْطُ يَسْتَسْقِي بِالْعَبَّاسِ بْنِ عَبْدِ الْمُطَّلِبِ رَضِيَ اللَّهُ عَنْهُ، عَمِّ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ.",
+            "reference": "1010",
+            "finding": "Quand la sécheresse survenait, Umar faisait l’istisqa par Al-Abbas."
+          },
+          {
+            "excerpt": "وَفِي دُعَائِهِ كَانَ يَجْمَعُ بَيْنَ مَا كَانُوا يَفْعَلُونَهُ فِي حَيَاةِ النَّبِيِّ، وَمَا يَفْعَلُونَهُ بَعْدَ وَفَاتِهِ.",
+            "reference": "1010",
+            "finding": "Le contraste est exprimé dans la prière attestée."
+          },
+          {
+            "excerpt": "فَيَقُولُ: «اللَّهُمَّ إِنَّا كُنَّا نَتَوَسَّلُ إِلَيْكَ بِنَبِيِّنَا فَتَسْقِينَا، وَإِنَّا نَتَوَسَّلُ إِلَيْكَ بِعَمِّ نَبِيِّنَا فَاسْقِنَا».",
+            "reference": "1010",
+            "finding": "Citation de la prière telle que dans Bukhari."
+          },
+          {
+            "excerpt": "وَيَرْوِي أَنَسٌ رَضِيَ اللَّهُ عَنْهُ مَا كَانَ يَحْدُثُ بَعْدَ ذَلِكَ فِي كَلِمَةٍ وَاحِدَةٍ: «فَيُسْقَوْنَ».",
+            "reference": "1010",
+            "finding": "Anas termine sur le constat qu’ils étaient abreuvés."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "book": "صحيح البخاري",
+          "reference": "1010",
+          "grading": "صحيح",
+          "url": "https://sunnah.com/bukhari:1010",
+          "corroborates": "الاستسقاء بالعباس عند القحط، لفظ دعاء عمر، وسقي الناس"
+        }
+      ],
+      "narrative_plan": {
+        "cta_position": "ending",
+        "loop": "no_loop",
+        "rationale": "La prière et son résultat forment une unité courte. Un CTA au milieu ou une boucle ajoutée affaibliraient la sobriété de la scène."
+      },
+      "youtube_meta": {
+        "title": "كيف كان عمر يستسقي بالعباس بعد وفاة النبي ﷺ؟ #Shorts",
+        "description": "كيف كان عمر يستسقي بالعباس بعد وفاة النبي ﷺ؟\nالمصادر: صحيح البخاري 1010: الاستسقاء بالعباس عند القحط، لفظ دعاء عمر، وسقي الناس https://sunnah.com/bukhari:1010\nمشاهد تمثيلية مولّدة بالذكاء الاصطناعي.\n#قصص_الصحابة #العباس_بن_عبد_المطلب #Shorts",
+        "tags": [
+          "العباس بن عبد المطلب",
+          "قصص الصحابة",
+          "Shorts"
+        ]
+      }
+    },
+    {
+      "id": "12-short-03",
+      "format": "short",
+      "title": "طلبوا إعفاء عم النبي من فدائه يوم بدر... فماذا أجاب؟ | العباس",
+      "thumbnail_text": "وَاللَّهِ لَا تَذَرُونَ مِنْهُ دِرْهَمًا",
+      "score": 8.85,
+      "score_breakdown": {
+        "hook": 1.85,
+        "drama": 1.7,
+        "visual": 1.65,
+        "loop": 1.65,
+        "fidelity": 2
+      },
+      "editorial_pass": true,
+      "reason": "Un lien de parenté très proche, une demande, un refus, le paiement effectif.",
+      "script_file": "factory/stories/12/12-short-03.txt",
+      "editorial_review": {
+        "review_mode": "separate_self_review",
+        "script_sha256": "580cc9633a58b3e258c27c9c868f0cfaac5897e2edbd8b11e799e5ce203b7406",
+        "reviewed_title": "طلبوا إعفاء عم النبي من فدائه يوم بدر... فماذا أجاب؟ | العباس",
+        "cold_read_summary": "Un lien de parenté très proche, une demande, un refus, le paiement effectif.",
+        "promise": "Comment le Prophète répond-il à la demande d’exonérer son propre oncle de rançon ?",
+        "opening_excerpt": "أَرَادَ رِجَالٌ مِنَ الْأَنْصَارِ أَنْ يُعْفُوا أَسِيرًا مِنْ فِدَائِهِ، وَكَانَ ذَلِكَ الْأَسِيرُ عَمَّ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ! فَمَاذَا كَانَ جَوَابُهُ؟",
+        "closing_excerpt": "هَكَذَا لَمْ تُسْقِطْ عَنْهُ الْقَرَابَةُ شَيْئًا مِنَ الْفِدَاءِ.",
+        "payoff": "Le refus précis puis le paiement réel tiennent la promesse; la parenté n’a pas supprimé la rançon.",
+        "progression": [
+          {
+            "excerpt": "إِنَّهُ الْعَبَّاسُ بْنُ عَبْدِ الْمُطَّلِبِ رَضِيَ اللَّهُ عَنْهُ، الَّذِي أُسِرَ يَوْمَ بَدْرٍ.",
+            "audience_effect": "On découvre l’identité du prisonnier."
+          },
+          {
+            "excerpt": "وَكَانَ الْفِدَاءُ مَالًا يُدْفَعُ مُقَابِلَ إِطْلَاقِ سَرَاحِ الْأَسِيرِ.",
+            "audience_effect": "Le terme fidā est rendu compréhensible."
+          },
+          {
+            "excerpt": "فَاسْتَأْذَنَ رِجَالٌ مِنَ الْأَنْصَارِ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، فَقَالُوا: «ائْذَنْ لَنَا فَلْنَتْرُكْ لِابْنِ أُخْتِنَا عَبَّاسٍ فِدَاءَهُ».",
+            "audience_effect": "Le dialogue montre que les Ansar évoquent eux-mêmes la parenté."
+          },
+          {
+            "excerpt": "فَأَجَابَهُمُ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: «وَاللَّهِ لَا تَذَرُونَ مِنْهُ دِرْهَمًا».",
+            "audience_effect": "La réponse est précise, courte et contredit l’attente."
+          },
+          {
+            "excerpt": "وَلَمْ يَقِفِ الْأَمْرُ عِنْدَ هَذَا الْجَوَابِ؛ فَقَدْ فَدَى الْعَبَّاسُ نَفْسَهُ، وَفَدَى عَقِيلًا أَيْضًا.",
+            "audience_effect": "La parole a une conséquence concrète: Al-Abbas a payé pour lui et Aqil."
+          }
+        ],
+        "main_objection": "Le chapitre attribue une demande à Al-Abbas lui-même et développe d’autres paroles dont la preuve manque. Une fin avec une phrase inachevée serait un faux loop.",
+        "objection_resolution": "Ne retenir que la version authentifiée de la demande des Ansar et l’aveu du paiement. Clore sur une phrase complète qui renvoie à l’ouverture, sans prétendre connaître la date d’islam d’Al-Abbas.",
+        "source_checks": [
+          {
+            "excerpt": "أَرَادَ رِجَالٌ مِنَ الْأَنْصَارِ أَنْ يُعْفُوا أَسِيرًا مِنْ فِدَائِهِ، وَكَانَ ذَلِكَ الْأَسِيرُ عَمَّ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ! فَمَاذَا كَانَ جَوَابُهُ؟",
+            "reference": "4018",
+            "finding": "La demande des Ansar et le contexte de l’oncle sont attestés."
+          },
+          {
+            "excerpt": "إِنَّهُ الْعَبَّاسُ بْنُ عَبْدِ الْمُطَّلِبِ رَضِيَ اللَّهُ عَنْهُ، الَّذِي أُسِرَ يَوْمَ بَدْرٍ.",
+            "reference": "3008",
+            "finding": "Al-Abbas est parmi les prisonniers de Badr."
+          },
+          {
+            "excerpt": "وَكَانَ الْفِدَاءُ مَالًا يُدْفَعُ مُقَابِلَ إِطْلَاقِ سَرَاحِ الْأَسِيرِ.",
+            "reference": "4018",
+            "finding": "Fidā: contexte du rachat du prisonnier; bref éclaircissement lexical."
+          },
+          {
+            "excerpt": "فَاسْتَأْذَنَ رِجَالٌ مِنَ الْأَنْصَارِ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، فَقَالُوا: «ائْذَنْ لَنَا فَلْنَتْرُكْ لِابْنِ أُخْتِنَا عَبَّاسٍ فِدَاءَهُ».",
+            "reference": "4018",
+            "finding": "Mots exacts de la demande des Ansar."
+          },
+          {
+            "excerpt": "فَأَجَابَهُمُ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: «وَاللَّهِ لَا تَذَرُونَ مِنْهُ دِرْهَمًا».",
+            "reference": "4018",
+            "finding": "Réponse exacte du Prophète."
+          },
+          {
+            "excerpt": "وَلَمْ يَقِفِ الْأَمْرُ عِنْدَ هَذَا الْجَوَابِ؛ فَقَدْ فَدَى الْعَبَّاسُ نَفْسَهُ، وَفَدَى عَقِيلًا أَيْضًا.",
+            "reference": "421",
+            "finding": "Al-Abbas rapporte lui-même s’être racheté et avoir racheté Aqil."
+          },
+          {
+            "excerpt": "هَكَذَا لَمْ تُسْقِطْ عَنْهُ الْقَرَابَةُ شَيْئًا مِنَ الْفِدَاءِ.",
+            "reference": "4018",
+            "finding": "La demande de faveur fondée sur la parenté a été refusée; P confirme le paiement effectif."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "book": "صحيح البخاري",
+          "reference": "4018",
+          "grading": "صحيح",
+          "url": "https://sunnah.com/bukhari:4018",
+          "corroborates": "طلب رجال من الأنصار ترك فداء العباس ورفض النبي صلى الله عليه وسلم"
+        },
+        {
+          "book": "صحيح البخاري",
+          "reference": "3008",
+          "grading": "صحيح",
+          "url": "https://sunnah.com/bukhari:3008",
+          "corroborates": "وجود العباس في أسرى بدر"
+        },
+        {
+          "book": "صحيح البخاري",
+          "reference": "421",
+          "grading": "صحيح",
+          "url": "https://sunnah.com/bukhari:421",
+          "corroborates": "إقرار العباس بأنه فدى نفسه وعقيلاً"
+        }
+      ],
+      "narrative_plan": {
+        "cta_position": "mid",
+        "cta_after_excerpt": "مُقَابِلَ إِطْلَاقِ سَرَاحِ الْأَسِيرِ.",
+        "loop": "natural_replay",
+        "rationale": "Après l’explication du fidā, avant la demande et la réponse, qui restent jointes. La conclusion revient à la parenté de l’ouverture; pas de phrase inachevée."
+      },
+      "youtube_meta": {
+        "title": "طلبوا إعفاء عم النبي من فدائه يوم بدر... فماذا أجاب؟ | العباس #Shorts",
+        "description": "طلبوا إعفاء عم النبي من فدائه يوم بدر... فماذا أجاب؟ | العباس\nالمصادر: صحيح البخاري 4018: طلب رجال من الأنصار ترك فداء العباس ورفض النبي صلى الله عليه وسلم https://sunnah.com/bukhari:4018\nصحيح البخاري 3008: وجود العباس في أسرى بدر https://sunnah.com/bukhari:3008\nصحيح البخاري 421: إقرار العباس بأنه فدى نفسه وعقيلاً https://sunnah.com/bukhari:421\nمشاهد تمثيلية مولّدة بالذكاء الاصطناعي.\n#قصص_الصحابة #العباس_بن_عبد_المطلب #Shorts",
+        "tags": [
+          "العباس بن عبد المطلب",
+          "قصص الصحابة",
+          "Shorts"
+        ]
+      }
+    }
+  ]
+}

@@ -15,6 +15,7 @@
    - `youtube` — authorized upload with private resumable receipt stored outside Git (`out/`).
 3. **Preserve Historical Work**: Never delete existing productions or overwrite `manual: true` scripts. Never commit `.env`, API keys, OAuth files, or private receipts.
 4. **Separate Editorial Exploration from Production**: If the user asks for ideas, angles, or scripts only, deliver editorial work directly using the writing skill — do **not** run rendering or factory production pipelines unless requested.
+5. **Dedicated Short editorial owner (27 December 2026)**: Dot prepares and validates the script catalog in [editorial progress](factory/EDITORIAL_PROGRESS.md). A dedicated video-production task consumes the registered `TODO` or eligible `IN_PROGRESS` Short only; never invents/revises or registers unreviewed scripts. If the queue has no eligible reviewed Short, report it and stop. Before new AI narration, require `factory_cli.py review-short <id>`. Manual scripts are preserved, and the Long documentary workflow remains separate.
 
 ---
 

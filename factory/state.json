@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-26T04:06:53Z",
+  "updated_at": "2026-12-27T20:01:20Z",
   "stories": [
     {
       "id": "01",
@@ -3842,10 +3842,76 @@
       "id": "12",
       "title": "العباس بن عبد المطلب",
       "source_file": "Rijel hawla al rassoul/12 - العباس بن عبد المطلب.txt",
-      "scripts_status": "PENDING",
-      "scripts_source": null,
+      "scripts_status": "READY",
+      "scripts_source": "AI_GENERATED",
       "scripts_file": "factory/stories/12/scripts.json",
-      "shorts": []
+      "shorts": [
+        {
+          "id": "12-short-01",
+          "title": "ما النداء الذي عاد به أصحاب الشجرة يوم حنين؟ | العباس بن عبد المطلب",
+          "format": "short",
+          "score": 8.9,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/12/12-short-01.txt",
+          "script_manifest": "factory/stories/12/scripts.json"
+        },
+        {
+          "id": "12-short-02",
+          "title": "كيف كان عمر يستسقي بالعباس بعد وفاة النبي ﷺ؟",
+          "format": "short",
+          "score": 8.35,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/12/12-short-02.txt",
+          "script_manifest": "factory/stories/12/scripts.json"
+        },
+        {
+          "id": "12-short-03",
+          "title": "طلبوا إعفاء عم النبي من فدائه يوم بدر... فماذا أجاب؟ | العباس",
+          "format": "short",
+          "score": 8.85,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/12/12-short-03.txt",
+          "script_manifest": "factory/stories/12/scripts.json"
+        }
+      ],
+      "chapter_exploration_summary": {
+        "verified": 3,
+        "pending": 4,
+        "excluded": 3
+      }
     },
     {
       "id": "13",

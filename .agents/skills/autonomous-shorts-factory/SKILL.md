@@ -52,6 +52,8 @@ python scripts/factory_cli.py next --format short
 
 ---
 
+**Dedicated producer handoff (owner: Dot):** In a Short-video-only run, if the selector returns `GENERATE_SCRIPTS`, `REGISTER_SCRIPTS` or `REGISTER_MANUAL_SCRIPTS` rather than a registered eligible production, stop and report an empty ready queue. Do not perform those editorial actions. The script-only task registers reviewed drafts under `factory/stories` and updates [editorial progress](../../../factory/EDITORIAL_PROGRESS.md); only that task owns new AI narration revisions. Never start a new video from an unreviewed script.
+
 ## Step 3 — Produce with Artifact-Backed Checkpoints
 Follow `.agents/skills/produce-vox-video/SKILL.md` (and `factory/AGENT_ARCHITECTURE.md` if delegating research, visual assets, or independent QA). Record artifact hashes at key checkpoints so resuming agents know exactly what exists and when upstream edits invalidate downstream steps:
 
