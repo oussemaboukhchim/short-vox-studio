@@ -87,6 +87,26 @@ class FactoryCoordinatorTests(unittest.TestCase):
             AUDIO_CATALOG_PATH=self.public_dir / "audio" / "catalog.json",
         )
 
+    def _reviewed_item(self, short_id, title="Test", score=9.0):
+        # Synthetic evidence only; not a historical or editorial approval.
+        rel = f"factory/stories/01/{short_id}.txt"
+        path = self.root / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("[warm] سؤال أول.\nحدث جديد.\nنتيجة واضحة.", encoding="utf-8")
+        return {
+            "id": short_id, "title": title, "score": score, "editorial_pass": True,
+            "script_file": rel,
+            "sources": [{"book": "Synthetic fixture", "reference": "fixture:1", "corroborates": "synthetic event"}],
+            "editorial_review": {
+                "review_mode": "separate_self_review", "script_sha256": file_sha256(path), "reviewed_title": title,
+                "cold_read_summary": "Synthetic story", "promise": "Test introduction",
+                "opening_excerpt": "سؤال أول.", "progression": [{"excerpt": "حدث جديد.", "audience_effect": "New info"}],
+                "closing_excerpt": "نتيجة واضحة.", "payoff": "Synthetic result",
+                "main_objection": "Synthetic objection", "objection_resolution": "Synthetic revision",
+                "source_checks": [{"excerpt": "حدث جديد.", "reference": "fixture:1", "finding": "Synthetic finding"}],
+            },
+        }
+
     def test_register_scripts_list_json_strict_editorial_pass_and_preservation(self):
         script_txt = self.stories_dir / "01" / "01-short-01.txt"
         script_txt.parent.mkdir(parents=True, exist_ok=True)
@@ -105,7 +125,7 @@ class FactoryCoordinatorTests(unittest.TestCase):
             # 2. List JSON with explicit editorial_pass succeeds (fixes AttributeError bug!)
             good_list = self.stories_dir / "01" / "scripts.json"
             good_list.write_text(json.dumps([
-                {"id": "01-short-01", "title": "Short 1", "score": 9.0, "editorial_pass": True, "script_file": "factory/stories/01/01-short-01.txt"},
+                self._reviewed_item("01-short-01", "Short 1"),
                 {"id": "01-short-02", "title": "Short 2", "score": 9.5, "editorial_pass": False},
             ]), encoding="utf-8")
             res = capture_json(factory_cli.cmd_register_scripts, argparse.Namespace(story="01", file=str(good_list)))
@@ -119,13 +139,87 @@ class FactoryCoordinatorTests(unittest.TestCase):
             updated = self.stories_dir / "01" / "scripts-v2.json"
             updated.write_text(json.dumps({
                 "manual": False,
-                "shorts": [{"id": "01-short-03", "title": "Short 3", "score": 8.5, "editorial_pass": True}],
+                "shorts": [self._reviewed_item("01-short-03", "Short 3", 8.5)],
             }), encoding="utf-8")
             res2 = capture_json(factory_cli.cmd_register_scripts, argparse.Namespace(story="01", file=str(updated)))
             self.assertEqual(res2["preserved_unlisted"], 2)
             state = factory_cli.load_state()
             ids = {s["id"] for s in state["stories"][0]["shorts"]}
             self.assertEqual(ids, {"01-short-01", "01-short-02", "01-short-03"})
+
+    def test_short_review_gate_requires_evidence_and_rejects_changed_text(self):
+        item = self._reviewed_item("01-short-01")
+        manifest = self.stories_dir / "01" / "scripts.json"
+        args = argparse.Namespace(story="01", file=str(manifest))
+        with self._patch_factory():
+            old = dict(item)
+            old["editorial_review"] = {"cold_read_summary": "Self-assigned 9/10"}
+            manifest.write_text(json.dumps({"shorts": [old]}), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "editorial_review.promise"):
+                factory_cli.cmd_register_scripts(args)
+            self.assertEqual(factory_cli.load_state()["stories"][0]["shorts"], [])
+            bad = json.loads(json.dumps(item))
+            bad["editorial_review"]["source_checks"][0]["excerpt"] = "Unsupported invented phrase"
+            manifest.write_text(json.dumps({"shorts": [bad]}), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "source_checks"):
+                factory_cli.cmd_register_scripts(args)
+            manifest.write_text(json.dumps({"shorts": [item]}), encoding="utf-8")
+            factory_cli.cmd_register_scripts(args)
+            result = capture_json(factory_cli.cmd_review_short, argparse.Namespace(short_id="01-short-01"))
+            self.assertEqual(result["review_evidence"], "STRUCTURAL_PASS")
+            (self.root / item["script_file"]).write_text("Rewritten without further review", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "stale"):
+                factory_cli.cmd_review_short(argparse.Namespace(short_id="01-short-01"))
+            with self.assertRaisesRegex(ValueError, "stale"):
+                factory_cli.cmd_checkpoint(argparse.Namespace(short_id="01-short-01", step="TTS_DONE"))
+
+    def test_abu_musa_draft_rejects_old_self_score_revised_example_has_structural_evidence(self):
+        repo = Path(__file__).resolve().parents[1]
+        raw = json.loads((repo / "tests/fixtures/abu-musa-original-review.json").read_text(encoding="utf-8"))
+        original = repo / "tests/fixtures/abu-musa-original.txt"
+        candidate = self.root / raw["script_file"]
+        candidate.parent.mkdir(parents=True, exist_ok=True)
+        candidate.write_bytes(original.read_bytes())
+        with self._patch_factory():
+            with self.assertRaisesRegex(ValueError, "editorial_review.promise"):
+                factory_cli.validate_short_review(raw, raw["id"], candidate.parent)
+            # Isolated fixture, never mutate the live episode. This tests the evidence
+            # contract, not the actual source truth or quality of an independent review.
+            candidate.write_bytes((repo / "tests/fixtures/abu-musa-revision.txt").read_bytes())
+            raw["sources"].append({"book": "صحيح مسلم", "reference": "1816", "corroborates": "Attribution to Abu Burda"})
+            bk = raw["sources"][0]["reference"]
+            narration = [line for line in candidate.read_text(encoding="utf-8").splitlines() if not line.startswith("[")]
+            raw["editorial_review"] = {
+                "review_mode": "separate_self_review", "reviewed_title": raw["title"],
+                "script_sha256": file_sha256(candidate), "cold_read_summary": "From hardship to reluctance to tell.",
+                "promise": "Why dislike telling the experience?",
+                "opening_excerpt": narration[0],
+                "progression": [
+                    {"excerpt": narration[1], "audience_effect": "Identity and context of shared journey."},
+                    {"excerpt": narration[3], "audience_effect": "The cause of the name becomes clear."},
+                    {"excerpt": narration[4], "audience_effect": "The recorded statement brings the question back."},
+                ],
+                "closing_excerpt": narration[-1], "payoff": "The narrator's attributed interpretation, not an invented motive.",
+                "main_objection": "Unattested inner thought and repeated hardship.",
+                "objection_resolution": "Use the attested utterance; keep the transmitter's interpretation.",
+                "source_checks": [
+                    {"excerpt": narration[1], "reference": bk, "finding": "Six, camel, expedition."},
+                    {"excerpt": narration[2], "reference": bk, "finding": "Injured feet, nails, cloth."},
+                    {"excerpt": narration[3], "reference": bk, "finding": "Name of expedition."},
+                    {"excerpt": narration[4], "reference": bk, "finding": "Statement after recounting."},
+                    {"excerpt": narration[-1], "reference": "1816", "finding": "Attribution and qualified interpretation."},
+                ],
+            }
+            self.assertEqual(factory_cli.validate_short_review(raw, raw["id"], candidate.parent), file_sha256(candidate))
+
+    def test_manual_short_still_needs_no_evidence(self):
+        manifest = self.stories_dir / "01" / "scripts.json"
+        manifest.parent.mkdir(parents=True, exist_ok=True)
+        manifest.write_text(json.dumps({"manual": True, "shorts": [{"id": "01-short-01", "title": "Manual"}]}), encoding="utf-8")
+        with self._patch_factory():
+            factory_cli.cmd_register_scripts(argparse.Namespace(story="01", file=str(manifest)))
+            result = capture_json(factory_cli.cmd_review_short, argparse.Namespace(short_id="01-short-01"))
+            self.assertEqual(result["review_evidence"], "MANUAL_OR_LONG_NOT_APPLICABLE")
 
     def test_progressive_disclosure_and_manual_vs_ai_unregistered_detection(self):
         with self._patch_factory():
@@ -157,8 +251,8 @@ class FactoryCoordinatorTests(unittest.TestCase):
             manifest.write_text(json.dumps({
                 "manual": False,
                 "shorts": [
-                    {"id": "01-short-01", "title": "S1", "score": 9.0, "editorial_pass": True},
-                    {"id": "01-short-02", "title": "S2", "score": 9.0, "editorial_pass": True},
+                    self._reviewed_item("01-short-01", "S1"),
+                    self._reviewed_item("01-short-02", "S2"),
                 ],
             }), encoding="utf-8")
             factory_cli.cmd_register_scripts(argparse.Namespace(story="01", file=str(manifest)))
@@ -288,7 +382,7 @@ class FactoryCoordinatorTests(unittest.TestCase):
             manifest.parent.mkdir(parents=True, exist_ok=True)
             manifest.write_text(json.dumps({
                 "manual": False,
-                "shorts": [{"id": "01-short-01", "title": "S1", "score": 9.0, "editorial_pass": True}],
+                "shorts": [self._reviewed_item("01-short-01", "S1")],
             }), encoding="utf-8")
             factory_cli.cmd_register_scripts(argparse.Namespace(story="01", file=str(manifest)))
             factory_cli.cmd_enter(argparse.Namespace(short_id="01-short-01", agent="a", mode="local", note="", force=False))
@@ -334,7 +428,7 @@ class FactoryCoordinatorTests(unittest.TestCase):
             manifest.parent.mkdir(parents=True, exist_ok=True)
             manifest.write_text(json.dumps({
                 "manual": False,
-                "shorts": [{"id": "01-short-01", "title": "S1", "score": 9.0, "editorial_pass": True}],
+                "shorts": [self._reviewed_item("01-short-01", "S1")],
             }), encoding="utf-8")
             factory_cli.cmd_register_scripts(argparse.Namespace(story="01", file=str(manifest)))
             factory_cli.cmd_enter(argparse.Namespace(short_id="01-short-01", agent="a", mode="local", note="", force=False))

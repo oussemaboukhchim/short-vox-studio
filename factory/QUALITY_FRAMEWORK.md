@@ -21,6 +21,7 @@
   - **First-listen clarity**: A non-specialist Muslim viewer understands who is acting, where/when, and what is at stake from this single video alone.
   - **Honest promise → payoff**: Title, Frame 0, and opening line make the same truthful promise that the ending fulfills.
   - **Natural Arabic oral cadence**: Vivid spoken fusha, zero Wikipedia/report framing, clean rhythm, well-timed context (arriving when it clarifies action, not stalling it).
+  - **Narrative progression**: Successive meaningful discoveries (not obligatory twists) keep the audience moving; the verified action makes the quality of the Companion perceptible. Refer to [Hudhayfa narrative analysis](../.agents/skills/goal-driven-historical-shorts/references/hudhayfa-narrative-analysis.md).
   - **Standalone value**: Overlap with other Shorts is fine; the narrative stands completely on its own.
 - **Evidence**:
   - Read-aloud test + `estimated_duration_s` (`ypp_audit.py --script ...`).
@@ -28,7 +29,7 @@
     1. *What did you understand is happening, who is the protagonist, and what stays with you?*
     2. *What is the single weakest or most confusing moment?*
     3. *Does the ending fulfill the opening promise without a tacked-on lecture?*
-- **Rule**: A self-score like `9.5/10` is only a queue-sorting aid — never standalone proof of quality.
+- **Rule**: A self-score like `9.5/10` is only a queue-sorting aid — never standalone proof of quality. For AI Shorts, record the actual promise/opening, progression, payoff/closing, source checks, weakest passage and resolution on the final SHA-256 and title. See [manifest contract](SCRIPT_EXTRACTION_METHOD.md). Run `factory_cli.py review-short <id>` before new TTS; a structural pass never proves independent review, source truth, or oral quality.
 
 ### Dimension 3 — Artistic & Audiovisual Quality *(Pre-Render Stills + Final Review Gate)*
 - **What is checked**:

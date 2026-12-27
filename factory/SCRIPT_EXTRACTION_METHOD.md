@@ -1,6 +1,6 @@
 # Méthode d'Extraction et de Notation des Shorts (60 Histoires — رجال حول الرسول)
 
-Pour choisir un angle, écrire ou relire un Short historique, applique la [skill goal-driven-historical-shorts](../.agents/skills/goal-driven-historical-shorts/SKILL.md). Lis les trois références qu’elle indique et le chapitre complet dans `Rijel hawla al rassoul/`. Compare l’effet recherché sur le spectateur au cas de Hudhayfa. Le choix de l’accroche, du moment où apparaît le nom et de la chute dépend du récit et des faits attestés.
+Pour choisir un angle, écrire ou relire un Short historique, applique la [skill goal-driven-historical-shorts](../.agents/skills/goal-driven-historical-shorts/SKILL.md). Lis toutes les références qu’elle indique, surtout [l’analyse narrative détaillée de Hudhayfa](../.agents/skills/goal-driven-historical-shorts/references/hudhayfa-narrative-analysis.md) et le chapitre complet dans `Rijel hawla al rassoul/`. Compare l’effet recherché sur le spectateur au cas de Hudhayfa. Le choix de l’accroche, du moment où apparaît le nom et de la chute dépend du récit et des faits attestés.
 
 Si la demande porte sur des idées, présente les angles vérifiés, en attente et écartés, avec les sources et la raison du choix. Pour un script complet, livre un titre, un texte de miniature, la narration en arabe vocalisé et les références précises. Le fichier `script_file` contient le texte à dire et ses indications de jeu. Conserve le texte de miniature dans le manifeste et les références dans la description. Applique la grille du studio après vérification pour décider quels scripts entrent en production.
 
@@ -69,6 +69,18 @@ Lis ces exemples pour calibrer le niveau d'exigence du studio — ils doivent in
 
 Comparer le résultat aux références et reprendre les passages qui échouent à cette écoute avant d'appliquer la grille de notation.
 
+### 2C. Cycle de rédaction et preuve éditoriale (AI_GENERATED uniquement)
+
+1. **Choisir le récit avant de rédiger** : chapitre complet, angles vérifiés/en attente/écartés, promesse concrète et dénouement réellement attesté. Comparer l'expérience attendue au benchmark (notamment les découvertes successives), pas imposer ses étapes.
+2. **Écrire librement en arabe** : un premier jet continu; pas de score ni de JSON pendant l'écriture. Vérifier ce que chaque passage change dans la compréhension/attente. Les transitions et silences utiles sont légitimes; les répétitions qui n'ajoutent rien et les questions creuses sont à reprendre.
+3. **Relire à froid puis réécrire** : ne pas donner au relecteur la note ni la justification de l'auteur. Faire une passe distincte explicitement déclarée si aucun autre relecteur n'est disponible, sans prétendre à une indépendance. Identifier le passage le plus faible en le citant; le réviser, puis relire l'ensemble. Si la résolution manque, garder le brouillon hors production; réexaminer l'angle si nécessaire.
+4. **Verrouiller la version** : remplir les preuves ci-dessous avec des extraits exacts du script final (hors balises TTS); noter seulement ensuite. Pour chaque fait déterminant et citation, vérifier les sources, distinguer les paroles du personnage des commentaires du transmetteur. Un score élevé ne compense jamais un fait non attesté ou une fin qui ne tient pas la promesse.
+
+La preuve est attachée au texte et au titre final, pas à un simple booléen. Calculer le SHA-256 des octets du fichier définitif (Python: `python -c "import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],'rb').read()).hexdigest())" <script.txt>`). Utiliser `review_mode: independent` uniquement si un autre relecteur a examiné le texte sans note de l'auteur, sinon `separate_self_review`. Les preuves ne sont pas une grille de phrases obligatoires : l'arc peut être calme, bref ou sans boucle, tant qu'il a une progression et une conséquence. Le CLI vérifie la cohérence des preuves avec le fichier, non la vérité historique ni la qualité artistique.
+
+Pour un Short AI déjà enregistré, compléter ou mettre à jour son entrée dans le manifeste et exécuter `python scripts/factory_cli.py review-short <id>` **avant** toute nouvelle TTS. Un texte modifié exige une nouvelle relecture et une invalidation des étapes dépendantes; ne jamais modifier les MANUAL. Le checkpoint TTS_DONE contrôle également la preuve. Ne pas contourner avec --allow-legacy (import historique uniquement).
+
+
 **Avant Gemini et à la reprise d'un Short non livré** : rattacher chaque phrase factuelle au passage précis du chapitre et identifier les transitions écrites pour le récit. Appliquer la grille ci-dessous aux brouillons automatiques déjà en file et consigner dans le rapport la promesse du titre, le contexte utile, la bascule, le dénouement et la note. Relire à voix haute et vérifier l'audit YPP. Si la relecture d'une production en cours exige une modification de la narration, refaire la synthèse et les étapes qui dépendent de l'ancien texte. Préserver le texte des scripts manuels et consigner les points à signaler à l'auteur.
 
 **Vérification des sources classiques.** Rechercher les scènes et les paroles retenues dans le chapitre sur Al-Maktaba al-Shamela ou, si la bibliothèque est indisponible, dans une édition fiable de la source primaire. Utiliser les passages retrouvés pour corroborer le récit et fournir les références de la description. En cas de divergence, garder les éléments du chapitre que la vérification permet de soutenir. Écarter du script les faits contredits ou restés sans appui, ainsi que les paroles attribuées au Prophète ou aux Compagnons dont l'attribution ou le libellé ne sont pas établis. Si le sens d'une parole est attesté, on peut le rapporter au discours indirect. Si l'élément écarté portait l'histoire, reprendre le choix d'un épisode dans le chapitre.
@@ -95,12 +107,12 @@ Comparer le résultat aux références et reprendre les passages qui échouent �
 2. Le titre et l'ouverture promettent ce que le récit tient.
 3. Les faits et citations essentiels sont vérifiés sur sources primaires et respectent [`factory/CHARTER.md`](CHARTER.md).
 
-Un seul échec donne `editorial_pass: false`, quel que soit le total.
+Un seul échec donne `editorial_pass: false`, quel que soit le total. Pour un PASS AI, la preuve versionnée et les citations exactes ci-dessous sont obligatoires en plus de ces conditions.
 
 - **`score >= 8.0` et `editorial_pass: true`** → retenu en production (`TODO`).
 - **`score < 8.0` ou `editorial_pass: false`** → archivé (`SKIPPED`).
 
-Les anciens manifestes antérieurs à cette règle restent importables uniquement via `--allow-legacy`. Les scripts manuels (`manual: true`) gardent leur procédure d'enregistrement intacte.
+Les anciens manifestes antérieurs à cette règle restent importables uniquement via `--allow-legacy` (ne dispense pas d’une revue avant une nouvelle TTS). Les scripts manuels (`manual: true`) gardent leur procédure d'enregistrement intacte.
 
 Le score est une estimation éditoriale. Si les données YouTube sont disponibles après publication publique, comparer les hypothèses au taux de spectateurs qui ont choisi de regarder plutôt que de passer, à la rétention aux étapes du récit et aux partages. Utiliser les résultats pour calibrer les scripts suivants.
 
@@ -134,7 +146,20 @@ Le score est une estimation éditoriale. Si les données YouTube sont disponible
       },
       "reason": "Promesse tenue, contexte utile, décision, conséquence et portée vérifiées",
       "editorial_review": {
+        "review_mode": "separate_self_review",
+        "script_sha256": "<SHA-256 du fichier final>",
+        "reviewed_title": "Titre court arabe du Short",
         "cold_read_summary": "Ce qu'un lecteur à froid comprend et retient en une phrase",
+        "promise": "Question concrète que le début donne envie de résoudre",
+        "opening_excerpt": "Extrait exact du début de la narration",
+        "progression": [
+          {"excerpt": "Extrait exact d'un passage intermédiaire", "audience_effect": "Ce qui est découvert ou change dans l'attente"}
+        ],
+        "closing_excerpt": "Extrait exact de la fin de la narration",
+        "payoff": "Ce que la fin résout et montre concrètement",
+        "source_checks": [
+          {"excerpt": "Extrait exact du script", "reference": "رقم ...", "finding": "Ce que la source attestée confirme exactement"}
+        ],
         "main_objection": "Faiblesse ou risque d'incompréhension principal identifié",
         "objection_resolution": "Comment le texte y répond (ou pourquoi c'est assumé)"
       },

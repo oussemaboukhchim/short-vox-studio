@@ -41,6 +41,7 @@ class ContextIntegrityTests(unittest.TestCase):
         self.assertTrue((base / "references" / "benchmark.md").exists())
         self.assertTrue((base / "references" / "hudhayfa-original.txt").exists())
         self.assertTrue((base / "references" / "editorial-judgment.md").exists())
+        self.assertTrue((base / "references" / "hudhayfa-narrative-analysis.md").exists())
 
     def test_agents_md_is_concise_router_with_single_sources_of_truth(self):
         agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")

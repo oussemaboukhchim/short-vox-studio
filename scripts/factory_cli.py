@@ -83,6 +83,7 @@ DOWNSTREAM_DEPENDENTS: dict[str, list[str]] = {
 
 MIN_SCORE = 8.0
 SHORT_WRITING_SKILL = ".agents/skills/goal-driven-historical-shorts/SKILL.md"
+SHORT_NARRATIVE_REFERENCE = ".agents/skills/goal-driven-historical-shorts/references/hudhayfa-narrative-analysis.md"
 DOCUMENTARY_METHOD = "factory/DOCUMENTARY_METHOD.md"
 # Known pre-existing Studio upload; never re-render or re-upload automatically.
 LEGACY_LONG_REVIEW = {"07-long-01": "https://studio.youtube.com/video/ZVT1sFCk4rQ/edit"}
@@ -490,6 +491,7 @@ def collect_studio_inventory(section: str = "all") -> dict:
         return {
             "charter_doc": "factory/CHARTER.md",
             "script_writing_skill": SHORT_WRITING_SKILL,
+            "hudhayfa_narrative_analysis": SHORT_NARRATIVE_REFERENCE,
             "script_method_doc": "factory/SCRIPT_EXTRACTION_METHOD.md",
             "quality_framework_doc": "factory/QUALITY_FRAMEWORK.md",
             "narrative_references": narrative_refs,
@@ -550,7 +552,7 @@ def stage_context_for_step(step: str, fmt: str = "short", documentary: bool = Fa
             "phase": "editorial_and_audio",
             "docs": [
                 "factory/CHARTER.md",
-                *([SHORT_WRITING_SKILL, "factory/SCRIPT_EXTRACTION_METHOD.md"] if fmt == "short" else [DOCUMENTARY_METHOD if documentary else "factory/LONG_VIDEO_METHOD.md"]),
+                *([SHORT_WRITING_SKILL, SHORT_NARRATIVE_REFERENCE, "factory/SCRIPT_EXTRACTION_METHOD.md"] if fmt == "short" else [DOCUMENTARY_METHOD if documentary else "factory/LONG_VIDEO_METHOD.md"]),
             ],
             "tools": ["scripts/preflight.py", "scripts/ypp_audit.py", "scripts/tts_gemini.py", "scripts/align_whisper.py", "scripts/sync_captions_text.py"],
             "inventory_hint": "Run `python scripts/factory_cli.py inventory --section editorial` if you need narrative references.",
@@ -648,7 +650,8 @@ def cmd_next(args: argparse.Namespace) -> None:
                     "instruction": (
                         f"Resume '{sh['id']}' from '{nxt}' (read factory/reports/{sh['id']}.md). "
                         "Check artifact_status for missing or drifted local files before continuing. "
-                        "If an AI-generated script is revised, run `factory_cli.py invalidate` on dependent steps."
+                        "If an AI-generated script is revised, run `factory_cli.py invalidate` on dependent steps. "
+                        + (f"Before new TTS run `python scripts/factory_cli.py review-short {sh['id']}`. " if fmt == "short" and sh.get("origin") != "MANUAL" else "")
                     ),
                 }
                 if full_inv:
@@ -660,7 +663,7 @@ def cmd_next(args: argparse.Namespace) -> None:
     for st in state.get("stories", []):
         for sh in st.get("shorts", []):
             if sh["status"] == "TODO" and eligible(sh):
-                scripts_file_rel = st.get("scripts_file")
+                scripts_file_rel = sh.get("script_manifest") or st.get("scripts_file")
                 script_file_rel = sh.get("script_file")
                 if not script_file_rel and scripts_file_rel:
                     sp = ROOT / scripts_file_rel
@@ -698,7 +701,8 @@ def cmd_next(args: argparse.Namespace) -> None:
                     "stage_context": stage_context_for_step("TTS_DONE", fmt=fmt, documentary=bool(sh.get("documentary_target_minutes"))),
                     "instruction": (
                         f"Review '{script_file_rel or scripts_file_rel}' (origin={origin}; keep untouched if MANUAL). "
-                        f"Confirm delivery mode (local | shared-git | youtube), then run: "
+                        + (f"Before new TTS run `python scripts/factory_cli.py review-short {sh['id']}`. " if fmt == "short" and origin != "MANUAL" else "")
+                        + f"Confirm delivery mode (local | shared-git | youtube), then run: "
                         f"python scripts/factory_cli.py enter {sh['id']} {'--format ' + fmt + ' ' if requested != 'all' else ''}--agent <your-agent-id> --mode <local|shared-git|youtube>. "
                         "Use `python scripts/factory_cli.py inventory --section <capabilities|components|audio>` when entering artistic/composition phases."
                     ),
@@ -767,7 +771,7 @@ def cmd_next(args: argparse.Namespace) -> None:
                 "instruction": (
                     f"Read the complete chapter '{st['source_file']}' and apply {SHORT_WRITING_SKILL} + factory/CHARTER.md. "
                     "Explore its full narrative potential (no fixed quota; up to 10 standalone verified stories). "
-                    "Verify events and quotes against reliable Sunni primary sources, record explicit editorial_pass and justification, "
+                    "Use the detailed Hudhayfa analysis to write then cold-read and revise. Verify primary sources; record version-bound editorial_review evidence per the Short method, "
                     f"save factory/stories/{st['id']}/scripts.json, then run: "
                     f"python scripts/factory_cli.py register-scripts --story {st['id']} --file factory/stories/{st['id']}/scripts.json"
                 ),
@@ -782,6 +786,104 @@ def cmd_next(args: argparse.Namespace) -> None:
         payload["studio_inventory"] = collect_studio_inventory("all")
     print(json.dumps(payload, ensure_ascii=False, indent=2))
 
+
+def validate_short_review(raw: dict, short_id: str, manifest_root: Path) -> str:
+    """Validate the evidence contract, not subjective story quality or source truth."""
+    def fail(message: str) -> None:
+        raise ValueError(f"{short_id}: {message}; revise/review against factory/SCRIPT_EXTRACTION_METHOD.md.")
+
+    def nonempty(value) -> bool:
+        return isinstance(value, str) and bool(value.strip())
+
+    def normalize(value: str) -> str:
+        return " ".join(value.split())
+
+    rel = raw.get("script_file")
+    if not nonempty(rel):
+        fail("editorial review requires script_file")
+    path = ROOT / rel
+    if not path.is_file():
+        path = manifest_root / rel
+    if not path.is_file() or not path.resolve().is_relative_to(ROOT.resolve()):
+        fail("reviewed script must be a file inside the repository")
+    review = raw.get("editorial_review")
+    if raw.get("editorial_pass") is not True or not isinstance(review, dict):
+        fail("missing passing editorial_review")
+    for field in ("cold_read_summary", "promise", "opening_excerpt", "closing_excerpt", "payoff",
+                  "main_objection", "objection_resolution"):
+        if not nonempty(review.get(field)):
+            fail(f"missing editorial_review.{field}")
+    if review.get("review_mode") not in ("independent", "separate_self_review"):
+        fail("review_mode must identify an independent or separate self-review")
+    if not nonempty(raw.get("title")) or review.get("reviewed_title") != raw["title"]:
+        fail("editorial review title does not match final title")
+    digest = file_sha256(path)
+    if review.get("script_sha256") != digest:
+        fail("editorial review SHA-256 is missing or stale")
+    # Remove acting cues, not Quran reference tokens (these are narration content).
+    narration = normalize(re.sub(r"\[(?!QURAN:)[^\]\n]+\]", "", path.read_text(encoding="utf-8")))
+    if not narration:
+        fail("script has no narration")
+    opening = normalize(review["opening_excerpt"])
+    closing = normalize(review["closing_excerpt"])
+    if not narration.startswith(opening) or not narration.endswith(closing):
+        fail("opening/closing excerpts must match the actual narration edges")
+    if len(opening) + len(closing) >= len(narration):
+        fail("opening and closing must leave room for narrative progression")
+    progression = review.get("progression")
+    if not isinstance(progression, list) or not progression:
+        fail("record at least one distinct intervening audience discovery")
+    cursor = len(opening)
+    limit = len(narration) - len(closing)
+    for beat in progression:
+        if not isinstance(beat, dict) or not nonempty(beat.get("excerpt")) or not nonempty(beat.get("audience_effect")):
+            fail("progression needs exact excerpt and audience_effect")
+        excerpt = normalize(beat["excerpt"])
+        idx = narration.find(excerpt, cursor, limit)
+        if idx < 0:
+            fail("progression excerpts must occur in order between opening and closing")
+        cursor = idx + len(excerpt)
+    sources = raw.get("sources")
+    if not isinstance(sources, list) or not sources or not all(
+        isinstance(source, dict) and all(nonempty(source.get(key)) for key in ("book", "reference", "corroborates"))
+        for source in sources
+    ):
+        fail("sources must identify the consulted book, reference and corroborated facts")
+    references = {source["reference"] for source in sources}
+    checks = review.get("source_checks")
+    if not isinstance(checks, list) or not checks:
+        fail("record source_checks for factual claims and quotations")
+    for check in checks:
+        if (not isinstance(check, dict) or not nonempty(check.get("excerpt"))
+                or not nonempty(check.get("finding")) or not nonempty(check.get("reference"))
+                or check["reference"] not in references or normalize(check["excerpt"]) not in narration):
+            fail("source_checks need actual narration excerpts, listed references and findings")
+    return digest
+
+
+def review_registered_short(story: dict, short: dict) -> str | None:
+    if short.get("format", "short") != "short" or short.get("origin") == "MANUAL":
+        return None
+    manifest = ROOT / (short.get("script_manifest") or story.get("scripts_file") or f"factory/stories/{story['id']}/scripts.json")
+    if not manifest.is_file():
+        raise ValueError(f"{short['id']}: manifest missing; restore the reviewed script and evidence before TTS.")
+    data = json.loads(manifest.read_text(encoding="utf-8"))
+    items = data.get("shorts", []) if isinstance(data, dict) else data
+    for index, raw in enumerate(items, 1):
+        if isinstance(raw, dict) and (raw.get("id") or f"{story['id']}-short-{index:02d}") == short["id"]:
+            if short.get("script_file") and raw.get("script_file") != short["script_file"]:
+                raise ValueError(f"{short['id']}: manifest script_file differs from registry; reconcile before TTS.")
+            if short.get("title") and raw.get("title") != short["title"]:
+                raise ValueError(f"{short['id']}: manifest title differs from registry; reconcile before TTS.")
+            return validate_short_review(raw, short["id"], manifest.parent)
+    raise ValueError(f"{short['id']}: no matching manifest review; restore the production entry before TTS.")
+
+
+def cmd_review_short(args: argparse.Namespace) -> None:
+    story, short = find_short(load_state(), args.short_id)
+    digest = review_registered_short(story, short)
+    print(json.dumps({"short_id": short["id"], "review_evidence": "STRUCTURAL_PASS" if digest else "MANUAL_OR_LONG_NOT_APPLICABLE",
+                      "script_sha256": digest, "note": "Structural evidence only; human/editorial and historical judgment still required."}, ensure_ascii=False))
 
 def validate_manifest_item(
     raw: dict,
@@ -839,6 +941,9 @@ def validate_manifest_item(
                     raise ValueError(f"{short_id}: referenced script_file not found: {script_file}")
             elif not candidate.exists():
                 raise ValueError(f"{short_id}: referenced script_file not found: {script_file}")
+
+    if not manual_item and fmt == "short" and editorial_pass and not allow_legacy:
+        validate_short_review(raw, short_id, manifest_root)
 
     return score, editorial_pass, script_file, fmt
 
@@ -925,6 +1030,8 @@ def cmd_register_scripts(args: argparse.Namespace) -> None:
             }
             if script_file:
                 entry["script_file"] = script_file
+            if not manual_item and fmt == "short":
+                entry["script_manifest"] = rel_repo_path(src_path)
             registered.append(entry)
 
         # Preserve existing unlisted productions (NEVER silently lose DONE, IN_PROGRESS, BLOCKED, or TODO)
@@ -1084,6 +1191,9 @@ def cmd_checkpoint(args: argparse.Namespace) -> None:
                     f"ERROR: Cannot record checkpoint '{args.step}' before prerequisite step(s): {', '.join(missing_prereqs)}. "
                     "(Pass --skip-prereq-check only for legacy state recovery.)"
                 )
+
+        if args.step == "TTS_DONE":
+            review_registered_short(story, short)
 
         expected_profile = short.get("format", "short")
         if args.step == "VERIFIED":
@@ -1435,9 +1545,12 @@ def main() -> None:
     p_reg = sub.add_parser("register-scripts", help="Validate and register manual or rated scripts")
     p_reg.add_argument("--story", required=True, help="Story number, e.g. 01")
     p_reg.add_argument("--file", required=True, help="Path to scripts.json")
-    p_reg.add_argument("--allow-legacy", action="store_true", help="Allow older manifests missing explicit editorial_pass")
+    p_reg.add_argument("--allow-legacy", action="store_true", help="Import historical manifests without current editorial evidence (still required before new TTS)")
     p_reg.add_argument("--skip-file-check", action="store_true", help="Skip verifying script_file existence on disk")
     p_reg.add_argument("--prune-unlisted-todo", action="store_true", help="Drop unlisted TODO/SKIPPED entries (DONE/IN_PROGRESS always kept)")
+
+    p_review = sub.add_parser("review-short", help="Check current registered AI Short review evidence before TTS")
+    p_review.add_argument("short_id")
 
     p_long = sub.add_parser("register-long", help="Register a 16:9 long-form production under a story")
     p_long.add_argument("--story", required=True, help="Story number, e.g. 15")
@@ -1499,6 +1612,7 @@ def main() -> None:
         "inventory": cmd_inventory,
         "next": cmd_next,
         "register-scripts": cmd_register_scripts,
+        "review-short": cmd_review_short,
         "register-long": cmd_register_long,
         "enter": cmd_enter,
         "checkpoint": cmd_checkpoint,

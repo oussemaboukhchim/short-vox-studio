@@ -36,12 +36,13 @@ python scripts/factory_cli.py next --format short
 2. **`REGISTER_MANUAL_SCRIPTS` / `REGISTER_SCRIPTS`**:
    - Preserve `manual: true` scripts untouched. Validate manifest format against `factory/SCRIPT_EXTRACTION_METHOD.md` and run `python scripts/factory_cli.py register-scripts --story NN --file factory/stories/NN/scripts.json`.
 3. **`GENERATE_SCRIPTS`**:
-   - Load ONLY editorial context: [Goal-Driven Writing Skill](../goal-driven-historical-shorts/SKILL.md) (+ its 3 references), `factory/CHARTER.md`, `factory/SCRIPT_EXTRACTION_METHOD.md`, and the complete chapter `source_file`.
-   - Explore the full narrative potential of the chapter (no forced quota; up to 10 standalone verified stories; overlap between Shorts is fine). Verify events & quotes in reliable Sunni primary sources. Record `chapter_exploration`, `sources`, `editorial_review` (cold-read summary + main objection), and explicit boolean `editorial_pass`.
+   - Load ONLY editorial context: [Goal-Driven Writing Skill](../goal-driven-historical-shorts/SKILL.md) (+ all its references, especially the detailed Hudhayfa narrative analysis), `factory/CHARTER.md`, `factory/SCRIPT_EXTRACTION_METHOD.md`, and the complete chapter `source_file`.
+   - Explore the full narrative potential of the chapter (no forced quota; up to 10 standalone verified stories; overlap between Shorts is fine). Verify events & quotes in reliable Sunni primary sources. Write in a separate creative pass; cold-read without the score, revise, then record `chapter_exploration`, `sources`, the evidence-based `editorial_review`, and explicit boolean `editorial_pass` per the Short method.
    - Save `factory/stories/NN/scripts.json` and run `python scripts/factory_cli.py register-scripts --story NN --file factory/stories/NN/scripts.json`.
    - If the user asked for editorial exploration only, stop and deliver here. Otherwise call `factory_cli.py next --format short`.
 4. **`START_SHORT`**:
    - Read `script_file` and `script_origin`. Keep `MANUAL` scripts verbatim. For `AI_GENERATED` drafts, apply a cold-read review against `factory/CHARTER.md` and `factory/SCRIPT_EXTRACTION_METHOD.md` (and check pre-TTS pacing via `ypp_audit.py --script ... --source ...`).
+   - Before spending on TTS, run `python scripts/factory_cli.py review-short <short-id>` for AI_GENERATED Shorts (including resumed drafts). Fix missing/stale evidence in the manifest, never use legacy flags to bypass a fresh review.
    - Claim the production with explicit `--mode`:
      ```bash
      python scripts/factory_cli.py enter <short-id> --format short --agent <agent-id> --mode <local|shared-git|youtube> --note "concise direction"
