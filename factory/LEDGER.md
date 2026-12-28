@@ -71,3 +71,4 @@
 | 2026-12-26T04:06:53Z | **EXIT** | `11-short-01` | `cloud` | `BLOCKED` | [11-short-01.md](reports/11-short-01.md) | SCRIPT_READY. TTS Gemini et accès YouTube indisponibles. Sept plans et composition préparatoire conservés. Aucun téléversement. |
 | 2026-12-28T04:10:46Z | **ENTRY** | `01-long-01` | `studio-agent` | `IN_PROGRESS (TTS_DONE)` | [01-long-01.md](reports/01-long-01.md) | Entered work on production (mode=shared-git) |
 | 2026-12-28T04:14:48Z | **EXIT** | `01-long-01` | `studio-agent` | `BLOCKED` | [01-long-01.md](reports/01-long-01.md) | Lot réel A restauré localement, 12 SHA vérifiés. Contrôle sur une seconde instance Cloud encore requis avant rendu complet. Voix ch01 seule. |
+| 2026-12-28T04:17:03Z | **ENTRY** | `01-long-01` | `studio-agent` | `IN_PROGRESS (TTS_DONE)` | [01-long-01.md](reports/01-long-01.md) | Reprise après restauration indépendante sur Dot Cloud |
