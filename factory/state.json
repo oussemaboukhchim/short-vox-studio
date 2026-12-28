@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-28T09:47:18Z",
+  "updated_at": "2026-12-28T10:48:41Z",
   "stories": [
     {
       "id": "01",
@@ -464,19 +464,23 @@
           "score": 8.5,
           "editorial_pass": true,
           "origin": "AI_GENERATED",
-          "status": "IN_PROGRESS",
+          "status": "DONE",
           "agent": "dot-native",
           "started_at": "2026-12-28T04:10:46Z",
-          "finished_at": "2026-12-28T08:34:11Z",
-          "delivery": null,
+          "finished_at": "2026-12-28T10:48:41Z",
+          "delivery": "out/01-long-01/native-v2/Khalid-VOX-native-V2-final.mp4",
           "completed_steps": [
             "SCRIPT_READY",
             "TTS_DONE",
             "ALIGNED",
             "ASSETS_READY",
-            "COMPOSED"
+            "COMPOSED",
+            "RENDERED",
+            "MASTERED",
+            "VERIFIED",
+            "DELIVERED"
           ],
-          "last_step": "COMPOSED",
+          "last_step": "DELIVERED",
           "log": [
             {
               "at": "2026-12-28T04:10:46Z",
@@ -603,6 +607,36 @@
               "type": "CHECKPOINT",
               "step": "COMPOSED",
               "note": "86 native Remotion beats, 34 rendered QA frames and two 8-second 1080p sound seams; visual QC PASS. Hero-first user-approved opening, remainder internally reviewed."
+            },
+            {
+              "at": "2026-12-28T10:47:39Z",
+              "type": "CHECKPOINT",
+              "step": "RENDERED",
+              "note": "Seven native Remotion chapter renders verified 23885 frames, 1920x1080, 24 fps, copied into exact 995.208333s native video; all chapter hashes and private recovery packs saved."
+            },
+            {
+              "at": "2026-12-28T10:47:40Z",
+              "type": "CHECKPOINT",
+              "step": "MASTERED",
+              "note": "Continuous original lossless voice mastered once into final AAC 48kHz; initial -15.1 LUFS failed tolerance, corrected from original source without rerender: measured -14.9 LUFS, -1.8 dBFS true peak."
+            },
+            {
+              "at": "2026-12-28T10:48:40Z",
+              "type": "CHECKPOINT",
+              "step": "VERIFIED",
+              "note": "PASS: 995.208s native 1080p 24fps, 23885 frames, audio 48kHz -14.9 LUFS, delta .092s. Full decode, no black intervals, 21 final encoded stills, 980 voiced windows mean correlation .975, median .978; original locked narration."
+            },
+            {
+              "at": "2026-12-28T10:48:41Z",
+              "type": "CHECKPOINT",
+              "step": "DELIVERED",
+              "note": "Private Library MP4 uploaded, exact 373667620 bytes; owner link sent in Dot ChatGPT. No YouTube upload."
+            },
+            {
+              "at": "2026-12-28T10:48:41Z",
+              "type": "EXIT",
+              "step": "DONE",
+              "note": "Full V2 native VOX documentary delivered, approved hero-first opening preserved; complete artistic/technical review. Publication not authorized."
             }
           ],
           "script_file": "factory/stories/01/01-long-01.txt",
@@ -709,12 +743,64 @@
                 "bytes": 13272954,
                 "recoverable_in_git": false
               }
+            ],
+            "RENDERED": [
+              {
+                "path": "src/episodes/01-long-01/native-assembly-v2.json",
+                "sha256": "2047ec260207e75b63decd883ff1fc4e411a4a1546747941199a97e98443697a",
+                "bytes": 3361,
+                "recoverable_in_git": true
+              },
+              {
+                "path": "out/01-long-01/native-v2/native-video-only.mp4",
+                "sha256": "0920e9086e9fa4434c5961101ce6e90ed71284b409786a19afc12b48e8c63246",
+                "bytes": 350504239,
+                "recoverable_in_git": false
+              }
+            ],
+            "MASTERED": [
+              {
+                "path": "out/01-long-01/native-v2/Khalid-VOX-native-V2-final.mp4",
+                "sha256": "15a41dcc748b79331454cbf319b54e4220eabde3a2cb066d2fde42858cfe5bdc",
+                "bytes": 373667620,
+                "recoverable_in_git": false
+              }
+            ],
+            "VERIFIED": [
+              {
+                "path": "src/episodes/01-long-01/verification-native-v2.json",
+                "sha256": "0a4da67e26c4fb55d391953a880eef58141873ef18458221cdfa7bbadd3bba60",
+                "bytes": 589,
+                "recoverable_in_git": true
+              },
+              {
+                "path": "src/episodes/01-long-01/final-qc-native-v2.json",
+                "sha256": "69bcb9aa483d01fcff10038a36cf5f295c305db9521e5329659b67d37e4fd4ab",
+                "bytes": 825,
+                "recoverable_in_git": true
+              },
+              {
+                "path": "out/01-long-01/native-v2/Khalid-native-v2-final-QA.zip",
+                "sha256": "60cb9d3699324c5e6573edc0d775b5c42626e7dfdd9c8a16789e924a7ef13829",
+                "bytes": 4167807,
+                "recoverable_in_git": false
+              }
             ]
           },
           "documentary_vox_review": {
             "path": "src/episodes/01-long-01/vox-review.json",
             "sha256": "3ac352d3889990852eb52ca6620d2bfdafe1c3208ce3bc9a4eeb3bbaccf7518a",
             "composition_id": "KhalidDocumentaryV2"
+          },
+          "verification": {
+            "sha256": "15a41dcc748b79331454cbf319b54e4220eabde3a2cb066d2fde42858cfe5bdc",
+            "verified_at": "2026-12-28T10:47:25Z",
+            "profile": "long"
+          },
+          "delivery_proof": {
+            "kind": "local",
+            "delivery_state": "local_verified",
+            "video_sha256": "15a41dcc748b79331454cbf319b54e4220eabde3a2cb066d2fde42858cfe5bdc"
           }
         }
       ]
