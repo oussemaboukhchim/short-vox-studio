@@ -14,8 +14,7 @@ const seconds=24.875;
 const f=(t:number)=>Math.round(t*fps);
 const asset=(n:number)=>`generated/01-long-01/opening-v2/shot-${String(n).padStart(2,'0')}.jpg`;
 const cuts:CinemaShotCut[]=[
-  {from:0,to:3.9,src:asset(1),s0:1.07,s1:1.21,x0:20,x1:-35},
-  {from:3.9,to:5.46,src:asset(3),s0:1.03,s1:1.10,y0:8,y1:-12},
+  {from:0,to:5.46,src:'generated/01-long-01/opening-v2/hero.png',s0:1.015,s1:1.075,x0:0,x1:13,y0:4,y1:23},
   {from:5.46,to:12,src:asset(2),s0:1.05,s1:1.24,x0:17,x1:-32},
   {from:12,to:15.52,src:asset(1),s0:1.30,s1:1.14,x0:-38,x1:-5},
   {from:15.52,to:18.84,src:asset(4),s0:1.03,s1:1.13,x0:-15,x1:22},
@@ -37,10 +36,11 @@ const KhalidVoxOpeningV2=()=>{
     <CinemaStage cuts={cuts} overlayStrength={Math.max(boardEnv*.42,t>=18.84?.27:0)} dust />
     <AbsoluteFill style={{background:'linear-gradient(0deg,#100905a0,transparent 33%,transparent 85%,#160b0550)',pointerEvents:'none'}}/>
     {t<3.9&&<>
-      <VoxProStrip entrance="none" bg="#efd34b" fontSize={76} style={{position:'absolute',top:120,right:135}} rotate={-2}>ثَلَاثَةُ أَسْمَاءٍ</VoxProStrip>
-      <VoxProStrip bg={paperColor} enterFrame={f(1.48)} fontSize={48} rotate={1} style={{position:'absolute',top:235,right:166}}>قَبْلَ مُؤْتَةَ</VoxProStrip>
+      <VoxProStrip entrance="none" bg="#efd34b" fontSize={76} style={{position:'absolute',top:120,right:135}} rotate={-2}>الاسْمُ الرَّابِعُ؟</VoxProStrip>
+      <VoxProStrip bg={paperColor} enterFrame={f(1.48)} fontSize={48} rotate={1} style={{position:'absolute',top:235,right:142}}>ثَلَاثَةُ أَسْمَاءٍ قَبْلَ مُؤْتَةَ</VoxProStrip>
     </>}
-    {t>=3.9&&t<5.46&&<VoxProStrip enterFrame={f(3.9)} bg="#efd34b" fontSize={62} style={{position:'absolute',left:100,top:96}}>مُؤْتَةُ</VoxProStrip>}
+    {t>=3.9&&t<5.46&&<VoxProStrip enterFrame={f(3.9)} bg="#efd34b" fontSize={62} style={{position:'absolute',right:140,top:140}}>مُؤْتَةُ</VoxProStrip>}
+    {t<5.46&&<ArabicText face="plex" style={{position:'absolute',top:720,right:115,color:'#fff3d5',fontSize:29,textShadow:'2px 3px 5px #241308'}}>تصوير تخيلي</ArabicText>}
     {t>=5.46&&t<12&&<>
       <VoxProStrip enterFrame={f(5.46)} fontSize={54} bg={red} color="#fff5d8" rotate={-1.3} style={{position:'absolute',left:100,top:102}}>حَامِلُو الرَّايَةِ الثَّلَاثَةُ</VoxProStrip>
       <div style={{position:'absolute',left:110,top:250,width:790,display:'flex',flexDirection:'column',gap:36,alignItems:'flex-end'}}>
