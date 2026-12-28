@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-28T04:10:46Z",
+  "updated_at": "2026-12-28T04:14:48Z",
   "stories": [
     {
       "id": "01",
@@ -464,10 +464,10 @@
           "score": 8.5,
           "editorial_pass": true,
           "origin": "AI_GENERATED",
-          "status": "IN_PROGRESS",
+          "status": "BLOCKED",
           "agent": "studio-agent",
           "started_at": "2026-12-28T04:10:46Z",
-          "finished_at": null,
+          "finished_at": "2026-12-28T04:14:48Z",
           "delivery": null,
           "completed_steps": [
             "SCRIPT_READY"
@@ -485,6 +485,12 @@
               "type": "CHECKPOINT",
               "step": "SCRIPT_READY",
               "note": "7 chapitres, 9 références, audit PASS."
+            },
+            {
+              "at": "2026-12-28T04:14:48Z",
+              "type": "EXIT",
+              "step": "BLOCKED",
+              "note": "Lot réel A restauré localement, 12 SHA vérifiés. Contrôle sur une seconde instance Cloud encore requis avant rendu complet. Voix ch01 seule."
             }
           ],
           "script_file": "factory/stories/01/01-long-01.txt",

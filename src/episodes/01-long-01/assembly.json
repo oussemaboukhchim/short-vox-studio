@@ -1,0 +1,58 @@
+{
+  "id": "01-long-01",
+  "chapter": "ch01",
+  "status": "partial QA only",
+  "base": "b388559",
+  "fps": 24,
+  "size": [
+    1920,
+    1080
+  ],
+  "video": "h264 yuv420p CRF 16",
+  "audio": "PCM s16le 48 kHz mono from 24k Gemini gemini-3.8-flash-tts Mako temperature 2.0, no music",
+  "duration_s": 15.166666666666666,
+  "segments": [
+    {
+      "order": 1,
+      "path": "out/01-long-01/s01.mov",
+      "offset_frame": 0,
+      "offset_s": 0.0,
+      "frames": 234,
+      "duration_s": 9.75,
+      "offset_sample_48000": 0,
+      "sha256": "f160e303501ae6f10851471b443af454a0fd7eb2c384fcc1b8c1b874a6fb091c"
+    },
+    {
+      "order": 2,
+      "path": "out/01-long-01/s02.mov",
+      "offset_frame": 234,
+      "offset_s": 9.75,
+      "frames": 130,
+      "duration_s": 5.416666666666667,
+      "offset_sample_48000": 468000,
+      "sha256": "2afaaaabcfc9aae6b2b29f1b55700451de6046fe04ae98cf6abbb87d24d45a4f"
+    }
+  ],
+  "source_refs": [
+    "4261",
+    "4262",
+    "3063",
+    "4339"
+  ],
+  "next_frame": 364,
+  "render": "node_modules/.bin/remotion render src/episodes/01-long-01/Opening.tsx KhalidOpening out/01-long-01/open.mp4 --browser-executable=/usr/bin/chromium --concurrency=3 --muted --crf=16",
+  "sha256": {
+    "public/generated/01-long-01/ch01.wav": "7686faadda70080054e6ffae15083825e82e25b2c3ef4eb0e6d52a5253e2a5f7",
+    "public/generated/01-long-01/ch01.txt": "9f0eddec3ce7bec65943930fe56d83947d7f042f9af8f1b99d9acd358d01a1b7",
+    "public/generated/01-long-01/ch01.json": "6f26596efe5089851d30b2862bde8fd38852c55a187df85c559fad2775362bf4",
+    "src/episodes/01-long-01/Opening.tsx": "160c7607436fcbab25e7f2733312f9d65a0506d231b9ac186cdad2dc541800d4",
+    "factory/stories/01/01-long-01.txt": "08c22d1fff4f33a0b166fd4b42e2f1fcf944eceff962580c3846340e57a1551e",
+    "factory/stories/01/01-long-01-plan.json": "0c9635f0a9fd573c1c33386a6aa7f21d3dc9e575933b2bafafffb9237e01cba6",
+    "public/fonts/IBMPlexSansArabic-SemiBold.ttf": "597bd5502e5997be4414e4c9c88834b30ff3784250c84f20bce2b20e53ebd467",
+    "public/fonts/LICENSE-Plex-Arabic.txt": "37784b44044a4ffd9256702b7c0982c37e5c8887ba90c6dca0479aea93dc898d",
+    "package-lock.json": "45f0780a0d06378db8872b0c151bbdf6c54e1f0da7f087dd945031894c5df8ee",
+    "package.json": "237665621bcc15ff0ddd531e2e988902ea01bcd44d2d44375ff234f3984c45d8",
+    "out/01-long-01/s01.mov": "f160e303501ae6f10851471b443af454a0fd7eb2c384fcc1b8c1b874a6fb091c",
+    "out/01-long-01/s02.mov": "2afaaaabcfc9aae6b2b29f1b55700451de6046fe04ae98cf6abbb87d24d45a4f"
+  }
+}
