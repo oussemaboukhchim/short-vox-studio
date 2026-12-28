@@ -2,13 +2,13 @@
 
 `short-vox-studio` is a cross-platform (Linux cloud / Windows) Remotion + Python creative studio for producing **Arabic VOX-style historical Shorts (`9:16`) and Long Videos (`16:9`)** from the 60 Companion biographies in `Rijel hawla al rassoul/`.
 
-> **Core Philosophy**: Amplify editorial judgment, artistic originality, and engineering reliability. Never reduce storytelling or visual direction to a mechanical checklist or copy-pasted episode templates.
+> **Core Philosophy**: Introduce ordinary people to the lives and character of the Companions through verified, simple, moving narration. The modern biography is the internal character lens, the Quran and authenticated classical sources establish facts/ethics, and [evidence-based YouTube practices](factory/YOUTUBE_PRACTICES.md) help the audience discover and understand them. See [Charter §0](factory/CHARTER.md). Never use retention formulas or copy-pasted episode templates as a substitute for editorial judgment.
 
 ---
 
 ## 1. Non-Negotiable Invariants (Always Apply)
 
-1. **Islamic & Historical Charter**: Every story, script, visual, and metadata file MUST obey **[`factory/CHARTER.md`](factory/CHARTER.md)** (chapter perimeter, verified Sunni primary sources, full *adab*, zero depiction of the Prophet ﷺ, zero modern-book verbatim copying or credit).
+1. **Islamic & Historical Charter**: Every story, script, visual, and metadata file MUST obey **[`factory/CHARTER.md`](factory/CHARTER.md)** (chapter perimeter, verified Sunni primary sources, full *adab*, zero depiction of the Prophet ﷺ, independent original narration and accurate historical citations).
 2. **Authorization & Delivery Mode**: Determine explicit mode before mutating Git remotes, publishing, or spending paid APIs:
    - `local` *(safe default)* — local work & verification only; **no** `git push`, **no** YouTube upload.
    - `shared-git` — scoped checkpoint commits + authorized remote push (`factory_cli.py push-checkpoint --short <id> --push`).
@@ -24,8 +24,8 @@
 | Current Task / Role | Read These Sources of Truth | Do NOT Load Yet |
 | :--- | :--- | :--- |
 | **Environment Check** | Run `python scripts/preflight.py` (read-only) | — |
-| **Editorial Ideas, Sourcing & Scripting** | [Goal-Driven Writing Skill](.agents/skills/goal-driven-historical-shorts/SKILL.md) (+ its references, including detailed Hudhayfa narrative analysis), [`factory/CHARTER.md`](factory/CHARTER.md), [`factory/SCRIPT_EXTRACTION_METHOD.md`](factory/SCRIPT_EXTRACTION_METHOD.md), full chapter `Rijel hawla al rassoul/NN - *.txt` | Remotion APIs, SFX/BGM catalog, FFmpeg/upload commands |
-| **Artistic Direction & Assets** | Locked script + `captions.json`, [`factory/VISUAL_HOOK_METHOD.md`](factory/VISUAL_HOOK_METHOD.md), [`src/engine/docs/ENGINE_CAPABILITIES.md`](src/engine/docs/ENGINE_CAPABILITIES.md), [`references/INDEX.md`](references/INDEX.md) *(finish bar only — never template)* | Script rubric, upload CLI details |
+| **Editorial Ideas, Sourcing & Scripting** | [Goal-Driven Writing Skill](.agents/skills/goal-driven-historical-shorts/SKILL.md) (+ its references, including detailed Hudhayfa narrative analysis), [`factory/CHARTER.md`](factory/CHARTER.md), [`factory/YOUTUBE_PRACTICES.md`](factory/YOUTUBE_PRACTICES.md), [`factory/SCRIPT_EXTRACTION_METHOD.md`](factory/SCRIPT_EXTRACTION_METHOD.md), full chapter `Rijel hawla al rassoul/NN - *.txt` | Remotion APIs, SFX/BGM catalog, FFmpeg/upload commands |
+| **Artistic Direction & Assets** | Locked script + `captions.json`, [`factory/YOUTUBE_PRACTICES.md`](factory/YOUTUBE_PRACTICES.md), [`factory/VISUAL_HOOK_METHOD.md`](factory/VISUAL_HOOK_METHOD.md), [`src/engine/docs/ENGINE_CAPABILITIES.md`](src/engine/docs/ENGINE_CAPABILITIES.md), [`references/INDEX.md`](references/INDEX.md) *(finish bar only — never template)* | Script rubric, upload CLI details |
 | **Remotion Composition & Audio** | [`src/engine/docs/API_CHEATSHEET.md`](src/engine/docs/API_CHEATSHEET.md), [`src/engine/docs/TOOLS_CATALOG.md`](src/engine/docs/TOOLS_CATALOG.md), [`factory/cta/README.md`](factory/cta/README.md) *(Shorts)* or [`factory/LONG_VIDEO_METHOD.md`](factory/LONG_VIDEO_METHOD.md) *(Long)*, `public/audio/catalog.json` | Biography chapter, research notes |
 | **End-to-End Video Production** | [Produce VOX Video Skill](.agents/skills/produce-vox-video/SKILL.md) | — |
 | **Autonomous Factory Queue / Handoff** | [Autonomous Factory Skill](.agents/skills/autonomous-shorts-factory/SKILL.md), `python scripts/factory_cli.py next --format short` *(progressive stage context)*, `factory_cli.py doctor` | Full inventory dump (use `factory_cli.py inventory --section ...` on demand) |

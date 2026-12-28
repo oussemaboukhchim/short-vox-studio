@@ -5,10 +5,33 @@
 
 ---
 
+## 0. Mission de la chaîne — فلسفة القناة (28 décembre 2026)
+
+**نعرّف عامة الناس بسيرة الصحابة وبمعادن الرجال والنساء الذين صحبوا رسول الله ﷺ، من خلال قصص صحيحة، بسيطة، مؤثرة، تحترم القرآن والإسلام.** L'objectif n'est ni l'inventaire des événements, ni l'érudition pour elle-même, ni la recherche de clics à tout prix.
+
+Deux compétences indépendantes se complètent :
+- **La vision éditoriale et la simplicité** : lire le chapitre entier de `رجال حول الرسول` pour comprendre le regard de Khaled Mohammed Khaled sur le caractère du Compagnon (foi, justice, patience, courage, science, générosité, sincérité, etc.). Choisir les événements parce qu'ils révèlent ce caractère. Reconstruire une narration orale originale à partir de faits vérifiés, pas un résumé/paraphrase de l'écriture du livre. Le livre est une boussole interne, pas le justificatif historique à publier.
+- **La forme YouTube** : le studio recherche les pratiques efficaces, les adapte au récit et les vérifie à l'aide des résultats du canal. Voir [YOUTUBE_PRACTICES.md](YOUTUBE_PRACTICES.md). Le hook, le rythme, la miniature et la rétention servent la compréhension et l'envie de connaître les Compagnons; ils ne déterminent jamais la vérité ni la valeur du récit.
+- **Hiérarchie** : vérité, adab et éthique sont non négociables; intelligibilité, sens et émotion authentique sont des objectifs; techniques de rétention et choix artistiques sont des moyens. Ni virality, ni chiffre, ni score ne justifient de sacrifier l'étage supérieur.
+
+### Principes coraniques appliqués à tous les éléments publics
+
+| Référence vérifiée | Application éditoriale (pas une citation du texte ni une fatwa) |
+|---|---|
+| [49:6](https://quran.com/49/6), [17:36](https://quran.com/17/36) | Vérifier les récits, attributions et affirmations; omettre les faits insuffisamment établis. |
+| [33:70](https://quran.com/33/70) | Parole vraie et droite, aussi dans titre, description, miniature, sous-titres et CTA; aucune promesse trompeuse ni citation déformée. |
+| [5:8](https://quran.com/5/8) | Rester équitable même envers un adversaire; aucune déshumanisation, aucun faux portrait idéologique, aucune occultation qui change le sens du récit. |
+| [49:11](https://quran.com/49/11) | Ne pas humilier ou ridiculiser personnes ou groupes pour faire rire, provoquer ou attirer des clics. |
+| [16:125](https://quran.com/16/125) | Transmettre avec sagesse, bienveillance et langage accessible plutôt que menace, polémique, vantardise ou culpabilisation. |
+
+Respecter les règles de la charte sur le Coran et le Prophète ﷺ dans le script, l'audio, l'image, y compris miniature, les mots à l'écran et les descriptions. Pour toute nouvelle décision religieuse controversée, signaler la question; ne pas déduire une nouvelle fatwa de ces seuls principes. Aucune illustration ne doit être présentée comme un document historique réel; ne pas inventer une action pour une miniature. Les CTA invitent librement à s'abonner; ne pas conditionner l'amour du Prophète ﷺ, la foi ou une récompense spirituelle à un clic, ni culpabiliser le spectateur. Respecter les droits et autorisations des contenus, notamment des récitations.
+
+---
+
 ## 1. Historical Sourcing & Islamic *Adab* (Mandatory on All 60 Biographies)
 
 1. **Chapter Scope (`Rijel hawla al rassoul/NN - <Nom>.txt`)**:
-   - Read the complete supplied chapter before choosing angles. The chapter defines the editorial perimeter (events, virtues, traits, lessons).
+   - Read the complete supplied chapter before choosing angles. The chapter defines the editorial perimeter and the author's lens on the Companion's character (not a chronology or list of anecdotes to exhaust).
    - Use reliable Sunni classical sources (*Sahih al-Bukhari*, *Sahih Muslim*, *Musnad Ahmad*, *Tabaqat Ibn Sa'd*, *Sirat Ibn Hisham*, *Siyar A'lam al-Nubala'* via Al-Maktaba al-Shamela or reliable primary editions) to **verify, clarify, or correct** details of the selected episode — never to import unrelated stories outside the chapter.
    - Distinguish **verified**, **pending/disputed**, and **excluded** angles. Never publish unverified or disputed claims, fabricated dialogue, invented motives/emotions, or unattested figures. Preserve verified quotations accurately.
 2. **Sahabi Identity & Honorifics**:
@@ -21,7 +44,7 @@
    - **NEVER** visually depict the Prophet ﷺ — no face, no silhouette, no symbolic shadow, and no ambiguous human hand/body shot during lines describing his actions. Use historical architecture, natural light, landscapes, calligraphy, or archival parchment/manuscript graphics.
    - Dignified, sober 35 mm cinema portrayals of Companions are permitted (zero gore, zero sensationalism).
 5. **Authentic Islamic Vision (*الرؤية الإسلامية*)**:
-   - Present Companions as inspiring examples for Muslim viewers through their verified words, choices, and consequences (*التوحيد، الإيمان، اتّباع السنة، الزهد لله*). Keep this purpose implicit in the storytelling — never turn it into a flat lecture or secular self-help slogan.
+   - Present Companions to ordinary Muslim viewers through verified words, choices, and consequences (*التوحيد، الإيمان، اتّباع السنة، الزهد لله* and the qualities discernible in each chapter). The trait guides selection and revision; let the listener recognize it through the evidence rather than asserted praise or a sermon. Fame, battle, and controversy are not prerequisites; quiet mercy, sincerity, knowledge and generosity merit engaging stories. Never extrapolate from one act to a person's unseen intention or moral perfection.
 6. **Quranic Recitation & API Standard (*آداب تلاوة القرآن الكريم*)**:
    - **ZERO AI-Generated Quran (Neither Audio NOR Text)**:
      - **Audio**: **NEVER** send any Quranic verse (*Ayah*) to Gemini TTS.
@@ -34,8 +57,8 @@
 
 ## 2. Copyright & Attribution Hygiene (YPP-Safe Practices)
 
-- **Modern Book Prose Is NOT Public Domain**: Khaled Mohammed Khaled (d. 1996) is protected by copyright. Use `Rijel hawla al rassoul/` strictly as a factual editorial perimeter — **rewrite all narrative prose originally** (zero verbatim spans `>= 8` words copied from his modern non-quoted prose).
-- **Primary Source Citations Only**: Direct classical hadiths, Quranic verses, and verified historical quotations are preserved faithfully. Cite only classical public-domain primary sources (*صحيح البخاري، صحيح مسلم، مسند الإمام أحمد، الطبقات الكبرى لابن سعد، سيرة ابن هشام، سير أعلام النبلاء للذهبي*) in descriptions, end cards, and production notes — **never** credit *"من كتاب رجال حول الرسول لخالد محمد خالد"* on-screen or in metadata.
+- **Modern Book Prose Is NOT Public Domain**: Khaled Mohammed Khaled (d. 1996) is protected by copyright. Use `Rijel hawla al rassoul/` internally to understand the character lens and select the scope. Compose fresh narration from the independently verified facts in classical sources, not a close paraphrase or recreation of the book's distinctive expressive passages or structure. The overlap heuristic (zero copied spans >= 8 words) is not a copyright safe harbor.
+- **Primary Source Citations Only**: Direct classical hadiths, Quranic verses, and verified historical quotations are preserved faithfully. Public descriptions and source cards cite the Quran references and exact classical reports actually verified (book, hadith number or volume/page, reliable URL and status/uncertainty where relevant), not a list of famous books. Do not label the video as a narration or adaptation of *رجال حول الرسول* or present that book as the source of proof: its role is internal editorial inspiration. Retain provenance in internal research/production notes. Do not remove legally required credits or falsely imply originality of borrowed expression; if a planned adaptation needs attribution/permission, obtain it or replace the material with independently written narration. List any required asset/license acknowledgments and disclose realistic generated reconstructions honestly.
 - **No Uncleared External Stock**: Only use verified original studio assets, public-domain data (`world-atlas`, `hijaz-map.json`), bundled fonts (`public/fonts/`), and bundled royalty-free audio (`public/audio/`).
 - **Important Disclaimer**: `scripts/ypp_audit.py` is an **internal static heuristic pre-check**. Passing it is necessary hygiene, **NOT** a guarantee of YouTube Partner Program approval or a substitute for editorial/visual QA.
 

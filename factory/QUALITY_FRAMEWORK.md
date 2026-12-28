@@ -8,9 +8,10 @@
 
 ### Dimension 1 — Historical & Religious Quality *(Blocking Gate)*
 - **What is checked**:
+  - [Charte §0](CHARTER.md): verify honesty, fairness and adab across script, description, thumbnail, captions, CTA, visual/audio, not just the narration. Public historical citations must match the exact facts verified; realistic generated imagery must be disclosed.
   - Perimeter fidelity to the complete chapter in `Rijel hawla al rassoul/NN - <Nom>.txt`.
   - Independent verification of material events and quotations against reliable Sunni primary sources (*Bukhari, Muslim, Ahmad, Ibn Sa'd, Ibn Hisham, Al-Dhahabi*) with explicit citation and grading where applicable.
-  - Zero fabricated dialogue, motives, figures, or causal links; modern prose rewritten originally (`< 8` consecutive verbatim words from the modern book, zero modern-book credit).
+  - Zero fabricated dialogue, motives, figures, or causal links; original narrative from verified facts; no protected modern expression or misleading attribution (overlap check is only a heuristic).
   - Full Islamic *adab* (`رَضِيَ اللَّهُ عَنْهُ`, explicit naming & full blessing `صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ` whenever attributing speech/action to the Prophet ﷺ).
   - **ZERO visual depiction of the Prophet ﷺ** (no face, silhouette, shadow, or ambiguous hand/body shot).
 - **Evidence**: Research Dossier (`sources` in `scripts.json`), `ypp_audit.py` prose overlap metric, and **human/independent historical review** of script + visuals.
@@ -22,6 +23,7 @@
   - **Honest promise → payoff**: Title, Frame 0, and opening line make the same truthful promise that the ending fulfills.
   - **Natural Arabic oral cadence**: Vivid spoken fusha, zero Wikipedia/report framing, clean rhythm, well-timed context (arriving when it clarifies action, not stalling it).
   - **Narrative progression**: Successive meaningful discoveries (not obligatory twists) keep the audience moving; the verified action makes the quality of the Companion perceptible. Refer to [Hudhayfa narrative analysis](../.agents/skills/goal-driven-historical-shorts/references/hudhayfa-narrative-analysis.md).
+  - **Character lens and evidence**: Identify the quality the chapter reveals and the verified choice/consequence that lets an ordinary listener recognize it. Review what the listener can retell, not only whether they watched. Apply [YouTube evidence and packaging/retention review](YOUTUBE_PRACTICES.md), which distinguishes platform guidance, research, and untested channel hypotheses.
   - **Standalone value**: Overlap with other Shorts is fine; the narrative stands completely on its own.
   - **Preferred loop and mid-story CTA**: First look for a natural replay transition and a pause for the official CTA; a complete non-looping conclusion or a CTA after the conclusion are valid fallbacks when the story requires them. Record the reason, not a penalty solely for their absence. Follow the [Short CTA policy](CHARTER.md).
 - **Evidence**:
@@ -39,6 +41,7 @@
   - **Purposeful visual choices**: Every overlay, cutout, annotation, transition, map, or 3D scene adds comprehension or emotional weight — never decoration to satisfy a heuristic count.
   - **Visual clarity & timing on rendered frames**: No stuck transitions (`InkBlackout`/`SlantedSheet`), no invisible manuscript highlights (`wipeTiming`), no caption overlaps during quotes/CTA, clean alpha cutouts (`*-proof.png`), readable Arabic typography inside mobile safe zones.
 - **Evidence**:
+  - Review actual title, thumbnail, first frame, opening with voice/captions and metadata for shared promise, mobile readability, respectful representation and accurate source/disclosure.
   - Cutout `*-proof.png` inspection (light + dark background).
   - **Pre-render `scripts/preview_stills.py` sheet** inspected via vision BEFORE full render (Frame 0, each act shift, every transition `+2 frames`, manuscript highlight mid-wipe, CTA join).
   - **Final `scripts/review_sheet.py` contact sheet** (+ targeted frames around complex scenes) inspected via vision.

@@ -7,7 +7,7 @@ description: End-to-end production workflow for creating Arabic or multilingual 
 
 Follow this workflow when producing a Short (`1080×1920`, `30 fps`, `--format short`) or Long Video (`1920×1080`, `24–30 fps`, `--format long`) in `short-vox-studio`.
 
-> **Core Invariants**: Always obey [`factory/CHARTER.md`](../../../factory/CHARTER.md) and confirm explicit delivery mode (`local` | `shared-git` | `youtube`). For multi-role collaboration or parallel specialists, follow [`factory/AGENT_ARCHITECTURE.md`](../../../factory/AGENT_ARCHITECTURE.md).
+> **Core Invariants**: Always obey [`factory/CHARTER.md`](../../../factory/CHARTER.md) and [YouTube practices](../../../factory/YOUTUBE_PRACTICES.md): the ethical, historical and educational mission determines the choices; use audience practices to serve it. Confirm explicit delivery mode (`local` | `shared-git` | `youtube`). For multi-role collaboration or parallel specialists, follow [`factory/AGENT_ARCHITECTURE.md`](../../../factory/AGENT_ARCHITECTURE.md).
 
 ---
 
