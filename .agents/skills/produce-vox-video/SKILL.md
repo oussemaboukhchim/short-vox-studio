@@ -70,5 +70,5 @@ python scripts/verify_video.py out/<slug>-final.mp4 --profile <short|long> --out
    - **Editorial** (first-listen clarity, promise→payoff).
    - **Artistic** (Frame 0, continuity, purposeful visuals, inspect `out/<slug>-review.jpg`).
    - **Technical** (`verification.json` `ok: true`, `-14 ± 1 LUFS`, A/V delta `<= 0.25 s`, listening check on names/quotes).
-2. Deliver strictly according to authorized mode (`local`, `shared-git`, or `youtube` via `scripts/upload_youtube.py`).
+2. Deliver strictly according to authorized mode (`local`, `shared-git`, or `youtube` via `scripts/upload_youtube.py`). Before any authorized upload, inspect the exact outgoing metadata JSON/CLI description: historical citations are book names and report numbers/pages/chapter locators, not lookup websites/URLs; retain internal evidence URLs, uncertainty, the synthetic-reconstruction disclosure and required media credits. Do not remove unrelated legitimate links or modify a published description without authorization.
 3. **Proportional Capitalization**: Keep episode-specific scenes inside `src/episodes/<slug>/`. Promote a new component to `src/engine/` + `TOOLS_CATALOG.md` + `references/` ONLY when it is genuinely reusable across multiple stories.
