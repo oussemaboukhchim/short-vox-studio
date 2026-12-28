@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-28T08:34:11Z",
+  "updated_at": "2026-12-28T09:47:18Z",
   "stories": [
     {
       "id": "01",
@@ -464,17 +464,19 @@
           "score": 8.5,
           "editorial_pass": true,
           "origin": "AI_GENERATED",
-          "status": "BLOCKED",
-          "agent": "dot-recovery",
+          "status": "IN_PROGRESS",
+          "agent": "dot-native",
           "started_at": "2026-12-28T04:10:46Z",
           "finished_at": "2026-12-28T08:34:11Z",
           "delivery": null,
           "completed_steps": [
             "SCRIPT_READY",
             "TTS_DONE",
-            "ALIGNED"
+            "ALIGNED",
+            "ASSETS_READY",
+            "COMPOSED"
           ],
-          "last_step": "ALIGNED",
+          "last_step": "COMPOSED",
           "log": [
             {
               "at": "2026-12-28T04:10:46Z",
@@ -583,6 +585,24 @@
               "type": "EXIT",
               "step": "BLOCKED",
               "note": "First cut rejected by Oussema: not studio VOX. Native VOX composition and real artistic preview required; Codex Cloud credits exhausted. Script/voice preserved; no publication."
+            },
+            {
+              "at": "2026-12-28T09:47:18Z",
+              "type": "ENTRY",
+              "step": "ASSETS_READY",
+              "note": "Oussema approved hero-first VOX opening; full studio rebuild"
+            },
+            {
+              "at": "2026-12-28T09:47:18Z",
+              "type": "CHECKPOINT",
+              "step": "ASSETS_READY",
+              "note": "29 original cinematic plates across seven chapters; private assets archive verified; original voice restored."
+            },
+            {
+              "at": "2026-12-28T09:47:18Z",
+              "type": "CHECKPOINT",
+              "step": "COMPOSED",
+              "note": "86 native Remotion beats, 34 rendered QA frames and two 8-second 1080p sound seams; visual QC PASS. Hero-first user-approved opening, remainder internally reviewed."
             }
           ],
           "script_file": "factory/stories/01/01-long-01.txt",
@@ -643,7 +663,58 @@
                 "bytes": 8562,
                 "recoverable_in_git": true
               }
+            ],
+            "ASSETS_READY": [
+              {
+                "path": "src/episodes/01-long-01/native-assets-v2.json",
+                "sha256": "4c5c9051de343da7adf588c98c21ce9f85b6b4a5d9788c6eb1b39e4c97729c65",
+                "bytes": 7996,
+                "recoverable_in_git": true
+              },
+              {
+                "path": "out/01-long-01/native-v2/Khalid-native-v2-assets.zip",
+                "sha256": "6e0bdb8a6c59304a82269ef39e3d74712b56f73346ef5f1f5b6fe11529c8a94f",
+                "bytes": 9388151,
+                "recoverable_in_git": false
+              }
+            ],
+            "COMPOSED": [
+              {
+                "path": "src/episodes/01-long-01/KhalidDocumentaryV2.tsx",
+                "sha256": "b96b1ff3d2af27ff682a8b70cd7aa9ecd6157962b21961dcd91f2110871ea3b4",
+                "bytes": 12237,
+                "recoverable_in_git": true
+              },
+              {
+                "path": "src/episodes/01-long-01/KhalidVoxOpeningV2.tsx",
+                "sha256": "8fded551362967f8b20e11754b60f420318a03a627be6b8901f82cc7758684da",
+                "bytes": 7843,
+                "recoverable_in_git": true
+              },
+              {
+                "path": "src/episodes/01-long-01/vox-beats-v2.json",
+                "sha256": "3f232471ec35dde999a842698f01ee01d879bd0fd802730be5c6a22868c8b68e",
+                "bytes": 25588,
+                "recoverable_in_git": true
+              },
+              {
+                "path": "src/episodes/01-long-01/render-native-v2.mjs",
+                "sha256": "417f46f40a768ad22d399e28f75d570466c040b12a62b5cbfd88af1512caf06c",
+                "bytes": 4076,
+                "recoverable_in_git": true
+              },
+              {
+                "path": "out/01-long-01/native-v2/Khalid-native-v2-qa.zip",
+                "sha256": "649779c81d66ec96cfd5c67ea49b80ce29e85577bb23b4a8b7929e7ed8e52ae7",
+                "bytes": 13272954,
+                "recoverable_in_git": false
+              }
             ]
+          },
+          "documentary_vox_review": {
+            "path": "src/episodes/01-long-01/vox-review.json",
+            "sha256": "3ac352d3889990852eb52ca6620d2bfdafe1c3208ce3bc9a4eeb3bbaccf7518a",
+            "composition_id": "KhalidDocumentaryV2"
           }
         }
       ]

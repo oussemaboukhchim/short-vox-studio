@@ -1,0 +1,165 @@
+{
+  "id": "01-long-01",
+  "native_composition": "KhalidDocumentaryV2",
+  "source_audio": "public/generated/01-long-01/v2/voice.flac",
+  "source_sha256": "37ca1815ad81b36479a2ba16068ffd88271c56856988df1e5cc4441160388323",
+  "visual_intent": "Hero-first approved opening, story-specific documentary images and tactile native overlays; illustrations are reconstructions, no invented archival content or violence. The second half focuses on witness and accountability, not heroic repetition.",
+  "images": [
+    {
+      "path": "public/generated/01-long-01/native/ch02/shot-01.jpg",
+      "sha256": "b75dc255e9f9753731f722c2e429dec29c6c8c04e3abec690eb7c609707f485f",
+      "provenance": "original imagegen illustrative reconstruction, visually inspected"
+    },
+    {
+      "path": "public/generated/01-long-01/native/ch02/shot-02.jpg",
+      "sha256": "2d1ca1155a36633e922e29cb1c6dd5619068a1421c254246391251db0bb27f09",
+      "provenance": "original imagegen illustrative reconstruction, visually inspected"
+    },
+    {
+      "path": "public/generated/01-long-01/native/ch02/shot-03.jpg",
+      "sha256": "8475161bd0d8a148bc8f83df58f76251c61033d1661cc9cc5cc47d371e376e9a",
+      "provenance": "original imagegen illustrative reconstruction, visually inspected"
+    },
+    {
+      "path": "public/generated/01-long-01/native/ch02/shot-04.jpg",
+      "sha256": "9a48a1a09447cc1e264fe54b68660d85988c7acf37832bf205b2eb5f163a2daf",
+      "provenance": "original imagegen illustrative reconstruction, visually inspected"
+    },
+    {
+      "path": "public/generated/01-long-01/native/ch03/shot-01.jpg",
+      "sha256": "03affb6fba411447a991ddb4338d7b08c2cfd8b1c1923ba4abb69b2509d62242",
+      "provenance": "original imagegen illustrative reconstruction, visually inspected"
+    },
+    {
+      "path": "public/generated/01-long-01/native/ch03/shot-02.jpg",
+      "sha256": "ef6902794cc817b078593223ef07288e2ef775d6565edd97c5e5e11a382b5313",
+      "provenance": "original imagegen illustrative reconstruction, visually inspected"
+    },
+    {
+      "path": "public/generated/01-long-01/native/ch03/shot-03.jpg",
+      "sha256": "9bd33841dd64db10486ae5ebc65cecd20c53ff3b840e397ecd20f472f18fef5a",
+      "provenance": "original imagegen illustrative reconstruction, visually inspected"
+    },
+    {
+      "path": "public/generated/01-long-01/native/ch03/shot-04.jpg",
+      "sha256": "30551f8585959920ac4df2260c33098cf2997a050b8d23e2c520135aa3a9b83d",
+      "provenance": "original imagegen illustrative reconstruction, visually inspected"
+    },
+    {
+      "path": "public/generated/01-long-01/native/ch04/shot-01.jpg",
+      "sha256": "b42a0fa1bed10307967dec7568bfea2e56884f8cc1e0e798cd947457aaa9d070",
+      "provenance": "original imagegen illustrative reconstruction, visually inspected"
+    },
+    {
+      "path": "public/generated/01-long-01/native/ch04/shot-02.jpg",
+      "sha256": "d7fd350862007226a85490ac8b29bc5f5da194d2f47dcf29f8fca2d88e029f50",
+      "provenance": "original imagegen illustrative reconstruction, visually inspected"
+    },
+    {
+      "path": "public/generated/01-long-01/native/ch04/shot-03.jpg",
+      "sha256": "4329b3cde9f78bfcc50cc4285c5074c3a99b3678adb1272974d2fd6a90c8d6a9",
+      "provenance": "original imagegen illustrative reconstruction, visually inspected"
+    },
+    {
+      "path": "public/generated/01-long-01/native/ch04/shot-04.jpg",
+      "sha256": "5970a53dbc8e37efcefa16e87e72f1d80c7518383025a5ccfc168931ab22f69b",
+      "provenance": "original imagegen illustrative reconstruction, visually inspected"
+    },
+    {
+      "path": "public/generated/01-long-01/native/ch05/shot-01.jpg",
+      "sha256": "eb9e92f522a2433a42d9e7f9d026f48099dd2161efa13e4ffc164cdf7dc248c7",
+      "provenance": "original imagegen illustrative reconstruction, visually inspected"
+    },
+    {
+      "path": "public/generated/01-long-01/native/ch05/shot-02.jpg",
+      "sha256": "8410e3042ac1a8f78005b8a7e0a5819c5b94e3ec2406e4fce60a209b32a7912a",
+      "provenance": "original imagegen illustrative reconstruction, visually inspected"
+    },
+    {
+      "path": "public/generated/01-long-01/native/ch05/shot-03.jpg",
+      "sha256": "6eb43dd4feae88ac77773070a3904974228ad60f1cc2ecd3c934ddb712b64f6c",
+      "provenance": "original imagegen illustrative reconstruction, visually inspected"
+    },
+    {
+      "path": "public/generated/01-long-01/native/ch05/shot-04.jpg",
+      "sha256": "36d1e6742a394ee0cf9014ea99338eca0fd748d2103a7b83bff0baabb9637576",
+      "provenance": "original imagegen illustrative reconstruction, visually inspected"
+    },
+    {
+      "path": "public/generated/01-long-01/native/ch06/shot-01.jpg",
+      "sha256": "d3be781f712812041a0888052797181754c698375b5908fa799b7f7271bc26a9",
+      "provenance": "original imagegen illustrative reconstruction, visually inspected"
+    },
+    {
+      "path": "public/generated/01-long-01/native/ch06/shot-02.jpg",
+      "sha256": "6de846fbf588aa83ce107879e4359e170c167f4937d7faf08ee914f8428a4db2",
+      "provenance": "original imagegen illustrative reconstruction, visually inspected"
+    },
+    {
+      "path": "public/generated/01-long-01/native/ch06/shot-03.jpg",
+      "sha256": "b846db978fe70662c900d5b41a20d8a144594d41584e536587fbb4b6ab0bc711",
+      "provenance": "original imagegen illustrative reconstruction, visually inspected"
+    },
+    {
+      "path": "public/generated/01-long-01/native/ch06/shot-04.jpg",
+      "sha256": "93d3b89a92094d0f3de80e140245d6360c7b17c0a27fa5991f0b783f9087bf78",
+      "provenance": "original imagegen illustrative reconstruction, visually inspected"
+    },
+    {
+      "path": "public/generated/01-long-01/native/ch07/shot-01.jpg",
+      "sha256": "91dc28973e1efd40b4f535c22f364096b49bad8395ed9bc4266eb586ba968690",
+      "provenance": "original imagegen illustrative reconstruction, visually inspected"
+    },
+    {
+      "path": "public/generated/01-long-01/native/ch07/shot-02.jpg",
+      "sha256": "b2647c26f8000e598ef4ac1eb919a2d73dac57bd2067909be2f1876d71429c21",
+      "provenance": "original imagegen illustrative reconstruction, visually inspected"
+    },
+    {
+      "path": "public/generated/01-long-01/native/ch07/shot-03.jpg",
+      "sha256": "acf014a7d559cda2b9797a23405a392ebdb7ba2b6cdc03ec6a93e41960ae15b2",
+      "provenance": "original imagegen illustrative reconstruction, visually inspected"
+    },
+    {
+      "path": "public/generated/01-long-01/native/ch07/shot-04.jpg",
+      "sha256": "93b786e3ba122fee0975d5290f0bd6f834c7a4b4b84af1e3159d720bbb3c117e",
+      "provenance": "original imagegen illustrative reconstruction, visually inspected"
+    },
+    {
+      "path": "public/generated/01-long-01/opening-v2/hero.png",
+      "sha256": "b03d3ecc2327a07a146e49d125ef51b91f3ee3b0da5f9fc3fe70b2a887083937",
+      "provenance": "original imagegen illustrative reconstruction, visually inspected"
+    },
+    {
+      "path": "public/generated/01-long-01/opening-v2/shot-01.jpg",
+      "sha256": "aa8fabbc16cf04f91a15499040aeebfacd5bba5090ff3e0af395a87b98fcc7ac",
+      "provenance": "original imagegen illustrative reconstruction, visually inspected"
+    },
+    {
+      "path": "public/generated/01-long-01/opening-v2/shot-02.jpg",
+      "sha256": "38afc05bb0eaecb109d457b34642383e903d71956f82589550abf4b2ed800110",
+      "provenance": "original imagegen illustrative reconstruction, visually inspected"
+    },
+    {
+      "path": "public/generated/01-long-01/opening-v2/shot-03.jpg",
+      "sha256": "d6f5475c15e8a25522fc25545429e96753cc2e75bbbf0f0130be819860881532",
+      "provenance": "original imagegen illustrative reconstruction, visually inspected"
+    },
+    {
+      "path": "public/generated/01-long-01/opening-v2/shot-04.jpg",
+      "sha256": "1df4c34e652866789f573ead940b4ea2d66ba5d918bd5966fe709a2cc446af96",
+      "provenance": "original imagegen illustrative reconstruction, visually inspected"
+    }
+  ],
+  "beats": 86,
+  "chapter_frame_offsets": [
+    0,
+    1125,
+    4224,
+    7058,
+    11848,
+    16026,
+    20725,
+    23885
+  ]
+}

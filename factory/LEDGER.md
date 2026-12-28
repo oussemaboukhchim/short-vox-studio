@@ -76,3 +76,4 @@
 | 2026-12-28T08:12:22Z | **ENTRY** | `01-long-01` | `studio-agent` | `IN_PROGRESS (TTS_DONE)` | [01-long-01.md](reports/01-long-01.md) | Reprise c51 après fenêtre du quota. Lot B restauré. |
 | 2026-12-28T08:32:09Z | **EXIT** | `01-long-01` | `dot-recovery` | `DONE` | [01-long-01.md](reports/01-long-01.md) | Première version complète remise en privé; validation technique PASS, revue éditoriale avant toute publication recommandée. |
 | 2026-12-28T08:34:11Z | **EXIT** | `01-long-01` | `dot-recovery` | `BLOCKED` | [01-long-01.md](reports/01-long-01.md) | First cut rejected by Oussema: not studio VOX. Native VOX composition and real artistic preview required; Codex Cloud credits exhausted. Script/voice preserved; no publication. |
+| 2026-12-28T09:47:18Z | **ENTRY** | `01-long-01` | `dot-native` | `IN_PROGRESS (ASSETS_READY)` | [01-long-01.md](reports/01-long-01.md) | Oussema approved hero-first VOX opening; full studio rebuild |

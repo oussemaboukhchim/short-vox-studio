@@ -1,0 +1,809 @@
+[
+  {
+    "from": 24.875,
+    "src": "generated/01-long-01/native/ch03/shot-02.jpg",
+    "kind": "photo",
+    "title": "شَاهِدٌ وَاحِدٌ",
+    "sub": "عَبْدُ اللَّهِ بْنُ عُمَرَ",
+    "source": "البخاري ٤٣٣٩",
+    "second": "generated/01-long-01/native/ch06/shot-03.jpg",
+    "to": 34.96
+  },
+  {
+    "from": 34.96,
+    "src": "generated/01-long-01/opening-v2/shot-01.jpg",
+    "kind": "split",
+    "title": "بَنُو جَذِيمَةَ",
+    "sub": "مُؤْتَةُ",
+    "source": "البخاري ٤٢٦٢ · ٤٣٣٩",
+    "second": "generated/01-long-01/native/ch06/shot-01.jpg",
+    "to": 42.2
+  },
+  {
+    "from": 42.2,
+    "src": "generated/01-long-01/opening-v2/hero.png",
+    "kind": "label",
+    "title": "بَيْنَ الثَّنَاءِ وَالإِنْكَارِ",
+    "to": 46.875
+  },
+  {
+    "from": 46.875,
+    "src": "generated/01-long-01/native/ch02/shot-01.jpg",
+    "kind": "chapter",
+    "title": "غُبَارٌ عَلَى الطَّرِيقِ",
+    "sub": "الْحُدَيْبِيَةُ",
+    "source": "البخاري ٢٧٣١",
+    "to": 55.03
+  },
+  {
+    "from": 55.03,
+    "src": "generated/01-long-01/native/ch03/shot-02.jpg",
+    "kind": "photo",
+    "title": "خَبَرُ الْحُدَيْبِيَةِ",
+    "sub": "الْمِسْوَرُ وَمَرْوَانُ",
+    "source": "البخاري ٢٧٣١",
+    "second": "generated/01-long-01/native/ch02/shot-01.jpg",
+    "to": 61.13
+  },
+  {
+    "from": 61.13,
+    "src": "generated/01-long-01/native/ch02/shot-02.jpg",
+    "kind": "label",
+    "title": "الْغَمِيمُ",
+    "sub": "خَالِدٌ قَبْلَ إِسْلَامِهِ",
+    "to": 69.31
+  },
+  {
+    "from": 69.31,
+    "src": "generated/01-long-01/native/ch02/shot-01.jpg",
+    "kind": "paper",
+    "title": "مَنْ يَعْلَمُ؟",
+    "sub": "الْخَبَرُ وَالأَثَرُ",
+    "source": "البخاري ٢٧٣١",
+    "second": "generated/01-long-01/native/ch02/shot-02.jpg",
+    "to": 84.94
+  },
+  {
+    "from": 84.94,
+    "src": "generated/01-long-01/native/ch02/shot-03.jpg",
+    "kind": "label",
+    "title": "غُبَارٌ",
+    "sub": "أَثَرٌ بَعْدَ الْمُرُورِ",
+    "to": 93.7
+  },
+  {
+    "from": 93.7,
+    "src": "generated/01-long-01/native/ch02/shot-04.jpg",
+    "kind": "label",
+    "title": "خَبَرٌ يَصِلُ إِلَى قُرَيْشٍ",
+    "to": 100.58
+  },
+  {
+    "from": 100.58,
+    "src": "generated/01-long-01/native/ch02/shot-03.jpg",
+    "kind": "split",
+    "title": "الْخَبَرُ",
+    "sub": "الأَثَرُ",
+    "second": "generated/01-long-01/native/ch02/shot-01.jpg",
+    "to": 114.72
+  },
+  {
+    "from": 114.72,
+    "src": "generated/01-long-01/native/ch02/shot-04.jpg",
+    "kind": "photo",
+    "title": "الطَّرِيقُ إِلَى مَكَّةَ",
+    "sub": "مِنْ خَبَرٍ إِلَى خَبَرٍ",
+    "second": "generated/01-long-01/native/ch02/shot-03.jpg",
+    "to": 127.25
+  },
+  {
+    "from": 127.25,
+    "src": "generated/01-long-01/native/ch05/shot-02.jpg",
+    "kind": "label",
+    "title": "مَكَّةُ",
+    "sub": "وَعَوْدَةٌ فِي يَوْمٍ آخَرَ",
+    "to": 138.8
+  },
+  {
+    "from": 138.8,
+    "src": "generated/01-long-01/opening-v2/hero.png",
+    "kind": "split",
+    "title": "قَبْلَ الإِسْلَامِ",
+    "sub": "بَعْدَ الإِسْلَامِ",
+    "second": "generated/01-long-01/native/ch02/shot-02.jpg",
+    "to": 152.75
+  },
+  {
+    "from": 152.75,
+    "src": "generated/01-long-01/opening-v2/shot-04.jpg",
+    "kind": "photo",
+    "title": "أَسْلَمَ خَالِدٌ",
+    "sub": "رَضِيَ اللَّهُ عَنْهُ",
+    "second": "generated/01-long-01/opening-v2/hero.png",
+    "to": 164.0
+  },
+  {
+    "from": 164.0,
+    "src": "generated/01-long-01/opening-v2/shot-02.jpg",
+    "kind": "label",
+    "title": "مُؤْتَةُ",
+    "sub": "مَنْ خَرَجَ بِهِمْ؟",
+    "to": 176.0
+  },
+  {
+    "from": 176.0,
+    "src": "generated/01-long-01/native/ch03/shot-02.jpg",
+    "kind": "chapter",
+    "title": "تَرْتِيبُ الإِمْرَةِ",
+    "sub": "رِوَايَةُ ابْنِ عُمَرَ",
+    "source": "البخاري ٤٢٦١",
+    "to": 184.0
+  },
+  {
+    "from": 184.0,
+    "src": "generated/01-long-01/native/ch03/shot-01.jpg",
+    "kind": "cards",
+    "title": "الأَسْمَاءُ الثَّلَاثَةُ",
+    "source": "البخاري ٤٢٦١",
+    "rows": [
+      "زَيْدُ بْنُ حَارِثَةَ",
+      "جَعْفَرُ بْنُ أَبِي طَالِبٍ",
+      "عَبْدُ اللَّهِ بْنُ رَوَاحَةَ"
+    ],
+    "to": 198.52
+  },
+  {
+    "from": 198.52,
+    "src": "generated/01-long-01/native/ch03/shot-01.jpg",
+    "kind": "paper",
+    "title": "لَيْسَتْ مُجَرَّدَ قَائِمَةٍ",
+    "sub": "تَرْتِيبٌ فِي الرِّوَايَةِ",
+    "source": "البخاري ٤٢٦١",
+    "second": "generated/01-long-01/opening-v2/shot-01.jpg",
+    "to": 212.4
+  },
+  {
+    "from": 212.4,
+    "src": "generated/01-long-01/opening-v2/shot-02.jpg",
+    "kind": "quote",
+    "title": "مَعْنَى الرِّوَايَةِ",
+    "source": "البخاري ٤٢٦١",
+    "lines": [
+      "إِنْ قُتِلَ زَيْدٌ فَجَعْفَرٌ",
+      "وَإِنْ قُتِلَ جَعْفَرٌ فَعَبْدُ اللَّهِ بْنُ رَوَاحَةَ"
+    ],
+    "to": 227.86
+  },
+  {
+    "from": 227.86,
+    "src": "generated/01-long-01/native/ch03/shot-02.jpg",
+    "kind": "photo",
+    "title": "مِنَ الأَمْرِ إِلَى الشَّهَادَةِ",
+    "sub": "ابْنُ عُمَرَ شَاهِدًا",
+    "source": "البخاري ٤٢٦١",
+    "second": "generated/01-long-01/native/ch03/shot-03.jpg",
+    "to": 239.0
+  },
+  {
+    "from": 239.0,
+    "src": "generated/01-long-01/native/ch03/shot-03.jpg",
+    "kind": "label",
+    "title": "يَبْحَثُونَ عَنْ جَعْفَرٍ",
+    "to": 248.75
+  },
+  {
+    "from": 248.75,
+    "src": "generated/01-long-01/opening-v2/shot-01.jpg",
+    "kind": "split",
+    "title": "الاسْمُ فِي الخَبَرِ",
+    "sub": "الاسْمُ فِي الأَمْرِ",
+    "second": "generated/01-long-01/native/ch03/shot-03.jpg",
+    "to": 267.71
+  },
+  {
+    "from": 267.71,
+    "src": "generated/01-long-01/native/ch03/shot-04.jpg",
+    "kind": "photo",
+    "title": "ذُو الْجَنَاحَيْنِ",
+    "sub": "تَحِيَّةُ ابْنِ عُمَرَ",
+    "source": "البخاري ٤٢٦٤",
+    "second": "generated/01-long-01/native/ch03/shot-04.jpg",
+    "to": 277.83
+  },
+  {
+    "from": 277.83,
+    "src": "generated/01-long-01/opening-v2/shot-02.jpg",
+    "kind": "label",
+    "title": "عَبْدُ اللَّهِ بْنُ رَوَاحَةَ",
+    "to": 287.33
+  },
+  {
+    "from": 287.33,
+    "src": "generated/01-long-01/native/ch04/shot-01.jpg",
+    "kind": "label",
+    "title": "خَبَرٌ لَمْ يَصِلْ بَعْدُ",
+    "to": 294.08
+  },
+  {
+    "from": 294.08,
+    "src": "generated/01-long-01/native/ch04/shot-01.jpg",
+    "kind": "chapter",
+    "title": "مَنْ حَمَلَ الرَّايَةَ؟",
+    "sub": "رِوَايَةُ أَنَسٍ",
+    "source": "البخاري ٤٢٦٢",
+    "to": 300.62
+  },
+  {
+    "from": 300.62,
+    "src": "generated/01-long-01/opening-v2/shot-02.jpg",
+    "kind": "cards",
+    "title": "الأَمْرَاءُ الثَّلَاثَةُ",
+    "source": "البخاري ٤٢٦٢",
+    "rows": [
+      "زَيْدٌ",
+      "جَعْفَرٌ",
+      "عَبْدُ اللَّهِ"
+    ],
+    "to": 314.0
+  },
+  {
+    "from": 314.0,
+    "src": "generated/01-long-01/native/ch04/shot-01.jpg",
+    "kind": "label",
+    "title": "نَعْيُ الثَّلَاثَةِ",
+    "sub": "خَبَرٌ قَبْلَ وُصُولِ النَّبَإِ",
+    "to": 321.49
+  },
+  {
+    "from": 321.49,
+    "src": "generated/01-long-01/native/ch04/shot-02.jpg",
+    "kind": "split",
+    "title": "رِوَايَةُ ابْنِ عُمَرَ",
+    "sub": "رِوَايَةُ أَنَسٍ",
+    "second": "generated/01-long-01/native/ch03/shot-02.jpg",
+    "to": 334.02
+  },
+  {
+    "from": 334.02,
+    "src": "generated/01-long-01/native/ch04/shot-03.jpg",
+    "kind": "compare",
+    "title": "مُطَابَقَةُ الأَسْمَاءِ",
+    "source": "البخاري ٤٢٦١ · ٤٢٦٢",
+    "rows": [
+      "زَيْدٌ | زَيْدٌ",
+      "جَعْفَرٌ | جَعْفَرٌ",
+      "عَبْدُ اللَّهِ | عَبْدُ اللَّهِ"
+    ],
+    "to": 350.32
+  },
+  {
+    "from": 350.32,
+    "src": "generated/01-long-01/opening-v2/shot-01.jpg",
+    "kind": "label",
+    "title": "وَهُنَا تَنْتَهِي الأَسْمَاءُ",
+    "sub": "وَلَكِنَّ النَّعْيَ يَسْتَمِرُّ",
+    "to": 356.8
+  },
+  {
+    "from": 356.8,
+    "src": "generated/01-long-01/native/ch04/shot-02.jpg",
+    "kind": "photo",
+    "title": "فِي كِتَابِ الْمَغَازِي",
+    "sub": "صَحِيحُ الْبُخَارِي",
+    "source": "البخاري ٤٢٦٢",
+    "second": "generated/01-long-01/native/ch04/shot-03.jpg",
+    "to": 364.16
+  },
+  {
+    "from": 364.16,
+    "src": "generated/01-long-01/opening-v2/shot-01.jpg",
+    "kind": "quote",
+    "title": "صَحِيحُ الْبُخَارِي",
+    "source": "البخاري ٤٢٦٢",
+    "lines": [
+      "حَتَّى أَخَذَ الرَّايَةَ سَيْفٌ مِنْ سُيُوفِ اللَّهِ",
+      "حَتَّى فَتَحَ اللَّهُ عَلَيْهِمْ"
+    ],
+    "to": 371.25
+  },
+  {
+    "from": 371.25,
+    "src": "generated/01-long-01/native/ch04/shot-02.jpg",
+    "kind": "label",
+    "title": "وَصْفُ حَامِلِ الرَّايَةِ",
+    "sub": "فَأَيْنَ نَقْرَأُ الاسْمَ؟",
+    "to": 384.15
+  },
+  {
+    "from": 384.15,
+    "src": "generated/01-long-01/native/ch04/shot-03.jpg",
+    "kind": "photo",
+    "title": "وَفِي رِوَايَةٍ أُخْرَى",
+    "sub": "كِتَابُ الْجِهَادِ وَالسِّيَرِ",
+    "source": "البخاري ٣٠٦٣",
+    "second": "generated/01-long-01/native/ch04/shot-02.jpg",
+    "to": 393.91
+  },
+  {
+    "from": 393.91,
+    "src": "generated/01-long-01/opening-v2/hero.png",
+    "kind": "label",
+    "title": "خَالِدُ بْنُ الْوَلِيدِ",
+    "to": 399.75
+  },
+  {
+    "from": 399.75,
+    "src": "generated/01-long-01/opening-v2/shot-04.jpg",
+    "kind": "quote",
+    "title": "وَرَدَ فِي صَحِيحِ الْبُخَارِي",
+    "source": "البخاري ٣٠٦٣",
+    "lines": [
+      "عَنْ غَيْرِ إِمْرَةٍ"
+    ],
+    "to": 402.86
+  },
+  {
+    "from": 402.86,
+    "src": "generated/01-long-01/native/ch04/shot-02.jpg",
+    "kind": "paper",
+    "title": "لَفْظَانِ لِخَبَرٍ وَاحِدٍ",
+    "sub": "رَوَاهُمَا أَنَسٌ",
+    "source": "البخاري ٤٢٦٢ · ٣٠٦٣",
+    "second": "generated/01-long-01/native/ch04/shot-03.jpg",
+    "to": 409.65
+  },
+  {
+    "from": 409.65,
+    "src": "generated/01-long-01/native/ch04/shot-03.jpg",
+    "kind": "chain",
+    "title": "طَرِيقُ الرِّوَايَةِ",
+    "source": "البخاري ٤٢٦٢ · ٣٠٦٣",
+    "rows": [
+      "أَنَسُ بْنُ مَالِكٍ",
+      "حُمَيْدُ بْنُ هِلَالٍ",
+      "أَيُّوبُ"
+    ],
+    "to": 424.11
+  },
+  {
+    "from": 424.11,
+    "src": "generated/01-long-01/opening-v2/hero.png",
+    "kind": "split",
+    "title": "الوَصْفُ",
+    "sub": "الاسْمُ",
+    "second": "generated/01-long-01/opening-v2/shot-01.jpg",
+    "to": 438.92
+  },
+  {
+    "from": 438.92,
+    "src": "generated/01-long-01/native/ch04/shot-04.jpg",
+    "kind": "photo",
+    "title": "خَبَرُ خَالِدٍ عَنْ نَفْسِهِ",
+    "sub": "مُؤْتَةُ",
+    "source": "البخاري ٤٢٦٦",
+    "second": "generated/01-long-01/opening-v2/shot-04.jpg",
+    "to": 452.3
+  },
+  {
+    "from": 452.3,
+    "src": "generated/01-long-01/native/ch04/shot-04.jpg",
+    "kind": "label",
+    "title": "مَا رَوَاهُ خَالِدٌ",
+    "sub": "شَهَادَةٌ عَنْ يَوْمِ مُؤْتَةَ",
+    "source": "البخاري ٤٢٦٦",
+    "to": 464.38
+  },
+  {
+    "from": 464.38,
+    "src": "generated/01-long-01/native/ch04/shot-02.jpg",
+    "kind": "paper",
+    "title": "حُدُودُ مَا نَعْلَمُ",
+    "sub": "لَا نَسْتَخْرِجُ مِنَ النَّصِّ مَا لَمْ يَقُلْهُ",
+    "source": "البخاري ٤٢٦٦",
+    "second": "generated/01-long-01/native/ch04/shot-03.jpg",
+    "to": 481.71
+  },
+  {
+    "from": 481.71,
+    "src": "generated/01-long-01/opening-v2/hero.png",
+    "kind": "label",
+    "title": "سَيْفٌ مِنْ سُيُوفِ اللَّهِ",
+    "sub": "البخاري ٤٢٦٢",
+    "to": 493.6666666666667
+  },
+  {
+    "from": 493.6666666666667,
+    "src": "generated/01-long-01/native/ch05/shot-02.jpg",
+    "kind": "chapter",
+    "title": "الْعَوْدَةُ إِلَى مَكَّةَ",
+    "sub": "خَبَرُ الْفَتْحِ",
+    "source": "مسلم ١٧٨٠",
+    "to": 503.45
+  },
+  {
+    "from": 503.45,
+    "src": "generated/01-long-01/native/ch05/shot-01.jpg",
+    "kind": "photo",
+    "title": "مَجْلِسٌ مَعَ الأَنْصَارِ",
+    "sub": "ضِيَافَةٌ وَرِوَايَةٌ",
+    "source": "مسلم ١٧٨٠",
+    "second": "generated/01-long-01/native/ch05/shot-03.jpg",
+    "to": 517.13
+  },
+  {
+    "from": 517.13,
+    "src": "generated/01-long-01/native/ch05/shot-03.jpg",
+    "kind": "label",
+    "title": "أَبُو هُرَيْرَةَ",
+    "sub": "شَاهِدٌ يُحَدِّثُ مَنْ عَاشُوا الْخَبَرَ",
+    "to": 529.47
+  },
+  {
+    "from": 529.47,
+    "src": "generated/01-long-01/native/ch05/shot-02.jpg",
+    "kind": "cards",
+    "title": "أَسْمَاءٌ فِي خَبَرِ الْفَتْحِ",
+    "source": "مسلم ١٧٨٠",
+    "rows": [
+      "الزُّبَيْرُ بْنُ الْعَوَّامِ",
+      "خَالِدُ بْنُ الْوَلِيدِ",
+      "أَبُو عُبَيْدَةَ بْنُ الْجَرَّاحِ"
+    ],
+    "to": 551.12
+  },
+  {
+    "from": 551.12,
+    "src": "generated/01-long-01/native/ch04/shot-03.jpg",
+    "kind": "compare",
+    "title": "مُؤْتَةُ وَالْفَتْحُ",
+    "source": "البخاري ٤٢٦١ · مسلم ١٧٨٠",
+    "rows": [
+      "مُؤْتَةُ | الْفَتْحُ",
+      "أَسْمَاءٌ فِي خَبَرَيْنِ | وَسِيَاقَانِ مُخْتَلِفَانِ"
+    ],
+    "to": 577.14
+  },
+  {
+    "from": 577.14,
+    "src": "generated/01-long-01/opening-v2/hero.png",
+    "kind": "label",
+    "title": "خَالِدٌ يَوْمَ الْفَتْحِ",
+    "to": 583.3
+  },
+  {
+    "from": 583.3,
+    "src": "generated/01-long-01/native/ch05/shot-03.jpg",
+    "kind": "photo",
+    "title": "نِدَاءُ الأَنْصَارِ",
+    "sub": "أَبُو هُرَيْرَةَ يَرْوِي",
+    "source": "مسلم ١٧٨٠",
+    "second": "generated/01-long-01/native/ch05/shot-02.jpg",
+    "to": 600.0
+  },
+  {
+    "from": 600.0,
+    "src": "generated/01-long-01/native/ch05/shot-01.jpg",
+    "kind": "label",
+    "title": "مَنْ عَاشَ الْخَبَرَ يَسْمَعُهُ",
+    "to": 606.02
+  },
+  {
+    "from": 606.02,
+    "src": "generated/01-long-01/native/ch05/shot-04.jpg",
+    "kind": "label",
+    "title": "أَبْوَابُ مَكَّةَ",
+    "to": 617.0
+  },
+  {
+    "from": 617.0,
+    "src": "generated/01-long-01/native/ch05/shot-04.jpg",
+    "kind": "quote",
+    "title": "مَعْنَى الرِّوَايَةِ",
+    "source": "مسلم ١٧٨٠",
+    "lines": [
+      "الأَمَانُ لِمَنْ دَخَلَ دَارَ أَبِي سُفْيَانَ"
+    ],
+    "to": 631.62
+  },
+  {
+    "from": 631.62,
+    "src": "generated/01-long-01/native/ch05/shot-02.jpg",
+    "kind": "split",
+    "title": "يَوْمُ الْحُدَيْبِيَةِ",
+    "sub": "يَوْمُ الْفَتْحِ",
+    "second": "generated/01-long-01/native/ch02/shot-04.jpg",
+    "to": 646.76
+  },
+  {
+    "from": 646.76,
+    "src": "generated/01-long-01/opening-v2/hero.png",
+    "kind": "photo",
+    "title": "قَائِدٌ مِنْ قَادَةِ الْمُسْلِمِينَ",
+    "sub": "تَحَوُّلٌ فِي السِّيرَةِ",
+    "second": "generated/01-long-01/native/ch02/shot-02.jpg",
+    "to": 660.33
+  },
+  {
+    "from": 660.33,
+    "src": "generated/01-long-01/native/ch06/shot-01.jpg",
+    "kind": "label",
+    "title": "وَخَبَرٌ آخَرُ",
+    "sub": "بَنُو جَذِيمَةَ",
+    "to": 667.75
+  },
+  {
+    "from": 667.75,
+    "src": "generated/01-long-01/native/ch06/shot-01.jpg",
+    "kind": "chapter",
+    "title": "أَمْرُ الأَسْرَى",
+    "sub": "بَنُو جَذِيمَةَ",
+    "source": "البخاري ٤٣٣٩",
+    "to": 675.55
+  },
+  {
+    "from": 675.55,
+    "src": "generated/01-long-01/native/ch03/shot-02.jpg",
+    "kind": "photo",
+    "title": "عَبْدُ اللَّهِ بْنُ عُمَرَ",
+    "sub": "الشَّاهِدُ مَرَّةً أُخْرَى",
+    "source": "البخاري ٤٣٣٩",
+    "second": "generated/01-long-01/native/ch03/shot-03.jpg",
+    "to": 688.07
+  },
+  {
+    "from": 688.07,
+    "src": "generated/01-long-01/native/ch06/shot-02.jpg",
+    "kind": "label",
+    "title": "لِسَمَاعِ كَلِمَةِ الْقَوْمِ",
+    "to": 697.77
+  },
+  {
+    "from": 697.77,
+    "src": "generated/01-long-01/native/ch06/shot-02.jpg",
+    "kind": "photo",
+    "title": "دَعَاهُمْ إِلَى الإِسْلَامِ",
+    "sub": "وَكَيْفَ جَاءَ جَوَابُهُمْ؟",
+    "source": "البخاري ٤٣٣٩",
+    "second": "generated/01-long-01/native/ch06/shot-01.jpg",
+    "to": 709.07
+  },
+  {
+    "from": 709.07,
+    "src": "generated/01-long-01/native/ch06/shot-02.jpg",
+    "kind": "quote",
+    "title": "مَا نَقَلَهُ الشَّاهِدُ",
+    "source": "البخاري ٤٣٣٩",
+    "lines": [
+      "صَبَأْنَا، صَبَأْنَا"
+    ],
+    "to": 717.49
+  },
+  {
+    "from": 717.49,
+    "src": "generated/01-long-01/native/ch04/shot-03.jpg",
+    "kind": "compare",
+    "title": "الْعِبَارَتَانِ",
+    "source": "البخاري ٤٣٣٩",
+    "rows": [
+      "لَمْ يُحْسِنُوا أَنْ يَقُولُوا | أَسْلَمْنَا",
+      "وَقَالُوا | صَبَأْنَا"
+    ],
+    "to": 732.61
+  },
+  {
+    "from": 732.61,
+    "src": "generated/01-long-01/native/ch06/shot-02.jpg",
+    "kind": "label",
+    "title": "نَسْمَعُ مَا قَالَهُ الْقَوْمُ",
+    "to": 738.42
+  },
+  {
+    "from": 738.42,
+    "src": "generated/01-long-01/native/ch06/shot-01.jpg",
+    "kind": "label",
+    "title": "وَاقِعَةٌ مُؤْلِمَةٌ",
+    "sub": "شَهَادَةُ ابْنِ عُمَرَ",
+    "to": 753.06
+  },
+  {
+    "from": 753.06,
+    "src": "generated/01-long-01/native/ch06/shot-03.jpg",
+    "kind": "photo",
+    "title": "يَنْتَقِلُ الْخَبَرُ إِلَى الشَّاهِدِ",
+    "sub": "مَسْؤُولِيَّةُ الْفَرْدِ",
+    "source": "البخاري ٤٣٣٩",
+    "second": "generated/01-long-01/native/ch03/shot-02.jpg",
+    "to": 770.44
+  },
+  {
+    "from": 770.44,
+    "src": "generated/01-long-01/native/ch06/shot-03.jpg",
+    "kind": "label",
+    "title": "أَمَامَ مَوْقِفٍ صَعْبٍ",
+    "sub": "مَسْؤُولِيَّةُ الإِنْسَانِ",
+    "to": 788.83
+  },
+  {
+    "from": 788.83,
+    "src": "generated/01-long-01/native/ch06/shot-03.jpg",
+    "kind": "quote",
+    "title": "مَعْنَى الرِّوَايَةِ",
+    "source": "البخاري ٤٣٣٩",
+    "lines": [
+      "لَا أَقْتُلُ أَسِيرِي"
+    ],
+    "to": 795.97
+  },
+  {
+    "from": 795.97,
+    "src": "generated/01-long-01/native/ch06/shot-03.jpg",
+    "kind": "label",
+    "title": "رَفَضَ قَتْلَ أَسِيرِهِ",
+    "sub": "وَرَفَضَ أَصْحَابُهُ",
+    "to": 810.21
+  },
+  {
+    "from": 810.21,
+    "src": "generated/01-long-01/native/ch06/shot-04.jpg",
+    "kind": "paper",
+    "title": "مَا نَقَلَهُ الرَّاوِي",
+    "sub": "لَا نُنْسِبُ نِيَّةً لَمْ يُخْبِرْنَا بِهَا",
+    "source": "البخاري ٤٣٣٩",
+    "second": "generated/01-long-01/native/ch03/shot-02.jpg",
+    "to": 822.55
+  },
+  {
+    "from": 822.55,
+    "src": "generated/01-long-01/native/ch06/shot-04.jpg",
+    "kind": "label",
+    "title": "ذَكَرُوا الْوَاقِعَةَ",
+    "to": 835.0
+  },
+  {
+    "from": 835.0,
+    "src": "generated/01-long-01/native/ch06/shot-04.jpg",
+    "kind": "quote",
+    "title": "صَحِيحُ الْبُخَارِي",
+    "source": "البخاري ٤٣٣٩",
+    "lines": [
+      "اللَّهُمَّ إِنِّي أَبْرَأُ إِلَيْكَ",
+      "مِمَّا صَنَعَ خَالِدٌ"
+    ],
+    "to": 842.01
+  },
+  {
+    "from": 842.01,
+    "src": "generated/01-long-01/native/ch04/shot-03.jpg",
+    "kind": "paper",
+    "title": "مِمَّا صَنَعَ",
+    "sub": "الإِنْكَارُ تَعَلَّقَ بِالْفِعْلِ",
+    "source": "البخاري ٤٣٣٩",
+    "second": "generated/01-long-01/native/ch06/shot-04.jpg",
+    "to": 849.01
+  },
+  {
+    "from": 849.01,
+    "src": "generated/01-long-01/opening-v2/shot-02.jpg",
+    "kind": "split",
+    "title": "بَنُو جَذِيمَةَ",
+    "sub": "مُؤْتَةُ",
+    "second": "generated/01-long-01/native/ch06/shot-03.jpg",
+    "to": 863.5416666666666
+  },
+  {
+    "from": 863.5416666666666,
+    "src": "generated/01-long-01/native/ch07/shot-01.jpg",
+    "kind": "chapter",
+    "title": "الدُّرُوعُ وَالإِنْصَافُ",
+    "sub": "خَبَرُ الصَّدَقَةِ",
+    "source": "البخاري ١٤٦٨",
+    "to": 870.68
+  },
+  {
+    "from": 870.68,
+    "src": "generated/01-long-01/native/ch07/shot-02.jpg",
+    "kind": "photo",
+    "title": "كِتَابُ الزَّكَاةِ",
+    "sub": "رِوَايَةُ أَبِي هُرَيْرَةَ",
+    "source": "البخاري ١٤٦٨",
+    "second": "generated/01-long-01/native/ch05/shot-01.jpg",
+    "to": 883.92
+  },
+  {
+    "from": 883.92,
+    "src": "generated/01-long-01/native/ch07/shot-01.jpg",
+    "kind": "label",
+    "title": "مَا بَعْدَ قَائِمَةِ الأَسْمَاءِ",
+    "to": 896.52
+  },
+  {
+    "from": 896.52,
+    "src": "generated/01-long-01/native/ch07/shot-01.jpg",
+    "kind": "quote",
+    "title": "مَعْنَى الْخَبَرِ",
+    "source": "البخاري ١٤٦٨",
+    "lines": [
+      "حَبَسَ دُرُوعَهُ وَعُدَّتَهُ فِي سَبِيلِ اللَّهِ"
+    ],
+    "to": 906.28
+  },
+  {
+    "from": 906.28,
+    "src": "generated/01-long-01/native/ch04/shot-04.jpg",
+    "kind": "split",
+    "title": "فِي خَبَرِ الصَّدَقَةِ",
+    "sub": "فِي مُؤْتَةَ",
+    "second": "generated/01-long-01/native/ch07/shot-01.jpg",
+    "to": 922.16
+  },
+  {
+    "from": 922.16,
+    "src": "generated/01-long-01/native/ch07/shot-02.jpg",
+    "kind": "paper",
+    "title": "الْجِهَةُ الَّتِي جَعَلَ لَهَا مَالَهُ",
+    "sub": "لَيْسَتْ صُورَةُ الْمَالِ وَحْدَهَا",
+    "source": "البخاري ١٤٦٨",
+    "second": "generated/01-long-01/native/ch07/shot-01.jpg",
+    "to": 928.88
+  },
+  {
+    "from": 928.88,
+    "src": "generated/01-long-01/native/ch07/shot-03.jpg",
+    "kind": "compare",
+    "title": "الإِنْصَافُ",
+    "source": "البخاري ١٤٦٨ · ٤٣٣٩",
+    "rows": [
+      "الصَّدَقَةُ | رَفْعُ الظُّلْمِ",
+      "بَنُو جَذِيمَةَ | إِنْكَارُ الْفِعْلِ"
+    ],
+    "to": 945.24
+  },
+  {
+    "from": 945.24,
+    "src": "generated/01-long-01/opening-v2/hero.png",
+    "kind": "label",
+    "title": "لَيْسَ الاسْمُ وَحْدَهُ هُوَ الْجَوَابُ",
+    "to": 952.5
+  },
+  {
+    "from": 952.5,
+    "src": "generated/01-long-01/native/ch03/shot-01.jpg",
+    "kind": "cards",
+    "title": "مَنْ حَمَلُوا الرَّايَةَ",
+    "source": "البخاري ٤٢٦١",
+    "rows": [
+      "زَيْدٌ",
+      "جَعْفَرٌ",
+      "عَبْدُ اللَّهِ"
+    ],
+    "to": 959.08
+  },
+  {
+    "from": 959.08,
+    "src": "generated/01-long-01/native/ch06/shot-02.jpg",
+    "kind": "photo",
+    "title": "كَلِمَةُ الْقَوْمِ",
+    "sub": "وَشَهَادَةُ الشَّاهِدِ",
+    "source": "البخاري ٤٣٣٩",
+    "second": "generated/01-long-01/native/ch06/shot-03.jpg",
+    "to": 971.15
+  },
+  {
+    "from": 971.15,
+    "src": "generated/01-long-01/native/ch03/shot-02.jpg",
+    "kind": "split",
+    "title": "شَاهِدُ بَنِي جَذِيمَةَ",
+    "sub": "شَاهِدُ مُؤْتَةَ",
+    "second": "generated/01-long-01/native/ch06/shot-03.jpg",
+    "to": 982.15
+  },
+  {
+    "from": 982.15,
+    "src": "generated/01-long-01/native/ch07/shot-04.jpg",
+    "kind": "end",
+    "title": "خَالِدُ بْنُ الْوَلِيدِ",
+    "sub": "رَضِيَ اللَّهُ عَنْهُ",
+    "source": "المصادر في وصف الفيلم",
+    "to": 995.2083333333334
+  }
+]

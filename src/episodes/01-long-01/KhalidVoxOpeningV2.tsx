@@ -29,7 +29,7 @@ const starts=[7.02,7.92,9.3];
 const paperColor='#f5e9cc';
 const red='#a53325';
 
-const KhalidVoxOpeningV2=()=>{
+export const KhalidVoxOpeningScene=({withAudio=true}:{withAudio?:boolean})=>{
   const frame=useCurrentFrame(),t=frame/fps;
   const boardEnv=windowEnvelope(t,{from:12,to:15.52},.25,.17);
   return <VoxProStage filmGrain={.055} filmVignette={.38}>
@@ -84,7 +84,7 @@ const KhalidVoxOpeningV2=()=>{
     <SlantedSheet frame={frame} start={f(12)-6} color="#ebdcb9" autoUnmount/>
     <InkBlackout frame={frame} start={f(15.52)-5} dur={10} autoUnmount/>
     <VoxCaptions cues={cues} tactile top={858} fontSize={54}/>
-    <NarrationTrack file="generated/01-long-01/opening-v2/voice.wav"/>
+    {withAudio&&<NarrationTrack file="generated/01-long-01/opening-v2/voice.wav"/>}
   </VoxProStage>;
 };
-export const khalidVoxOpeningV2={id:'KhalidVoxOpeningV2',component:KhalidVoxOpeningV2,width:1920,height:1080,fps,durationInFrames:f(seconds)};
+export const khalidVoxOpeningV2={id:'KhalidVoxOpeningV2',component:KhalidVoxOpeningScene,width:1920,height:1080,fps,durationInFrames:f(seconds)};

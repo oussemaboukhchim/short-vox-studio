@@ -1,0 +1,93 @@
+{
+  "id": "01-long-01",
+  "composition_id": "KhalidDocumentaryV2",
+  "visual_pass": true,
+  "scene_files": [
+    {
+      "path": "src/episodes/01-long-01/KhalidDocumentaryV2.tsx",
+      "sha256": "b96b1ff3d2af27ff682a8b70cd7aa9ecd6157962b21961dcd91f2110871ea3b4"
+    },
+    {
+      "path": "src/episodes/01-long-01/KhalidVoxOpeningV2.tsx",
+      "sha256": "8fded551362967f8b20e11754b60f420318a03a627be6b8901f82cc7758684da"
+    }
+  ],
+  "timeline_sha256": "3f232471ec35dde999a842698f01ee01d879bd0fd802730be5c6a22868c8b68e",
+  "asset_manifest_sha256": "4c5c9051de343da7adf588c98c21ce9f85b6b4a5d9788c6eb1b39e4c97729c65",
+  "previews": [
+    {
+      "phase": "opening",
+      "path": "out/01-long-01/native-v2/qa/frame-00000.jpg",
+      "sha256": "8b69ef63089cb6e6eb0fa6e78693e3785acd8464cf480a34221f348b6e10b12c",
+      "observation": "Approved hero-first shot, same native composition at master resolution; historical reconstruction marked."
+    },
+    {
+      "phase": "opening",
+      "path": "out/01-long-01/native-v2/qa/frame-00650.jpg",
+      "sha256": "8b4738a5f481d86142c3541f5a45b1c4620838aab99e5dc4ef1e91e244935247",
+      "observation": "Witness handoff after 25 seconds: no mistaken Khalid portrait under Ibn Umar label, new illustrative figures."
+    },
+    {
+      "phase": "progression",
+      "path": "out/01-long-01/native-v2/qa/frame-04590.jpg",
+      "sha256": "bab894851bc5b782a4c5826ee5f6e3fba3f9d774b9687562751459c99b236b6d",
+      "observation": "Actual native photo-led name cards on cinematic background, yellow selection aligned to spoken names."
+    },
+    {
+      "phase": "progression",
+      "path": "out/01-long-01/native-v2/qa/frame-08796.jpg",
+      "sha256": "003a1ef67b10250ad99920c37121ed9e25c446d94fb2ee84f1605645809544ac",
+      "observation": "Quote in Bukhari 4262 legible, animated emphasis with original cinematic background still visible."
+    },
+    {
+      "phase": "progression",
+      "path": "out/01-long-01/native-v2/qa/frame-13080.jpg",
+      "sha256": "6787dafefecf49b0d5ba662549679e0108ae03a6aac5d5643bd8ed6bd3cec3e4",
+      "observation": "Mecca narrative, native name cards over separate landscape; no operational diagram."
+    },
+    {
+      "phase": "progression",
+      "path": "out/01-long-01/native-v2/qa/frame-19260.jpg",
+      "sha256": "b717cc393c24464a258ccb434fc7c272577cc61b56ebc21fec64d1ca636f10c6",
+      "observation": "Ibn Umar refusal scene emphasizes witness, anonymous nonviolent people and text."
+    },
+    {
+      "phase": "progression",
+      "path": "out/01-long-01/native-v2/qa/frame-20088.jpg",
+      "sha256": "4e8a3da8c0c32047cb26f168537a015e205918c89c982b0cf77a97787d63829f",
+      "observation": "Bukhari 4339 quote separately highlighted, no Prophet depiction."
+    },
+    {
+      "phase": "ending",
+      "path": "out/01-long-01/native-v2/qa/frame-22560.jpg",
+      "sha256": "d6e84e0c598a21d4bd1996bac78c96879305c516294353e01d667d875df293b2",
+      "observation": "Charity and Banu Jadhima remain two distinct source reports."
+    },
+    {
+      "phase": "ending",
+      "path": "out/01-long-01/native-v2/qa/frame-23765.jpg",
+      "sha256": "ce1f5d6aad922af3cca8bc347e81648727194c25dedaad2450506aee3518953e",
+      "observation": "Reflective final rider silhouette and source/disclaimer card, not another trailer."
+    }
+  ],
+  "seams": [
+    {
+      "file": "out/01-long-01/native-v2/qa/seam-opening.mp4",
+      "from_frame": 528,
+      "to_frame": 719,
+      "audio_correlation": 0.9999720364105261,
+      "sha256": "929a57689553701c103f0ea8dd1244ff46443dcd20e025a555312ac4794f40b5",
+      "decoded": true
+    },
+    {
+      "file": "out/01-long-01/native-v2/qa/seam-ch04-ch05.mp4",
+      "from_frame": 11752,
+      "to_frame": 11943,
+      "audio_correlation": 0.9999723207821626,
+      "sha256": "b919e3f8d3df47e9b2e77dd7781d226697cf5fc54ce92386b55715a3bcf3d330",
+      "decoded": true
+    }
+  ],
+  "all_qa_frames": 34,
+  "notes": "Reviewed first pass and corrected mistaken portrait, reversed left/right split meanings, excessive blank quote/name boards. Revised stills and seam frame sheets inspected at native 1080p. User approved hero-first opening only; internal visual QC for full composition. Original narration untouched."
+}
