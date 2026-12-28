@@ -2,7 +2,7 @@
 
 `short-vox-studio` is a cross-platform (Linux cloud / Windows) Remotion + Python creative studio for producing **Arabic VOX-style historical Shorts (`9:16`) and Long Videos (`16:9`)** from the 60 Companion biographies in `Rijel hawla al rassoul/`.
 
-> **Core Philosophy**: Introduce ordinary people to the lives and character of the Companions through verified, simple, moving narration. The modern biography is the internal character lens, the Quran and authenticated classical sources establish facts/ethics, and [evidence-based YouTube practices](factory/YOUTUBE_PRACTICES.md) help the audience discover and understand them. See [Charter §0](factory/CHARTER.md). Never use retention formulas or copy-pasted episode templates as a substitute for editorial judgment.
+> **Core Philosophy**: Introduce ordinary people to the lives and character of the Companions through verified, simple, moving narration. The modern biography is the internal reference for the author's actual narrative and sequence; the Quran and authenticated classical sources establish facts/ethics, and [evidence-based YouTube practices](factory/YOUTUBE_PRACTICES.md) help the audience discover and understand them. See [Charter §0](factory/CHARTER.md). Never use retention formulas or copy-pasted episode templates as a substitute for editorial judgment.
 
 ---
 

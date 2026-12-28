@@ -8,7 +8,7 @@
 
 ### Dimension 1 — Historical & Religious Quality *(Blocking Gate)*
 - **What is checked**:
-  - [Charte §0](CHARTER.md): verify honesty, fairness and adab across script, description, thumbnail, captions, CTA, visual/audio, not just the narration. Public historical citations must match the exact facts verified; realistic generated imagery must be disclosed.
+  - [Charte §0](CHARTER.md): verify honesty, fairness and adab across script, description, thumbnail, captions, CTA, visual/audio, not just the narration. Public historical citations name the original books and reference numbers/pages, not lookup websites; they must match the exact facts verified; realistic generated imagery must be disclosed.
   - Perimeter fidelity to the complete chapter in `Rijel hawla al rassoul/NN - <Nom>.txt`.
   - Independent verification of material events and quotations against reliable Sunni primary sources (*Bukhari, Muslim, Ahmad, Ibn Sa'd, Ibn Hisham, Al-Dhahabi*) with explicit citation and grading where applicable.
   - Zero fabricated dialogue, motives, figures, or causal links; original narrative from verified facts; no protected modern expression or misleading attribution (overlap check is only a heuristic).
@@ -23,7 +23,7 @@
   - **Honest promise → payoff**: Title, Frame 0, and opening line make the same truthful promise that the ending fulfills.
   - **Natural Arabic oral cadence**: Vivid spoken fusha, zero Wikipedia/report framing, clean rhythm, well-timed context (arriving when it clarifies action, not stalling it).
   - **Narrative progression**: Successive meaningful discoveries (not obligatory twists) keep the audience moving; the verified action makes the quality of the Companion perceptible. Refer to [Hudhayfa narrative analysis](../.agents/skills/goal-driven-historical-shorts/references/hudhayfa-narrative-analysis.md).
-  - **Character lens and evidence**: Identify the quality the chapter reveals and the verified choice/consequence that lets an ordinary listener recognize it. Review what the listener can retell, not only whether they watched. Apply [YouTube evidence and packaging/retention review](YOUTUBE_PRACTICES.md), which distinguishes platform guidance, research, and untested channel hypotheses.
+  - **Character lens and evidence**: Follow the book's original narrative progression and verified events, letting its actual perspective emerge without imposing a character thesis. Review what the listener can retell, not only whether they watched. Apply [YouTube evidence and packaging/retention review](YOUTUBE_PRACTICES.md), which distinguishes platform guidance, research, and untested channel hypotheses.
   - **Standalone value**: Overlap with other Shorts is fine; the narrative stands completely on its own.
   - **Preferred loop and mid-story CTA**: First look for a natural replay transition and a pause for the official CTA; a complete non-looping conclusion or a CTA after the conclusion are valid fallbacks when the story requires them. Record the reason, not a penalty solely for their absence. Follow the [Short CTA policy](CHARTER.md).
 - **Evidence**:
