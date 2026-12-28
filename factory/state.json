@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-28T11:11:49Z",
+  "updated_at": "2026-12-28T18:09:30Z",
   "stories": [
     {
       "id": "01",
@@ -4393,10 +4393,76 @@
       "id": "15",
       "title": "جعفر بن أبي طالب",
       "source_file": "Rijel hawla al rassoul/15 - جعفر بن أبي طالب.txt",
-      "scripts_status": "PENDING",
-      "scripts_source": null,
+      "scripts_status": "READY",
+      "scripts_source": "AI_GENERATED",
       "scripts_file": "factory/stories/15/scripts.json",
-      "shorts": []
+      "shorts": [
+        {
+          "id": "15-short-01",
+          "title": "كيف دافع جعفر بن أبي طالب عن المهاجرين أمام النجاشي؟",
+          "format": "short",
+          "score": 9.1,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/15/15-short-01.txt",
+          "script_manifest": "factory/stories/15/scripts.json"
+        },
+        {
+          "id": "15-short-02",
+          "title": "لماذا قدّم جعفر بن أبي طالب للمساكين وعاءً فارغًا؟",
+          "format": "short",
+          "score": 9.0,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/15/15-short-02.txt",
+          "script_manifest": "factory/stories/15/scripts.json"
+        },
+        {
+          "id": "15-short-03",
+          "title": "لماذا كان ابن عمر يسلّم على ابن جعفر بهذا الاسم؟",
+          "format": "short",
+          "score": 9.0,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/15/15-short-03.txt",
+          "script_manifest": "factory/stories/15/scripts.json"
+        }
+      ],
+      "chapter_exploration_summary": {
+        "verified": 4,
+        "pending": 5,
+        "excluded": 3
+      }
     },
     {
       "id": "16",
