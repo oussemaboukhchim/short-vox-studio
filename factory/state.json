@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-28T08:17:00Z",
+  "updated_at": "2026-12-28T08:22:10Z",
   "stories": [
     {
       "id": "01",
@@ -471,9 +471,12 @@
           "delivery": null,
           "completed_steps": [
             "SCRIPT_READY",
-            "TTS_DONE"
+            "TTS_DONE",
+            "ALIGNED",
+            "ASSETS_READY",
+            "COMPOSED"
           ],
-          "last_step": "TTS_DONE",
+          "last_step": "COMPOSED",
           "log": [
             {
               "at": "2026-12-28T04:10:46Z",
@@ -516,6 +519,30 @@
               "type": "CHECKPOINT",
               "step": "TTS_DONE",
               "note": "16 prises écoutées, doublons c52 et c61 retirés, nom c72 corrigé. Lot C libfile_4336bd9d67908191b0822fad23bd70b3. Ouverture r11 recalée."
+            },
+            {
+              "at": "2026-12-28T08:20:30Z",
+              "type": "CHECKPOINT",
+              "step": "ALIGNED",
+              "note": "16 prises, repères voix et plans en secondes locales, répliques parasites coupées. Les écarts ASR sont marqués et non affichés."
+            },
+            {
+              "at": "2026-12-28T08:22:09Z",
+              "type": "CHECKPOINT",
+              "step": "ALIGNED",
+              "note": "1882 repères, 4 fenêtres sans durée corrigées et signalées. Texte écran choisi indépendamment."
+            },
+            {
+              "at": "2026-12-28T08:22:10Z",
+              "type": "CHECKPOINT",
+              "step": "ASSETS_READY",
+              "note": "124 illustrations originales contrôlées et 456 images d’ouverture, licences Amiri et Plex."
+            },
+            {
+              "at": "2026-12-28T08:22:10Z",
+              "type": "CHECKPOINT",
+              "step": "COMPOSED",
+              "note": "Composition de sept flux à 24 i/s. TypeScript OK, audit statique TSX en échec sur heuristiques moteur, musique et bruitages. Revue manuelle."
             }
           ],
           "script_file": "factory/stories/01/01-long-01.txt",
@@ -554,6 +581,66 @@
                 "path": "src/episodes/01-long-01/audio.py",
                 "sha256": "3e1434dfbf1feeac476cadf8ac6e2ebc0bd2fad7741d0a016b9af14c9c454d72",
                 "bytes": 1957,
+                "recoverable_in_git": true
+              }
+            ],
+            "ALIGNED": [
+              {
+                "path": "src/episodes/01-long-01/alignment.json",
+                "sha256": "a0843b9dd2f8e7098605dafe16b588fba116f73ba1849a279dd6f8fdcd976e68",
+                "bytes": 81496,
+                "recoverable_in_git": true
+              },
+              {
+                "path": "src/episodes/01-long-01/align.py",
+                "sha256": "48e12bc09347d7db9db79226d3a4c54fc715cfc2490ffaf8ce160cbe8303a87c",
+                "bytes": 1571,
+                "recoverable_in_git": true
+              },
+              {
+                "path": "src/episodes/01-long-01/shots.txt",
+                "sha256": "b99a695170d5c123baaff8195c5a6c0a185b9d367fc45b702732b3c47a1c26a6",
+                "bytes": 8562,
+                "recoverable_in_git": true
+              }
+            ],
+            "ASSETS_READY": [
+              {
+                "path": "src/episodes/01-long-01/assets.json",
+                "sha256": "b10dd915f657cfd89d1cd745f11d93df10cdca0e332dcc9c23cd1c8ad5f0f657",
+                "bytes": 14923,
+                "recoverable_in_git": true
+              },
+              {
+                "path": "src/episodes/01-long-01/plates.py",
+                "sha256": "a8ec02d282c67f312f902850f3bfc50b197c3076163b835b43450d93778214e1",
+                "bytes": 10491,
+                "recoverable_in_git": true
+              },
+              {
+                "path": "src/episodes/01-long-01/Opening.tsx",
+                "sha256": "a4e671dfd9f43ec8e60cbbd3d88736e48ca4f256c3a64008eda2e11fc2c8adf0",
+                "bytes": 2932,
+                "recoverable_in_git": true
+              }
+            ],
+            "COMPOSED": [
+              {
+                "path": "src/episodes/01-long-01/Khalid.tsx",
+                "sha256": "2faab7d2defd80b08cfc495399307d9a1af989eb1a7f388ffa86ae01ffbd7db4",
+                "bytes": 847,
+                "recoverable_in_git": true
+              },
+              {
+                "path": "src/episodes/01-long-01/film.py",
+                "sha256": "0c7773bae99cdbd878267681a92e436535c5b3083634b79599b576c55e5cfdd5",
+                "bytes": 4868,
+                "recoverable_in_git": true
+              },
+              {
+                "path": "src/episodes/01-long-01/shots.json",
+                "sha256": "81b783bcf3e5160cfff8a74f8ef6f05e0ea9be0857400acbe8f6d0ca4c0f7037",
+                "bytes": 19936,
                 "recoverable_in_git": true
               }
             ]

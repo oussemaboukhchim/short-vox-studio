@@ -1,0 +1,994 @@
+[
+  {
+    "frame": 456,
+    "chapter": 1,
+    "plate": "generated/01-long-01/plates/000.jpg",
+    "motif": "ridge",
+    "source": "2731",
+    "frames": 144
+  },
+  {
+    "frame": 600,
+    "chapter": 1,
+    "plate": "generated/01-long-01/plates/001.jpg",
+    "motif": "knot",
+    "source": "4339",
+    "frames": 240
+  },
+  {
+    "frame": 840,
+    "chapter": 1,
+    "plate": "generated/01-long-01/plates/002.jpg",
+    "motif": "pair",
+    "source": "4262+4339",
+    "frames": 285
+  },
+  {
+    "frame": 1125,
+    "chapter": 2,
+    "plate": "generated/01-long-01/plates/003.jpg",
+    "motif": "road",
+    "source": "2731",
+    "frames": 216
+  },
+  {
+    "frame": 1341,
+    "chapter": 2,
+    "plate": "generated/01-long-01/plates/004.jpg",
+    "motif": "banner",
+    "source": "2731",
+    "frames": 168
+  },
+  {
+    "frame": 1509,
+    "chapter": 2,
+    "plate": "generated/01-long-01/plates/005.jpg",
+    "motif": "ridge",
+    "source": "2731",
+    "frames": 168
+  },
+  {
+    "frame": 1677,
+    "chapter": 2,
+    "plate": "generated/01-long-01/plates/006.jpg",
+    "motif": "route",
+    "source": "2731",
+    "frames": 192
+  },
+  {
+    "frame": 1869,
+    "chapter": 2,
+    "plate": "generated/01-long-01/plates/007.jpg",
+    "motif": "fork",
+    "source": "2731",
+    "frames": 192
+  },
+  {
+    "frame": 2061,
+    "chapter": 2,
+    "plate": "generated/01-long-01/plates/008.jpg",
+    "motif": "dust",
+    "source": "2731",
+    "frames": 216
+  },
+  {
+    "frame": 2277,
+    "chapter": 2,
+    "plate": "generated/01-long-01/plates/009.jpg",
+    "motif": "reverse",
+    "source": "2731",
+    "frames": 168
+  },
+  {
+    "frame": 2445,
+    "chapter": 2,
+    "plate": "generated/01-long-01/plates/010.jpg",
+    "motif": "pair",
+    "source": "2731",
+    "frames": 216
+  },
+  {
+    "frame": 2661,
+    "chapter": 2,
+    "plate": "generated/01-long-01/plates/011.jpg",
+    "motif": "city",
+    "source": "2731",
+    "frames": 192
+  },
+  {
+    "frame": 2853,
+    "chapter": 2,
+    "plate": "generated/01-long-01/plates/012.jpg",
+    "motif": "ridge",
+    "source": "2731",
+    "frames": 201
+  },
+  {
+    "frame": 3054,
+    "chapter": 2,
+    "plate": "generated/01-long-01/plates/013.jpg",
+    "motif": "city",
+    "source": "1780",
+    "frames": 192
+  },
+  {
+    "frame": 3246,
+    "chapter": 2,
+    "plate": "generated/01-long-01/plates/014.jpg",
+    "motif": "ranks",
+    "source": "1780",
+    "frames": 192
+  },
+  {
+    "frame": 3438,
+    "chapter": 2,
+    "plate": "generated/01-long-01/plates/015.jpg",
+    "motif": "banner",
+    "source": "1780",
+    "frames": 192
+  },
+  {
+    "frame": 3630,
+    "chapter": 2,
+    "plate": "generated/01-long-01/plates/016.jpg",
+    "motif": "road",
+    "source": "2731+1780",
+    "frames": 216
+  },
+  {
+    "frame": 3846,
+    "chapter": 2,
+    "plate": "generated/01-long-01/plates/017.jpg",
+    "motif": "night",
+    "source": "4261",
+    "frames": 192
+  },
+  {
+    "frame": 4038,
+    "chapter": 2,
+    "plate": "generated/01-long-01/plates/018.jpg",
+    "motif": "triple",
+    "source": "4261",
+    "frames": 186
+  },
+  {
+    "frame": 4224,
+    "chapter": 3,
+    "plate": "generated/01-long-01/plates/019.jpg",
+    "motif": "folio",
+    "source": "4261",
+    "frames": 192
+  },
+  {
+    "frame": 4416,
+    "chapter": 3,
+    "plate": "generated/01-long-01/plates/020.jpg",
+    "motif": "one",
+    "source": "4261",
+    "frames": 120
+  },
+  {
+    "frame": 4536,
+    "chapter": 3,
+    "plate": "generated/01-long-01/plates/021.jpg",
+    "motif": "two",
+    "source": "4261",
+    "frames": 120
+  },
+  {
+    "frame": 4656,
+    "chapter": 3,
+    "plate": "generated/01-long-01/plates/022.jpg",
+    "motif": "three",
+    "source": "4261",
+    "frames": 144
+  },
+  {
+    "frame": 4800,
+    "chapter": 3,
+    "plate": "generated/01-long-01/plates/023.jpg",
+    "motif": "triple",
+    "source": "4261",
+    "frames": 192
+  },
+  {
+    "frame": 4992,
+    "chapter": 3,
+    "plate": "generated/01-long-01/plates/024.jpg",
+    "motif": "ink",
+    "source": "4261",
+    "frames": 216
+  },
+  {
+    "frame": 5208,
+    "chapter": 3,
+    "plate": "generated/01-long-01/plates/025.jpg",
+    "motif": "two",
+    "source": "4261",
+    "frames": 168
+  },
+  {
+    "frame": 5376,
+    "chapter": 3,
+    "plate": "generated/01-long-01/plates/026.jpg",
+    "motif": "three",
+    "source": "4261",
+    "frames": 144
+  },
+  {
+    "frame": 5520,
+    "chapter": 3,
+    "plate": "generated/01-long-01/plates/027.jpg",
+    "motif": "folio",
+    "source": "4261",
+    "frames": 168
+  },
+  {
+    "frame": 5688,
+    "chapter": 3,
+    "plate": "generated/01-long-01/plates/028.jpg",
+    "motif": "night",
+    "source": "4261",
+    "frames": 282
+  },
+  {
+    "frame": 5970,
+    "chapter": 3,
+    "plate": "generated/01-long-01/plates/029.jpg",
+    "motif": "two",
+    "source": "4261",
+    "frames": 216
+  },
+  {
+    "frame": 6186,
+    "chapter": 3,
+    "plate": "generated/01-long-01/plates/030.jpg",
+    "motif": "valley",
+    "source": "4261",
+    "frames": 168
+  },
+  {
+    "frame": 6354,
+    "chapter": 3,
+    "plate": "generated/01-long-01/plates/031.jpg",
+    "motif": "folio",
+    "source": "4264",
+    "frames": 168
+  },
+  {
+    "frame": 6522,
+    "chapter": 3,
+    "plate": "generated/01-long-01/plates/032.jpg",
+    "motif": "ink",
+    "source": "4264",
+    "frames": 168
+  },
+  {
+    "frame": 6690,
+    "chapter": 3,
+    "plate": "generated/01-long-01/plates/033.jpg",
+    "motif": "three",
+    "source": "4261+4262",
+    "frames": 168
+  },
+  {
+    "frame": 6858,
+    "chapter": 3,
+    "plate": "generated/01-long-01/plates/034.jpg",
+    "motif": "night",
+    "source": "4262",
+    "frames": 200
+  },
+  {
+    "frame": 7058,
+    "chapter": 4,
+    "plate": "generated/01-long-01/plates/035.jpg",
+    "motif": "folio",
+    "source": "4262",
+    "frames": 192
+  },
+  {
+    "frame": 7250,
+    "chapter": 4,
+    "plate": "generated/01-long-01/plates/036.jpg",
+    "motif": "dunes",
+    "source": "4262",
+    "frames": 168
+  },
+  {
+    "frame": 7418,
+    "chapter": 4,
+    "plate": "generated/01-long-01/plates/037.jpg",
+    "motif": "triple",
+    "source": "4262",
+    "frames": 168
+  },
+  {
+    "frame": 7586,
+    "chapter": 4,
+    "plate": "generated/01-long-01/plates/038.jpg",
+    "motif": "night",
+    "source": "4262",
+    "frames": 168
+  },
+  {
+    "frame": 7754,
+    "chapter": 4,
+    "plate": "generated/01-long-01/plates/039.jpg",
+    "motif": "pair",
+    "source": "4261+4262",
+    "frames": 216
+  },
+  {
+    "frame": 7970,
+    "chapter": 4,
+    "plate": "generated/01-long-01/plates/040.jpg",
+    "motif": "folio",
+    "source": "4262",
+    "frames": 168
+  },
+  {
+    "frame": 8138,
+    "chapter": 4,
+    "plate": "generated/01-long-01/plates/041.jpg",
+    "motif": "match",
+    "source": "4261+4262",
+    "frames": 216
+  },
+  {
+    "frame": 8354,
+    "chapter": 4,
+    "plate": "generated/01-long-01/plates/042.jpg",
+    "motif": "banner",
+    "source": "4262",
+    "frames": 192
+  },
+  {
+    "frame": 8546,
+    "chapter": 4,
+    "plate": "generated/01-long-01/plates/043.jpg",
+    "motif": "book",
+    "source": "4262",
+    "frames": 168
+  },
+  {
+    "frame": 8714,
+    "chapter": 4,
+    "plate": "generated/01-long-01/plates/044.jpg",
+    "motif": "ink",
+    "source": "4262",
+    "frames": 196
+  },
+  {
+    "frame": 8910,
+    "chapter": 4,
+    "plate": "generated/01-long-01/plates/045.jpg",
+    "motif": "sword",
+    "source": "4262",
+    "frames": 216
+  },
+  {
+    "frame": 9126,
+    "chapter": 4,
+    "plate": "generated/01-long-01/plates/046.jpg",
+    "motif": "book",
+    "source": "3063",
+    "frames": 192
+  },
+  {
+    "frame": 9318,
+    "chapter": 4,
+    "plate": "generated/01-long-01/plates/047.jpg",
+    "motif": "pair",
+    "source": "4262+3063",
+    "frames": 144
+  },
+  {
+    "frame": 9462,
+    "chapter": 4,
+    "plate": "generated/01-long-01/plates/048.jpg",
+    "motif": "banner",
+    "source": "3063",
+    "frames": 144
+  },
+  {
+    "frame": 9606,
+    "chapter": 4,
+    "plate": "generated/01-long-01/plates/049.jpg",
+    "motif": "ink",
+    "source": "3063",
+    "frames": 168
+  },
+  {
+    "frame": 9774,
+    "chapter": 4,
+    "plate": "generated/01-long-01/plates/050.jpg",
+    "motif": "chain",
+    "source": "4262+3063",
+    "frames": 192
+  },
+  {
+    "frame": 9966,
+    "chapter": 4,
+    "plate": "generated/01-long-01/plates/051.jpg",
+    "motif": "chain",
+    "source": "4262+3063",
+    "frames": 192
+  },
+  {
+    "frame": 10158,
+    "chapter": 4,
+    "plate": "generated/01-long-01/plates/052.jpg",
+    "motif": "match",
+    "source": "4262+3063",
+    "frames": 192
+  },
+  {
+    "frame": 10350,
+    "chapter": 4,
+    "plate": "generated/01-long-01/plates/053.jpg",
+    "motif": "ridge",
+    "source": "3063",
+    "frames": 184
+  },
+  {
+    "frame": 10534,
+    "chapter": 4,
+    "plate": "generated/01-long-01/plates/054.jpg",
+    "motif": "banner",
+    "source": "4266",
+    "frames": 216
+  },
+  {
+    "frame": 10750,
+    "chapter": 4,
+    "plate": "generated/01-long-01/plates/055.jpg",
+    "motif": "sword",
+    "source": "4266",
+    "frames": 144
+  },
+  {
+    "frame": 10894,
+    "chapter": 4,
+    "plate": "generated/01-long-01/plates/056.jpg",
+    "motif": "nine",
+    "source": "4266",
+    "frames": 144
+  },
+  {
+    "frame": 11038,
+    "chapter": 4,
+    "plate": "generated/01-long-01/plates/057.jpg",
+    "motif": "sword",
+    "source": "4266",
+    "frames": 144
+  },
+  {
+    "frame": 11182,
+    "chapter": 4,
+    "plate": "generated/01-long-01/plates/058.jpg",
+    "motif": "nine",
+    "source": "4266",
+    "frames": 192
+  },
+  {
+    "frame": 11374,
+    "chapter": 4,
+    "plate": "generated/01-long-01/plates/059.jpg",
+    "motif": "dunes",
+    "source": "4266",
+    "frames": 192
+  },
+  {
+    "frame": 11566,
+    "chapter": 4,
+    "plate": "generated/01-long-01/plates/060.jpg",
+    "motif": "pair",
+    "source": "4266+4262",
+    "frames": 282
+  },
+  {
+    "frame": 11848,
+    "chapter": 5,
+    "plate": "generated/01-long-01/plates/061.jpg",
+    "motif": "city",
+    "source": "1780",
+    "frames": 216
+  },
+  {
+    "frame": 12064,
+    "chapter": 5,
+    "plate": "generated/01-long-01/plates/062.jpg",
+    "motif": "bowl",
+    "source": "1780",
+    "frames": 216
+  },
+  {
+    "frame": 12280,
+    "chapter": 5,
+    "plate": "generated/01-long-01/plates/063.jpg",
+    "motif": "table",
+    "source": "1780",
+    "frames": 216
+  },
+  {
+    "frame": 12496,
+    "chapter": 5,
+    "plate": "generated/01-long-01/plates/064.jpg",
+    "motif": "bowl",
+    "source": "1780",
+    "frames": 216
+  },
+  {
+    "frame": 12712,
+    "chapter": 5,
+    "plate": "generated/01-long-01/plates/065.jpg",
+    "motif": "book",
+    "source": "1780",
+    "frames": 168
+  },
+  {
+    "frame": 12880,
+    "chapter": 5,
+    "plate": "generated/01-long-01/plates/066.jpg",
+    "motif": "ranks",
+    "source": "1780",
+    "frames": 192
+  },
+  {
+    "frame": 13072,
+    "chapter": 5,
+    "plate": "generated/01-long-01/plates/067.jpg",
+    "motif": "valley",
+    "source": "1780",
+    "frames": 153
+  },
+  {
+    "frame": 13225,
+    "chapter": 5,
+    "plate": "generated/01-long-01/plates/068.jpg",
+    "motif": "triple",
+    "source": "4261",
+    "frames": 264
+  },
+  {
+    "frame": 13489,
+    "chapter": 5,
+    "plate": "generated/01-long-01/plates/069.jpg",
+    "motif": "match",
+    "source": "4261",
+    "frames": 144
+  },
+  {
+    "frame": 13633,
+    "chapter": 5,
+    "plate": "generated/01-long-01/plates/070.jpg",
+    "motif": "ranks",
+    "source": "1780",
+    "frames": 192
+  },
+  {
+    "frame": 13825,
+    "chapter": 5,
+    "plate": "generated/01-long-01/plates/071.jpg",
+    "motif": "banner",
+    "source": "1780",
+    "frames": 168
+  },
+  {
+    "frame": 13993,
+    "chapter": 5,
+    "plate": "generated/01-long-01/plates/072.jpg",
+    "motif": "city",
+    "source": "1780",
+    "frames": 216
+  },
+  {
+    "frame": 14209,
+    "chapter": 5,
+    "plate": "generated/01-long-01/plates/073.jpg",
+    "motif": "ridge",
+    "source": "1780",
+    "frames": 192
+  },
+  {
+    "frame": 14401,
+    "chapter": 5,
+    "plate": "generated/01-long-01/plates/074.jpg",
+    "motif": "bowl",
+    "source": "1780",
+    "frames": 168
+  },
+  {
+    "frame": 14569,
+    "chapter": 5,
+    "plate": "generated/01-long-01/plates/075.jpg",
+    "motif": "dunes",
+    "source": "1780",
+    "frames": 216
+  },
+  {
+    "frame": 14785,
+    "chapter": 5,
+    "plate": "generated/01-long-01/plates/076.jpg",
+    "motif": "door",
+    "source": "1780",
+    "frames": 216
+  },
+  {
+    "frame": 15001,
+    "chapter": 5,
+    "plate": "generated/01-long-01/plates/077.jpg",
+    "motif": "city",
+    "source": "1780",
+    "frames": 158
+  },
+  {
+    "frame": 15159,
+    "chapter": 5,
+    "plate": "generated/01-long-01/plates/078.jpg",
+    "motif": "reverse",
+    "source": "2731",
+    "frames": 192
+  },
+  {
+    "frame": 15351,
+    "chapter": 5,
+    "plate": "generated/01-long-01/plates/079.jpg",
+    "motif": "door",
+    "source": "1780",
+    "frames": 168
+  },
+  {
+    "frame": 15519,
+    "chapter": 5,
+    "plate": "generated/01-long-01/plates/080.jpg",
+    "motif": "ranks",
+    "source": "1780",
+    "frames": 240
+  },
+  {
+    "frame": 15759,
+    "chapter": 5,
+    "plate": "generated/01-long-01/plates/081.jpg",
+    "motif": "night",
+    "source": "4339",
+    "frames": 267
+  },
+  {
+    "frame": 16026,
+    "chapter": 6,
+    "plate": "generated/01-long-01/plates/082.jpg",
+    "motif": "valley",
+    "source": "4339",
+    "frames": 192
+  },
+  {
+    "frame": 16218,
+    "chapter": 6,
+    "plate": "generated/01-long-01/plates/083.jpg",
+    "motif": "folio",
+    "source": "4339",
+    "frames": 192
+  },
+  {
+    "frame": 16410,
+    "chapter": 6,
+    "plate": "generated/01-long-01/plates/084.jpg",
+    "motif": "pair",
+    "source": "4261+4339",
+    "frames": 192
+  },
+  {
+    "frame": 16602,
+    "chapter": 6,
+    "plate": "generated/01-long-01/plates/085.jpg",
+    "motif": "knot",
+    "source": "4339",
+    "frames": 168
+  },
+  {
+    "frame": 16770,
+    "chapter": 6,
+    "plate": "generated/01-long-01/plates/086.jpg",
+    "motif": "book",
+    "source": "4339",
+    "frames": 168
+  },
+  {
+    "frame": 16938,
+    "chapter": 6,
+    "plate": "generated/01-long-01/plates/087.jpg",
+    "motif": "ink",
+    "source": "4339",
+    "frames": 144
+  },
+  {
+    "frame": 17082,
+    "chapter": 6,
+    "plate": "generated/01-long-01/plates/088.jpg",
+    "motif": "ink",
+    "source": "4339",
+    "frames": 168
+  },
+  {
+    "frame": 17250,
+    "chapter": 6,
+    "plate": "generated/01-long-01/plates/089.jpg",
+    "motif": "pair",
+    "source": "4339",
+    "frames": 240
+  },
+  {
+    "frame": 17490,
+    "chapter": 6,
+    "plate": "generated/01-long-01/plates/090.jpg",
+    "motif": "folio",
+    "source": "4339",
+    "frames": 232
+  },
+  {
+    "frame": 17722,
+    "chapter": 6,
+    "plate": "generated/01-long-01/plates/091.jpg",
+    "motif": "night",
+    "source": "4339",
+    "frames": 216
+  },
+  {
+    "frame": 17938,
+    "chapter": 6,
+    "plate": "generated/01-long-01/plates/092.jpg",
+    "motif": "knot",
+    "source": "4339",
+    "frames": 192
+  },
+  {
+    "frame": 18130,
+    "chapter": 6,
+    "plate": "generated/01-long-01/plates/093.jpg",
+    "motif": "valley",
+    "source": "4339",
+    "frames": 168
+  },
+  {
+    "frame": 18298,
+    "chapter": 6,
+    "plate": "generated/01-long-01/plates/094.jpg",
+    "motif": "folio",
+    "source": "4339",
+    "frames": 192
+  },
+  {
+    "frame": 18490,
+    "chapter": 6,
+    "plate": "generated/01-long-01/plates/095.jpg",
+    "motif": "knot",
+    "source": "4339",
+    "frames": 216
+  },
+  {
+    "frame": 18706,
+    "chapter": 6,
+    "plate": "generated/01-long-01/plates/096.jpg",
+    "motif": "night",
+    "source": "4339",
+    "frames": 226
+  },
+  {
+    "frame": 18932,
+    "chapter": 6,
+    "plate": "generated/01-long-01/plates/097.jpg",
+    "motif": "ink",
+    "source": "4339",
+    "frames": 168
+  },
+  {
+    "frame": 19100,
+    "chapter": 6,
+    "plate": "generated/01-long-01/plates/098.jpg",
+    "motif": "knot",
+    "source": "4339",
+    "frames": 168
+  },
+  {
+    "frame": 19268,
+    "chapter": 6,
+    "plate": "generated/01-long-01/plates/099.jpg",
+    "motif": "valley",
+    "source": "4339",
+    "frames": 192
+  },
+  {
+    "frame": 19460,
+    "chapter": 6,
+    "plate": "generated/01-long-01/plates/100.jpg",
+    "motif": "folio",
+    "source": "4339",
+    "frames": 192
+  },
+  {
+    "frame": 19652,
+    "chapter": 6,
+    "plate": "generated/01-long-01/plates/101.jpg",
+    "motif": "night",
+    "source": "4339",
+    "frames": 216
+  },
+  {
+    "frame": 19868,
+    "chapter": 6,
+    "plate": "generated/01-long-01/plates/102.jpg",
+    "motif": "book",
+    "source": "4339",
+    "frames": 168
+  },
+  {
+    "frame": 20036,
+    "chapter": 6,
+    "plate": "generated/01-long-01/plates/103.jpg",
+    "motif": "ink",
+    "source": "4339",
+    "frames": 192
+  },
+  {
+    "frame": 20228,
+    "chapter": 6,
+    "plate": "generated/01-long-01/plates/104.jpg",
+    "motif": "folio",
+    "source": "4339",
+    "frames": 192
+  },
+  {
+    "frame": 20420,
+    "chapter": 6,
+    "plate": "generated/01-long-01/plates/105.jpg",
+    "motif": "pair",
+    "source": "4262+4339",
+    "frames": 144
+  },
+  {
+    "frame": 20564,
+    "chapter": 6,
+    "plate": "generated/01-long-01/plates/106.jpg",
+    "motif": "banner",
+    "source": "4262",
+    "frames": 161
+  },
+  {
+    "frame": 20725,
+    "chapter": 7,
+    "plate": "generated/01-long-01/plates/107.jpg",
+    "motif": "shield",
+    "source": "1468",
+    "frames": 192
+  },
+  {
+    "frame": 20917,
+    "chapter": 7,
+    "plate": "generated/01-long-01/plates/108.jpg",
+    "motif": "book",
+    "source": "1468",
+    "frames": 168
+  },
+  {
+    "frame": 21085,
+    "chapter": 7,
+    "plate": "generated/01-long-01/plates/109.jpg",
+    "motif": "folio",
+    "source": "1468",
+    "frames": 216
+  },
+  {
+    "frame": 21301,
+    "chapter": 7,
+    "plate": "generated/01-long-01/plates/110.jpg",
+    "motif": "coins",
+    "source": "1468",
+    "frames": 216
+  },
+  {
+    "frame": 21517,
+    "chapter": 7,
+    "plate": "generated/01-long-01/plates/111.jpg",
+    "motif": "shield",
+    "source": "1468",
+    "frames": 192
+  },
+  {
+    "frame": 21709,
+    "chapter": 7,
+    "plate": "generated/01-long-01/plates/112.jpg",
+    "motif": "mail",
+    "source": "1468",
+    "frames": 168
+  },
+  {
+    "frame": 21877,
+    "chapter": 7,
+    "plate": "generated/01-long-01/plates/113.jpg",
+    "motif": "nine",
+    "source": "4266",
+    "frames": 168
+  },
+  {
+    "frame": 22045,
+    "chapter": 7,
+    "plate": "generated/01-long-01/plates/114.jpg",
+    "motif": "shield",
+    "source": "1468",
+    "frames": 248
+  },
+  {
+    "frame": 22293,
+    "chapter": 7,
+    "plate": "generated/01-long-01/plates/115.jpg",
+    "motif": "coins",
+    "source": "1468",
+    "frames": 216
+  },
+  {
+    "frame": 22509,
+    "chapter": 7,
+    "plate": "generated/01-long-01/plates/116.jpg",
+    "motif": "knot",
+    "source": "4339",
+    "frames": 144
+  },
+  {
+    "frame": 22653,
+    "chapter": 7,
+    "plate": "generated/01-long-01/plates/117.jpg",
+    "motif": "pair",
+    "source": "1468+4339",
+    "frames": 144
+  },
+  {
+    "frame": 22797,
+    "chapter": 7,
+    "plate": "generated/01-long-01/plates/118.jpg",
+    "motif": "triple",
+    "source": "4261",
+    "frames": 168
+  },
+  {
+    "frame": 22965,
+    "chapter": 7,
+    "plate": "generated/01-long-01/plates/119.jpg",
+    "motif": "banner",
+    "source": "3063",
+    "frames": 144
+  },
+  {
+    "frame": 23109,
+    "chapter": 7,
+    "plate": "generated/01-long-01/plates/120.jpg",
+    "motif": "ink",
+    "source": "4339",
+    "frames": 144
+  },
+  {
+    "frame": 23253,
+    "chapter": 7,
+    "plate": "generated/01-long-01/plates/121.jpg",
+    "motif": "book",
+    "source": "4339",
+    "frames": 144
+  },
+  {
+    "frame": 23397,
+    "chapter": 7,
+    "plate": "generated/01-long-01/plates/122.jpg",
+    "motif": "night",
+    "source": "4261+4339",
+    "frames": 180
+  },
+  {
+    "frame": 23577,
+    "chapter": 7,
+    "plate": "generated/01-long-01/plates/123.jpg",
+    "motif": "end",
+    "source": "0",
+    "frames": 308
+  }
+]
