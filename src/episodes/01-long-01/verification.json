@@ -1,0 +1,26 @@
+{
+  "file": "out/01-long-01/v2/01-long-01-Khalid-documentary.mp4",
+  "bytes": 211424778,
+  "sha256": "ee758a4b0848f301971ea29dff1b7ea577171869ebb5fe3ac4e526a193165e20",
+  "profile": "long",
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": "24/1",
+    "codec": "h264",
+    "duration_s": 995.208
+  },
+  "audio": {
+    "codec": "aac",
+    "sample_rate": 48000,
+    "channels": 1,
+    "duration_s": 995.3,
+    "lufs": -14.8,
+    "true_peak_dbfs": -1.2
+  },
+  "av_sync_delta_s": 0.092,
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "verified_at": "2026-12-28T08:29:40Z"
+}

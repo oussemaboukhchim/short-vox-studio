@@ -1,0 +1,127 @@
+{
+  "id": "01-long-01",
+  "duration_s": 995.2083333333334,
+  "frames": 23885,
+  "fps": 24,
+  "chapters": [
+    {
+      "chapter": 1,
+      "file": "out/01-long-01/v2/ch1.mp4",
+      "frames": 1125,
+      "duration_s": 46.875,
+      "sha256": "16383bfc23585543c2af311662582e0c7b07ab1e932f2bb047f40f31e33765ce",
+      "bytes": 10170520,
+      "source": "Codex Cloud checkpoint"
+    },
+    {
+      "chapter": 2,
+      "file": "out/01-long-01/v2/ch2.mp4",
+      "frames": 3099,
+      "duration_s": 129.125,
+      "sha256": "0ae959d0becfe49f0e10439942c10f30117bcc7db74a8ce33c9b843835e4a7da",
+      "bytes": 26250535,
+      "source": "Codex Cloud checkpoint"
+    },
+    {
+      "chapter": 3,
+      "file": "out/01-long-01/v2/ch3.mp4",
+      "frames": 2834,
+      "duration_s": 118.08333333333333,
+      "sha256": "e43c100dd8d9360dd900d02fcee09f6bb75a3a6b33d9e0d58ce5142c31becf84",
+      "bytes": 20574471,
+      "source": "Codex Cloud checkpoint"
+    },
+    {
+      "chapter": 4,
+      "file": "out/01-long-01/v2/ch4.mp4",
+      "frames": 4790,
+      "duration_s": 199.58333333333334,
+      "sha256": "5d0e3b7745832c13224bb182b9431113cade6de9efd1e2765747c93c3a1bab4d",
+      "bytes": 36956685,
+      "source": "Codex Cloud checkpoint"
+    },
+    {
+      "chapter": 5,
+      "file": "out/01-long-01/v2/ch5.mp4",
+      "frames": 4178,
+      "duration_s": 174.08333333333334,
+      "sha256": "cb45a31a4be53e2f34f0d91bbc5f0862cca365dae0efc1ba001e48fc855d577f",
+      "bytes": 33359839,
+      "source": "Dot Cloud recovered renderer"
+    },
+    {
+      "chapter": 6,
+      "file": "out/01-long-01/v2/ch6.mp4",
+      "frames": 4699,
+      "duration_s": 195.79166666666666,
+      "sha256": "61a55a437cfb70d9824b5d856179d648d15a9f9eb11f531a2f701ae9fd8aea7e",
+      "bytes": 36350250,
+      "source": "Dot Cloud recovered renderer"
+    },
+    {
+      "chapter": 7,
+      "file": "out/01-long-01/v2/ch7.mp4",
+      "frames": 3160,
+      "duration_s": 131.66666666666666,
+      "sha256": "20eae8c6e3c9145e0761b33809e075941ab4ff12bce6e1c0c6234b39ae19dcc6",
+      "bytes": 26584056,
+      "source": "Dot Cloud recovered renderer"
+    }
+  ],
+  "audio": {
+    "file": "out/01-long-01/v2/master.m4a",
+    "sha256": "856cf0eb9d2de0c53f835dfa0d74ad286e87de50d4c442a930bd3727184051e2"
+  },
+  "recovered_packages": [
+    {
+      "name": "01-long-01-E3.zip",
+      "file_id": "file_00000000ee1491f4bb29bcec78bac70e",
+      "library_file_id": "libfile_ec7e7146ca948191b70aa442e9a87403",
+      "size": 36674458,
+      "sha256": "3b5aef6c4d419f3ead0866c13572f5e1a593bfc1384e8ddba50e6df708a35620"
+    },
+    {
+      "name": "01-long-01-E2.zip",
+      "file_id": "file_00000000a05091f493c9c19bcb88b552",
+      "library_file_id": "libfile_72d3de9d59388191bf5990499150b304",
+      "size": 20429645,
+      "sha256": "e903e5fc59e7240d8d0d5e090cba6f7be42a81310218e1382ffeb585a1e31967"
+    },
+    {
+      "name": "01-long-01-E1.zip",
+      "file_id": "file_00000000db0c91f485aafd201ea5da59",
+      "library_file_id": "libfile_98f0faaedf5081919456c8ed033a6124",
+      "size": 36272319,
+      "sha256": "f46c34f7b531c8c7acd346f415da660ab3db36ab3ced9a569fe4e6ecca415cc7"
+    },
+    {
+      "name": "01-long-01-D2.zip",
+      "file_id": "file_00000000a4c89210a965a35782b2a87c",
+      "library_file_id": "libfile_280ae36248a88191a96289bb8088339e",
+      "size": 35518545,
+      "sha256": "38d1f10822142e9e952dc963365ba89ec350a6c0df9511936db70e13cc687b5e"
+    },
+    {
+      "name": "01-long-01-D1.zip",
+      "file_id": "file_00000000737c91f4a026ce6e6f937251",
+      "library_file_id": "libfile_e25f2293bd788191b70474834d9ec0bc",
+      "size": 40543036,
+      "sha256": "61b67d94e937b2353ea91091f344f28f93bca1a99cdac9688e41024036c191c3"
+    },
+    {
+      "name": "01-long-01-C.zip",
+      "file_id": "file_000000004bd491f4a6a39026c9ea054d",
+      "library_file_id": "libfile_4336bd9d67908191b0822fad23bd70b3",
+      "size": 45528300,
+      "sha256": "45024edd2f336a297c162fba39b6324911f002b0cf68124802fa37df6ae923d9"
+    }
+  ],
+  "delivery": {
+    "file_id": "file_00000000213092108f086631a25cde82",
+    "library_file_id": "libfile_7d6e0cde3f548191a4e058d4656a02e9",
+    "version": 0,
+    "bytes": 211424778,
+    "sha256": "ee758a4b0848f301971ea29dff1b7ea577171869ebb5fe3ac4e526a193165e20",
+    "status": "private local_verified; Library owner link sent"
+  }
+}

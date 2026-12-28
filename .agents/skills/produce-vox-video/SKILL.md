@@ -16,7 +16,7 @@ Follow this workflow when producing a Short (`1080×1920`, `30 fps`, `--format s
 2. Lock the script:
    - For Shorts: use [goal-driven-historical-shorts](../goal-driven-historical-shorts/SKILL.md) + `factory/SCRIPT_EXTRACTION_METHOD.md`.
    - For legacy 2–5 minute micro-films: follow `factory/LONG_VIDEO_METHOD.md`.
-   - For 15–45 minute autonomous documentaries: follow `factory/DOCUMENTARY_METHOD.md`; its chapter-based script, segmentation, QA, authorized audio and local/shared-git delivery rules take precedence over the micro-film/Short workflow.
+   - For 15–45 minute autonomous documentaries: follow `factory/DOCUMENTARY_METHOD.md`; its chapter-based script, segmentation, QA, authorized audio and local/shared-git delivery rules take precedence over the micro-film/Short workflow. The native VOX visual engine and real preview gate remain mandatory; do not substitute flat Python-generated slides.
    - Preserve `manual: true` scripts verbatim. For registered AI-generated Shorts, run `python scripts/factory_cli.py review-short <id>` on the final narration and manifest **before** Gemini TTS. Missing/stale review means revise and review again.
    - Run `python scripts/ypp_audit.py --script <script.txt> --source "<chapter.txt>" --format <short|long>` BEFORE TTS to verify prose originality and check `estimated_duration_s` (~1.9 words/s).
 3. Synthesize and align audio:

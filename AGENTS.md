@@ -36,7 +36,7 @@
 
 ## 2b. Long documentary profile (15–45 minutes)
 
-Read [`factory/DOCUMENTARY_METHOD.md`](factory/DOCUMENTARY_METHOD.md) for long-form editorial, chapter segmentation, audio/visual QA, recovery and report. `LONG_VIDEO_METHOD.md` remains the legacy 2–5 minute micro-film guide; never use the Short or micro-film runtime formula for a documentary. Long and Short queues are separate; automate `next --format long` / `next --format short`, assert the same format in `enter`, and preserve the shared register and existing deliveries. Do not use `--format all` in scheduled tasks.
+Read [`factory/DOCUMENTARY_METHOD.md`](factory/DOCUMENTARY_METHOD.md) for long-form editorial, chapter segmentation, audio/visual QA, recovery and report. `LONG_VIDEO_METHOD.md` remains the legacy 2–5 minute micro-film guide; never use the Short or micro-film runtime formula for a documentary. Native VOX visual identity is mandatory for documentaries: use the actual Remotion VoxProStage + CinemaStage scene engine, not a slideshow or alternative renderer wrapped in OffthreadVideo; COMPOSED requires the evidence gate in DOCUMENTARY_METHOD.md. Long and Short queues are separate; automate `next --format long` / `next --format short`, assert the same format in `enter`, and preserve the shared register and existing deliveries. Do not use `--format all` in scheduled tasks.
 
 ---
 

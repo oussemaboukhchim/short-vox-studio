@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-28T08:22:10Z",
+  "updated_at": "2026-12-28T08:34:11Z",
   "stories": [
     {
       "id": "01",
@@ -464,19 +464,17 @@
           "score": 8.5,
           "editorial_pass": true,
           "origin": "AI_GENERATED",
-          "status": "IN_PROGRESS",
-          "agent": "studio-agent",
+          "status": "BLOCKED",
+          "agent": "dot-recovery",
           "started_at": "2026-12-28T04:10:46Z",
-          "finished_at": "2026-12-28T04:21:57Z",
+          "finished_at": "2026-12-28T08:34:11Z",
           "delivery": null,
           "completed_steps": [
             "SCRIPT_READY",
             "TTS_DONE",
-            "ALIGNED",
-            "ASSETS_READY",
-            "COMPOSED"
+            "ALIGNED"
           ],
-          "last_step": "COMPOSED",
+          "last_step": "ALIGNED",
           "log": [
             {
               "at": "2026-12-28T04:10:46Z",
@@ -543,6 +541,48 @@
               "type": "CHECKPOINT",
               "step": "COMPOSED",
               "note": "Composition de sept flux à 24 i/s. TypeScript OK, audit statique TSX en échec sur heuristiques moteur, musique et bruitages. Revue manuelle."
+            },
+            {
+              "at": "2026-12-28T08:32:08Z",
+              "type": "CHECKPOINT",
+              "step": "RENDERED",
+              "note": "Codex Cloud credit exhaustion after ch4; recovered C/D1/D2/E1/E2/E3 checksums and ch1–4; rendered ch5–7 with unchanged film.py on separate Dot Cloud."
+            },
+            {
+              "at": "2026-12-28T08:32:08Z",
+              "type": "CHECKPOINT",
+              "step": "MASTERED",
+              "note": "Voix originale remasterisée AAC 48 kHz -14.8 LUFS, true peak -1.2 dBFS, 7 chapitres concaténés."
+            },
+            {
+              "at": "2026-12-28T08:32:09Z",
+              "type": "CHECKPOINT",
+              "step": "VERIFIED",
+              "note": "verify_video.py --profile long PASS, 995.208 s, 23885 frames, delta 0.092 s; full decode PASS; 21 stills sampled."
+            },
+            {
+              "at": "2026-12-28T08:32:09Z",
+              "type": "CHECKPOINT",
+              "step": "DELIVERED",
+              "note": "Master privé sauvegardé en Library et lien propriétaire envoyé; aucun upload YouTube."
+            },
+            {
+              "at": "2026-12-28T08:32:09Z",
+              "type": "EXIT",
+              "step": "DONE",
+              "note": "Première version complète remise en privé; validation technique PASS, revue éditoriale avant toute publication recommandée."
+            },
+            {
+              "at": "2026-12-28T08:34:11Z",
+              "type": "INVALIDATE",
+              "step": "ASSETS_READY,COMPOSED,RENDERED,MASTERED,VERIFIED,DELIVERED",
+              "note": "Oussema rejected the flat infographic first cut: actual studio VOX artistic engine not applied. Preserve script, voice, alignment and V1 private file as reference; rebuild visuals in native VOX engine."
+            },
+            {
+              "at": "2026-12-28T08:34:11Z",
+              "type": "EXIT",
+              "step": "BLOCKED",
+              "note": "First cut rejected by Oussema: not studio VOX. Native VOX composition and real artistic preview required; Codex Cloud credits exhausted. Script/voice preserved; no publication."
             }
           ],
           "script_file": "factory/stories/01/01-long-01.txt",
@@ -601,46 +641,6 @@
                 "path": "src/episodes/01-long-01/shots.txt",
                 "sha256": "b99a695170d5c123baaff8195c5a6c0a185b9d367fc45b702732b3c47a1c26a6",
                 "bytes": 8562,
-                "recoverable_in_git": true
-              }
-            ],
-            "ASSETS_READY": [
-              {
-                "path": "src/episodes/01-long-01/assets.json",
-                "sha256": "b10dd915f657cfd89d1cd745f11d93df10cdca0e332dcc9c23cd1c8ad5f0f657",
-                "bytes": 14923,
-                "recoverable_in_git": true
-              },
-              {
-                "path": "src/episodes/01-long-01/plates.py",
-                "sha256": "a8ec02d282c67f312f902850f3bfc50b197c3076163b835b43450d93778214e1",
-                "bytes": 10491,
-                "recoverable_in_git": true
-              },
-              {
-                "path": "src/episodes/01-long-01/Opening.tsx",
-                "sha256": "a4e671dfd9f43ec8e60cbbd3d88736e48ca4f256c3a64008eda2e11fc2c8adf0",
-                "bytes": 2932,
-                "recoverable_in_git": true
-              }
-            ],
-            "COMPOSED": [
-              {
-                "path": "src/episodes/01-long-01/Khalid.tsx",
-                "sha256": "2faab7d2defd80b08cfc495399307d9a1af989eb1a7f388ffa86ae01ffbd7db4",
-                "bytes": 847,
-                "recoverable_in_git": true
-              },
-              {
-                "path": "src/episodes/01-long-01/film.py",
-                "sha256": "0c7773bae99cdbd878267681a92e436535c5b3083634b79599b576c55e5cfdd5",
-                "bytes": 4868,
-                "recoverable_in_git": true
-              },
-              {
-                "path": "src/episodes/01-long-01/shots.json",
-                "sha256": "81b783bcf3e5160cfff8a74f8ef6f05e0ea9be0857400acbe8f6d0ca4c0f7037",
-                "bytes": 19936,
                 "recoverable_in_git": true
               }
             ]

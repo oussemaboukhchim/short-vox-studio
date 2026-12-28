@@ -32,6 +32,7 @@ import sys
 
 from env_utils import advisory_file_lock
 from verify_video import file_sha256
+from documentary_vox_gate import verify_vox_review
 from youtube_transfer import confirmed_delivery, read_timestamp, save_receipt
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -315,6 +316,8 @@ def invalidate_steps(short: dict, steps_to_remove: list[str], reason: str, event
     if not removed:
         return []
     short["completed_steps"] = [s for s in done if s not in removed]
+    if "COMPOSED" in removed:
+        short.pop("documentary_vox_review", None)
     if "VERIFIED" in removed:
         short.pop("verification", None)
     if "DELIVERED" in removed:
@@ -1196,6 +1199,18 @@ def cmd_checkpoint(args: argparse.Namespace) -> None:
             review_registered_short(story, short)
 
         expected_profile = short.get("format", "short")
+        # Require the native studio visual engine, not only a long container.
+        # Shorts and legacy micro-films remain unchanged.
+        if expected_profile == "long" and short.get("documentary_target_minutes") is not None:
+            if args.step == "COMPOSED":
+                short["documentary_vox_review"] = verify_vox_review(ROOT, short["id"], getattr(args, "vox_review", None))
+            elif args.step == "RENDERED":
+                previous = short.get("documentary_vox_review") or {}
+                review_path = Path(previous["path"]) if previous.get("path") else None
+                verified = verify_vox_review(ROOT, short["id"], review_path)
+                if verified != previous:
+                    raise SystemExit("ERROR: Documentary VOX review changed; repeat COMPOSED review.")
+
         if args.step == "VERIFIED":
             if not args.verification:
                 raise SystemExit("ERROR: VERIFIED requires --verification from verify_video.py.")
@@ -1577,6 +1592,7 @@ def main() -> None:
     p_cp.add_argument("--note", default="")
     p_cp.add_argument("-a", "--artifact", type=Path, action="append", default=[], help="Repeatable artifact file path to hash & track")
     p_cp.add_argument("--skip-prereq-check", action="store_true", help="Bypass step prerequisite order check (legacy recovery only)")
+    p_cp.add_argument("--vox-review", type=Path, help="Native studio visual review JSON required for documentary COMPOSED")
     p_cp.add_argument("--verification", type=Path, help="Successful verify_video.py report, required for VERIFIED")
     delivery = p_cp.add_mutually_exclusive_group()
     delivery.add_argument("--receipt", type=Path, help="Confirmed YouTube receipt, required for YouTube DELIVERED")
