@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-28T08:12:22Z",
+  "updated_at": "2026-12-28T08:17:00Z",
   "stories": [
     {
       "id": "01",
@@ -470,9 +470,10 @@
           "finished_at": "2026-12-28T04:21:57Z",
           "delivery": null,
           "completed_steps": [
-            "SCRIPT_READY"
+            "SCRIPT_READY",
+            "TTS_DONE"
           ],
-          "last_step": "SCRIPT_READY",
+          "last_step": "TTS_DONE",
           "log": [
             {
               "at": "2026-12-28T04:10:46Z",
@@ -509,6 +510,12 @@
               "type": "ENTRY",
               "step": "TTS_DONE",
               "note": "Reprise c51 après fenêtre du quota. Lot B restauré."
+            },
+            {
+              "at": "2026-12-28T08:17:00Z",
+              "type": "CHECKPOINT",
+              "step": "TTS_DONE",
+              "note": "16 prises écoutées, doublons c52 et c61 retirés, nom c72 corrigé. Lot C libfile_4336bd9d67908191b0822fad23bd70b3. Ouverture r11 recalée."
             }
           ],
           "script_file": "factory/stories/01/01-long-01.txt",
@@ -527,6 +534,26 @@
                 "path": "factory/stories/01/01-long-01-plan.json",
                 "sha256": "0c9635f0a9fd573c1c33386a6aa7f21d3dc9e575933b2bafafffb9237e01cba6",
                 "bytes": 7553,
+                "recoverable_in_git": true
+              }
+            ],
+            "TTS_DONE": [
+              {
+                "path": "public/generated/01-long-01/v2/voice.flac",
+                "sha256": "37ca1815ad81b36479a2ba16068ffd88271c56856988df1e5cc4441160388323",
+                "bytes": 24588082,
+                "recoverable_in_git": false
+              },
+              {
+                "path": "src/episodes/01-long-01/voice.json",
+                "sha256": "14f3925c3823f110ef0f9559dfbd5ccaae8fb8e7e92bf0664b3e0994167b3417",
+                "bytes": 4161,
+                "recoverable_in_git": true
+              },
+              {
+                "path": "src/episodes/01-long-01/audio.py",
+                "sha256": "3e1434dfbf1feeac476cadf8ac6e2ebc0bd2fad7741d0a016b9af14c9c454d72",
+                "bytes": 1957,
                 "recoverable_in_git": true
               }
             ]
