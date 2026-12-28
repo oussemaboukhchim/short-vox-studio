@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-28T04:21:57Z",
+  "updated_at": "2026-12-28T08:12:22Z",
   "stories": [
     {
       "id": "01",
@@ -464,7 +464,7 @@
           "score": 8.5,
           "editorial_pass": true,
           "origin": "AI_GENERATED",
-          "status": "BLOCKED",
+          "status": "IN_PROGRESS",
           "agent": "studio-agent",
           "started_at": "2026-12-28T04:10:46Z",
           "finished_at": "2026-12-28T04:21:57Z",
@@ -503,6 +503,12 @@
               "type": "EXIT",
               "step": "BLOCKED",
               "note": "Quota quotidien gratuit Gemini TTS épuisé (HTTP 429, c51). Lot B restauré et vérifié, 488,02 s brutes sur quatre chapitres. Test inter-workspace A réussi."
+            },
+            {
+              "at": "2026-12-28T08:12:22Z",
+              "type": "ENTRY",
+              "step": "TTS_DONE",
+              "note": "Reprise c51 après fenêtre du quota. Lot B restauré."
             }
           ],
           "script_file": "factory/stories/01/01-long-01.txt",

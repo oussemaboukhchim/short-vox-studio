@@ -73,3 +73,4 @@
 | 2026-12-28T04:14:48Z | **EXIT** | `01-long-01` | `studio-agent` | `BLOCKED` | [01-long-01.md](reports/01-long-01.md) | Lot réel A restauré localement, 12 SHA vérifiés. Contrôle sur une seconde instance Cloud encore requis avant rendu complet. Voix ch01 seule. |
 | 2026-12-28T04:17:03Z | **ENTRY** | `01-long-01` | `studio-agent` | `IN_PROGRESS (TTS_DONE)` | [01-long-01.md](reports/01-long-01.md) | Reprise après restauration indépendante sur Dot Cloud |
 | 2026-12-28T04:21:57Z | **EXIT** | `01-long-01` | `studio-agent` | `BLOCKED` | [01-long-01.md](reports/01-long-01.md) | Quota quotidien gratuit Gemini TTS épuisé (HTTP 429, c51). Lot B restauré et vérifié, 488,02 s brutes sur quatre chapitres. Test inter-workspace A réussi. |
+| 2026-12-28T08:12:22Z | **ENTRY** | `01-long-01` | `studio-agent` | `IN_PROGRESS (TTS_DONE)` | [01-long-01.md](reports/01-long-01.md) | Reprise c51 après fenêtre du quota. Lot B restauré. |
