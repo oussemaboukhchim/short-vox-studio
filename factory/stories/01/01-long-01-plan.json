@@ -1,0 +1,199 @@
+{
+  "target_minutes": 17,
+  "promise": "كيف نفهم الثناء في مؤتة والإنكار في بني جذيمة؟",
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": "الاسم الرابع",
+      "beats": [
+        "تعيين الأمراء والبحث عن جعفر",
+        "النعي قبل الخبر والدمع ولقب السيف",
+        "تسمية خالد عن غير إمرة، طريق أنس نفسه",
+        "لفظ القوم والأسر والامتناع والدعاء مرتين"
+      ],
+      "source_refs": [
+        "4261",
+        "4262",
+        "3063",
+        "4339"
+      ],
+      "visual_intent": "Trois bandes de lin puis emplacement vide",
+      "voice_in": "ثلاثة أسماء، رُتّبت قبل أن يخرج ",
+      "voice_out": "تة، وما الذي أنكره في بني جَذِيمَة؟",
+      "target_seconds": 44,
+      "script_block": 1
+    },
+    {
+      "id": "ch02",
+      "title": "غبار على الطريق",
+      "beats": [
+        "الغميم والغبار وإنذار قريش، سياق لقيادة الخيل",
+        "المجلس وتوزيع الجيش والأمان دون ترجيح الجهة"
+      ],
+      "source_refs": [
+        "2731",
+        "1780a"
+      ],
+      "visual_intent": "Schéma non topographique, piste ocre et poussière",
+      "voice_in": "لنترك الراية لحظة، ولننظر إلى ال",
+      "voice_out": "بالمسلمين أميرا عليهم. فمن خرج بهم؟",
+      "target_seconds": 127,
+      "script_block": 2
+    },
+    {
+      "id": "ch03",
+      "title": "ترتيب الإمرة",
+      "beats": [
+        "تعيين الأمراء والبحث عن جعفر",
+        "تحية ابن جعفر"
+      ],
+      "source_refs": [
+        "4261",
+        "4264"
+      ],
+      "visual_intent": "Noms successifs sur bande verticale puis arrêt sur جعفر",
+      "voice_in": "يروي عبد الله بن عمر رَضِيَ اللَ",
+      "voice_out": "أناس لم يصلهم بعدُ نبأ ما وقع فيها.",
+      "target_seconds": 127,
+      "script_block": 3
+    },
+    {
+      "id": "ch04",
+      "title": "من حمل الراية؟",
+      "beats": [
+        "النعي قبل الخبر والدمع ولقب السيف",
+        "تسمية خالد عن غير إمرة، طريق أنس نفسه",
+        "الصفيحة اليمانية"
+      ],
+      "source_refs": [
+        "4262",
+        "3063",
+        "4266"
+      ],
+      "visual_intent": "Deux colonnes reliées à أنس, lame yéménite stylisée",
+      "voice_in": "عن أنس بن مالك رَضِيَ اللَّهُ عَ",
+      "voice_out": "َّى اللَّهُ عَلَيْهِ وَسَلَّمَ عنه.",
+      "target_seconds": 200,
+      "script_block": 4
+    },
+    {
+      "id": "ch05",
+      "title": "العودة إلى مكة",
+      "beats": [
+        "المجلس وتوزيع الجيش والأمان دون ترجيح الجهة",
+        "الغميم والغبار وإنذار قريش، سياق لقيادة الخيل"
+      ],
+      "source_refs": [
+        "1780a",
+        "2731"
+      ],
+      "visual_intent": "Pivot vers trois colonnes simultanées sans orientation",
+      "voice_in": "والآن نعود إلى مكة. يروي أبو هري",
+      "voice_out": "ن قوم آخرين ما يعبّرون به عن دينهم؟",
+      "target_seconds": 174,
+      "script_block": 5
+    },
+    {
+      "id": "ch06",
+      "title": "أمر الأسرى",
+      "beats": [
+        "لفظ القوم والأسر والامتناع والدعاء مرتين"
+      ],
+      "source_refs": [
+        "4339"
+      ],
+      "visual_intent": "Deux expressions en regard puis parole du témoin, silence",
+      "voice_in": "بعث النَّبِيُّ صَلَّى اللَّهُ عَ",
+      "voice_out": " نعرف لماذا اقترن اسم الرجل بالسيف؟",
+      "target_seconds": 211,
+      "script_block": 6
+    },
+    {
+      "id": "ch07",
+      "title": "الدروع والإنصاف",
+      "beats": [
+        "حبس الدروع والعتاد لا جرد التركة",
+        "لفظ القوم والأسر والامتناع والدعاء مرتين",
+        "تعيين الأمراء والبحث عن جعفر"
+      ],
+      "source_refs": [
+        "1468",
+        "4339",
+        "4261"
+      ],
+      "visual_intent": "Texture de mailles puis retour au lin et sources",
+      "voice_in": "بقي أن نرى السلاح مرة أخيرة، بعي",
+      "voice_out": "تلى، خبرَ الأسير الذي أبى أن يقتله.",
+      "target_seconds": 137,
+      "script_block": 7
+    }
+  ],
+  "sources": [
+    {
+      "id": "2731",
+      "reference": "صحيح البخاري 2731",
+      "url": "https://sunnah.com/bukhari:2731",
+      "scope": "الغميم والغبار وإنذار قريش، سياق لقيادة الخيل",
+      "grade": "صحيح في أصل الكتاب"
+    },
+    {
+      "id": "4261",
+      "reference": "صحيح البخاري 4261",
+      "url": "https://sunnah.com/bukhari:4261",
+      "scope": "تعيين الأمراء والبحث عن جعفر",
+      "grade": "صحيح في أصل الكتاب"
+    },
+    {
+      "id": "4264",
+      "reference": "صحيح البخاري 4264",
+      "url": "https://sunnah.com/bukhari:4264",
+      "scope": "تحية ابن جعفر",
+      "grade": "صحيح في أصل الكتاب"
+    },
+    {
+      "id": "4262",
+      "reference": "صحيح البخاري 4262",
+      "url": "https://sunnah.com/bukhari:4262",
+      "scope": "النعي قبل الخبر والدمع ولقب السيف",
+      "grade": "صحيح في أصل الكتاب"
+    },
+    {
+      "id": "3063",
+      "reference": "صحيح البخاري 3063",
+      "url": "https://sunnah.com/bukhari:3063",
+      "scope": "تسمية خالد عن غير إمرة، طريق أنس نفسه",
+      "grade": "صحيح في أصل الكتاب"
+    },
+    {
+      "id": "4266",
+      "reference": "صحيح البخاري 4266",
+      "url": "https://sunnah.com/bukhari:4266",
+      "scope": "الصفيحة اليمانية",
+      "grade": "صحيح في أصل الكتاب"
+    },
+    {
+      "id": "1780a",
+      "reference": "صحيح مسلم 1780a",
+      "url": "https://sunnah.com/muslim:1780a",
+      "scope": "المجلس وتوزيع الجيش والأمان دون ترجيح الجهة",
+      "grade": "صحيح في أصل الكتاب"
+    },
+    {
+      "id": "4339",
+      "reference": "صحيح البخاري 4339",
+      "url": "https://sunnah.com/bukhari:4339",
+      "scope": "لفظ القوم والأسر والامتناع والدعاء مرتين",
+      "grade": "صحيح في أصل الكتاب"
+    },
+    {
+      "id": "1468",
+      "reference": "صحيح البخاري 1468",
+      "url": "https://sunnah.com/bukhari:1468",
+      "scope": "حبس الدروع والعتاد لا جرد التركة",
+      "grade": "صحيح في أصل الكتاب"
+    }
+  ],
+  "editorial_review": "8.5/10. Fil clair par Ibn Umar et les deux listes. Risque de ralentissement dans la transmission, limiter le schéma au tronc commun. Résolution par le matériel affecté. Écarter dialogue de conversion, détails tactiques, motifs, mort et testament. Muslim 1780a diffère du chapitre sur le côté, neutralisé.",
+  "editorial_pass": true,
+  "script_sha256": "08c22d1fff4f33a0b166fd4b42e2f1fcf944eceff962580c3846340e57a1551e"
+}

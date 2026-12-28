@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-27T20:01:20Z",
+  "updated_at": "2026-12-28T04:10:46Z",
   "stories": [
     {
       "id": "01",
@@ -455,6 +455,57 @@
             "confirmed_at": "2026-11-28T11:14:00Z",
             "video_sha256": "ad1153644886bc9c541b3f17a39f7239cf70bb58653594112dd84e5862075666",
             "kind": "youtube"
+          }
+        },
+        {
+          "id": "01-long-01",
+          "title": "خالد بن الوليد | من حمل الراية بعد الثلاثة؟",
+          "format": "long",
+          "score": 8.5,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "IN_PROGRESS",
+          "agent": "studio-agent",
+          "started_at": "2026-12-28T04:10:46Z",
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [
+            {
+              "at": "2026-12-28T04:10:46Z",
+              "type": "ENTRY",
+              "step": "TTS_DONE",
+              "note": "Entered work on production (mode=shared-git)"
+            },
+            {
+              "at": "2026-12-28T04:10:46Z",
+              "type": "CHECKPOINT",
+              "step": "SCRIPT_READY",
+              "note": "7 chapitres, 9 références, audit PASS."
+            }
+          ],
+          "script_file": "factory/stories/01/01-long-01.txt",
+          "documentary_target_minutes": 17,
+          "documentary_plan_file": "factory/stories/01/01-long-01-plan.json",
+          "mode": "shared-git",
+          "artifacts": {
+            "SCRIPT_READY": [
+              {
+                "path": "factory/stories/01/01-long-01.txt",
+                "sha256": "08c22d1fff4f33a0b166fd4b42e2f1fcf944eceff962580c3846340e57a1551e",
+                "bytes": 18839,
+                "recoverable_in_git": true
+              },
+              {
+                "path": "factory/stories/01/01-long-01-plan.json",
+                "sha256": "0c9635f0a9fd573c1c33386a6aa7f21d3dc9e575933b2bafafffb9237e01cba6",
+                "bytes": 7553,
+                "recoverable_in_git": true
+              }
+            ]
           }
         }
       ]

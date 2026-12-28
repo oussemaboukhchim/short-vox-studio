@@ -69,3 +69,4 @@
 | 2026-12-22T23:09:02Z | **EXIT** | `10-short-03` | `cloud` | `DONE` | [10-short-03.md](reports/10-short-03.md) | Confirmation YouTube à 2026-12-22T23:08:44Z. Publication le 23 décembre 2026 à 13 h 23 min 10 s à Tunis. |
 | 2026-12-26T04:01:25Z | **ENTRY** | `11-short-01` | `cloud` | `IN_PROGRESS (TTS_DONE)` | [11-short-01.md](reports/11-short-01.md) | Six hommes, une monture. Le tissu et le secret de l’œuvre. Bukhari 4128. |
 | 2026-12-26T04:06:53Z | **EXIT** | `11-short-01` | `cloud` | `BLOCKED` | [11-short-01.md](reports/11-short-01.md) | SCRIPT_READY. TTS Gemini et accès YouTube indisponibles. Sept plans et composition préparatoire conservés. Aucun téléversement. |
+| 2026-12-28T04:10:46Z | **ENTRY** | `01-long-01` | `studio-agent` | `IN_PROGRESS (TTS_DONE)` | [01-long-01.md](reports/01-long-01.md) | Entered work on production (mode=shared-git) |
