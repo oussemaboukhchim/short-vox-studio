@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-28T10:48:41Z",
+  "updated_at": "2026-12-28T11:11:49Z",
   "stories": [
     {
       "id": "01",
@@ -4263,19 +4263,131 @@
       "id": "13",
       "title": "أبو الدرداء",
       "source_file": "Rijel hawla al rassoul/13 - أبو الدرداء.txt",
-      "scripts_status": "PENDING",
-      "scripts_source": null,
+      "scripts_status": "READY",
+      "scripts_source": "AI_GENERATED",
       "scripts_file": "factory/stories/13/scripts.json",
-      "shorts": []
+      "shorts": [
+        {
+          "id": "13-short-01",
+          "title": "لماذا بكى أبو الدرداء يوم فتح قبرص؟",
+          "format": "short",
+          "score": 8.8,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/13/13-short-01.txt",
+          "script_manifest": "factory/stories/13/scripts.json"
+        }
+      ],
+      "chapter_exploration_summary": {
+        "verified": 2,
+        "pending": 4,
+        "excluded": 3
+      }
     },
     {
       "id": "14",
       "title": "أبو هريرة",
       "source_file": "Rijel hawla al rassoul/14 - أبو هريرة.txt",
-      "scripts_status": "PENDING",
-      "scripts_source": null,
+      "scripts_status": "READY",
+      "scripts_source": "AI_GENERATED",
       "scripts_file": "factory/stories/14/scripts.json",
-      "shorts": []
+      "shorts": [
+        {
+          "id": "14-short-01",
+          "title": "لماذا بكى أبو هريرة مرتين؟",
+          "format": "short",
+          "score": 9.1,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/14/14-short-01.txt",
+          "script_manifest": "factory/stories/14/scripts.json"
+        },
+        {
+          "id": "14-short-02",
+          "title": "كيف صار أبو هريرة من أكثر الصحابة حفظًا للحديث؟",
+          "format": "short",
+          "score": 8.9,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/14/14-short-02.txt",
+          "script_manifest": "factory/stories/14/scripts.json"
+        },
+        {
+          "id": "14-short-03",
+          "title": "لماذا كان أبو هريرة يسقط مغشيًا عليه؟",
+          "format": "short",
+          "score": 8.7,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/14/14-short-03.txt",
+          "script_manifest": "factory/stories/14/scripts.json"
+        },
+        {
+          "id": "14-short-04",
+          "title": "لماذا كُنِّي الصحابي أبا هريرة؟",
+          "format": "short",
+          "score": 8.3,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/14/14-short-04.txt",
+          "script_manifest": "factory/stories/14/scripts.json"
+        }
+      ],
+      "chapter_exploration_summary": {
+        "verified": 4,
+        "pending": 4,
+        "excluded": 3
+      }
     },
     {
       "id": "15",
