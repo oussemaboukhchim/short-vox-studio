@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-29T11:04:13Z",
+  "updated_at": "2026-12-29T18:00:49Z",
   "stories": [
     {
       "id": "01",
@@ -4514,7 +4514,7 @@
         },
         {
           "id": "16-short-03",
-          "title": "لماذا نادى رسول الله حذيفة باسمه ليلة الأحزاب؟",
+          "title": "ثلاثة نداءات ليلة الأحزاب… ثم نُودي حذيفة بن اليمان",
           "format": "short",
           "score": 9.1,
           "editorial_pass": true,
@@ -4543,10 +4543,76 @@
       "id": "17",
       "title": "طلحة بن عبيد الله",
       "source_file": "Rijel hawla al rassoul/17 - طلحة بن عبيد الله.txt",
-      "scripts_status": "PENDING",
-      "scripts_source": null,
+      "scripts_status": "READY",
+      "scripts_source": "AI_GENERATED",
       "scripts_file": "factory/stories/17/scripts.json",
-      "shorts": []
+      "shorts": [
+        {
+          "id": "17-short-01",
+          "title": "ماذا فعل طلحة يوم أحد حتى قال النبي «أوجب طلحة»؟",
+          "format": "short",
+          "score": 8.6,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/17/17-short-01.txt",
+          "script_manifest": "factory/stories/17/scripts.json"
+        },
+        {
+          "id": "17-short-02",
+          "title": "مالٌ أثقل نفس طلحة… فماذا فعل به؟",
+          "format": "short",
+          "score": 8.7,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/17/17-short-02.txt",
+          "script_manifest": "factory/stories/17/scripts.json"
+        },
+        {
+          "id": "17-short-03",
+          "title": "ما السؤال الذي أُجيب عنه حين دخل طلحة المسجد؟",
+          "format": "short",
+          "score": 8.8,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/17/17-short-03.txt",
+          "script_manifest": "factory/stories/17/scripts.json"
+        }
+      ],
+      "chapter_exploration_summary": {
+        "verified": 4,
+        "pending": 6,
+        "excluded": 3
+      }
     },
     {
       "id": "18",
