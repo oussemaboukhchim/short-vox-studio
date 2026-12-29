@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-28T18:09:30Z",
+  "updated_at": "2026-12-29T11:04:13Z",
   "stories": [
     {
       "id": "01",
@@ -4468,10 +4468,76 @@
       "id": "16",
       "title": "حذيفة بن اليمان",
       "source_file": "Rijel hawla al rassoul/16 - حذيفة بن اليمان.txt",
-      "scripts_status": "PENDING",
-      "scripts_source": null,
+      "scripts_status": "READY",
+      "scripts_source": "AI_GENERATED",
       "scripts_file": "factory/stories/16/scripts.json",
-      "shorts": []
+      "shorts": [
+        {
+          "id": "16-short-01",
+          "title": "لماذا كان حذيفة يسأل رسول الله عن الشر؟",
+          "format": "short",
+          "score": 8.7,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/16/16-short-01.txt",
+          "script_manifest": "factory/stories/16/scripts.json"
+        },
+        {
+          "id": "16-short-02",
+          "title": "ماذا قال حذيفة لمن قتلوا أباه خطأً؟",
+          "format": "short",
+          "score": 8.9,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/16/16-short-02.txt",
+          "script_manifest": "factory/stories/16/scripts.json"
+        },
+        {
+          "id": "16-short-03",
+          "title": "لماذا نادى رسول الله حذيفة باسمه ليلة الأحزاب؟",
+          "format": "short",
+          "score": 9.1,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/16/16-short-03.txt",
+          "script_manifest": "factory/stories/16/scripts.json"
+        }
+      ],
+      "chapter_exploration_summary": {
+        "verified": 4,
+        "pending": 5,
+        "excluded": 3
+      }
     },
     {
       "id": "17",
