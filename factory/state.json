@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-30T04:19:20Z",
+  "updated_at": "2026-12-30T04:24:24Z",
   "stories": [
     {
       "id": "01",
@@ -1554,21 +1554,80 @@
           "finished_at": null,
           "delivery": null,
           "completed_steps": [
-            "SCRIPT_READY"
+            "SCRIPT_READY",
+            "TTS_DONE"
           ],
-          "last_step": "SCRIPT_READY",
+          "last_step": "TTS_DONE",
           "log": [
             {
               "at": "2026-12-30T04:19:20Z",
               "type": "ENTRY",
               "step": "TTS_DONE",
               "note": "Entered work on production (mode=shared-git)"
+            },
+            {
+              "at": "2026-12-30T04:24:24Z",
+              "type": "CHECKPOINT",
+              "step": "TTS_DONE",
+              "note": "Eight raw Mako takes, Library B, 873.83 s before chapter transitions. Alignment and listening review pending."
             }
           ],
           "script_file": "factory/stories/02/02-long-01.txt",
           "documentary_target_minutes": 16,
           "documentary_plan_file": "factory/stories/02/02-long-01-plan.json",
-          "mode": "shared-git"
+          "mode": "shared-git",
+          "artifacts": {
+            "TTS_DONE": [
+              {
+                "path": "out/abu/ch01.wav",
+                "sha256": "678adb1f293b7d2c6b99f254c0406fbb7910e0a1737ec0aa25b5264814e1a027",
+                "bytes": 4524560,
+                "recoverable_in_git": false
+              },
+              {
+                "path": "out/abu/ch02.wav",
+                "sha256": "62b245c9b9cc0fabcef9bafd059fc6edf6dd076f981e2fac05ac3fe3ebf8f8cb",
+                "bytes": 5446640,
+                "recoverable_in_git": false
+              },
+              {
+                "path": "out/abu/ch03.wav",
+                "sha256": "42ce22cf73788e0979974b68b59e1eb0eb4637e82e287dc60afff0aa48343314",
+                "bytes": 5624720,
+                "recoverable_in_git": false
+              },
+              {
+                "path": "out/abu/ch04.wav",
+                "sha256": "0c3b5504e06e9aaff8c8d0dcd3f26432e3d235f713284d744522fb6c991612d6",
+                "bytes": 5631920,
+                "recoverable_in_git": false
+              },
+              {
+                "path": "out/abu/ch05.wav",
+                "sha256": "c675064d286129b59937f04ef418f24bdec23a81bbf63e925720d5ebf572c231",
+                "bytes": 4260080,
+                "recoverable_in_git": false
+              },
+              {
+                "path": "out/abu/ch06.wav",
+                "sha256": "c4397ec86522efe1ab9843aea39b25925729d246b2867e611c4b8af3b043305d",
+                "bytes": 4460720,
+                "recoverable_in_git": false
+              },
+              {
+                "path": "out/abu/ch07.wav",
+                "sha256": "6afb47e3ca566394fa90b757d82c50c049bfa22e2bd4560e87b1e2898228f987",
+                "bytes": 5194160,
+                "recoverable_in_git": false
+              },
+              {
+                "path": "out/abu/ch08.wav",
+                "sha256": "feb85bbefd124e0f33cde4e328e27bc7e5512c02392984de627ba0cfaed1a6e5",
+                "bytes": 6863120,
+                "recoverable_in_git": false
+              }
+            ]
+          }
         }
       ]
     },
