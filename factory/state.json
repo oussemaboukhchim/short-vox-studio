@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-30T11:09:04Z",
+  "updated_at": "2026-12-30T18:08:50Z",
   "stories": [
     {
       "id": "01",
@@ -5114,10 +5114,76 @@
       "id": "20",
       "title": "زيد بن حارثة",
       "source_file": "Rijel hawla al rassoul/20 - زيد بن حارثة.txt",
-      "scripts_status": "PENDING",
-      "scripts_source": null,
+      "scripts_status": "READY",
+      "scripts_source": "AI_GENERATED",
       "scripts_file": "factory/stories/20/scripts.json",
-      "shorts": []
+      "shorts": [
+        {
+          "id": "20-short-01",
+          "title": "ماذا اختار زيد بن حارثة حين جاء أخوه يطلبه؟",
+          "format": "short",
+          "score": 8.8,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/20/20-short-01.txt",
+          "script_manifest": "factory/stories/20/scripts.json"
+        },
+        {
+          "id": "20-short-02",
+          "title": "لماذا تغيّر اسم زيد بن حارثة ولم تتغيّر مكانته؟",
+          "format": "short",
+          "score": 8.8,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/20/20-short-02.txt",
+          "script_manifest": "factory/stories/20/scripts.json"
+        },
+        {
+          "id": "20-short-03",
+          "title": "خبر مؤتة الذي سبق وصول النبأ | زيد بن حارثة",
+          "format": "short",
+          "score": 8.9,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/20/20-short-03.txt",
+          "script_manifest": "factory/stories/20/scripts.json"
+        }
+      ],
+      "chapter_exploration_summary": {
+        "verified": 4,
+        "pending": 4,
+        "excluded": 2
+      }
     },
     {
       "id": "21",
