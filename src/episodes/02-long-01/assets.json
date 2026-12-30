@@ -1,0 +1,204 @@
+{
+  "origin": "Original image generation for 02-long-01. Sprite extraction, 2x2 then 3x3 then 3x3. Illustrative reconstructions only.",
+  "continuity": "Anonymous adult from behind, sand head wrap and teal cloak. Ochre clay, date palms and red stone. Prophetic passages rely on text, landscape or listener only. No music. 15 local studio synth cues.",
+  "assets": [
+    {
+      "name": "crowd",
+      "path": "public/generated/02-long-01/0.jpg",
+      "sha256": "25ad52ef8b2f0d0cc3d2e0723229f15ee1a5c61f55ca39f754d3f51967730d0d",
+      "size": [
+        830,
+        465
+      ]
+    },
+    {
+      "name": "Mecca",
+      "path": "public/generated/02-long-01/1.jpg",
+      "sha256": "10a56750fd9594db6badd9cbbf3628c27311e8fd2cd1c60de76edaba1cff6b37",
+      "size": [
+        830,
+        465
+      ]
+    },
+    {
+      "name": "night",
+      "path": "public/generated/02-long-01/2.jpg",
+      "sha256": "1eaab4ea4373e4a600f3b58a12de882567edc93952410aa3364f42eb6acc0b72",
+      "size": [
+        830,
+        464
+      ]
+    },
+    {
+      "name": "trade",
+      "path": "public/generated/02-long-01/3.jpg",
+      "sha256": "a469ed717c1d4111862bba29d4198ada7d3afdd7091c6f5b7ec468693b6c9a01",
+      "size": [
+        830,
+        464
+      ]
+    },
+    {
+      "name": "brothers",
+      "path": "public/generated/02-long-01/4.jpg",
+      "sha256": "6572e7d2837a5b2f67addbf65ab417c6c58abb179f5793914b817f6ac71717cb",
+      "size": [
+        551,
+        308
+      ]
+    },
+    {
+      "name": "waterskin",
+      "path": "public/generated/02-long-01/5.jpg",
+      "sha256": "3866bc145271ebb5ea5c7021c3b76462c1fcddacca9afffbd9a8ad80a9c8fce2",
+      "size": [
+        552,
+        308
+      ]
+    },
+    {
+      "name": "alley",
+      "path": "public/generated/02-long-01/6.jpg",
+      "sha256": "658c3a106c4887228a92f54b9d2ce175024061ea4b43bb02a8e27a8d2fbadfe8",
+      "size": [
+        551,
+        308
+      ]
+    },
+    {
+      "name": "family",
+      "path": "public/generated/02-long-01/7.jpg",
+      "sha256": "ea62f1771b569f034b029684f2f9dcb9fbf7e9792ac45a60a5187e79c26e986b",
+      "size": [
+        551,
+        307
+      ]
+    },
+    {
+      "name": "Ghifar",
+      "path": "public/generated/02-long-01/8.jpg",
+      "sha256": "4459bd30605125d6cbf3bbd333c123925bb0304d604cd99b366f1d11df652a19",
+      "size": [
+        552,
+        307
+      ]
+    },
+    {
+      "name": "Medina",
+      "path": "public/generated/02-long-01/9.jpg",
+      "sha256": "58e1fa7f43cdd5315b24cf0e605404f7a059b9c6da64c8a1002ebb785df14d1b",
+      "size": [
+        551,
+        307
+      ]
+    },
+    {
+      "name": "council",
+      "path": "public/generated/02-long-01/10.jpg",
+      "sha256": "ed6bbe12fd0a2a0b9864bcf4116549f902c332fab51d931e880ec4c630c42bd2",
+      "size": [
+        551,
+        308
+      ]
+    },
+    {
+      "name": "scales",
+      "path": "public/generated/02-long-01/11.jpg",
+      "sha256": "22cd4a6fb376a82df31671aa9136b6d9166c00ed2ada21814ea03bf1e1890fad",
+      "size": [
+        552,
+        308
+      ]
+    },
+    {
+      "name": "Uhud",
+      "path": "public/generated/02-long-01/12.jpg",
+      "sha256": "3f75e83368716ef3a453e9c4bab1e72e43d63936c124a71d4a0c2cbb3dd8b631",
+      "size": [
+        551,
+        308
+      ]
+    },
+    {
+      "name": "Sham",
+      "path": "public/generated/02-long-01/13.jpg",
+      "sha256": "b8abac277edd9c3c8db02dbab0ae3724cbff5ac223dd789ebbf2f88eb80363e0",
+      "size": [
+        551,
+        308
+      ]
+    },
+    {
+      "name": "debate",
+      "path": "public/generated/02-long-01/14.jpg",
+      "sha256": "ae6f1c5da02392556cee91f6b5c8bb06412da9bf8f118a54750c7e656c0ec203",
+      "size": [
+        552,
+        308
+      ]
+    },
+    {
+      "name": "letter",
+      "path": "public/generated/02-long-01/15.jpg",
+      "sha256": "841fa22c8fbe572d940067d9a55de26faa0f0523224d42d3e0c2c82df235a20d",
+      "size": [
+        551,
+        308
+      ]
+    },
+    {
+      "name": "courier",
+      "path": "public/generated/02-long-01/16.jpg",
+      "sha256": "7879521bed90eca460fd540c794e6ec58ef1dd86607e003997d4130174aeb295",
+      "size": [
+        551,
+        307
+      ]
+    },
+    {
+      "name": "gathering",
+      "path": "public/generated/02-long-01/17.jpg",
+      "sha256": "ebcdcdc6bd723ca8b634cac2f33231414392cbac2972508116d8f53043f18509",
+      "size": [
+        552,
+        307
+      ]
+    },
+    {
+      "name": "Rabadha",
+      "path": "public/generated/02-long-01/18.jpg",
+      "sha256": "85ba399acd76c3f2c41d16ae2cb95c5552ae76a6873ad2c36a0cdd38fb9c7da5",
+      "size": [
+        551,
+        307
+      ]
+    },
+    {
+      "name": "guests",
+      "path": "public/generated/02-long-01/19.jpg",
+      "sha256": "345cb9446b0212b7c624c517458186c354f6a64bc7a0a63c18a71745dc313c79",
+      "size": [
+        551,
+        308
+      ]
+    },
+    {
+      "name": "sharing",
+      "path": "public/generated/02-long-01/20.jpg",
+      "sha256": "7db3f5ab346e545bb73986fe19d4ff6372ed0c6df0b0d4439022fab210645b8e",
+      "size": [
+        552,
+        308
+      ]
+    },
+    {
+      "name": "sunset",
+      "path": "public/generated/02-long-01/21.jpg",
+      "sha256": "800eaea4256608500899dd41f4d891f67427c0aa29cd2bce4e1bad460cc0a3ee",
+      "size": [
+        551,
+        308
+      ]
+    }
+  ]
+}

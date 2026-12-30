@@ -1,0 +1,41 @@
+{
+  "id": "02-long-01",
+  "composition_id": "AbuDharrLong",
+  "visual_pass": true,
+  "scene_files": [
+    {
+      "path": "src/episodes/02-long-01/AbuDoc.tsx",
+      "sha256": "73158d9b8e140dcbbadb911651c1fedeb9d0802bb906a3aa76fb33098d9be9dc"
+    }
+  ],
+  "previews": [
+    {
+      "path": "out/abu/render/qa/frame-00000.jpg",
+      "sha256": "561bfcd00e24b631488b466aa6c9c9b0fceb08e51a87067a746f3c0b9f73c577",
+      "phase": "opening",
+      "observation": "Teal cloak facing the gathered merchants. Both Arabic strips remain legible at phone scale.",
+      "frame": 0
+    },
+    {
+      "path": "out/abu/render/qa/frame-00490.jpg",
+      "sha256": "39b90a4c8f159e4e2cb371ec939c29d1e72fcf5006794c552ff1648f1b490199",
+      "phase": "progression",
+      "observation": "Hijaz paper route and live caption, no cut letters.",
+      "frame": 490
+    },
+    {
+      "path": "out/abu/render/qa/frame-10901.jpg",
+      "sha256": "685094a4536d4e5a9262ae9a3ff445898bcc0f3a3c4270c1fd1d6465a89ab258",
+      "phase": "progression",
+      "observation": "Hadith attribution on torn paper over the night scene, captions below.",
+      "frame": 10901
+    },
+    {
+      "path": "out/abu/render/qa/frame-21708.jpg",
+      "sha256": "fea8bf6ef5c592664432c4a461d78763a3db94fd8bfd3e669e24aacf0fc2e40f",
+      "phase": "ending",
+      "observation": "Sources and AI disclosure visible over the valley, no blank tail.",
+      "frame": 21708
+    }
+  ]
+}
