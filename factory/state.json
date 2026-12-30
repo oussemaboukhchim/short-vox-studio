@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-30T04:39:46Z",
+  "updated_at": "2026-12-30T07:23:14Z",
   "stories": [
     {
       "id": "01",
@@ -1558,9 +1558,10 @@
             "TTS_DONE",
             "ALIGNED",
             "ASSETS_READY",
-            "COMPOSED"
+            "COMPOSED",
+            "RENDERED"
           ],
-          "last_step": "COMPOSED",
+          "last_step": "RENDERED",
           "log": [
             {
               "at": "2026-12-30T04:19:20Z",
@@ -1591,6 +1592,12 @@
               "type": "CHECKPOINT",
               "step": "COMPOSED",
               "note": "37 opening/chapter/end frames + 8s seam inspected, native VoxProStage and CinemaStage; standalone static audit flags absence of music (optional documentary)."
+            },
+            {
+              "at": "2026-12-30T07:23:14Z",
+              "type": "CHECKPOINT",
+              "step": "RENDERED",
+              "note": "Eight native MP4 chapters, all 21709 frames rendered and archived privately."
             }
           ],
           "script_file": "factory/stories/02/02-long-01.txt",
@@ -1814,6 +1821,56 @@
                 "sha256": "29ddac0c301c6a5cb4f3c3e028eaed750d2c12ec45a8613d17124da308ba0a60",
                 "bytes": 223970,
                 "recoverable_in_git": true
+              }
+            ],
+            "RENDERED": [
+              {
+                "path": "out/abu/render/ch01.mp4",
+                "sha256": "3abfab5d9dd4f4baffd8b9a6d4a8baa9ca5f3b0a3d17239950de47dd8385f37e",
+                "bytes": 31846931,
+                "recoverable_in_git": false
+              },
+              {
+                "path": "out/abu/render/ch02.mp4",
+                "sha256": "c217978dd749d7aded0f7ca9c757e1da136488efe33a7e4576ac1469375c024d",
+                "bytes": 43424561,
+                "recoverable_in_git": false
+              },
+              {
+                "path": "out/abu/render/ch03.mp4",
+                "sha256": "06bf783599d7c6a18d1fa4e46a7637eb654cc59b06d2fc45beeef03b238a5266",
+                "bytes": 49389241,
+                "recoverable_in_git": false
+              },
+              {
+                "path": "out/abu/render/ch04.mp4",
+                "sha256": "8d275a7e773579d7f71b3c3b9b1c786449fe585efff3bcc3af88fc395ecdc15d",
+                "bytes": 41664212,
+                "recoverable_in_git": false
+              },
+              {
+                "path": "out/abu/render/ch05.mp4",
+                "sha256": "b23663dff230f4da86a6197415b346b41a8db91e39a1b27539d8a4a9e1471172",
+                "bytes": 29533408,
+                "recoverable_in_git": false
+              },
+              {
+                "path": "out/abu/render/ch06.mp4",
+                "sha256": "39b4f9058d5c549a9514ee81d9f8c293a50b0bd45a65084f698b239fc2077816",
+                "bytes": 33557366,
+                "recoverable_in_git": false
+              },
+              {
+                "path": "out/abu/render/ch07.mp4",
+                "sha256": "b110561985e7712b33e02ef322b0dc0cf83f4435ed4c8f2dd74c06223a14d510",
+                "bytes": 35029190,
+                "recoverable_in_git": false
+              },
+              {
+                "path": "out/abu/render/ch08.mp4",
+                "sha256": "49ff395bf99fd3aceaf62c2e52b211f4685e0a078f53b8da89bb6a477ca754ec",
+                "bytes": 51205677,
+                "recoverable_in_git": false
               }
             ]
           },
