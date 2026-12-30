@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-29T18:00:49Z",
+  "updated_at": "2026-12-30T04:19:20Z",
   "stories": [
     {
       "id": "01",
@@ -1540,6 +1540,35 @@
             "video_sha256": "8592329c1acbba39a98de7a0907c7d3649717e185817cc4abee426c36d556cbc",
             "kind": "youtube"
           }
+        },
+        {
+          "id": "02-long-01",
+          "title": "أبو ذر الغفاري | لماذا عاد في الغد؟ ومن مكة إلى الربذة",
+          "format": "long",
+          "score": 9.0,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "IN_PROGRESS",
+          "agent": "codex-long",
+          "started_at": "2026-12-30T04:19:20Z",
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [
+            {
+              "at": "2026-12-30T04:19:20Z",
+              "type": "ENTRY",
+              "step": "TTS_DONE",
+              "note": "Entered work on production (mode=shared-git)"
+            }
+          ],
+          "script_file": "factory/stories/02/02-long-01.txt",
+          "documentary_target_minutes": 16,
+          "documentary_plan_file": "factory/stories/02/02-long-01-plan.json",
+          "mode": "shared-git"
         }
       ]
     },

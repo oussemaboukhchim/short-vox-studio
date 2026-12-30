@@ -78,3 +78,4 @@
 | 2026-12-28T08:34:11Z | **EXIT** | `01-long-01` | `dot-recovery` | `BLOCKED` | [01-long-01.md](reports/01-long-01.md) | First cut rejected by Oussema: not studio VOX. Native VOX composition and real artistic preview required; Codex Cloud credits exhausted. Script/voice preserved; no publication. |
 | 2026-12-28T09:47:18Z | **ENTRY** | `01-long-01` | `dot-native` | `IN_PROGRESS (ASSETS_READY)` | [01-long-01.md](reports/01-long-01.md) | Oussema approved hero-first VOX opening; full studio rebuild |
 | 2026-12-28T10:48:41Z | **EXIT** | `01-long-01` | `dot-native` | `DONE` | [01-long-01.md](reports/01-long-01.md) | Full V2 native VOX documentary delivered, approved hero-first opening preserved; complete artistic/technical review. Publication not authorized. |
+| 2026-12-30T04:19:20Z | **ENTRY** | `02-long-01` | `codex-long` | `IN_PROGRESS (TTS_DONE)` | [02-long-01.md](reports/02-long-01.md) | Entered work on production (mode=shared-git) |
