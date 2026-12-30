@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-30T07:43:23Z",
+  "updated_at": "2026-12-30T11:09:04Z",
   "stories": [
     {
       "id": "01",
@@ -5019,10 +5019,96 @@
       "id": "19",
       "title": "عبد الرحمن بن عوف",
       "source_file": "Rijel hawla al rassoul/19 - عبد الرحمن بن عوف.txt",
-      "scripts_status": "PENDING",
-      "scripts_source": null,
+      "scripts_status": "READY",
+      "scripts_source": "AI_GENERATED",
       "scripts_file": "factory/stories/19/scripts.json",
-      "shorts": []
+      "shorts": [
+        {
+          "id": "19-short-01",
+          "title": "ماذا طلب عبد الرحمن بن عوف بدل نصف مال سعد؟",
+          "format": "short",
+          "score": 8.9,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/19/19-short-01.txt",
+          "script_manifest": "factory/stories/19/scripts.json"
+        },
+        {
+          "id": "19-short-02",
+          "title": "لماذا بكى عبد الرحمن بن عوف حين قُدّم له الطعام؟",
+          "format": "short",
+          "score": 8.9,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/19/19-short-02.txt",
+          "script_manifest": "factory/stories/19/scripts.json"
+        },
+        {
+          "id": "19-short-03",
+          "title": "كيف تنازل عبد الرحمن بن عوف عن المنافسة على الخلافة؟",
+          "format": "short",
+          "score": 8.5,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/19/19-short-03.txt",
+          "script_manifest": "factory/stories/19/scripts.json"
+        },
+        {
+          "id": "19-short-04",
+          "title": "أين ذهبت أربعون ألف دينار لعبد الرحمن بن عوف؟",
+          "format": "short",
+          "score": 8.5,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/19/19-short-04.txt",
+          "script_manifest": "factory/stories/19/scripts.json"
+        }
+      ],
+      "chapter_exploration_summary": {
+        "verified": 4,
+        "pending": 4,
+        "excluded": 2
+      }
     },
     {
       "id": "20",
