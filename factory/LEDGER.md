@@ -79,3 +79,4 @@
 | 2026-12-28T09:47:18Z | **ENTRY** | `01-long-01` | `dot-native` | `IN_PROGRESS (ASSETS_READY)` | [01-long-01.md](reports/01-long-01.md) | Oussema approved hero-first VOX opening; full studio rebuild |
 | 2026-12-28T10:48:41Z | **EXIT** | `01-long-01` | `dot-native` | `DONE` | [01-long-01.md](reports/01-long-01.md) | Full V2 native VOX documentary delivered, approved hero-first opening preserved; complete artistic/technical review. Publication not authorized. |
 | 2026-12-30T04:19:20Z | **ENTRY** | `02-long-01` | `codex-long` | `IN_PROGRESS (TTS_DONE)` | [02-long-01.md](reports/02-long-01.md) | Entered work on production (mode=shared-git) |
+| 2026-12-30T07:43:23Z | **EXIT** | `02-long-01` | `codex-long` | `DONE` | [02-long-01.md](reports/02-long-01.md) | Verified private Library MP4 with restored hash. QA archive libfile_47b4df4f796c8191971b14423be75937. |

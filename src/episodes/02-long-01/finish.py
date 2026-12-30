@@ -25,6 +25,8 @@ assert samples==d['frames']*2000
 run([sys.executable,str(Path(__file__).with_name('mix.py'))],check=True)
 run(['ffmpeg','-nostdin','-v','error','-y','-f','concat','-safe','0','-i',str(base/'files.txt'),'-i',str(base/'mix.wav'),'-map','0:v','-map','1:a','-c:v','copy','-c:a','pcm_s24le',str(base/'assembly.mov')],check=True)
 master='out/abu/02-long-01.mp4'
-run([sys.executable,'scripts/master_audio.py',str(base/'assembly.mov'),master],check=True)
+run(cmd+['-i',str(base/'assembly.mov'),'-c:v','copy','-af',
+ 'aresample=96000,volume=8dB,alimiter=limit=0.70:attack=5:release=75:level=0:latency=1,aresample=48000',
+ '-ar','48000','-c:a','aac','-b:a','256k','-movflags','+faststart',master],check=True)
 run(['ffmpeg','-v','error','-xerror','-i',master,'-f','null','-'],check=True)
 run([sys.executable,'scripts/verify_video.py','--profile','long',master,'--out','out/abu/verification.json'],check=True)

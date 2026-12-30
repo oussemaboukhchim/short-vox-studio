@@ -1,0 +1,40 @@
+{
+  "scope": "internal_static_heuristic_only_not_youtube_approval_or_artistic_qa",
+  "ypp_ok": false,
+  "verdict": "FAIL",
+  "errors": [
+    "AbuDoc.tsx: No <Bgm /> track detected."
+  ],
+  "warnings": [
+    "AbuDoc.tsx: 15 SFX cues detected (recommended >= 22 for long)."
+  ],
+  "metrics": {
+    "format": "long",
+    "script_word_count": 1882,
+    "estimated_duration_s": 990.5,
+    "quran_tag_count": 0,
+    "modern_prose_overlap_pct_6gram": 0.21,
+    "modern_prose_verbatim_spans": [],
+    "has_vox_pro_stage": true,
+    "vox_mechanics": [
+      "VoxProStrip",
+      "#tornFibre",
+      "VoxHandDrawnCircle",
+      "VoxCamera"
+    ],
+    "capability_pillars": [
+      "hand_drawn_annotations",
+      "spatial_3d_or_map"
+    ],
+    "physical_transitions": [
+      "SlantedSheet",
+      "InkBlackout"
+    ],
+    "unique_cinema_shots": 22,
+    "unguarded_transitions": [],
+    "missing_static_assets": [],
+    "missing_generated_assets": [],
+    "has_bgm": false,
+    "sfx_cue_count": 15
+  }
+}

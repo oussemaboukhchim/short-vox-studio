@@ -1,0 +1,26 @@
+{
+  "file": "out/abu/02-long-01.mp4",
+  "bytes": 307527846,
+  "sha256": "36a76d73c68d30f123bd977b2eb37b8b23ecc0139b58339fa78adf7c5378fd68",
+  "profile": "long",
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": "24/1",
+    "codec": "h264",
+    "duration_s": 904.542
+  },
+  "audio": {
+    "codec": "aac",
+    "sample_rate": 48000,
+    "channels": 1,
+    "duration_s": 904.541,
+    "lufs": -14.6,
+    "true_peak_dbfs": -2.0
+  },
+  "av_sync_delta_s": 0.001,
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "verified_at": "2026-12-30T07:37:03Z"
+}

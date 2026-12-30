@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-30T07:23:14Z",
+  "updated_at": "2026-12-30T07:43:23Z",
   "stories": [
     {
       "id": "01",
@@ -1548,20 +1548,23 @@
           "score": 9.0,
           "editorial_pass": true,
           "origin": "AI_GENERATED",
-          "status": "IN_PROGRESS",
+          "status": "DONE",
           "agent": "codex-long",
           "started_at": "2026-12-30T04:19:20Z",
-          "finished_at": null,
-          "delivery": null,
+          "finished_at": "2026-12-30T07:43:23Z",
+          "delivery": "out/abu/02-long-01.mp4",
           "completed_steps": [
             "SCRIPT_READY",
             "TTS_DONE",
             "ALIGNED",
             "ASSETS_READY",
             "COMPOSED",
-            "RENDERED"
+            "RENDERED",
+            "MASTERED",
+            "VERIFIED",
+            "DELIVERED"
           ],
-          "last_step": "RENDERED",
+          "last_step": "DELIVERED",
           "log": [
             {
               "at": "2026-12-30T04:19:20Z",
@@ -1598,6 +1601,30 @@
               "type": "CHECKPOINT",
               "step": "RENDERED",
               "note": "Eight native MP4 chapters, all 21709 frames rendered and archived privately."
+            },
+            {
+              "at": "2026-12-30T07:40:12Z",
+              "type": "CHECKPOINT",
+              "step": "MASTERED",
+              "note": "PCM mix, final peak limiter and H.264 stream copy."
+            },
+            {
+              "at": "2026-12-30T07:40:12Z",
+              "type": "CHECKPOINT",
+              "step": "VERIFIED",
+              "note": "Decoded with ffmpeg -xerror. 25 stills and 8 synchronized samples, no lag; -14.6 LUFS -2 dBTP."
+            },
+            {
+              "at": "2026-12-30T07:43:22Z",
+              "type": "CHECKPOINT",
+              "step": "DELIVERED",
+              "note": "Private Library libfile_c0600b18143081919d123ac83d8435f6 downloaded and SHA-256 confirmed. No YouTube."
+            },
+            {
+              "at": "2026-12-30T07:43:23Z",
+              "type": "EXIT",
+              "step": "DONE",
+              "note": "Verified private Library MP4 with restored hash. QA archive libfile_47b4df4f796c8191971b14423be75937."
             }
           ],
           "script_file": "factory/stories/02/02-long-01.txt",
@@ -1872,12 +1899,38 @@
                 "bytes": 51205677,
                 "recoverable_in_git": false
               }
+            ],
+            "MASTERED": [
+              {
+                "path": "out/abu/02-long-01.mp4",
+                "sha256": "36a76d73c68d30f123bd977b2eb37b8b23ecc0139b58339fa78adf7c5378fd68",
+                "bytes": 307527846,
+                "recoverable_in_git": false
+              }
+            ],
+            "VERIFIED": [
+              {
+                "path": "out/abu/verification.json",
+                "sha256": "b36291b79ad423eacb2ae73f5ecfd93ed9504d3bbec1060243d63ffc1320f005",
+                "bytes": 558,
+                "recoverable_in_git": false
+              }
             ]
           },
           "documentary_vox_review": {
             "path": "src/episodes/02-long-01/vox-review.json",
             "sha256": "162c6973a092462d41112d2a34b437d07dc5818c4304013485666c9c5c0b1360",
             "composition_id": "AbuDharrLong"
+          },
+          "verification": {
+            "sha256": "36a76d73c68d30f123bd977b2eb37b8b23ecc0139b58339fa78adf7c5378fd68",
+            "verified_at": "2026-12-30T07:37:03Z",
+            "profile": "long"
+          },
+          "delivery_proof": {
+            "kind": "local",
+            "delivery_state": "local_verified",
+            "video_sha256": "36a76d73c68d30f123bd977b2eb37b8b23ecc0139b58339fa78adf7c5378fd68"
           }
         }
       ]

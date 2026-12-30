@@ -1,0 +1,80 @@
+{
+  "sha256": "36a76d73c68d30f123bd977b2eb37b8b23ecc0139b58339fa78adf7c5378fd68",
+  "audio_alignment": [
+    {
+      "ch": 1,
+      "seconds": 11.0,
+      "lag_ms": 0.0,
+      "correlation": 0.9606706500053406
+    },
+    {
+      "ch": 2,
+      "seconds": 107.625,
+      "lag_ms": 0.0,
+      "correlation": 0.9755036234855652
+    },
+    {
+      "ch": 3,
+      "seconds": 223.45833333333334,
+      "lag_ms": 0.0,
+      "correlation": 0.9693278670310974
+    },
+    {
+      "ch": 4,
+      "seconds": 343.0,
+      "lag_ms": 0.0,
+      "correlation": 0.9780559539794922
+    },
+    {
+      "ch": 5,
+      "seconds": 462.7083333333333,
+      "lag_ms": 0.0,
+      "correlation": 0.9534629583358765
+    },
+    {
+      "ch": 6,
+      "seconds": 553.8333333333334,
+      "lag_ms": 0.0,
+      "correlation": 0.9608513116836548
+    },
+    {
+      "ch": 7,
+      "seconds": 649.125,
+      "lag_ms": 0.0,
+      "correlation": 0.9827322959899902
+    },
+    {
+      "ch": 8,
+      "seconds": 759.7083333333334,
+      "lag_ms": 0.0,
+      "correlation": 0.9565553069114685
+    }
+  ],
+  "stills": {
+    "ch6-end.jpg": "8d13c981973aab235daf1be219f14bd8cc78f8cd41b048df41ff04a618d19547",
+    "ch7-end.jpg": "7a52ed3a1285b4cb0c4e23bcc7810f0bcea08cdcd405e99701d175762ec2059d",
+    "ch1-end.jpg": "459513bdc496ec6a63d791fdf868f3ec72d66ce5f4d77974b1f509aa14b57586",
+    "ch8-end.jpg": "425cc6f773cc4d3a7ed0169ad79da365ecc38ee9e055d347b10af7c5aa1887b1",
+    "ch3-end.jpg": "5b7e3ee3cd4c08fa4075ce25017afda309273b2f95efae2ed45e936106bcdd19",
+    "ch7-middle.jpg": "f094dad29fc62d57d95171f7a74db320011729f97380f9fe8f7abcf1c512a70e",
+    "ch6-middle.jpg": "78589137cc39bff553081e99cd47595583f533b6cd55b79bdc7cd3d53a0791da",
+    "ch8-start.jpg": "a4f4e104c3e643bec4772f72ca4a1e247a53730f6c03ef3146e8159171218baf",
+    "ch1-start.jpg": "c5a758037c47fce256a8cc4b53d80617b8d81a25217b61b63f35b1b0c007d95a",
+    "ch6-start.jpg": "d89bb1187175d7ecdc01ff2b4ea6670c3416f2fcc98ca72c1534fa054e82e92b",
+    "ch2-middle.jpg": "a494c2ed861e0e4af0088209b9f34bb3d3a77eed52d4a10b7891556303ef6201",
+    "ch4-end.jpg": "18b4798d6ae48eaa402cf975a607b0b333e1e7b09c760a260dfaa003cdaa65c8",
+    "ch5-middle.jpg": "152a7fd1cd337d699652aa48e1dc9ce1e49d588d5dcacad13ef18fec0b9b23be",
+    "ch8-middle.jpg": "90565fca5d89edd35334165b674af8d666bbad67ccea4a729251401ebc057624",
+    "ch5-end.jpg": "f97a41ab39b8b8007f96efc25252ab4401d2e50514fc204c9425a9f5f99b46b6",
+    "ch2-end.jpg": "d5611b748116163e70cc647709eee2a843a9ae1eea3bc579c4b6e9b3add2d44f",
+    "ch2-start.jpg": "7b6e95e385daf7bc77bb077bc499bc0ded37005123a2758dcef7738ef40bc200",
+    "ch5-start.jpg": "3568d3510009bbd1d71093c681667aa14ba2fcdf496980827e7c8d1ba6b7f78c",
+    "ch4-middle.jpg": "c2b0ddd434bb222be14861736a9884301f8146650fdd02b770db3ded24b422b6",
+    "ch3-middle.jpg": "1195893d52413a511bf6b89c1662576e227c80c2d59280bdcb8545204f765c19",
+    "ch4-start.jpg": "d9510d2d4d1916bbe5b966236a92825e4e8a27c65d7ac1aa86013bd14ee081e3",
+    "ch1-middle.jpg": "32aabc37cc8d60ab996c5e34175d8f65ff27da5a08234e0d81400f5dfb8cf7e3",
+    "ch7-start.jpg": "5becb450b66e571b17533e3995877ab565dc2207e606355d02cba79fae706522",
+    "credits.jpg": "1b4aeea4eeba4429270fec21f289de2e8bc9250305edb6ddbabc375737634706",
+    "ch3-start.jpg": "5870ec04e7006e27b79bda05d027f7e9d603f1f609c4e573b0aad7f2020362f8"
+  }
+}
