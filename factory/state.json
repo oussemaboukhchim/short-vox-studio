@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2026-12-30T18:08:50Z",
+  "updated_at": "2026-12-31T11:07:02Z",
   "stories": [
     {
       "id": "01",
@@ -5189,10 +5189,56 @@
       "id": "21",
       "title": "سعد بن عبادة",
       "source_file": "Rijel hawla al rassoul/21 - سعد بن عبادة.txt",
-      "scripts_status": "PENDING",
-      "scripts_source": null,
+      "scripts_status": "READY",
+      "scripts_source": "AI_GENERATED",
       "scripts_file": "factory/stories/21/scripts.json",
-      "shorts": []
+      "shorts": [
+        {
+          "id": "21-short-01",
+          "title": "لماذا ردّ سعد بن عبادة السلام بصوت خافت؟",
+          "format": "short",
+          "score": 9.0,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/21/21-short-01.txt",
+          "script_manifest": "factory/stories/21/scripts.json"
+        },
+        {
+          "id": "21-short-02",
+          "title": "لماذا بكى الأنصار بعد شكوى سعد بن عبادة؟",
+          "format": "short",
+          "score": 9.1,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/21/21-short-02.txt",
+          "script_manifest": "factory/stories/21/scripts.json"
+        }
+      ],
+      "chapter_exploration_summary": {
+        "verified": 3,
+        "pending": 6,
+        "excluded": 2
+      }
     },
     {
       "id": "22",
