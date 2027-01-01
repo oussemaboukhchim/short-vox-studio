@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2027-01-01T10:59:52Z",
+  "updated_at": "2027-01-01T18:06:20Z",
   "stories": [
     {
       "id": "01",
@@ -5394,10 +5394,56 @@
       "id": "24",
       "title": "عمرو بن العاص",
       "source_file": "Rijel hawla al rassoul/24 - عمرو بن العاص.txt",
-      "scripts_status": "PENDING",
-      "scripts_source": null,
+      "scripts_status": "READY",
+      "scripts_source": "AI_GENERATED",
       "scripts_file": "factory/stories/24/scripts.json",
-      "shorts": []
+      "shorts": [
+        {
+          "id": "24-short-01",
+          "title": "لماذا قبض عمرو بن العاص يده عند البيعة؟",
+          "format": "short",
+          "score": 9.0,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/24/24-short-01.txt",
+          "script_manifest": "factory/stories/24/scripts.json"
+        },
+        {
+          "id": "24-short-02",
+          "title": "ماذا قال عمرو بن العاص حين حضره الموت؟",
+          "format": "short",
+          "score": 9.0,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/24/24-short-02.txt",
+          "script_manifest": "factory/stories/24/scripts.json"
+        }
+      ],
+      "chapter_exploration_summary": {
+        "verified": 3,
+        "pending": 7,
+        "excluded": 3
+      }
     },
     {
       "id": "25",
