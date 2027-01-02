@@ -1,7 +1,7 @@
 {
   "version": 1,
   "min_score": 8.0,
-  "updated_at": "2027-01-01T18:06:20Z",
+  "updated_at": "2027-01-02T11:08:43Z",
   "stories": [
     {
       "id": "01",
@@ -5449,10 +5449,76 @@
       "id": "25",
       "title": "عبد الله بن عباس",
       "source_file": "Rijel hawla al rassoul/25 - عبد الله بن عباس.txt",
-      "scripts_status": "PENDING",
-      "scripts_source": null,
+      "scripts_status": "READY",
+      "scripts_source": "AI_GENERATED",
       "scripts_file": "factory/stories/25/scripts.json",
-      "shorts": []
+      "shorts": [
+        {
+          "id": "25-short-01",
+          "title": "لماذا انتظر ابن عباس عند الباب بدلًا من أن يدعو صاحبه؟",
+          "format": "short",
+          "score": 9.4,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/25/25-short-01.txt",
+          "script_manifest": "factory/stories/25/scripts.json"
+        },
+        {
+          "id": "25-short-02",
+          "title": "لماذا كان عمر يدعو ابن عباس إلى مجلس أهل بدر؟",
+          "format": "short",
+          "score": 9.2,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/25/25-short-02.txt",
+          "script_manifest": "factory/stories/25/scripts.json"
+        },
+        {
+          "id": "25-short-03",
+          "title": "كيف أجاب ابن عباس عن ثلاثة اعتراضات على عليّ؟",
+          "format": "short",
+          "score": 9.2,
+          "editorial_pass": true,
+          "origin": "AI_GENERATED",
+          "status": "TODO",
+          "agent": null,
+          "started_at": null,
+          "finished_at": null,
+          "delivery": null,
+          "completed_steps": [
+            "SCRIPT_READY"
+          ],
+          "last_step": "SCRIPT_READY",
+          "log": [],
+          "script_file": "factory/stories/25/25-short-03.txt",
+          "script_manifest": "factory/stories/25/scripts.json"
+        }
+      ],
+      "chapter_exploration_summary": {
+        "verified": 4,
+        "pending": 5,
+        "excluded": 2
+      }
     },
     {
       "id": "26",
